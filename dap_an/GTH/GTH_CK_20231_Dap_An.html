@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20231 — Cơ Sở Giải Tích Hàm (MI2060)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề thi cuối kỳ — Kỳ 20231 (<code>GTH_CK_20231.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (2 điểm)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (2 điểm)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (2 điểm)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (2 điểm)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (2 điểm)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20231 — Cơ Sở Giải Tích Hàm (MI2060)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Cơ sở giải tích hàm_Giải tích hàm (MI2060_MI2063)\Cuối kỳ\GTH_CK_20231.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\GTH\</code> và <code>Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề thi cuối kỳ — Kỳ 20231 (<code>GTH_CK_20231.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (2 điểm)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$A$</span> và <span class="math-inline">$B$</span> là hai tập con của không gian metric <span class="math-inline">$X$</span>.</p>
+<p>(a) Chứng minh rằng <span class="math-inline">$\overline{A \cap B} \subseteq \overline{A} \cap \overline{B}$</span>;</p>
+<p>(b) Lấy một ví dụ cụ thể của <span class="math-inline">$X, A, B$</span> sao cho <span class="math-inline">$\overline{A \cap B} \neq \overline{A} \cap \overline{B}$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Hình cầu mở và điểm dính (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 7, 13–14):</strong> Trong không gian metric <span class="math-inline">$(X, d)$</span>, hình cầu mở tâm <span class="math-inline">$x$</span>, bán kính <span class="math-inline">$r &gt; 0$</span> là <span class="math-inline">$B(x, r) = \{y \in X \mid d(x, y) &lt; r\}$</span>. Điểm <span class="math-inline">$x \in X$</span> là <em>điểm dính</em> của tập <span class="math-inline">$E \subseteq X$</span> nếu với mọi <span class="math-inline">$r &gt; 0$</span> ta có <span class="math-inline">$B(x, r) \cap E \neq \emptyset$</span> (tương đương: tồn tại dãy <span class="math-inline">$\{x_n\} \subseteq E$</span> hội tụ đến <span class="math-inline">$x$</span>).</li><li><strong>Bao đóng của tập hợp (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 16–17):</strong> Bao đóng <span class="math-inline">$\overline{E}$</span> của tập <span class="math-inline">$E \subseteq X$</span> là tập hợp tất cả các điểm dính của <span class="math-inline">$E$</span>. Về mặt tôpô, <span class="math-inline">$\overline{E}$</span> là tập đóng bé nhất chứa <span class="math-inline">$E$</span>.</li><li><strong>Giao các tập đóng (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 11):</strong> Giao của một họ bất kỳ các tập đóng trong không gian metric <span class="math-inline">$X$</span> là một tập đóng.</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Ý (a):</strong> Có hai cách chứng minh chuẩn theo bài giảng:</p><ul><li><em>Cách 1 (theo định nghĩa điểm dính):</em> Xét riêng trường hợp <span class="math-inline">$\overline{A \cap B} = \emptyset$</span> (bao hàm thức đúng ngay) và trường hợp có phần tử <span class="math-inline">$x \in \overline{A \cap B}$</span>. Dùng điều kiện <span class="math-inline">$B(x, r) \cap (A \cap B) \neq \emptyset$</span> với mọi <span class="math-inline">$r &gt; 0$</span> kết hợp với quan hệ tập hợp <span class="math-inline">$A \cap B \subseteq A$</span> và <span class="math-inline">$A \cap B \subseteq B$</span> để suy ra <span class="math-inline">$x \in \overline{A}$</span> và <span class="math-inline">$x \in \overline{B}$</span>.</li><li><em>Cách 2 (theo tính chất cực trị của bao đóng):</em> Chứng minh <span class="math-inline">$\overline{A} \cap \overline{B}$</span> là một tập đóng chứa <span class="math-inline">$A \cap B$</span>, rồi dùng tính chất <span class="math-inline">$\overline{A \cap B}$</span> là tập đóng bé nhất chứa <span class="math-inline">$A \cap B$</span>.</li></ul></li><li><strong>Ý (b):</strong> Chọn hai tập mở rời nhau trong <span class="math-inline">$X = \mathbb{R}$</span> (với metric thông thường <span class="math-inline">$d(x, y) = |x - y|$</span>) nhưng có chung một điểm biên, chẳng hạn <span class="math-inline">$A = (0, 1)$</span> và <span class="math-inline">$B = (1, 2)$</span>. Khi đó giao bằng <span class="math-inline">$\emptyset$</span> nên bao đóng của giao bằng <span class="math-inline">$\emptyset$</span>, còn hai bao đóng cắt nhau tại điểm biên chung <span class="math-inline">$\{1\}$</span>.</li><li><strong>Lỗi hay bị trừ điểm:</strong> Quên xét hoặc giải thích sơ sài trường hợp <span class="math-inline">$A \cap B = \emptyset$</span>; ở ý (b) chỉ kết luận <span class="math-inline">$\overline{(0, 1)} = [0, 1]$</span> mà không chứng minh tại sao các điểm đầu mút thuộc bao đóng và không có điểm nào ngoài đoạn đó thuộc bao đóng.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>(a) Chứng minh <span class="math-inline">$\overline{A \cap B} \subseteq \overline{A} \cap \overline{B}$</span>:</strong></p>
+<p>Nếu <span class="math-inline">$\overline{A \cap B} = \emptyset$</span> thì <span class="math-inline">$\overline{A \cap B} = \emptyset \subseteq \overline{A} \cap \overline{B}$</span> luôn đúng.</p>
+<p>Xét trường hợp <span class="math-inline">$\overline{A \cap B} \neq \emptyset$</span> và lấy <span class="math-inline">$x \in \overline{A \cap B}$</span> bất kỳ. Theo định nghĩa bao đóng, <span class="math-inline">$x$</span> là một điểm dính của <span class="math-inline">$A \cap B$</span>, tức là với mọi <span class="math-inline">$r &gt; 0$</span>, ta có:</p>
+<div class="math-display">$$B(x, r) \cap (A \cap B) \neq \emptyset.$$</div>
+<p>Vì <span class="math-inline">$A \cap B \subseteq A$</span> và <span class="math-inline">$A \cap B \subseteq B$</span>, với mọi <span class="math-inline">$r &gt; 0$</span> ta đều có:</p>
+<div class="math-display">$$B(x, r) \cap (A \cap B) \subseteq B(x, r) \cap A \quad \text{và} \quad B(x, r) \cap (A \cap B) \subseteq B(x, r) \cap B.$$</div>
+<p>Suy ra với mọi <span class="math-inline">$r &gt; 0$</span>:</p>
+<div class="math-display">$$B(x, r) \cap A \neq \emptyset \quad \text{và} \quad B(x, r) \cap B \neq \emptyset.$$</div>
+<p>Theo định nghĩa điểm dính, ta thu được <span class="math-inline">$x \in \overline{A}$</span> và <span class="math-inline">$x \in \overline{B}$</span>, tức là <span class="math-inline">$x \in \overline{A} \cap \overline{B}$</span>. Vì <span class="math-inline">$x \in \overline{A \cap B}$</span> được lấy tùy ý, ta kết luận:</p>
+<div class="math-display">$$\overline{A \cap B} \subseteq \overline{A} \cap \overline{B}.$$</div>
+<p><em>(Ghi chú — Cách chứng minh thứ hai bằng tính chất cực trị của bao đóng: Ta có <span class="math-inline">$A \cap B \subseteq A \subseteq \overline{A}$</span> và <span class="math-inline">$A \cap B \subseteq B \subseteq \overline{B}$</span>, nên <span class="math-inline">$A \cap B \subseteq \overline{A} \cap \overline{B}$</span>. Mặt khác, <span class="math-inline">$\overline{A}$</span> và <span class="math-inline">$\overline{B}$</span> là các tập đóng trong <span class="math-inline">$X$</span> nên giao <span class="math-inline">$\overline{A} \cap \overline{B}$</span> cũng là tập đóng trong <span class="math-inline">$X$</span>. Vì <span class="math-inline">$\overline{A \cap B}$</span> là tập đóng bé nhất chứa <span class="math-inline">$A \cap B$</span>, suy ra <span class="math-inline">$\overline{A \cap B} \subseteq \overline{A} \cap \overline{B}$</span>.)</em></p>
+<p><strong>(b) Ví dụ cụ thể sao cho <span class="math-inline">$\overline{A \cap B} \neq \overline{A} \cap \overline{B}$</span>:</strong></p>
+<p>Xét không gian metric <span class="math-inline">$X = \mathbb{R}$</span> với metric thông thường <span class="math-inline">$d(x, y) = |x - y|$</span>. Chọn hai tập con:</p>
+<div class="math-display">$$A = (0, 1), \quad B = (1, 2).$$</div>
+<p>Ta tính cụ thể hai vế:</p>
+<ol><li><p><strong>Tính <span class="math-inline">$\overline{A \cap B}$</span>:</strong> Vì không tồn tại số thực <span class="math-inline">$x$</span> nào đồng thời thỏa mãn <span class="math-inline">$0 &lt; x &lt; 1$</span> và <span class="math-inline">$1 &lt; x &lt; 2$</span>, nên <span class="math-inline">$A \cap B = \emptyset$</span>. Mọi điểm <span class="math-inline">$x \in \mathbb{R}$</span> đều thỏa mãn <span class="math-inline">$B(x, 1) \cap \emptyset = \emptyset$</span>, do đó <span class="math-inline">$\emptyset$</span> không có điểm dính nào, tức là:</p><div class="math-display">$$\overline{A \cap B} = \overline{\emptyset} = \emptyset.$$</div></li><li><p><strong>Tính <span class="math-inline">$\overline{A}$</span>:</strong></p><ul><li>Phần bù <span class="math-inline">$\mathbb{R} \setminus [0, 1] = (-\infty, 0) \cup (1, +\infty)$</span> là tập mở trong <span class="math-inline">$\mathbb{R}$</span> (với mỗi <span class="math-inline">$x &lt; 0$</span> có <span class="math-inline">$B(x, |x|) \subseteq (-\infty, 0)$</span>, với mỗi <span class="math-inline">$x &gt; 1$</span> có <span class="math-inline">$B(x, x - 1) \subseteq (1, +\infty)$</span>), nên <span class="math-inline">$[0, 1]$</span> là tập đóng trong <span class="math-inline">$\mathbb{R}$</span> và <span class="math-inline">$A = (0, 1) \subseteq [0, 1]$</span>. Vì <span class="math-inline">$\overline{A}$</span> là tập đóng bé nhất chứa <span class="math-inline">$A$</span>, ta có <span class="math-inline">$\overline{A} \subseteq [0, 1]$</span>.</li><li>Ngược lại, mọi điểm thuộc <span class="math-inline">$A = (0, 1)$</span> đều thuộc <span class="math-inline">$\overline{A}$</span>. Với <span class="math-inline">$x = 0$</span>, xét dãy <span class="math-inline">$x_n = \frac{1}{n + 1} \in (0, 1)$</span> (<span class="math-inline">$n \ge 1$</span>): ta có <span class="math-inline">$\lim_{n \to \infty} |x_n - 0| = \lim_{n \to \infty} \frac{1}{n + 1} = 0$</span>, nên <span class="math-inline">$0 \in \overline{A}$</span>. Với <span class="math-inline">$x = 1$</span>, xét dãy <span class="math-inline">$y_n = 1 - \frac{1}{n + 1} \in (0, 1)$</span> (<span class="math-inline">$n \ge 1$</span>): ta có <span class="math-inline">$\lim_{n \to \infty} |y_n - 1| = \lim_{n \to \infty} \frac{1}{n + 1} = 0$</span>, nên <span class="math-inline">$1 \in \overline{A}$</span>. Do đó <span class="math-inline">$[0, 1] \subseteq \overline{A}$</span>.</li><li>Kết hợp hai chiều, ta được <span class="math-inline">$\overline{A} = [0, 1]$</span>.</li></ul></li><li><p><strong>Tính <span class="math-inline">$\overline{B}$</span>:</strong></p><ul><li>Phần bù <span class="math-inline">$\mathbb{R} \setminus [1, 2] = (-\infty, 1) \cup (2, +\infty)$</span> là tập mở trong <span class="math-inline">$\mathbb{R}$</span> (với <span class="math-inline">$x &lt; 1$</span> chọn bán kính <span class="math-inline">$1 - x &gt; 0$</span>, với <span class="math-inline">$x &gt; 2$</span> chọn bán kính <span class="math-inline">$x - 2 &gt; 0$</span>), nên <span class="math-inline">$[1, 2]$</span> là tập đóng chứa <span class="math-inline">$B = (1, 2)$</span>, suy ra <span class="math-inline">$\overline{B} \subseteq [1, 2]$</span>.</li><li>Ngược lại, <span class="math-inline">$B = (1, 2) \subseteq \overline{B}$</span>. Dãy <span class="math-inline">$u_n = 1 + \frac{1}{n + 1} \in (1, 2)$</span> (<span class="math-inline">$n \ge 1$</span>) hội tụ đến <span class="math-inline">$1$</span>, nên <span class="math-inline">$1 \in \overline{B}$</span>; dãy <span class="math-inline">$v_n = 2 - \frac{1}{n + 1} \in (1, 2)$</span> (<span class="math-inline">$n \ge 1$</span>) hội tụ đến <span class="math-inline">$2$</span>, nên <span class="math-inline">$2 \in \overline{B}$</span>. Do đó <span class="math-inline">$[1, 2] \subseteq \overline{B}$</span>.</li><li>Kết hợp hai chiều, ta được <span class="math-inline">$\overline{B} = [1, 2]$</span>.</li></ul></li><li><p><strong>So sánh hai vế:</strong> Ta có:</p><div class="math-display">$$\overline{A} \cap \overline{B} = [0, 1] \cap [1, 2] = \{1\} \neq \emptyset = \overline{A \cap B}.$$</div></li></ol>
+<p>Vậy bộ <span class="math-inline">$(X, A, B) = (\mathbb{R}, (0, 1), (1, 2))$</span> thỏa mãn yêu cầu bài toán. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (2 điểm)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>(a) Cho <span class="math-inline">$A$</span> là tập compact trong không gian metric <span class="math-inline">$X$</span>. Chứng minh rằng <span class="math-inline">$A$</span> là tập hoàn toàn bị chặn;</p>
+<p>(b) Xét không gian độ đo Lebesgue <span class="math-inline">$(\mathbb{R}, \Sigma_L, \mu_L)$</span>. Chứng minh rằng tập hợp <span class="math-inline">$A = [-1, 4] \setminus \mathbb{Q}$</span> là đo được theo <span class="math-inline">$\mu_L$</span> và tính <span class="math-inline">$\mu_L(A)$</span>.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Tập compact và tập hoàn toàn bị chặn (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 38, 40, 42):</strong></p><ul><li>Tập <span class="math-inline">$A \subseteq X$</span> được gọi là <em>compact</em> nếu từ mọi dãy <span class="math-inline">$\{x_n\}$</span> trong <span class="math-inline">$A$</span> đều trích ra được một dãy con <span class="math-inline">$\{x_{n_k}\}$</span> hội tụ đến một điểm <span class="math-inline">$x \in A$</span>.</li><li>Tập <span class="math-inline">$A \subseteq X$</span> được gọi là <em>hoàn toàn bị chặn</em> nếu với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại hữu hạn hình cầu mở <span class="math-inline">$B_1, B_2, \dots, B_k$</span> bán kính <span class="math-inline">$\varepsilon$</span> sao cho <span class="math-inline">$A \subseteq \bigcup_{i=1}^k B_i$</span>.</li></ul></li><li><strong>Dãy Cauchy và dãy hội tụ (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, mục 25–26):</strong> Mọi dãy hội tụ trong không gian metric đều là dãy Cauchy.</li><li><p><strong>Không gian độ đo Lebesgue <span class="math-inline">$(\mathbb{R}, \Sigma_L, \mu_L)$</span> (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, Chương 2, mục 65–67, 71–75):</strong></p><ul><li><span class="math-inline">$\Sigma_L$</span> là <span class="math-inline">$\sigma$</span>-đại số các tập đo được Lebesgue trên <span class="math-inline">$\mathbb{R}$</span>, chứa <span class="math-inline">$\sigma$</span>-đại số Borel <span class="math-inline">$\mathcal{B}$</span> (nên chứa mọi đoạn, khoảng, tập đóng, tập mở, tập đơn tử trên <span class="math-inline">$\mathbb{R}$</span>).</li><li><span class="math-inline">$\Sigma_L$</span> đóng kín đối với phép hợp đếm được, phép giao và phép hiệu tập hợp.</li><li>Độ đo Lebesgue thỏa mãn <span class="math-inline">$\mu_L([a, b]) = b - a$</span>, <span class="math-inline">$\mu_L(\{x\}) = 0$</span> với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, tính <span class="math-inline">$\sigma$</span>-cộng tính, tính cộng tính hữu hạn và tính đơn điệu.</li></ul></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý (a):</strong> Dùng phương pháp chứng minh phản chứng đúng theo bài giảng (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, trang 54). Nếu <span class="math-inline">$A = \emptyset$</span> thì xét trực tiếp để tránh lỗi lấy phần tử <span class="math-inline">$x_1 \in A$</span>. Với <span class="math-inline">$A \neq \emptyset$</span>, giả sử tồn tại <span class="math-inline">$\varepsilon &gt; 0$</span> để <span class="math-inline">$A$</span> không phủ được bởi hữu hạn hình cầu bán kính <span class="math-inline">$\varepsilon$</span>, rồi xây dựng quy nạp dãy <span class="math-inline">$\{x_n\} \subseteq A$</span> thỏa mãn <span class="math-inline">$d(x_m, x_n) \ge \varepsilon$</span> với mọi <span class="math-inline">$m \neq n$</span>. Từ đó chỉ ra mọi dãy con của <span class="math-inline">$\{x_n\}$</span> đều không là dãy Cauchy nên không thể hội tụ, mâu thuẫn với giả thiết compact.</li><li><p><strong>Ý (b):</strong></p><ul><li>Tách <span class="math-inline">$A = [-1, 4] \setminus \mathbb{Q}$</span>. Chỉ rõ <span class="math-inline">$[-1, 4] \in \Sigma_L$</span> và <span class="math-inline">$\mathbb{Q} = \bigcup_{n=1}^\infty \{q_n\} \in \Sigma_L$</span>, từ đó theo tiên đề <span class="math-inline">$\sigma$</span>-đại số suy ra <span class="math-inline">$A \in \Sigma_L$</span>.</li><li>Tính <span class="math-inline">$\mu_L(\mathbb{Q}) = 0$</span> bằng tính <span class="math-inline">$\sigma$</span>-cộng tính trên tập đếm được, suy ra <span class="math-inline">$\mu_L([-1, 4] \cap \mathbb{Q}) = 0$</span> theo tính đơn điệu, rồi dùng phân hoạch rời nhau <span class="math-inline">$[-1, 4] = A \cup ([-1, 4] \cap \mathbb{Q})$</span> để tính <span class="math-inline">$\mu_L(A) = \mu_L([-1, 4]) - 0 = 5$</span>.</li></ul></li><li><strong>Lỗi hay bị trừ điểm:</strong> Ở ý (a) quên xét <span class="math-inline">$A = \emptyset$</span> hoặc kết luận vội vàng "<span class="math-inline">$d(x_m, x_n) \ge \varepsilon$</span> nên dãy không hội tụ" mà không giải thích qua dãy con (bài toán compact đòi hỏi <em>mọi dãy con</em> đều không hội tụ); ở ý (b) quên chứng minh <span class="math-inline">$\mathbb{Q}$</span> đo được hoặc viết trực tiếp <span class="math-inline">$\mu_L(A) = \mu_L([-1, 4]) - \mu_L(\mathbb{Q})$</span> (sai vì <span class="math-inline">$\mathbb{Q} \not\subseteq [-1, 4]$</span>, phải lấy phần giao <span class="math-inline">$[-1, 4] \cap \mathbb{Q}$</span>!).</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>(a) Chứng minh tập compact <span class="math-inline">$A$</span> là tập hoàn toàn bị chặn:</strong></p>
+<p>Xét không gian metric <span class="math-inline">$(X, d)$</span> (theo định nghĩa <span class="math-inline">$X \neq \emptyset$</span>) và tập con compact <span class="math-inline">$A \subseteq X$</span>. Ta xét hai trường hợp:</p>
+<ul><li><strong>Trường hợp 1: <span class="math-inline">$A = \emptyset$</span>.</strong> Lấy một điểm <span class="math-inline">$x_0 \in X$</span> bất kỳ. Với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, ta có <span class="math-inline">$\emptyset \subseteq B(x_0, \varepsilon)$</span>, tức là <span class="math-inline">$A$</span> được phủ bởi <span class="math-inline">$1$</span> hình cầu mở bán kính <span class="math-inline">$\varepsilon$</span>. Vậy <span class="math-inline">$A = \emptyset$</span> là tập hoàn toàn bị chặn.</li><li><p><strong>Trường hợp 2: <span class="math-inline">$A \neq \emptyset$</span>.</strong> Giả sử phản chứng rằng <span class="math-inline">$A$</span> không phải là tập hoàn toàn bị chặn. Khi đó, theo phủ định của định nghĩa tập hoàn toàn bị chặn, tồn tại số thực <span class="math-inline">$\varepsilon &gt; 0$</span> sao cho <span class="math-inline">$A$</span> không thể được phủ bởi bất kỳ họ hữu hạn hình cầu mở bán kính <span class="math-inline">$\varepsilon$</span> nào trong <span class="math-inline">$X$</span>.</p><p>Ta xây dựng một dãy điểm <span class="math-inline">$\{x_n\}_{n=1}^\infty \subseteq A$</span> bằng quy nạp như sau:</p><p>Tiếp tục quá trình trên, ta thu được dãy vô hạn <span class="math-inline">$\{x_n\}_{n=1}^\infty \subseteq A$</span>. Với mọi <span class="math-inline">$m &gt; n \ge 1$</span>, theo cách chọn <span class="math-inline">$x_m \notin \bigcup_{i=1}^{m-1} B(x_i, \varepsilon)$</span>, nên đặc biệt <span class="math-inline">$x_m \notin B(x_n, \varepsilon)$</span>, tức là <span class="math-inline">$d(x_m, x_n) \ge \varepsilon$</span>. Do tính đối xứng của metric <span class="math-inline">$d$</span>, ta có:</p><p>Xét một dãy con <span class="math-inline">$\{x_{n_k}\}_{k=1}^\infty$</span> bất kỳ của <span class="math-inline">$\{x_n\}$</span> (với <span class="math-inline">$n_1 &lt; n_2 &lt; \cdots$</span>). Với mọi <span class="math-inline">$k \neq l$</span>, ta có <span class="math-inline">$n_k \neq n_l$</span>, suy ra:</p><p>Điều này chứng tỏ <span class="math-inline">$\{x_{n_k}\}_{k=1}^\infty$</span> không phải là dãy Cauchy trong <span class="math-inline">$(X, d)$</span>. Vì mọi dãy hội tụ trong không gian metric đều là dãy Cauchy, nên dãy con <span class="math-inline">$\{x_{n_k}\}$</span> không thể hội tụ đến bất kỳ điểm nào trong <span class="math-inline">$X$</span> (nói riêng không hội tụ đến điểm nào trong <span class="math-inline">$A$</span>).</p><p>Như vậy, dãy <span class="math-inline">$\{x_n\} \subseteq A$</span> không chứa bất kỳ dãy con hội tụ nào trong <span class="math-inline">$A$</span>, mâu thuẫn với giả thiết <span class="math-inline">$A$</span> là tập compact. Do đó giả thiết phản chứng là sai, và ta kết luận <span class="math-inline">$A$</span> là tập hoàn toàn bị chặn.</p><ul><li>Vì <span class="math-inline">$A \neq \emptyset$</span>, chọn một điểm <span class="math-inline">$x_1 \in A$</span>.</li><li>Vì <span class="math-inline">$B(x_1, \varepsilon)$</span> là một hình cầu bán kính <span class="math-inline">$\varepsilon$</span>, nó không thể phủ hết <span class="math-inline">$A$</span>, tức là <span class="math-inline">$A \setminus B(x_1, \varepsilon) \neq \emptyset$</span>. Chọn <span class="math-inline">$x_2 \in A \setminus B(x_1, \varepsilon)$</span>.</li><li>Giả sử đã chọn được <span class="math-inline">$n$</span> điểm <span class="math-inline">$x_1, x_2, \dots, x_n \in A$</span> (<span class="math-inline">$n \ge 1$</span>). Vì hợp hữu hạn <span class="math-inline">$\bigcup_{i=1}^n B(x_i, \varepsilon)$</span> không phủ được <span class="math-inline">$A$</span>, suy ra <span class="math-inline">$A \setminus \bigcup_{i=1}^n B(x_i, \varepsilon) \neq \emptyset$</span>. Chọn <span class="math-inline">$x_{n+1} \in A \setminus \bigcup_{i=1}^n B(x_i, \varepsilon)$</span>.</li></ul><div class="math-display">$$d(x_m, x_n) \ge \varepsilon, \quad \forall m, n \in \mathbb{N}^*, \; m \neq n.$$</div><div class="math-display">$$d(x_{n_k}, x_{n_l}) \ge \varepsilon.$$</div></li></ul>
+<p><strong>(b) Chứng minh <span class="math-inline">$A = [-1, 4] \setminus \mathbb{Q}$</span> đo được theo <span class="math-inline">$\mu_L$</span> và tính <span class="math-inline">$\mu_L(A)$</span>:</strong></p>
+<ol><li><p><strong>Chứng minh <span class="math-inline">$A \in \Sigma_L$</span> (đo được theo <span class="math-inline">$\mu_L$</span>):</strong></p><p>Vậy tập <span class="math-inline">$A$</span> đo được theo độ đo Lebesgue <span class="math-inline">$\mu_L$</span>.</p><ul><li><p>Đoạn <span class="math-inline">$[-1, 4]$</span> là một tập đóng (và là một gian hữu hạn) trên <span class="math-inline">$\mathbb{R}$</span>, nên <span class="math-inline">$[-1, 4]$</span> thuộc <span class="math-inline">$\sigma$</span>-đại số Borel <span class="math-inline">$\mathcal{B} \subseteq \Sigma_L$</span>. Do đó <span class="math-inline">$[-1, 4] \in \Sigma_L$</span> và theo tính chất độ đo của gian trên <span class="math-inline">$\mathbb{R}$</span>:</p><div class="math-display">$$\mu_L([-1, 4]) = 4 - (-1) = 5.$$</div></li><li>Tập số hữu tỉ <span class="math-inline">$\mathbb{Q}$</span> là tập hợp đếm được, nên có thể biểu diễn dưới dạng liệt kê <span class="math-inline">$\mathbb{Q} = \{q_1, q_2, \dots, q_n, \dots\}$</span> với <span class="math-inline">$q_i \neq q_j$</span> khi <span class="math-inline">$i \neq j$</span>. Với mỗi <span class="math-inline">$n \ge 1$</span>, tập đơn tử <span class="math-inline">$\{q_n\} = [q_n, q_n]$</span> là tập đóng trong <span class="math-inline">$\mathbb{R}$</span> nên <span class="math-inline">$\{q_n\} \in \mathcal{B} \subseteq \Sigma_L$</span>, đồng thời <span class="math-inline">$\mu_L(\{q_n\}) = q_n - q_n = 0$</span>.</li><li><p>Vì <span class="math-inline">$\Sigma_L$</span> là một <span class="math-inline">$\sigma$</span>-đại số nên đóng kín đối với phép hợp đếm được, suy ra:</p><div class="math-display">$$\mathbb{Q} = \bigcup_{n=1}^\infty \{q_n\} \in \Sigma_L.$$</div></li><li><p>Vì <span class="math-inline">$\Sigma_L$</span> đóng kín đối với phép hiệu hai tập hợp (do <span class="math-inline">$E \setminus F = E \cap (\mathbb{R} \setminus F)$</span> và <span class="math-inline">$\Sigma_L$</span> đóng với phần bù và phép giao), từ <span class="math-inline">$[-1, 4] \in \Sigma_L$</span> và <span class="math-inline">$\mathbb{Q} \in \Sigma_L$</span> ta suy ra:</p><div class="math-display">$$A = [-1, 4] \setminus \mathbb{Q} \in \Sigma_L.$$</div></li></ul></li><li><p><strong>Tính <span class="math-inline">$\mu_L(A)$</span>:</strong></p><ul><li><p>Vì các tập đơn tử <span class="math-inline">$\{q_n\}$</span> (<span class="math-inline">$n \ge 1$</span>) đôi một rời nhau và đều thuộc <span class="math-inline">$\Sigma_L$</span>, áp dụng tính <span class="math-inline">$\sigma$</span>-cộng tính của độ đo <span class="math-inline">$\mu_L$</span> ta có:</p><div class="math-display">$$\mu_L(\mathbb{Q}) = \mu_L\left(\bigcup_{n=1}^\infty \{q_n\}\right) = \sum_{n=1}^\infty \mu_L(\{q_n\}) = \sum_{n=1}^\infty 0 = 0.$$</div></li><li><p>Đặt <span class="math-inline">$B = [-1, 4] \cap \mathbb{Q}$</span>. Vì <span class="math-inline">$[-1, 4], \mathbb{Q} \in \Sigma_L$</span> nên <span class="math-inline">$B \in \Sigma_L$</span>. Hơn nữa <span class="math-inline">$B \subseteq \mathbb{Q}$</span>, nên theo tính không âm và tính đơn điệu của độ đo <span class="math-inline">$\mu_L$</span>:</p><div class="math-display">$$0 \le \mu_L(B) \le \mu_L(\mathbb{Q}) = 0 \implies \mu_L(B) = 0.$$</div></li><li><p>Ta có phân tích <span class="math-inline">$[-1, 4] = ([-1, 4] \setminus \mathbb{Q}) \cup ([-1, 4] \cap \mathbb{Q}) = A \cup B$</span>, trong đó <span class="math-inline">$A, B \in \Sigma_L$</span> và <span class="math-inline">$A \cap B = \emptyset$</span>. Áp dụng tính cộng tính hữu hạn của độ đo <span class="math-inline">$\mu_L$</span>:</p><div class="math-display">$$\mu_L([-1, 4]) = \mu_L(A) + \mu_L(B) \implies 5 = \mu_L(A) + 0 \implies \mu_L(A) = 5.$$</div></li></ul></li></ol>
+<p>Vậy <span class="math-inline">$A = [-1, 4] \setminus \mathbb{Q}$</span> đo được theo <span class="math-inline">$\mu_L$</span> và <span class="math-inline">$\mu_L(A) = 5$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (2 điểm)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho không gian định chuẩn <span class="math-inline">$C[0, 1]$</span> gồm các hàm số liên tục trên đoạn <span class="math-inline">$[0, 1]$</span> với chuẩn <span class="math-inline">$\|f\|_\infty = \sup_{t \in [0, 1]} |f(t)|$</span>. Xét ánh xạ <span class="math-inline">$T : C[0, 1] \to \mathbb{R}$</span> xác định bởi <span class="math-inline">$T(f) = f\left(\frac{1}{4}\right)$</span> với mọi <span class="math-inline">$f \in C[0, 1]$</span>.</p>
+<p>(a) Chứng minh rằng <span class="math-inline">$T$</span> là ánh xạ tuyến tính liên tục;</p>
+<p>(b) Tính <span class="math-inline">$\|T\|$</span>.</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian định chuẩn <span class="math-inline">$C[0, 1]$</span> trên trường <span class="math-inline">$\mathbb{R}$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 105):</strong> Không gian vector thực các hàm số thực liên tục trên <span class="math-inline">$[0, 1]$</span> với chuẩn <span class="math-inline">$\|f\|_\infty = \sup_{t \in [0, 1]} |f(t)|$</span> (ở đây do hàm liên tục trên đoạn đóng bị chặn <span class="math-inline">$[0, 1]$</span> nên <span class="math-inline">$\sup$</span> cũng là <span class="math-inline">$\max$</span>).</li><li><p><strong>Ánh xạ tuyến tính và điều kiện liên tục (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Định nghĩa 5, 6, Định lý 2, mục 114–117):</strong></p><ul><li>Ánh xạ <span class="math-inline">$T : X \to Y$</span> giữa hai không gian vector thực là tuyến tính nếu <span class="math-inline">$T(f + g) = T(f) + T(g)$</span> và <span class="math-inline">$T(\alpha f) = \alpha T(f)$</span> với mọi <span class="math-inline">$f, g \in X$</span> và <span class="math-inline">$\alpha \in \mathbb{R}$</span>.</li><li>Toán tử tuyến tính <span class="math-inline">$T : X \to Y$</span> liên tục khi và chỉ khi nó bị chặn, tức là tồn tại hằng số <span class="math-inline">$K &gt; 0$</span> sao cho <span class="math-inline">$\|T(f)\|_Y \le K\|f\|_X$</span> với mọi <span class="math-inline">$f \in X$</span>.</li></ul></li><li><p><strong>Chuẩn của toán tử / phiếm hàm tuyến tính liên tục (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Định nghĩa 7, Định lý 3, mục 118–119):</strong></p><div class="math-display">$$\|T\| = \inf\{K \ge 0 : |T(f)| \le K\|f\|_\infty, \; \forall f \in C[0, 1]\} = \sup_{f \neq 0} \frac{|T(f)|}{\|f\|_\infty}.$$</div></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Xác định trường vô hướng:</strong> Không gian đích của <span class="math-inline">$T$</span> là <span class="math-inline">$\mathbb{R}$</span>, nên <span class="math-inline">$C[0, 1]$</span> là không gian định chuẩn trên trường thực <span class="math-inline">$\mathbb{R}$</span>, và <span class="math-inline">$T$</span> là một phiếm hàm tuyến tính trên <span class="math-inline">$C[0, 1]$</span>.</li><li><strong>Ý (a):</strong> Kiểm tra lần lượt hai điều kiện tuyến tính (cộng tính và thuần nhất), sau đó đánh giá <span class="math-inline">$|T(f)| = |f(1/4)| \le \sup_{t \in [0, 1]} |f(t)| = \|f\|_\infty$</span> để suy ra <span class="math-inline">$T$</span> bị chặn (hằng số <span class="math-inline">$K = 1 &gt; 0$</span>), và kết luận <span class="math-inline">$T$</span> liên tục theo định lý tương đương.</li><li><p><strong>Ý (b):</strong> Thực hiện đủ 2 chiều đánh giá chuẩn:</p><ol><li>Từ bất đẳng thức <span class="math-inline">$|T(f)| \le 1 \cdot \|f\|_\infty$</span> (<span class="math-inline">$\forall f \in C[0, 1]$</span>) suy ra <span class="math-inline">$\|T\| \le 1$</span>.</li><li>Chỉ ra cụ thể một hàm <span class="math-inline">$f_0 \in C[0, 1] \setminus \{0\}$</span> đạt dấu bằng (chọn hàm hằng <span class="math-inline">$f_0(t) = 1$</span>) để suy ra <span class="math-inline">$\|T\| \ge \frac{|T(f_0)|}{\|f_0\|_\infty} = 1$</span>, rồi kết luận <span class="math-inline">$\|T\| = 1$</span>.</li></ol></li><li><strong>Lỗi hay bị trừ điểm:</strong> Quên kiểm tra tính tuyến tính trước khi kết luận liên tục; hoặc từ <span class="math-inline">$|T(f)| \le \|f\|_\infty$</span> kết luận ngay <span class="math-inline">$\|T\| = 1$</span> mà không chỉ ra phần tử <span class="math-inline">$f_0 \neq 0$</span> đạt dấu bằng.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ở đây <span class="math-inline">$C[0, 1]$</span> là không gian vector định chuẩn trên trường số thực <span class="math-inline">$\mathbb{R}$</span> (vì ánh xạ nhận giá trị trong <span class="math-inline">$\mathbb{R}$</span>), với chuẩn trên không gian đích <span class="math-inline">$\mathbb{R}$</span> là giá trị tuyệt đối <span class="math-inline">$|\cdot|$</span>.</p>
+<p><strong>(a) Chứng minh <span class="math-inline">$T$</span> là ánh xạ tuyến tính liên tục:</strong></p>
+<ol><li><p><strong>Chứng minh <span class="math-inline">$T$</span> tuyến tính:</strong> Lấy <span class="math-inline">$f, g \in C[0, 1]$</span> và <span class="math-inline">$\alpha \in \mathbb{R}$</span> bất kỳ. Vì <span class="math-inline">$\frac{1}{4} \in [0, 1]$</span>, ta có:</p><p>Vậy <span class="math-inline">$T : C[0, 1] \to \mathbb{R}$</span> là ánh xạ tuyến tính (phiếm hàm tuyến tính).</p><ul><li><p>Tính cộng tính:</p><div class="math-display">$$T(f + g) = (f + g)\left(\frac{1}{4}\right) = f\left(\frac{1}{4}\right) + g\left(\frac{1}{4}\right) = T(f) + T(g).$$</div></li><li><p>Tính thuần nhất:</p><div class="math-display">$$T(\alpha f) = (\alpha f)\left(\frac{1}{4}\right) = \alpha \cdot f\left(\frac{1}{4}\right) = \alpha T(f).$$</div></li></ul></li><li><p><strong>Chứng minh <span class="math-inline">$T$</span> bị chặn và do đó liên tục:</strong> Với mọi <span class="math-inline">$f \in C[0, 1]$</span>, vì <span class="math-inline">$t_0 = \frac{1}{4} \in [0, 1]$</span> nên theo định nghĩa cận trên đúng:</p><p>Như vậy tồn tại hằng số <span class="math-inline">$K = 1 &gt; 0$</span> sao cho <span class="math-inline">$|T(f)| \le K \|f\|_\infty$</span> với mọi <span class="math-inline">$f \in C[0, 1]$</span>, tức là <span class="math-inline">$T$</span> là ánh xạ tuyến tính bị chặn. Theo định lý về điều kiện liên tục của toán tử tuyến tính (toán tử tuyến tính liên tục khi và chỉ khi nó bị chặn), suy ra <span class="math-inline">$T$</span> là ánh xạ tuyến tính liên tục trên <span class="math-inline">$C[0, 1]$</span>.</p><p><em>(Có thể kiểm tra trực tiếp theo dãy: nếu <span class="math-inline">$f_n \to f$</span> trong <span class="math-inline">$(C[0, 1], \|\cdot\|_\infty)$</span> thì <span class="math-inline">$|T(f_n) - T(f)| = \left|f_n\left(\frac{1}{4}\right) - f\left(\frac{1}{4}\right)\right| \le \|f_n - f\|_\infty \to 0$</span> khi <span class="math-inline">$n \to \infty$</span>, nên <span class="math-inline">$T(f_n) \to T(f)$</span>).</em></p><div class="math-display">$$|T(f)| = \left|f\left(\frac{1}{4}\right)\right| \le \sup_{t \in [0, 1]} |f(t)| = 1 \cdot \|f\|_\infty.$$</div></li></ol>
+<p><strong>(b) Tính <span class="math-inline">$\|T\|$</span>:</strong></p>
+<ul><li><p><strong>Chiều đánh giá trên (<span class="math-inline">$\|T\| \le 1$</span>):</strong> Theo câu (a), với mọi <span class="math-inline">$f \in C[0, 1]$</span> ta có <span class="math-inline">$|T(f)| \le 1 \cdot \|f\|_\infty$</span>. Theo định nghĩa chuẩn của toán tử tuyến tính liên tục, ta suy ra:</p><div class="math-display">$$\|T\| \le 1.$$</div></li><li><p><strong>Chiều đánh giá dưới (<span class="math-inline">$\|T\| \ge 1$</span>):</strong> Xét hàm hằng <span class="math-inline">$f_0 : [0, 1] \to \mathbb{R}$</span> xác định bởi:</p><p>Hàm <span class="math-inline">$f_0$</span> liên tục trên <span class="math-inline">$[0, 1]$</span> nên <span class="math-inline">$f_0 \in C[0, 1]$</span>, đồng thời <span class="math-inline">$f_0 \neq 0$</span> (vì <span class="math-inline">$f_0(0) = 1 \neq 0$</span>). Ta có:</p><p>Áp dụng công thức supremum tính chuẩn toán tử:</p><div class="math-display">$$f_0(t) = 1, \quad \forall t \in [0, 1].$$</div><div class="math-display">$$\|f_0\|_\infty = \sup_{t \in [0, 1]} |f_0(t)| = 1, \quad |T(f_0)| = \left|f_0\left(\frac{1}{4}\right)\right| = |1| = 1.$$</div><div class="math-display">$$\|T\| = \sup_{f \in C[0, 1], \, f \neq 0} \frac{|T(f)|}{\|f\|_\infty} \ge \frac{|T(f_0)|}{\|f_0\|_\infty} = \frac{1}{1} = 1.$$</div></li></ul>
+<p>Từ hai bất đẳng thức <span class="math-inline">$\|T\| \le 1$</span> và <span class="math-inline">$\|T\| \ge 1$</span>, ta kết luận:</p>
+<div class="math-display">$$\|T\| = 1.$$</div>
+<p>Vậy <span class="math-inline">$T$</span> là ánh xạ tuyến tính liên tục với chuẩn <span class="math-inline">$\|T\| = 1$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (2 điểm)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho không gian Hilbert <span class="math-inline">$H$</span> và dãy trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>. Xét sự hội tụ và phân kỳ của các chuỗi sau</p>
+<p>(a) <span class="math-inline">$\sum_{n=1}^\infty \dfrac{1}{\sqrt[4]{n}} e_n$</span>;</p>
+<p>(b) <span class="math-inline">$\sum_{n=1}^\infty \dfrac{1}{\sqrt[4]{n^3}} e_n$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian Hilbert và hệ trực chuẩn (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 152–154, 158):</strong> Không gian Hilbert <span class="math-inline">$H$</span> (xét trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span>; mặc định giáo trình HUST là <span class="math-inline">$\mathbb{R}$</span>) là không gian tiền Hilbert đầy đủ đối với chuẩn cảm sinh <span class="math-inline">$\|x\| = \sqrt{\langle x, x \rangle}$</span>. Dãy <span class="math-inline">$\{e_n\}_{n=1}^\infty \subseteq H$</span> là dãy trực chuẩn nếu <span class="math-inline">$\langle e_i, e_j \rangle = \delta_{ij}$</span> với mọi <span class="math-inline">$i, j \ge 1$</span> (<span class="math-inline">$\|e_i\| = 1$</span> và <span class="math-inline">$\langle e_i, e_j \rangle = 0$</span> khi <span class="math-inline">$i \neq j$</span>).</li><li><strong>Sự hội tụ của chuỗi theo hệ trực chuẩn (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 159–162):</strong> Trong không gian Hilbert <span class="math-inline">$H$</span>, với hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> và dãy vô hướng <span class="math-inline">$\{c_n\}_{n=1}^\infty$</span>, chuỗi <span class="math-inline">$\sum_{n=1}^\infty c_n e_n$</span> hội tụ trong <span class="math-inline">$H$</span> khi và chỉ khi chuỗi số <span class="math-inline">$\sum_{n=1}^\infty |c_n|^2$</span> hội tụ.</li><li><strong>Chuỗi số Riemann:</strong> Chuỗi <span class="math-inline">$\sum_{n=1}^\infty \frac{1}{n^p}$</span> hội tụ khi và chỉ khi <span class="math-inline">$p &gt; 1$</span>, và phân kỳ khi <span class="math-inline">$p \le 1$</span>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Tránh bẫy kinh điển:</strong> Không được nhầm sang điều kiện hội tụ của chuỗi số thực <span class="math-inline">$\sum c_n$</span> (nếu nhầm <span class="math-inline">$\sum c_n$</span> phân kỳ thì cả hai chuỗi đều phân kỳ là <strong>sai hoàn toàn</strong>, vì trong <span class="math-inline">$H$</span> các vector <span class="math-inline">$e_n$</span> trực chuẩn chứ không cùng phương <span class="math-inline">$1$</span>!). Phải xét tổng bình phương hệ số <span class="math-inline">$\sum_{n=1}^\infty |c_n|^2$</span>.</li><li><strong>Lập luận chặt chẽ:</strong> Thiết lập đẳng thức Pythagoras cho hiệu hai tổng riêng <span class="math-inline">$\|S_M - S_N\|^2 = \sum_{n=N+1}^M |c_n|^2$</span> dựa vào tính trực chuẩn của <span class="math-inline">$\{e_n\}$</span> và tính đầy đủ của không gian Hilbert <span class="math-inline">$H$</span>, từ đó chứng minh sự tương đương <span class="math-inline">$\sum_{n=1}^\infty c_n e_n$</span> hội tụ <span class="math-inline">$\iff \sum_{n=1}^\infty |c_n|^2 &lt; \infty$</span>, rồi áp dụng tách biệt cho từng ý (a) và (b).</li><li><strong>Lỗi hay bị trừ điểm:</strong> Nhìn nhầm bậc căn <span class="math-inline">$\sqrt[4]{n}$</span> và <span class="math-inline">$\sqrt[4]{n^3}$</span>, hoặc quên nhắc đến tính đầy đủ của <span class="math-inline">$H$</span> khi suy từ dãy Cauchy sang dãy hội tụ ở ý (b).</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian Hilbert <span class="math-inline">$H$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K}$</span> (<span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn, hoặc <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span>). Vì <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> là dãy trực chuẩn trong <span class="math-inline">$H$</span>, ta có <span class="math-inline">$\langle e_i, e_j \rangle = \delta_{ij}$</span> với mọi <span class="math-inline">$i, j \ge 1$</span>.</p>
+<p>Trước hết, với một dãy hệ số thực <span class="math-inline">$\{c_n\}_{n=1}^\infty \subseteq \mathbb{R}$</span> bất kỳ, xét chuỗi <span class="math-inline">$\sum_{n=1}^\infty c_n e_n$</span> và dãy tổng riêng:</p>
+<div class="math-display">$$S_N = \sum_{n=1}^N c_n e_n, \quad N \ge 1.$$</div>
+<p>Với mọi cặp chỉ số <span class="math-inline">$M &gt; N \ge 1$</span>, sử dụng tính song tuyến tính (hoặc tuyến tính ở biến thứ nhất, phản tuyến tính ở biến thứ hai trong trường phức; ở đây <span class="math-inline">$c_n \in \mathbb{R}$</span> nên <span class="math-inline">$\overline{c_k} = c_k$</span>) và tính trực chuẩn <span class="math-inline">$\langle e_n, e_k \rangle = \delta_{nk}$</span>, ta có:</p>
+<div class="math-display">$$\|S_M - S_N\|^2 = \left\| \sum_{n=N+1}^M c_n e_n \right\|^2 = \left\langle \sum_{n=N+1}^M c_n e_n, \sum_{k=N+1}^M c_k e_k \right\rangle = \sum_{n=N+1}^M \sum_{k=N+1}^M c_n c_k \langle e_n, e_k \rangle = \sum_{n=N+1}^M c_n^2.$$</div>
+<p>Vì <span class="math-inline">$H$</span> là không gian Hilbert nên <span class="math-inline">$H$</span> đầy đủ; do đó <span class="math-inline">$\{S_N\}$</span> hội tụ trong <span class="math-inline">$H$</span> khi và chỉ khi <span class="math-inline">$\{S_N\}$</span> là dãy Cauchy trong <span class="math-inline">$H$</span>, tức là khi và chỉ khi với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại <span class="math-inline">$N_0 \in \mathbb{N}^*$</span> sao cho <span class="math-inline">$\sum_{n=N+1}^M c_n^2 &lt; \varepsilon^2$</span> với mọi <span class="math-inline">$M &gt; N \ge N_0$</span>. Theo tiêu chuẩn Cauchy cho chuỗi số thực, điều này tương đương với chuỗi số <span class="math-inline">$\sum_{n=1}^\infty c_n^2$</span> hội tụ.</p>
+<p>Áp dụng tiêu chuẩn trên cho từng chuỗi:</p>
+<p><strong>(a) Xét chuỗi <span class="math-inline">$\sum_{n=1}^\infty \dfrac{1}{\sqrt[4]{n}} e_n$</span>:</strong></p>
+<p>Ở đây <span class="math-inline">$c_n = \dfrac{1}{\sqrt[4]{n}}$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Gọi <span class="math-inline">$S_N^{(a)} = \sum_{n=1}^N \frac{1}{\sqrt[4]{n}} e_n$</span> là tổng riêng thứ <span class="math-inline">$N$</span>. Với mọi <span class="math-inline">$M &gt; N \ge 1$</span>, ta có:</p>
+<div class="math-display">$$\left\| S_M^{(a)} - S_N^{(a)} \right\|^2 = \sum_{n=N+1}^M \left(\frac{1}{\sqrt[4]{n}}\right)^2 = \sum_{n=N+1}^M \frac{1}{\sqrt{n}} = \sum_{n=N+1}^M \frac{1}{n^{1/2}}.$$</div>
+<p>Xét chuỗi số thực <span class="math-inline">$\sum_{n=1}^\infty \frac{1}{n^{1/2}}$</span>. Đây là chuỗi Riemann <span class="math-inline">$\sum_{n=1}^\infty \frac{1}{n^p}$</span> với <span class="math-inline">$p = \frac{1}{2} \le 1$</span>, nên chuỗi số này phân kỳ. Do đó dãy tổng riêng <span class="math-inline">$\left\{\sum_{n=1}^N \frac{1}{n^{1/2}}\right\}$</span> không phải là dãy Cauchy trong <span class="math-inline">$\mathbb{R}$</span>, suy ra tồn tại <span class="math-inline">$\varepsilon_0 &gt; 0$</span> sao cho với mọi <span class="math-inline">$N_0 \in \mathbb{N}^*$</span>, tồn tại <span class="math-inline">$M &gt; N \ge N_0$</span> thỏa mãn:</p>
+<div class="math-display">$$\left\| S_M^{(a)} - S_N^{(a)} \right\|^2 = \sum_{n=N+1}^M \frac{1}{n^{1/2}} \ge \varepsilon_0 \implies \left\| S_M^{(a)} - S_N^{(a)} \right\| \ge \sqrt{\varepsilon_0}.$$</div>
+<p>Như vậy <span class="math-inline">$\{S_N^{(a)}\}_{N=1}^\infty$</span> không phải là dãy Cauchy trong <span class="math-inline">$H$</span>, nên không thể hội tụ trong <span class="math-inline">$H$</span>. Vậy chuỗi <span class="math-inline">$\sum_{n=1}^\infty \dfrac{1}{\sqrt[4]{n}} e_n$</span> <strong>phân kỳ</strong> trong <span class="math-inline">$H$</span>.</p>
+<p><strong>(b) Xét chuỗi <span class="math-inline">$\sum_{n=1}^\infty \dfrac{1}{\sqrt[4]{n^3}} e_n$</span>:</strong></p>
+<p>Ở đây <span class="math-inline">$c_n = \dfrac{1}{\sqrt[4]{n^3}}$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Gọi <span class="math-inline">$S_N^{(b)} = \sum_{n=1}^N \frac{1}{\sqrt[4]{n^3}} e_n$</span> là tổng riêng thứ <span class="math-inline">$N$</span>. Với mọi <span class="math-inline">$M &gt; N \ge 1$</span>, ta có:</p>
+<div class="math-display">$$\left\| S_M^{(b)} - S_N^{(b)} \right\|^2 = \sum_{n=N+1}^M \left(\frac{1}{\sqrt[4]{n^3}}\right)^2 = \sum_{n=N+1}^M \frac{1}{\sqrt{n^3}} = \sum_{n=N+1}^M \frac{1}{n^{3/2}}.$$</div>
+<p>Xét chuỗi số thực <span class="math-inline">$\sum_{n=1}^\infty \frac{1}{n^{3/2}}$</span>. Đây là chuỗi Riemann <span class="math-inline">$\sum_{n=1}^\infty \frac{1}{n^p}$</span> với <span class="math-inline">$p = \frac{3}{2} &gt; 1$</span>, nên chuỗi số này hội tụ. Theo tiêu chuẩn Cauchy cho chuỗi số hội tụ, với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại <span class="math-inline">$N_0 \in \mathbb{N}^*$</span> sao cho với mọi <span class="math-inline">$M &gt; N \ge N_0$</span> ta có:</p>
+<div class="math-display">$$\sum_{n=N+1}^M \frac{1}{n^{3/2}} < \varepsilon^2 \implies \left\| S_M^{(b)} - S_N^{(b)} \right\| = \sqrt{\sum_{n=N+1}^M \frac{1}{n^{3/2}}} < \varepsilon.$$</div>
+<p>Suy ra <span class="math-inline">$\{S_N^{(b)}\}_{N=1}^\infty$</span> là dãy Cauchy trong <span class="math-inline">$H$</span>. Vì <span class="math-inline">$H$</span> là không gian Hilbert (đầy đủ), dãy <span class="math-inline">$\{S_N^{(b)}\}$</span> hội tụ trong <span class="math-inline">$H$</span>. Vậy chuỗi <span class="math-inline">$\sum_{n=1}^\infty \dfrac{1}{\sqrt[4]{n^3}} e_n$</span> <strong>hội tụ</strong> trong <span class="math-inline">$H$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (2 điểm)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho không gian Hilbert <span class="math-inline">$H$</span> và hai dãy trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>, <span class="math-inline">$\{u_n\}_{n=1}^\infty$</span>. Xét dãy số thực bị chặn <span class="math-inline">$\{\alpha_n\}_{n=1}^\infty \subseteq \mathbb{R}$</span>.</p>
+<p>(a) Chứng minh rằng với mọi <span class="math-inline">$x \in H$</span> thì chuỗi <span class="math-inline">$\sum_{n=1}^\infty \alpha_n \langle x, e_n \rangle u_n$</span> hội tụ;</p>
+<p>(b) Chứng minh rằng toán tử <span class="math-inline">$S : H \to H$</span> xác định bởi</p>
+<div class="math-display">$$Sx = \sum_{n=1}^\infty \alpha_n \langle x, e_n \rangle u_n, \quad \forall x \in H$$</div>
+<p>là toán tử tuyến tính bị chặn.</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian Hilbert và hệ trực chuẩn (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 152–154, 158):</strong> Xét không gian Hilbert <span class="math-inline">$H$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (mặc định giáo trình HUST là <span class="math-inline">$\mathbb{R}$</span>; với <span class="math-inline">$\mathbb{C}$</span> thì tích vô hướng <span class="math-inline">$\langle \cdot, \cdot \rangle$</span> tuyến tính theo biến thứ nhất và phản tuyến tính theo biến thứ hai, khớp với dạng biểu diễn <span class="math-inline">$Sx = \sum_{n=1}^\infty \alpha_n \langle x, e_n \rangle u_n$</span>).</li><li><strong>Bất đẳng thức Bessel (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 159):</strong> Với mọi hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> trong không gian Hilbert <span class="math-inline">$H$</span> và mọi <span class="math-inline">$x \in H$</span>, ta có <span class="math-inline">$\sum_{n=1}^\infty |\langle x, e_n \rangle|^2 \le \|x\|^2$</span>.</li><li><strong>Sự hội tụ của chuỗi theo hệ trực chuẩn (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 159–162):</strong> Chuỗi <span class="math-inline">$\sum_{n=1}^\infty c_n u_n$</span> (với <span class="math-inline">$\{u_n\}$</span> trực chuẩn) hội tụ trong <span class="math-inline">$H$</span> khi và chỉ khi <span class="math-inline">$\sum_{n=1}^\infty |c_n|^2 &lt; \infty$</span>.</li><li><strong>Toán tử tuyến tính bị chặn (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Định nghĩa 5, 6, mục 114–115):</strong> Ánh xạ <span class="math-inline">$S : H \to H$</span> là toán tử tuyến tính bị chặn nếu <span class="math-inline">$S(x + y) = Sx + Sy$</span>, <span class="math-inline">$S(\lambda x) = \lambda Sx$</span> (<span class="math-inline">$\forall x, y \in H, \forall \lambda \in \mathbb{K}$</span>) và tồn tại hằng số <span class="math-inline">$K &gt; 0$</span> sao cho <span class="math-inline">$\|Sx\| \le K\|x\|$</span> với mọi <span class="math-inline">$x \in H$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Ý (a):</strong></p><ol><li>Từ giả thiết <span class="math-inline">$\{\alpha_n\}_{n=1}^\infty \subseteq \mathbb{R}$</span> bị chặn, đặt <span class="math-inline">$M = \sup_{n \ge 1} |\alpha_n| &lt; +\infty$</span>.</li><li>Dùng Bất đẳng thức Bessel cho hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> (chứng minh ngắn gọn lại ngay trong lời giải để đảm bảo chặt chẽ tuyệt đối) để có <span class="math-inline">$\sum_{n=1}^\infty |\langle x, e_n \rangle|^2 \le \|x\|^2 &lt; +\infty$</span>.</li><li>Xét dãy tổng riêng <span class="math-inline">$S_N(x) = \sum_{n=1}^N \alpha_n \langle x, e_n \rangle u_n$</span>, đánh giá <span class="math-inline">$\|S_m(x) - S_k(x)\|^2 \le M^2 \sum_{n=k+1}^m |\langle x, e_n \rangle|^2$</span> nhờ tính trực chuẩn của <span class="math-inline">$\{u_n\}$</span>, từ đó suy ra <span class="math-inline">$\{S_N(x)\}$</span> là dãy Cauchy trong không gian Hilbert đầy đủ <span class="math-inline">$H$</span> nên hội tụ.</li></ol></li><li><p><strong>Ý (b):</strong></p><ol><li>Khẳng định <span class="math-inline">$S$</span> xác định tốt từ câu (a) và tính duy nhất của giới hạn trong <span class="math-inline">$H$</span>.</li><li>Chứng minh <span class="math-inline">$S$</span> tuyến tính bằng cách kiểm tra trực tiếp cộng tính và thuần nhất trên tổng riêng <span class="math-inline">$S_N$</span> rồi chuyển qua giới hạn khi <span class="math-inline">$N \to \infty$</span> (dùng tính liên tục của phép cộng và phép nhân vô hướng trong <span class="math-inline">$H$</span>).</li><li>Chứng minh <span class="math-inline">$S$</span> bị chặn bằng cách đánh giá <span class="math-inline">$\|S_N(x)\|^2 \le M^2 \|x\|^2$</span>, rồi chuyển qua giới hạn <span class="math-inline">$N \to \infty$</span> (nhờ tính liên tục của chuẩn) để thu được <span class="math-inline">$\|Sx\| \le M\|x\| \le (M + 1)\|x\|$</span> với hằng số <span class="math-inline">$K = M + 1 &gt; 0$</span>.</li></ol></li><li><strong>Lỗi hay bị trừ điểm:</strong> Quên chứng minh <span class="math-inline">$S$</span> tuyến tính mà chỉ chứng minh <span class="math-inline">$\|Sx\| \le M\|x\|$</span>; hoặc lấy <span class="math-inline">$K = M$</span> khi chưa xét khả năng <span class="math-inline">$\alpha_n = 0$</span> với mọi <span class="math-inline">$n$</span> (nếu theo định nghĩa chuẩn trong giáo trình yêu cầu <span class="math-inline">$K &gt; 0$</span>); hoặc nhảy bước chuyển qua giới hạn của chuẩn và phép toán tuyến tính mà không giải thích tính liên tục.</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian Hilbert <span class="math-inline">$H$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K}$</span> (<span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn, hoặc <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span> với tích vô hướng <span class="math-inline">$\langle \cdot, \cdot \rangle$</span> tuyến tính theo biến thứ nhất và phản tuyến tính theo biến thứ hai).</p>
+<p><strong>(a) Chứng minh chuỗi <span class="math-inline">$\sum_{n=1}^\infty \alpha_n \langle x, e_n \rangle u_n$</span> hội tụ với mọi <span class="math-inline">$x \in H$</span>:</strong></p>
+<ol><li><p>Vì dãy số thực <span class="math-inline">$\{\alpha_n\}_{n=1}^\infty \subseteq \mathbb{R}$</span> bị chặn nên tập hợp <span class="math-inline">$\{|\alpha_n| : n \ge 1\}$</span> bị chặn trên trong <span class="math-inline">$\mathbb{R}$</span>. Đặt:</p><p>Khi đó <span class="math-inline">$0 \le M &lt; +\infty$</span> và <span class="math-inline">$|\alpha_n| \le M$</span> với mọi <span class="math-inline">$n \ge 1$</span>.</p><div class="math-display">$$M = \sup_{n \ge 1} |\alpha_n|.$$</div></li><li><p>Lấy <span class="math-inline">$x \in H$</span> bất kỳ. Trước hết ta kiểm tra Bất đẳng thức Bessel cho hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>: với mỗi <span class="math-inline">$N \ge 1$</span>, đặt <span class="math-inline">$y_N = x - \sum_{n=1}^N \langle x, e_n \rangle e_n$</span>. Với mọi <span class="math-inline">$k \in \{1, \dots, N\}$</span>, vì <span class="math-inline">$\langle e_n, e_k \rangle = \delta_{nk}$</span> nên:</p><p>Do đó <span class="math-inline">$y_N \perp \sum_{n=1}^N \langle x, e_n \rangle e_n$</span>, và theo tính trực chuẩn của <span class="math-inline">$\{e_n\}_{n=1}^N$</span>:</p><p>Vì bất đẳng thức đúng với mọi <span class="math-inline">$N \ge 1$</span>, dãy tổng riêng <span class="math-inline">$\left\{\sum_{n=1}^N |\langle x, e_n \rangle|^2\right\}_{N=1}^\infty$</span> tăng và bị chặn trên bởi <span class="math-inline">$\|x\|^2$</span>, nên chuỗi số <span class="math-inline">$\sum_{n=1}^\infty |\langle x, e_n \rangle|^2$</span> hội tụ và thỏa mãn Bất đẳng thức Bessel:</p><div class="math-display">$$\langle y_N, e_k \rangle = \langle x, e_k \rangle - \sum_{n=1}^N \langle x, e_n \rangle \langle e_n, e_k \rangle = \langle x, e_k \rangle - \langle x, e_k \rangle = 0.$$</div><div class="math-display">$$\|x\|^2 = \left\| y_N + \sum_{n=1}^N \langle x, e_n \rangle e_n \right\|^2 = \|y_N\|^2 + \left\| \sum_{n=1}^N \langle x, e_n \rangle e_n \right\|^2 = \|y_N\|^2 + \sum_{n=1}^N |\langle x, e_n \rangle|^2 \ge \sum_{n=1}^N |\langle x, e_n \rangle|^2.$$</div><div class="math-display">$$\sum_{n=1}^\infty |\langle x, e_n \rangle|^2 \le \|x\|^2 < +\infty.$$</div></li><li><p>Xét dãy tổng riêng <span class="math-inline">$S_N(x) = \sum_{n=1}^N \alpha_n \langle x, e_n \rangle u_n$</span> (<span class="math-inline">$N \ge 1$</span>). Vì <span class="math-inline">$\{u_n\}_{n=1}^\infty$</span> là dãy trực chuẩn (tức <span class="math-inline">$\langle u_n, u_k \rangle = \delta_{nk}$</span>) và <span class="math-inline">$\alpha_n \in \mathbb{R}$</span>, với mọi <span class="math-inline">$m &gt; k \ge 1$</span> ta có:</p><p>Lấy <span class="math-inline">$\varepsilon &gt; 0$</span> bất kỳ:</p><p>Vậy <span class="math-inline">$\{S_N(x)\}_{N=1}^\infty$</span> là dãy Cauchy trong <span class="math-inline">$H$</span>. Vì <span class="math-inline">$H$</span> là không gian Hilbert (đầy đủ), dãy <span class="math-inline">$\{S_N(x)\}$</span> hội tụ trong <span class="math-inline">$H$</span>. Điều này chứng tỏ chuỗi <span class="math-inline">$\sum_{n=1}^\infty \alpha_n \langle x, e_n \rangle u_n$</span> hội tụ với mọi <span class="math-inline">$x \in H$</span>.</p><div class="math-display">$$\|S_m(x) - S_k(x)\|^2 = \left\| \sum_{n=k+1}^m \alpha_n \langle x, e_n \rangle u_n \right\|^2 = \sum_{n=k+1}^m |\alpha_n \langle x, e_n \rangle|^2 = \sum_{n=k+1}^m \alpha_n^2 |\langle x, e_n \rangle|^2 \le M^2 \sum_{n=k+1}^m |\langle x, e_n \rangle|^2.$$</div><ul><li>Nếu <span class="math-inline">$M = 0$</span> thì <span class="math-inline">$\|S_m(x) - S_k(x)\| = 0 &lt; \varepsilon$</span> với mọi <span class="math-inline">$m &gt; k \ge 1$</span>.</li><li><p>Nếu <span class="math-inline">$M &gt; 0$</span> thì do chuỗi số <span class="math-inline">$\sum_{n=1}^\infty |\langle x, e_n \rangle|^2$</span> hội tụ nên theo tiêu chuẩn Cauchy tồn tại <span class="math-inline">$N_0 \in \mathbb{N}^*$</span> sao cho với mọi <span class="math-inline">$m &gt; k \ge N_0$</span>:</p><div class="math-display">$$\sum_{n=k+1}^m |\langle x, e_n \rangle|^2 < \frac{\varepsilon^2}{M^2} \implies \|S_m(x) - S_k(x)\| < M \cdot \frac{\varepsilon}{M} = \varepsilon.$$</div></li></ul></li></ol>
+<p><strong>(b) Chứng minh <span class="math-inline">$S : H \to H$</span> là toán tử tuyến tính bị chặn:</strong></p>
+<ol><li><strong>Tính xác định tốt:</strong> Theo kết quả câu (a) và tính duy nhất của giới hạn trong không gian metric/Hilbert <span class="math-inline">$H$</span>, với mỗi <span class="math-inline">$x \in H$</span> tồn tại duy nhất phần tử <span class="math-inline">$Sx = \lim_{N \to \infty} S_N(x) \in H$</span>. Do đó <span class="math-inline">$S : H \to H$</span> được xác định tốt.</li><li><p><strong>Chứng minh <span class="math-inline">$S$</span> tuyến tính:</strong> Lấy <span class="math-inline">$x, y \in H$</span> và <span class="math-inline">$\lambda \in \mathbb{K}$</span> bất kỳ. Với mỗi <span class="math-inline">$N \ge 1$</span>, ký hiệu <span class="math-inline">$S_N(z) = \sum_{n=1}^N \alpha_n \langle z, e_n \rangle u_n$</span> (<span class="math-inline">$z \in H$</span>).</p><p>Vậy <span class="math-inline">$S : H \to H$</span> là toán tử tuyến tính.</p><ul><li><p><em>Tính cộng tính:</em> Nhờ tính tuyến tính ở đối số thứ nhất của tích vô hướng, với mọi <span class="math-inline">$N \ge 1$</span>:</p><p>Cho <span class="math-inline">$N \to \infty$</span>, vì phép cộng hai vector là ánh xạ liên tục trong không gian định chuẩn <span class="math-inline">$H$</span>, và <span class="math-inline">$S_N(x + y) \to S(x + y)$</span>, <span class="math-inline">$S_N(x) \to Sx$</span>, <span class="math-inline">$S_N(y) \to Sy$</span>, ta thu được:</p><div class="math-display">$$S_N(x + y) = \sum_{n=1}^N \alpha_n \langle x + y, e_n \rangle u_n = \sum_{n=1}^N \alpha_n \bigl(\langle x, e_n \rangle + \langle y, e_n \rangle\bigr) u_n = \sum_{n=1}^N \alpha_n \langle x, e_n \rangle u_n + \sum_{n=1}^N \alpha_n \langle y, e_n \rangle u_n = S_N(x) + S_N(y).$$</div><div class="math-display">$$S(x + y) = Sx + Sy.$$</div></li><li><p><em>Tính thuần nhất:</em> Nhờ tính tuyến tính ở đối số thứ nhất của tích vô hướng (<span class="math-inline">$\langle \lambda x, e_n \rangle = \lambda \langle x, e_n \rangle$</span>), với mọi <span class="math-inline">$N \ge 1$</span>:</p><p>Cho <span class="math-inline">$N \to \infty$</span>, vì phép nhân vô hướng liên tục trong <span class="math-inline">$H$</span>, ta thu được:</p><div class="math-display">$$S_N(\lambda x) = \sum_{n=1}^N \alpha_n \langle \lambda x, e_n \rangle u_n = \sum_{n=1}^N \alpha_n \lambda \langle x, e_n \rangle u_n = \lambda \sum_{n=1}^N \alpha_n \langle x, e_n \rangle u_n = \lambda S_N(x).$$</div><div class="math-display">$$S(\lambda x) = \lambda Sx.$$</div></li></ul></li><li><p><strong>Chứng minh <span class="math-inline">$S$</span> bị chặn:</strong> Với mọi <span class="math-inline">$x \in H$</span> và mọi <span class="math-inline">$N \ge 1$</span>, sử dụng tính trực chuẩn của <span class="math-inline">$\{u_n\}_{n=1}^\infty$</span>, bất đẳng thức <span class="math-inline">$|\alpha_n| \le M$</span> và bất đẳng thức Bessel đã chứng minh ở câu (a), ta có:</p><p>Lấy căn bậc hai hai vế (do các vế đều không âm), ta được:</p><p>Vì <span class="math-inline">$S_N(x) \to Sx$</span> khi <span class="math-inline">$N \to \infty$</span> và chuẩn <span class="math-inline">$\|\cdot\|$</span> là hàm liên tục trên <span class="math-inline">$H$</span>, chuyển qua giới hạn khi <span class="math-inline">$N \to \infty$</span> ta thu được:</p><p>Như vậy tồn tại hằng số <span class="math-inline">$K = M + 1 &gt; 0$</span> (và chặt hơn là <span class="math-inline">$\|Sx\| \le M\|x\|$</span> với <span class="math-inline">$M = \sup_{n \ge 1} |\alpha_n| \ge 0$</span>) sao cho <span class="math-inline">$\|Sx\| \le K\|x\|$</span> với mọi <span class="math-inline">$x \in H$</span>. Vậy <span class="math-inline">$S$</span> là toán tử tuyến tính bị chặn trên <span class="math-inline">$H$</span>. <span class="math-inline">$\blacksquare$</span></p><div class="math-display">$$\|S_N(x)\|^2 = \left\| \sum_{n=1}^N \alpha_n \langle x, e_n \rangle u_n \right\|^2 = \sum_{n=1}^N \alpha_n^2 |\langle x, e_n \rangle|^2 \le M^2 \sum_{n=1}^N |\langle x, e_n \rangle|^2 \le M^2 \|x\|^2.$$</div><div class="math-display">$$\|S_N(x)\| \le M \|x\|, \quad \forall N \ge 1.$$</div><div class="math-display">$$\|Sx\| = \lim_{N \to \infty} \|S_N(x)\| \le M \|x\| \le (M + 1)\|x\|, \quad \forall x \in H.$$</div></li></ol>
+    </main>
+  </div>
+</body>
+</html>

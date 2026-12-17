@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20182 (K62) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề Kỳ 20182 (<code>DSDC_CK_20182_K62.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (1đ)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (2đ)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (3đ)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (3đ)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (1đ)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20182 (K62) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20182_K62.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề Kỳ 20182 (<code>DSDC_CK_20182_K62.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (1đ)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p><span class="math-inline">$(\mathbb{Z}, *)$</span> trong đó <span class="math-inline">$x * y = x - y + xy$</span> với mọi <span class="math-inline">$x, y \in \mathbb{Z}$</span> có phải nửa nhóm không?</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa nửa nhóm (Bài giảng <code>B6</code>):</strong> Tập hợp khác rỗng <span class="math-inline">$S$</span> cùng phép toán hai ngôi <span class="math-inline">$*$</span> trên <span class="math-inline">$S$</span> được gọi là một <em>nửa nhóm</em> nếu phép toán <span class="math-inline">$*$</span> đóng trên <span class="math-inline">$S$</span> và thỏa mãn tính chất kết hợp:</p>
+<div class="math-display">$$\forall x, y, z \in S, \quad (x * y) * z = x * (y * z).$$</div></li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Kiểm tra một cấu trúc cho bởi công thức phép toán tường minh trên <span class="math-inline">$\mathbb{Z}$</span> có phải nửa nhóm hay không.</li><li><strong>Hướng tư duy:</strong> Khai triển cả hai biểu thức <span class="math-inline">$(x * y) * z$</span> và <span class="math-inline">$x * (y * z)$</span> dưới dạng đa thức của <span class="math-inline">$x, y, z$</span> để so sánh; nhận thấy chúng không đồng nhất (cụ thể ở dấu của hạng tử <span class="math-inline">$z$</span> hoặc <span class="math-inline">$xz$</span>), từ đó đưa ra một phản ví dụ số cụ thể rõ ràng (ví dụ <span class="math-inline">$x = 0, y = 0, z = 1$</span>).</li><li><strong>Lỗi dễ mất điểm:</strong> Thử nhầm bộ <span class="math-inline">$(x, y, z)$</span> làm hai vế vô tình bằng nhau (chẳng hạn <span class="math-inline">$z = 0$</span>) rồi kết luận vội là có kết hợp; hoặc chỉ nêu phản ví dụ mà không tính rõ từng bước <span class="math-inline">$(x * y) * z$</span> và <span class="math-inline">$x * (y * z)$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Trả lời:</strong> <span class="math-inline">$(\mathbb{Z}, *)$</span> <strong>không phải là một nửa nhóm</strong>.</p>
+<p><em>Chứng minh:</em><br>
+Trước hết, phép toán <span class="math-inline">$*$</span> là phép toán hai ngôi đóng trên <span class="math-inline">$\mathbb{Z}$</span> vì với mọi <span class="math-inline">$x, y \in \mathbb{Z}$</span>, ta luôn có <span class="math-inline">$x - y + xy \in \mathbb{Z}$</span>. Ta kiểm tra tính chất kết hợp bằng cách tính tường minh hai vế với <span class="math-inline">$x, y, z \in \mathbb{Z}$</span>:</p>
+<ul><li><p><strong>Vế trái:</strong></p>
+<div class="math-display">$$\begin{aligned}
+  (x * y) * z &amp;= (x - y + xy) * z \\
+              &amp;= (x - y + xy) - z + (x - y + xy)z \\
+              &amp;= x - y - z + xy + xz - yz + xyz.
+  \end{aligned}$$</div></li><li><p><strong>Vế phải:</strong></p>
+<div class="math-display">$$\begin{aligned}
+  x * (y * z) &amp;= x * (y - z + yz) \\
+              &amp;= x - (y - z + yz) + x(y - z + yz) \\
+              &amp;= x - y + z + xy - xz - yz + xyz.
+  \end{aligned}$$</div></li></ul>
+<p>So sánh hai vế, thấy khác nhau ở dấu của <span class="math-inline">$z$</span> và <span class="math-inline">$xz$</span>. Ta chọn phản ví dụ cụ thể <span class="math-inline">$x = 0$</span>, <span class="math-inline">$y = 0$</span>, <span class="math-inline">$z = 1 \in \mathbb{Z}$</span>:</p>
+<ul><li><span class="math-inline">$(0 * 0) * 1 = (0 - 0 + 0 \cdot 0) * 1 = 0 * 1 = 0 - 1 + 0 \cdot 1 = -1$</span>.</li><li><span class="math-inline">$0 * (0 * 1) = 0 * (0 - 1 + 0 \cdot 1) = 0 * (-1) = 0 - (-1) + 0 \cdot (-1) = 1$</span>.</li></ul>
+<p>Vì <span class="math-inline">$(0 * 0) * 1 = -1 \neq 1 = 0 * (0 * 1)$</span>, phép toán <span class="math-inline">$*$</span> không thỏa mãn tính chất kết hợp trên <span class="math-inline">$\mathbb{Z}$</span>.</p>
+<p>Vậy <span class="math-inline">$(\mathbb{Z}, *)$</span> không phải là nửa nhóm.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (2đ)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cấu trúc nào dưới đây là một miền nguyên? Tại sao?<br>
+a) <span class="math-inline">$(\mathbb{N}, +, *)$</span><br>
+b) <span class="math-inline">$(M_3[\mathbb{Z}], +, *)$</span> trong đó <span class="math-inline">$M_3[\mathbb{Z}]$</span> là tập các ma trận nguyên cấp <span class="math-inline">$3$</span><br>
+c) <span class="math-inline">$(\mathbb{Z}, +, *)$</span><br>
+d) <span class="math-inline">$(\mathbb{Z}_2 \times \mathbb{Z}_2, +, *)$</span></p>
+<p><em>(Lưu ý ký hiệu đề thi: trong bài này <span class="math-inline">$+, *$</span> lần lượt ký hiệu phép cộng và phép nhân thông thường trên từng cấu trúc tương ứng).</em></p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa vành (Bài giảng <code>B12</code>):</strong> <span class="math-inline">$(R, +, *)$</span> là một vành nếu <span class="math-inline">$(R, +)$</span> là nhóm Abel, <span class="math-inline">$(R, *)$</span> là nửa nhóm và phép nhân <span class="math-inline">$*$</span> phân phối hai phía đối với phép cộng <span class="math-inline">$+$</span>.</li><li><p><strong>Định nghĩa miền nguyên (Bài giảng <code>B12</code>):</strong> Vành <span class="math-inline">$R$</span> là một <em>miền nguyên</em> nếu thỏa mãn đồng thời <span class="math-inline">$3$</span> điều kiện sau:</p>
+<ol><li>Phép nhân giao hoán (<span class="math-inline">$\forall a, b \in R,\ a * b = b * a$</span>);</li><li>Có phần tử đơn vị <span class="math-inline">$1_R \neq 0_R$</span>;</li><li>Không có ước của <span class="math-inline">$0$</span> (<span class="math-inline">$\forall a, b \in R,\ a * b = 0_R \implies a = 0_R \text{ hoặc } b = 0_R$</span>).</li></ol></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Phân loại từng cấu trúc đại số quen thuộc dựa theo định nghĩa đầy đủ của miền nguyên.</li><li><p><strong>Hướng tư duy:</strong> Kiểm tra từng ý thật rành mạch, chỉ rõ cấu trúc nào vi phạm tiên đề nào bằng phản ví dụ tường minh:</p>
+<ul><li>Ý (a) <span class="math-inline">$(\mathbb{N}, +, *)$</span>: không phải là vành vì <span class="math-inline">$(\mathbb{N}, +)$</span> không là nhóm (phần tử <span class="math-inline">$1 \in \mathbb{N}$</span> không có phần tử đối trong <span class="math-inline">$\mathbb{N}$</span>), nên không thể là miền nguyên.</li><li>Ý (b) <span class="math-inline">$(M_3[\mathbb{Z}], +, *)$</span>: là vành có đơn vị <span class="math-inline">$I_3 \neq 0$</span>, nhưng vi phạm <strong>cả hai</strong> điều kiện giao hoán và không có ước của <span class="math-inline">$0$</span> — nêu hẳn <span class="math-inline">$2$</span> cặp ma trận cụ thể để chứng minh không giao hoán và có ước của <span class="math-inline">$0$</span>.</li><li>Ý (c) <span class="math-inline">$(\mathbb{Z}, +, *)$</span>: <strong>là một miền nguyên</strong> — kiểm tra đầy đủ mọi tiên đề vành và <span class="math-inline">$3$</span> điều kiện của miền nguyên (không bỏ sót).</li><li>Ý (d) <span class="math-inline">$(\mathbb{Z}_2 \times \mathbb{Z}_2, +, *)$</span>: là vành giao hoán có đơn vị <span class="math-inline">$(1, 1) \neq (0, 0)$</span>, nhưng có ước của <span class="math-inline">$0$</span>, cụ thể <span class="math-inline">$(1, 0) * (0, 1) = (0, 0)$</span> với cả hai nhân tử khác <span class="math-inline">$(0, 0)$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (b) hoặc (d), chỉ nói chung chung <em>"không giao hoán"</em> hoặc <em>"có ước của <span class="math-inline">$0$</span>"</em> mà không đưa ra <strong>ví dụ cụ thể bằng số/ma trận</strong>; ở ý (c) chỉ ghi <em>"hiển nhiên là miền nguyên"</em> mà không nêu đủ điều kiện.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) <span class="math-inline">$(\mathbb{N}, +, *)$</span> không phải là một miền nguyên.</strong><br>
+<em>Giải thích:</em> Để là miền nguyên, trước hết cấu trúc đó phải là một vành, tức là <span class="math-inline">$(\mathbb{N}, +)$</span> phải là một nhóm Abel. Tuy nhiên, phần tử trung hòa cộng trong <span class="math-inline">$\mathbb{N}$</span> là <span class="math-inline">$0$</span>, và xét phần tử <span class="math-inline">$1 \in \mathbb{N}$</span>, không tồn tại phần tử <span class="math-inline">$x \in \mathbb{N}$</span> nào để <span class="math-inline">$1 + x = 0$</span> (tức <span class="math-inline">$1$</span> không có phần tử đối trong <span class="math-inline">$\mathbb{N}$</span>). Do đó <span class="math-inline">$(\mathbb{N}, +)$</span> không phải là nhóm, suy ra <span class="math-inline">$(\mathbb{N}, +, *)$</span> không phải vành và không phải miền nguyên.</p>
+<p><strong>b) <span class="math-inline">$(M_3[\mathbb{Z}], +, *)$</span> không phải là một miền nguyên.</strong><br>
+<em>Giải thích:</em> Tuy <span class="math-inline">$(M_3[\mathbb{Z}], +, *)$</span> là một vành có đơn vị <span class="math-inline">$I_3 \neq O$</span>, nhưng nó vi phạm điều kiện phép nhân giao hoán và điều kiện không có ước của <span class="math-inline">$0$</span>:</p>
+<ul><li><p><em>Phép nhân không giao hoán:</em> Xét hai ma trận <span class="math-inline">$A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$</span> và <span class="math-inline">$B = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} \in M_3[\mathbb{Z}]$</span>. Khi đó:</p>
+<div class="math-display">$$A * B = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} \neq \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} = B * A.$$</div></li><li><em>Có ước của <span class="math-inline">$0$</span>:</em> Xét <span class="math-inline">$C = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} \neq O$</span> và <span class="math-inline">$D = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} \neq O$</span>, nhưng <span class="math-inline">$C * D = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix} = O$</span>.<br>
+Do đó <span class="math-inline">$(M_3[\mathbb{Z}], +, *)$</span> không phải là miền nguyên.</li></ul>
+<p><strong>c) <span class="math-inline">$(\mathbb{Z}, +, *)$</span> là một miền nguyên.</strong><br>
+<em>Giải thích:</em></p>
+<ul><li><span class="math-inline">$(\mathbb{Z}, +)$</span> là nhóm Abel (phép cộng đóng, kết hợp, giao hoán, có phần tử không là <span class="math-inline">$0$</span> và mọi <span class="math-inline">$a \in \mathbb{Z}$</span> có phần tử đối <span class="math-inline">$-a \in \mathbb{Z}$</span>).</li><li>Phép nhân <span class="math-inline">$*$</span> trên <span class="math-inline">$\mathbb{Z}$</span> đóng, có tính kết hợp, có tính giao hoán, phân phối hai phía đối với phép cộng, và có đơn vị là <span class="math-inline">$1 \neq 0$</span>.</li><li>Không có ước của <span class="math-inline">$0$</span>: với mọi <span class="math-inline">$a, b \in \mathbb{Z}$</span>, nếu <span class="math-inline">$a \cdot b = 0$</span> thì bắt buộc <span class="math-inline">$a = 0$</span> hoặc <span class="math-inline">$b = 0$</span>.<br>
+Vậy <span class="math-inline">$(\mathbb{Z}, +, *)$</span> thỏa mãn tất cả các tiên đề của một miền nguyên.</li></ul>
+<p><strong>d) <span class="math-inline">$(\mathbb{Z}_2 \times \mathbb{Z}_2, +, *)$</span> không phải là một miền nguyên.</strong><br>
+<em>Giải thích:</em> Dù <span class="math-inline">$(\mathbb{Z}_2 \times \mathbb{Z}_2, +, *)$</span> là vành giao hoán có đơn vị <span class="math-inline">$(1, 1) \neq (0, 0)$</span>, nhưng vành này <strong>có ước của <span class="math-inline">$0$</span></strong>.<br>
+Cụ thể, xét hai phần tử <span class="math-inline">$(1, 0) \neq (0, 0)$</span> và <span class="math-inline">$(0, 1) \neq (0, 0)$</span> thuộc <span class="math-inline">$\mathbb{Z}_2 \times \mathbb{Z}_2$</span>. Ta có:</p>
+<div class="math-display">$$(1, 0) * (0, 1) = (1 \cdot 0 \bmod 2,\; 0 \cdot 1 \bmod 2) = (0, 0).$$</div>
+<p>Do tồn tại tích của hai phần tử khác không bằng phần tử không, nên <span class="math-inline">$(\mathbb{Z}_2 \times \mathbb{Z}_2, +, *)$</span> không phải là miền nguyên.</p>
+<p><strong>Kết luận:</strong> Chỉ có cấu trúc ở câu <strong>c) <span class="math-inline">$(\mathbb{Z}, +, *)$</span></strong> là một miền nguyên.</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (3đ)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho tập hợp <span class="math-inline">$H = \{(0, 0), (1, 1), (2, 2), (3, 0), (4, 1), (5, 2)\}$</span>.<br>
+a) Chứng minh <span class="math-inline">$H$</span> là nhóm con chuẩn tắc của nhóm <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span> với phép cộng:</p>
+<div class="math-display">$$(a, b) + (c, d) = (a + c, b + d) \quad \forall (a, b), (c, d) \in \mathbb{Z}_6 \times \mathbb{Z}_3.$$</div>
+<p>b) Tìm lớp kề trái <span class="math-inline">$aH$</span> của <span class="math-inline">$H$</span> trong <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span> với <span class="math-inline">$a = (1, 2)$</span>.</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tiêu chuẩn kiểm tra nhóm con (Bài giảng <code>B7</code>):</strong> Tập con khác rỗng <span class="math-inline">$H \subseteq G$</span> là nhóm con của nhóm <span class="math-inline">$(G, +)$</span> khi và chỉ khi <span class="math-inline">$\forall u, v \in H,\ u - v \in H$</span> (với tập hữu hạn, tương đương với <span class="math-inline">$H \neq \emptyset$</span> và <span class="math-inline">$\forall u, v \in H,\ u + v \in H$</span>).</li><li><strong>Nhóm con chuẩn tắc (Bài giảng <code>B8</code>):</strong> <span class="math-inline">$H \trianglelefteq G$</span> nếu <span class="math-inline">$g + H = H + g$</span> với mọi <span class="math-inline">$g \in G$</span>. Mọi nhóm con của một nhóm Abel đều là nhóm con chuẩn tắc.</li><li><p><strong>Lớp kề trái (Bài giảng <code>B8</code>):</strong> Với phép toán nhóm viết theo lối cộng, lớp kề trái ứng với phần tử <span class="math-inline">$a$</span> (đề bài ký hiệu <span class="math-inline">$aH$</span>) là tập hợp:</p>
+<div class="math-display">$$aH = a + H = \{a + h \mid h \in H\}.$$</div></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Kiểm tra nhóm con chuẩn tắc của tích trực tiếp <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span> và tính lớp kề trái.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Quan sát <span class="math-inline">$H = \{(0,0), (1,1), (2,2), (3,0), (4,1), (5,2)\}$</span> thấy ngay <span class="math-inline">$H$</span> chính là nhóm con cyclic sinh bởi <span class="math-inline">$(1, 1)$</span> (tức <span class="math-inline">$H = \{k(1, 1) \mid k = 0, 1, 2, 3, 4, 5\}$</span>), hoặc đặc trưng tương đương <span class="math-inline">$H = \{(x, y) \in \mathbb{Z}_6 \times \mathbb{Z}_3 \mid x \equiv y \pmod 3\}$</span>. Việc dùng đặc trưng <span class="math-inline">$x \equiv y \pmod 3$</span> giúp chứng minh tiêu chuẩn một bước <span class="math-inline">$u - v \in H$</span> chỉ trong vài dòng hoàn toàn đại số, không cần lập bảng <span class="math-inline">$6 \times 6$</span>! Sau đó chỉ rõ <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span> là nhóm Abel nên mọi nhóm con đều chuẩn tắc.</li><li>Ý (b): Cộng lần lượt <span class="math-inline">$a = (1, 2)$</span> với từng phần tử của <span class="math-inline">$H$</span> (tọa độ thứ nhất lấy modulo <span class="math-inline">$6$</span>, tọa độ thứ hai lấy modulo <span class="math-inline">$3$</span>).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm ký hiệu <span class="math-inline">$aH$</span> trong câu (b) thành phép nhân thay vì phép cộng của nhóm <span class="math-inline">$(\mathbb{Z}_6 \times \mathbb{Z}_3, +)$</span>; cộng tọa độ thứ nhất theo modulo <span class="math-inline">$3$</span> hoặc tọa độ thứ hai theo modulo <span class="math-inline">$6$</span>; hoặc quên chứng minh <span class="math-inline">$H$</span> là <em>nhóm con</em> trước khi suy ra <em>chuẩn tắc</em> từ tính Abel.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Chứng minh <span class="math-inline">$H$</span> là nhóm con chuẩn tắc của <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span>:</strong></p>
+<p><em>(Ký hiệu các phần tử của <span class="math-inline">$\mathbb{Z}_6$</span> là <span class="math-inline">$\{0, 1, 2, 3, 4, 5\}$</span> với phép cộng modulo <span class="math-inline">$6$</span>, và của <span class="math-inline">$\mathbb{Z}_3$</span> là <span class="math-inline">$\{0, 1, 2\}$</span> với phép cộng modulo <span class="math-inline">$3$</span>).</em></p>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$H$</span> là một nhóm con của <span class="math-inline">$G = \mathbb{Z}_6 \times \mathbb{Z}_3$</span>:</strong><br>
+Nhận xét rằng trên <span class="math-inline">$H = \{(0, 0), (1, 1), (2, 2), (3, 0), (4, 1), (5, 2)\}$</span>, các phần tử đều là bội nguyên dương của <span class="math-inline">$(1, 1)$</span>:</p>
+<div class="math-display">$$0(1,1) = (0,0),\quad 1(1,1) = (1,1),\quad 2(1,1) = (2,2),\quad 3(1,1) = (3,0),\quad 4(1,1) = (4,1),\quad 5(1,1) = (5,2),$$</div>
+<p>và <span class="math-inline">$6(1, 1) = (6 \bmod 6,\; 6 \bmod 3) = (0, 0)$</span>.<br>
+Nói cách khác, <span class="math-inline">$H$</span> chính xác là tập hợp:</p>
+<div class="math-display">$$H = \{(x \bmod 6,\; x \bmod 3) \mid x \in \mathbb{Z}\}.$$</div>
+<p>Ta kiểm tra tiêu chuẩn nhóm con:</p>
+<ol><li><span class="math-inline">$H \neq \emptyset$</span> vì <span class="math-inline">$(0, 0) \in H$</span>.</li><li><p>Lấy hai phần tử bất kỳ <span class="math-inline">$u, v \in H$</span>. Khi đó tồn tại <span class="math-inline">$x, y \in \mathbb{Z}$</span> sao cho <span class="math-inline">$u = (x \bmod 6,\; x \bmod 3)$</span> và <span class="math-inline">$v = (y \bmod 6,\; y \bmod 3)$</span>.<br>
+Phần tử đối của <span class="math-inline">$v$</span> trong <span class="math-inline">$G$</span> là <span class="math-inline">$-v = ((-y) \bmod 6,\; (-y) \bmod 3)$</span>. Do đó:</p>
+<div class="math-display">$$u - v = \big((x - y) \bmod 6,\; (x - y) \bmod 3\big).$$</div>
+<p>Đặt <span class="math-inline">$z = x - y \in \mathbb{Z}$</span> và viết <span class="math-inline">$z = 6q + r$</span> với <span class="math-inline">$q \in \mathbb{Z}$</span>, <span class="math-inline">$r \in \{0, 1, 2, 3, 4, 5\}$</span>. Khi đó <span class="math-inline">$z \bmod 6 = r$</span> và <span class="math-inline">$z \bmod 3 = r \bmod 3$</span>, nên <span class="math-inline">$u - v = (r,\; r \bmod 3) \in H$</span>.<br>
+<em>(Kiểm chứng trực tiếp: <span class="math-inline">$H$</span> gồm <span class="math-inline">$6$</span> cặp ứng với <span class="math-inline">$r = 0 \to (0,0)$</span>, <span class="math-inline">$r = 1 \to (1,1)$</span>, <span class="math-inline">$r = 2 \to (2,2)$</span>, <span class="math-inline">$r = 3 \to (3,0)$</span>, <span class="math-inline">$r = 4 \to (4,1)$</span>, <span class="math-inline">$r = 5 \to (5,2)$</span>).</em></p></li></ol>
+<p>Vậy <span class="math-inline">$H$</span> là một nhóm con của <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$H$</span> là nhóm con chuẩn tắc:</strong><br>
+Với mọi <span class="math-inline">$(a, b), (c, d) \in \mathbb{Z}_6 \times \mathbb{Z}_3$</span>, ta có:</p>
+<div class="math-display">$$(a, b) + (c, d) = \big((a + c) \bmod 6,\; (b + d) \bmod 3\big) = \big((c + a) \bmod 6,\; (d + b) \bmod 3\big) = (c, d) + (a, b).$$</div>
+<p>Do đó <span class="math-inline">$(\mathbb{Z}_6 \times \mathbb{Z}_3, +)$</span> là một <strong>nhóm Abel</strong> (nhóm giao hoán). Vì mọi nhóm con của một nhóm Abel đều thỏa mãn <span class="math-inline">$g + H = H + g$</span> với mọi <span class="math-inline">$g \in G$</span>, nên <span class="math-inline">$H$</span> là nhóm con chuẩn tắc của <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span>.</p>
+<p><strong>b) Tìm lớp kề trái <span class="math-inline">$aH$</span> của <span class="math-inline">$H$</span> trong <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span> với <span class="math-inline">$a = (1, 2)$</span>:</strong></p>
+<p>Vì phép toán của nhóm <span class="math-inline">$\mathbb{Z}_6 \times \mathbb{Z}_3$</span> là phép cộng, lớp kề trái <span class="math-inline">$aH$</span> (tức <span class="math-inline">$a + H$</span>) được tính bằng cách lấy <span class="math-inline">$a = (1, 2)$</span> cộng với từng phần tử thuộc <span class="math-inline">$H$</span> (tọa độ thứ nhất modulo <span class="math-inline">$6$</span>, tọa độ thứ hai modulo <span class="math-inline">$3$</span>):</p>
+<ul><li><span class="math-inline">$(1, 2) + (0, 0) = ((1+0) \bmod 6,\; (2+0) \bmod 3) = (1, 2)$</span>;</li><li><span class="math-inline">$(1, 2) + (1, 1) = ((1+1) \bmod 6,\; (2+1) \bmod 3) = (2, 0)$</span>;</li><li><span class="math-inline">$(1, 2) + (2, 2) = ((1+2) \bmod 6,\; (2+2) \bmod 3) = (3, 1)$</span>;</li><li><span class="math-inline">$(1, 2) + (3, 0) = ((1+3) \bmod 6,\; (2+0) \bmod 3) = (4, 2)$</span>;</li><li><span class="math-inline">$(1, 2) + (4, 1) = ((1+4) \bmod 6,\; (2+1) \bmod 3) = (5, 0)$</span>;</li><li><span class="math-inline">$(1, 2) + (5, 2) = ((1+5) \bmod 6,\; (2+2) \bmod 3) = (0, 1)$</span>.</li></ul>
+<p><strong>Kết luận:</strong> Lớp kề trái cần tìm là:</p>
+<div class="math-display">$$aH = \big\{(1, 2),\; (2, 0),\; (3, 1),\; (4, 2),\; (5, 0),\; (0, 1)\big\}.$$</div>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (3đ)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hai đa thức <span class="math-inline">$p = x^5 + 9x^4 + 12x^2 + 6$</span>, <span class="math-inline">$q = x^2 + x + 1$</span>.<br>
+a) Đa thức <span class="math-inline">$p$</span> có bất khả quy trên <span class="math-inline">$\mathbb{Q}$</span> không?<br>
+b) Tìm UCLN của <span class="math-inline">$p, q$</span> trên vành <span class="math-inline">$\mathbb{Z}_{17}$</span>.<br>
+c) Xác định vành thương <span class="math-inline">$\mathbb{Z}_{17}[x]/(q)$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Tiêu chuẩn bất khả quy Eisenstein và Bổ đề Gauss (Bài giảng <code>B13</code>):</strong><br>
+Cho đa thức <span class="math-inline">$f(x) = a_n x^n + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$</span>. Nếu tồn tại số nguyên tố <span class="math-inline">$r$</span> sao cho:</p>
+<ol><li><span class="math-inline">$r \nmid a_n$</span>;</li><li><span class="math-inline">$r \mid a_i$</span> với mọi <span class="math-inline">$i = 0, 1, \dots, n - 1$</span>;</li><li><span class="math-inline">$r^2 \nmid a_0$</span>;<br>
+thì <span class="math-inline">$f(x)$</span> bất khả quy trên <span class="math-inline">$\mathbb{Z}[x]$</span> (và theo Bổ đề Gauss, bất khả quy trên <span class="math-inline">$\mathbb{Q}[x]$</span>).</li></ol></li><li><strong>Thuật toán Euclid tìm UCLN trên trường <span class="math-inline">$F[x]$</span> (Bài giảng <code>B13</code>):</strong> Thực hiện phép chia liên tiếp trong <span class="math-inline">$\mathbb{Z}_{17}[x]$</span> (với <span class="math-inline">$\mathbb{Z}_{17}$</span> là trường vì <span class="math-inline">$17$</span> nguyên tố); UCLN là đa thức chuẩn hóa (monic — có hệ số bậc cao nhất bằng <span class="math-inline">$1$</span>) của số dư khác <span class="math-inline">$0$</span> cuối cùng.</li><li><strong>Vành thương <span class="math-inline">$\mathbb{Z}_{17}[x]/(q)$</span> (Bài giảng <code>B12</code>, <code>B13</code>, <code>B14</code>):</strong> Mô tả số phần tử (<span class="math-inline">$17^2 = 289$</span>), dạng chuẩn tắc <span class="math-inline">$ax + b + (q)$</span>, hai phép toán, và kiểm tra tính bất khả quy của <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_{17}$</span> để kết luận vành thương là trường hữu hạn <span class="math-inline">$\mathbb{F}_{289}$</span>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Bài toán tổng hợp về đa thức trên <span class="math-inline">$\mathbb{Q}$</span> và trên trường nguyên tố <span class="math-inline">$\mathbb{Z}_{17}$</span>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): nhìn các hệ số của <span class="math-inline">$p(x) = x^5 + 9x^4 + 0x^3 + 12x^2 + 0x + 6$</span> thấy tất cả hệ số trừ hệ số đầu đều chia hết cho <span class="math-inline">$3$</span>, và <span class="math-inline">$3^2 = 9 \nmid 6$</span>. Áp dụng ngay Tiêu chuẩn Eisenstein với <span class="math-inline">$r = 3$</span> (kèm Bổ đề Gauss để chuyển từ <span class="math-inline">$\mathbb{Z}[x]$</span> sang <span class="math-inline">$\mathbb{Q}[x]$</span>).</li><li><p>Ý (b): thực hiện chia đa thức <span class="math-inline">$p$</span> cho <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>, lưu ý rút gọn hệ số theo modulo <span class="math-inline">$17$</span>:</p>
+<ul><li>Chia <span class="math-inline">$p$</span> cho <span class="math-inline">$q$</span>: thương <span class="math-inline">$x^3 + 8x^2 + 8x + 13$</span>, dư <span class="math-inline">$13x + 10$</span>.</li><li>Chia <span class="math-inline">$q = x^2 + x + 1$</span> cho <span class="math-inline">$13x + 10$</span>: tìm <span class="math-inline">$13^{-1} \bmod 17 = 4$</span> (vì <span class="math-inline">$4 \cdot 13 = 52 = 3 \cdot 17 + 1 \equiv 1 \pmod{17}$</span>), thương là <span class="math-inline">$4x + 14$</span>, dư là <span class="math-inline">$14 \neq 0$</span>. Vì dư khác <span class="math-inline">$0$</span> cuối cùng là hằng số <span class="math-inline">$14 \neq 0$</span>, chuẩn hóa chia cho <span class="math-inline">$14$</span> được UCLN chuẩn hóa bằng <span class="math-inline">$1$</span>.</li></ul></li><li>Ý (c): mô tả đủ <span class="math-inline">$289$</span> phần tử <span class="math-inline">$(ax + b) + (q)$</span> (<span class="math-inline">$a, b \in \mathbb{Z}_{17}$</span>), phép cộng và phép nhân (rút gọn <span class="math-inline">$x^2 \equiv -x - 1 \equiv 16x + 16 \pmod{17}$</span>), đồng thời kiểm tra <span class="math-inline">$q = x^2 + x + 1$</span> vô nghiệm trên <span class="math-inline">$\mathbb{Z}_{17}$</span> nên bất khả quy <span class="math-inline">$\implies \mathbb{Z}_{17}[x]/(q)$</span> là một <strong>trường</strong> có <span class="math-inline">$289$</span> phần tử (<span class="math-inline">$\mathbb{F}_{17^2}$</span>).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên nêu Bổ đề Gauss khi dùng Tiêu chuẩn Eisenstein cho <span class="math-inline">$\mathbb{Q}[x]$</span>; tính nhầm hệ số dư khi chia trong <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>; kết luận UCLN là <span class="math-inline">$14$</span> mà không chuẩn hóa về <span class="math-inline">$1$</span> (hoặc ghi là hai đa thức nguyên tố cùng nhau nên UCLN <span class="math-inline">$= 1$</span>); ở ý (c) chỉ ghi "<span class="math-inline">$289$</span> phần tử" mà quên mô tả phép toán và chứng minh <span class="math-inline">$q$</span> bất khả quy.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Đa thức <span class="math-inline">$p$</span> có bất khả quy trên <span class="math-inline">$\mathbb{Q}$</span> không?</strong></p>
+<p><strong>Trả lời:</strong> <strong>Có</strong>, <span class="math-inline">$p(x) = x^5 + 9x^4 + 12x^2 + 6$</span> bất khả quy trên <span class="math-inline">$\mathbb{Q}$</span>.</p>
+<p><em>Chứng minh:</em><br>
+Viết đầy đủ các hệ số của đa thức <span class="math-inline">$p(x) \in \mathbb{Z}[x]$</span>:</p>
+<div class="math-display">$$p(x) = 1\cdot x^5 + 9\cdot x^4 + 0\cdot x^3 + 12\cdot x^2 + 0\cdot x + 6.$$</div>
+<p>Chọn số nguyên tố <span class="math-inline">$r = 3$</span>, ta kiểm tra đủ <span class="math-inline">$3$</span> điều kiện của <strong>Tiêu chuẩn Eisenstein</strong>:</p>
+<ol><li><span class="math-inline">$3 \nmid a_5 = 1$</span>;</li><li><span class="math-inline">$3 \mid a_4 = 9$</span>, <span class="math-inline">$3 \mid a_3 = 0$</span>, <span class="math-inline">$3 \mid a_2 = 12$</span>, <span class="math-inline">$3 \mid a_1 = 0$</span>, <span class="math-inline">$3 \mid a_0 = 6$</span>;</li><li><span class="math-inline">$3^2 = 9 \nmid a_0 = 6$</span>.</li></ol>
+<p>Theo Tiêu chuẩn Eisenstein, <span class="math-inline">$p(x)$</span> bất khả quy trên <span class="math-inline">$\mathbb{Z}[x]$</span>. Vì <span class="math-inline">$p(x)$</span> là đa thức nguyên bản (<span class="math-inline">$\gcd(1, 9, 12, 6) = 1$</span>), theo Bổ đề Gauss, <span class="math-inline">$p(x)$</span> cũng <strong>bất khả quy trên <span class="math-inline">$\mathbb{Q}$</span></strong> (tức trong <span class="math-inline">$\mathbb{Q}[x]$</span>).</p>
+<p><strong>b) Tìm ƯCLN của <span class="math-inline">$p, q$</span> trên vành đa thức <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>:</strong></p>
+<p>Vì <span class="math-inline">$17$</span> là số nguyên tố nên <span class="math-inline">$\mathbb{Z}_{17}$</span> là một trường, và <span class="math-inline">$\mathbb{Z}_{17}[x]$</span> là vành Euclid. Ta thực hiện thuật toán Euclid trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span> (mọi hệ số tính theo modulo <span class="math-inline">$17$</span>):</p>
+<p><strong>Bước 1: Chia <span class="math-inline">$p(x) = x^5 + 9x^4 + 12x^2 + 6$</span> cho <span class="math-inline">$q(x) = x^2 + x + 1$</span> trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>:</strong></p>
+<ul><li><p>Khử <span class="math-inline">$x^5$</span>: nhân <span class="math-inline">$q$</span> với <span class="math-inline">$x^3$</span> được <span class="math-inline">$x^5 + x^4 + x^3$</span>. Lấy hiệu:</p>
+<div class="math-display">$$(x^5 + 9x^4 + 12x^2 + 6) - (x^5 + x^4 + x^3) = 8x^4 - x^3 + 12x^2 + 6 = 8x^4 + 16x^3 + 12x^2 + 6.$$</div></li><li><p>Khử <span class="math-inline">$8x^4$</span>: nhân <span class="math-inline">$q$</span> với <span class="math-inline">$8x^2$</span> được <span class="math-inline">$8x^4 + 8x^3 + 8x^2$</span>. Lấy hiệu:</p>
+<div class="math-display">$$(8x^4 + 16x^3 + 12x^2 + 6) - (8x^4 + 8x^3 + 8x^2) = 8x^3 + 4x^2 + 6.$$</div></li><li><p>Khử <span class="math-inline">$8x^3$</span>: nhân <span class="math-inline">$q$</span> với <span class="math-inline">$8x$</span> được <span class="math-inline">$8x^3 + 8x^2 + 8x$</span>. Lấy hiệu:</p>
+<div class="math-display">$$(8x^3 + 4x^2 + 6) - (8x^3 + 8x^2 + 8x) = -4x^2 - 8x + 6 = 13x^2 + 9x + 6.$$</div></li><li><p>Khử <span class="math-inline">$13x^2$</span>: nhân <span class="math-inline">$q$</span> với <span class="math-inline">$13$</span> được <span class="math-inline">$13x^2 + 13x + 13$</span>. Lấy hiệu:</p>
+<div class="math-display">$$(13x^2 + 9x + 6) - (13x^2 + 13x + 13) = -4x - 7 = 13x + 10.$$</div>
+<p>Vậy:</p>
+<div class="math-display">$$p(x) = (x^3 + 8x^2 + 8x + 13) q(x) + (13x + 10).$$</div></li></ul>
+<p><strong>Bước 2: Chia <span class="math-inline">$q(x) = x^2 + x + 1$</span> cho <span class="math-inline">$r_1(x) = 13x + 10$</span> trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>:</strong><br>
+Tìm nghịch đảo của <span class="math-inline">$13$</span> trong <span class="math-inline">$\mathbb{Z}_{17}$</span>: vì <span class="math-inline">$13 \cdot 4 = 52 = 3 \cdot 17 + 1 \equiv 1 \pmod{17}$</span>, nên <span class="math-inline">$13^{-1} = 4 \in \mathbb{Z}_{17}$</span>.</p>
+<ul><li><p>Khử <span class="math-inline">$x^2$</span>: hệ số của <span class="math-inline">$x$</span> là <span class="math-inline">$1 \cdot 4 = 4$</span>. Nhân <span class="math-inline">$r_1$</span> với <span class="math-inline">$4x$</span> được <span class="math-inline">$52x^2 + 40x \equiv x^2 + 6x \pmod{17}$</span>. Lấy hiệu:</p>
+<div class="math-display">$$(x^2 + x + 1) - (x^2 + 6x) = -5x + 1 = 12x + 1.$$</div></li><li><p>Khử <span class="math-inline">$12x$</span>: hệ số tự do là <span class="math-inline">$12 \cdot 4 = 48 = 2 \cdot 17 + 14 \equiv 14 \pmod{17}$</span>. Nhân <span class="math-inline">$r_1$</span> với <span class="math-inline">$14$</span> được <span class="math-inline">$182x + 140 \equiv 12x + 4 \pmod{17}$</span> (vì <span class="math-inline">$182 = 10 \cdot 17 + 12$</span> và <span class="math-inline">$140 = 8 \cdot 17 + 4$</span>). Lấy hiệu:</p>
+<div class="math-display">$$(12x + 1) - (12x + 4) = -3 \equiv 14 \pmod{17}.$$</div>
+<p>Vậy:</p>
+<div class="math-display">$$q(x) = (4x + 14)(13x + 10) + 14.$$</div></li></ul>
+<p><strong>Bước 3:</strong> Vì số dư thứ hai là đa thức hằng <span class="math-inline">$r_2(x) = 14 \neq 0$</span>, ta tiếp tục chia <span class="math-inline">$13x + 10$</span> cho <span class="math-inline">$14$</span> được dư <span class="math-inline">$0$</span>. Chuẩn hóa đa thức <span class="math-inline">$14$</span> về đa thức monic (nhân với <span class="math-inline">$14^{-1} \in \mathbb{Z}_{17}$</span>): ta thu được <span class="math-inline">$\gcd(p, q) = 1$</span>.</p>
+<p><strong>Kết luận:</strong> ƯCLN của <span class="math-inline">$p$</span> và <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span> là <strong><span class="math-inline">$1$</span></strong> (hai đa thức nguyên tố cùng nhau trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>).</p>
+<p><strong>c) Xác định vành thương <span class="math-inline">$\mathbb{Z}_{17}[x]/(q)$</span>:</strong></p>
+<p><strong>1. Tập các phần tử phân biệt:</strong><br>
+Vì <span class="math-inline">$\mathbb{Z}_{17}$</span> là một trường và <span class="math-inline">$\deg(q) = \deg(x^2 + x + 1) = 2$</span>, theo phép chia có dư trong <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>, mọi lớp ghép <span class="math-inline">$f(x) + (q) \in \mathbb{Z}_{17}[x]/(q)$</span> đều có duy nhất một đại diện là đa thức dư <span class="math-inline">$r(x) = ax + b$</span> với <span class="math-inline">$a, b \in \mathbb{Z}_{17}$</span> (nếu có hai đại diện <span class="math-inline">$(a_1 x + b_1) + (q) = (a_2 x + b_2) + (q)$</span> thì <span class="math-inline">$(a_1 - a_2)x + (b_1 - b_2) \in (q)$</span>, mà bậc <span class="math-inline">$\le 1 &lt; 2 = \deg(q)$</span> nên buộc <span class="math-inline">$a_1 = a_2, b_1 = b_2$</span>).<br>
+Do đó vành thương <span class="math-inline">$\mathbb{Z}_{17}[x]/(q)$</span> có đúng <span class="math-inline">$17^2 = 289$</span> phần tử phân biệt:</p>
+<div class="math-display">$$\mathbb{Z}_{17}[x]/(q) = \big\{(ax + b) + (q) \;\big|\; a, b \in \mathbb{Z}_{17}\big\}.$$</div>
+<p><strong>2. Các phép toán trên vành thương:</strong><br>
+Lấy hai phần tử bất kỳ <span class="math-inline">$u = (ax + b) + (q)$</span> và <span class="math-inline">$v = (cx + d) + (q)$</span> với <span class="math-inline">$a, b, c, d \in \mathbb{Z}_{17}$</span>.<br>
+Do <span class="math-inline">$x^2 + x + 1 \in (q)$</span> nên trong vành thương, <span class="math-inline">$x^2 + (q) = (-x - 1) + (q) = (16x + 16) + (q)$</span>.</p>
+<ul><li><p><strong>Phép cộng:</strong></p>
+<div class="math-display">$$u + v = \big(((a + c) \bmod 17)x + ((b + d) \bmod 17)\big) + (q).$$</div></li><li><p><strong>Phép nhân:</strong></p>
+<div class="math-display">$$\begin{aligned}
+  u \cdot v &amp;= \big(ac x^2 + (ad + bc)x + bd\big) + (q) \\
+            &amp;= \big(ac(-x - 1) + (ad + bc)x + bd + ac(x^2 + x + 1)\big) + (q) \\
+            &amp;= \big(((ad + bc - ac) \bmod 17)x + ((bd - ac) \bmod 17)\big) + (q).
+  \end{aligned}$$</div></li><li>Phần tử không: <span class="math-inline">$0 + (q)$</span>; phần tử đơn vị: <span class="math-inline">$1 + (q)$</span>.</li></ul>
+<p><strong>3. Tính chất cấu trúc của vành thương:</strong><br>
+Ta xét xem <span class="math-inline">$q(x) = x^2 + x + 1$</span> có bất khả quy trên <span class="math-inline">$\mathbb{Z}_{17}$</span> không. Vì <span class="math-inline">$\deg(q) = 2$</span>, <span class="math-inline">$q$</span> khả quy trên <span class="math-inline">$\mathbb{Z}_{17}$</span> khi và chỉ khi <span class="math-inline">$q$</span> có nghiệm trong <span class="math-inline">$\mathbb{Z}_{17}$</span>.<br>
+Thử phương trình <span class="math-inline">$x^2 + x + 1 = 0$</span> trên <span class="math-inline">$\mathbb{Z}_{17}$</span> (nhân <span class="math-inline">$4$</span>, vì <span class="math-inline">$\gcd(4, 17) = 1$</span>):</p>
+<div class="math-display">$$4x^2 + 4x + 4 \equiv 0 \pmod{17} \iff (2x + 1)^2 \equiv -3 \equiv 14 \pmod{17}.$$</div>
+<p>Liệt kê các bình phương trong <span class="math-inline">$\mathbb{Z}_{17}$</span> (<span class="math-inline">$\{(\pm k)^2 \bmod 17 \mid k = 0, \dots, 8\}$</span>):</p>
+<div class="math-display">$$0^2 = 0,\; 1^2 = 1,\; 2^2 = 4,\; 3^2 = 9,\; 4^2 = 16,\; 5^2 = 8,\; 6^2 = 2,\; 7^2 = 15,\; 8^2 = 13.$$</div>
+<p>Số <span class="math-inline">$14$</span> không là số chính phương modulo <span class="math-inline">$17$</span>, nên <span class="math-inline">$q(x)$</span> vô nghiệm trong <span class="math-inline">$\mathbb{Z}_{17}$</span>, suy ra <span class="math-inline">$q(x)$</span> <strong>bất khả quy</strong> trên <span class="math-inline">$\mathbb{Z}_{17}[x]$</span>.<br>
+Vì <span class="math-inline">$\mathbb{Z}_{17}[x]$</span> là miền chính và <span class="math-inline">$q$</span> bất khả quy, ideal <span class="math-inline">$(q)$</span> là <strong>ideal tối đại</strong>, do đó vành thương <span class="math-inline">$\mathbb{Z}_{17}[x]/(q)$</span> là một <strong>trường hữu hạn</strong> có <span class="math-inline">$17^2 = 289$</span> phần tử (ký hiệu <span class="math-inline">$\mathbb{F}_{289}$</span>).</p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (1đ)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Chứng minh <span class="math-inline">$\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$</span>.</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định lý đồng cấu vành (Bài giảng <code>B12</code>):</strong> Nếu <span class="math-inline">$\varphi: R \to S$</span> là đồng cấu vành, thì <span class="math-inline">$\ker(\varphi) = \{r \in R \mid \varphi(r) = 0_S\}$</span> là một ideal của <span class="math-inline">$R$</span>, và vành thương <span class="math-inline">$R/\ker(\varphi)$</span> đẳng cấu với <span class="math-inline">$\operatorname{Im}(\varphi)$</span>:</p>
+<div class="math-display">$$R/\ker(\varphi) \cong \operatorname{Im}(\varphi).$$</div></li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đẳng cấu kinh điển giữa vành thương của <span class="math-inline">$\mathbb{R}[x]$</span> và trường số phức <span class="math-inline">$\mathbb{C}$</span>.</li><li><strong>Hướng tư duy:</strong> Định nghĩa ánh xạ đánh giá tại <span class="math-inline">$i$</span>: <span class="math-inline">$\varphi: \mathbb{R}[x] \to \mathbb{C}$</span>, <span class="math-inline">$\varphi(f(x)) = f(i)$</span>. Chứng minh lần lượt <span class="math-inline">$3$</span> ý: (1) <span class="math-inline">$\varphi$</span> là đồng cấu vành (bảo toàn cộng, nhân, đơn vị); (2) <span class="math-inline">$\varphi$</span> là toàn ánh (<span class="math-inline">$\operatorname{Im}(\varphi) = \mathbb{C}$</span>); (3) <span class="math-inline">$\ker(\varphi) = (x^2 + 1)$</span> (chứng minh <strong>cả hai chiều bao hàm</strong> <span class="math-inline">$\subseteq$</span> và <span class="math-inline">$\supseteq$</span> dùng phép chia có dư cho <span class="math-inline">$x^2 + 1$</span>). Sau đó áp dụng Định lý đồng cấu vành để kết luận.</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ chứng minh <span class="math-inline">$(x^2 + 1) \subseteq \ker(\varphi)$</span> mà quên chứng minh chiều đảo <span class="math-inline">$\ker(\varphi) \subseteq (x^2 + 1)$</span>; hoặc quên chứng minh <span class="math-inline">$\varphi$</span> là toàn ánh (<span class="math-inline">$\operatorname{Im}(\varphi) = \mathbb{C}$</span>).</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét ánh xạ đánh giá <span class="math-inline">$\varphi: \mathbb{R}[x] \to \mathbb{C}$</span> xác định bởi:</p>
+<div class="math-display">$$\varphi\big(f(x)\big) = f(i), \quad \forall f(x) \in \mathbb{R}[x],$$</div>
+<p>trong đó <span class="math-inline">$i \in \mathbb{C}$</span> là đơn vị ảo thỏa mãn <span class="math-inline">$i^2 = -1$</span>.</p>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$\varphi$</span> là một đồng cấu vành:</strong><br>
+Với mọi <span class="math-inline">$f(x), g(x) \in \mathbb{R}[x]$</span>:</p>
+<ul><li><span class="math-inline">$\varphi(f + g) = (f + g)(i) = f(i) + g(i) = \varphi(f) + \varphi(g)$</span>;</li><li><span class="math-inline">$\varphi(fg) = (fg)(i) = f(i) g(i) = \varphi(f) \varphi(g)$</span>;</li><li><span class="math-inline">$\varphi(1) = 1$</span> (bảo toàn phần tử đơn vị).<br>
+Vậy <span class="math-inline">$\varphi$</span> là một đồng cấu vành.</li></ul>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$\varphi$</span> là toàn ánh (tức <span class="math-inline">$\operatorname{Im}(\varphi) = \mathbb{C}$</span>):</strong><br>
+Rõ ràng <span class="math-inline">$\operatorname{Im}(\varphi) \subseteq \mathbb{C}$</span>. Ngược lại, với mọi số phức <span class="math-inline">$z = a + bi \in \mathbb{C}$</span> (<span class="math-inline">$a, b \in \mathbb{R}$</span>), chọn đa thức bậc không quá <span class="math-inline">$1$</span> là <span class="math-inline">$f(x) = a + bx \in \mathbb{R}[x]$</span>. Khi đó:</p>
+<div class="math-display">$$\varphi(a + bx) = a + bi = z.$$</div>
+<p>Suy ra <span class="math-inline">$\mathbb{C} \subseteq \operatorname{Im}(\varphi)$</span>, do đó <span class="math-inline">$\operatorname{Im}(\varphi) = \mathbb{C}$</span>.</p>
+<p><strong>Bước 3: Chứng minh <span class="math-inline">$\ker(\varphi) = (x^2 + 1)$</span>:</strong></p>
+<ul><li><p><em>Chiều <span class="math-inline">$(x^2 + 1) \subseteq \ker(\varphi)$</span>:</em> Lấy bất kỳ <span class="math-inline">$f(x) \in (x^2 + 1)$</span>, khi đó tồn tại <span class="math-inline">$q(x) \in \mathbb{R}[x]$</span> sao cho <span class="math-inline">$f(x) = (x^2 + 1) q(x)$</span>. Thay <span class="math-inline">$x = i$</span>:</p>
+<div class="math-display">$$\varphi(f) = f(i) = (i^2 + 1) q(i) = (-1 + 1) q(i) = 0 \implies f \in \ker(\varphi).$$</div></li><li><p><em>Chiều <span class="math-inline">$\ker(\varphi) \subseteq (x^2 + 1)$</span>:</em> Lấy bất kỳ <span class="math-inline">$f(x) \in \ker(\varphi)$</span>, tức là <span class="math-inline">$f(i) = 0$</span>. Thực hiện phép chia có dư <span class="math-inline">$f(x)$</span> cho <span class="math-inline">$x^2 + 1$</span> trong <span class="math-inline">$\mathbb{R}[x]$</span>, tồn tại <span class="math-inline">$q(x), r(x) \in \mathbb{R}[x]$</span> với <span class="math-inline">$r(x) = a + bx$</span> (<span class="math-inline">$a, b \in \mathbb{R}$</span>) sao cho:</p>
+<div class="math-display">$$f(x) = (x^2 + 1) q(x) + (a + bx).$$</div>
+<p>Thay <span class="math-inline">$x = i$</span> vào hai vế:</p>
+<div class="math-display">$$0 = f(i) = (i^2 + 1) q(i) + (a + bi) = a + bi.$$</div>
+<p>Vì <span class="math-inline">$a, b \in \mathbb{R}$</span> và <span class="math-inline">$1, i$</span> độc lập tuyến tính trên <span class="math-inline">$\mathbb{R}$</span>, từ <span class="math-inline">$a + bi = 0$</span> suy ra <span class="math-inline">$a = 0$</span> và <span class="math-inline">$b = 0$</span>. Vậy <span class="math-inline">$f(x) = (x^2 + 1) q(x) \in (x^2 + 1)$</span>.</p></li></ul>
+<p>Kết hợp hai chiều ta được <span class="math-inline">$\ker(\varphi) = (x^2 + 1)$</span>.</p>
+<p><strong>Bước 4: Kết luận:</strong><br>
+Áp dụng <strong>Định lý đồng cấu vành</strong> cho toàn cấu vành <span class="math-inline">$\varphi: \mathbb{R}[x] \to \mathbb{C}$</span>, ta thu được:</p>
+<div class="math-display">$$\mathbb{R}[x]/\ker(\varphi) \cong \operatorname{Im}(\varphi) \implies \mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}.$$</div>
+    </main>
+  </div>
+</body>
+</html>

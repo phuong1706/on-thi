@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theo Dõi Ôn Thi Cuối Kỳ HUST (17/12/2026 – 18/01/2027)</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#4A7C6F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F0E8;
+      --border: #E6DFD3;
+      --text: #2D333B;
+      --muted: #656D78;
+      --accent: #4A7C6F;
+      --accent-soft: #E7F2EE;
+      --accent-border: #BCD9CE;
+      --warn-bg: #FFF5E6;
+      --warn-border: #ECCFA1;
+      --warn-text: #8A5416;
+      --pair1-bg: #FFF3EB;
+      --pair1-border: #F2C6AA;
+      --pair2-bg: #FDEFF4;
+      --pair2-border: #ECC1D1;
+      --shadow: 0 2px 8px rgba(45, 51, 59, 0.05);
+      --radius: 12px;
+
+      /* Pastel theo môn */
+      --trr-bg: #EBF3FC; --trr-bd: #BDD6F0; --trr-tx: #2A5783;
+      --vldc2-bg: #FDF0E6; --vldc2-bd: #F2C9AD; --vldc2-tx: #944A1C;
+      --dsdc-bg: #F1ECFA; --dsdc-bd: #D1C3ED; --dsdc-tx: #553B8A;
+      --triet-bg: #FCECF2; --triet-bd: #EBC1D2; --triet-tx: #8D3255;
+      --hdh-bg: #E8F4EF; --hdh-bd: #BBDACB; --hdh-tx: #28614E;
+      --gth-bg: #FCF6E2; --gth-bd: #EAD699; --gth-tx: #7B5B12;
+      --mix-bg: #F2EFE9; --mix-bd: #DDD6CA; --mix-tx: #595F68;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover, .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #3D695E; }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-soft:hover { background: #DCECE6; }
+    .btn-sm { padding: 4px 10px; font-size: 0.78rem; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Khối đếm ngược & tiến độ */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .pair-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .pair-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pair-pill.p1 { background: var(--pair1-bg); border: 1px solid var(--pair1-border); color: var(--vldc2-tx); }
+    .pair-pill.p2 { background: var(--pair2-bg); border: 1px solid var(--pair2-border); color: var(--triet-tx); }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1024px) {
+      .countdown-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .exam-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+    .exam-card.pair-1 {
+      background: linear-gradient(180deg, #FFFDFB 0%, var(--pair1-bg) 100%);
+      border: 1.5px solid var(--pair1-border);
+    }
+    .exam-card.pair-2 {
+      background: linear-gradient(180deg, #FFFDFD 0%, var(--pair2-bg) 100%);
+      border: 1.5px solid var(--pair2-border);
+    }
+    .exam-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .exam-days {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .exam-name { font-size: 0.88rem; font-weight: 700; }
+    .exam-meta { font-size: 0.76rem; color: var(--muted); }
+    .exam-pair-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+    .exam-card.pair-1 .exam-pair-tag { background: #F8DEC9; color: var(--vldc2-tx); }
+    .exam-card.pair-2 .exam-pair-tag { background: #F5D5E4; color: var(--triet-tx); }
+
+    .global-bars {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .global-bars { grid-template-columns: 1fr; } }
+    .bar-box {
+      background: var(--surface-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 8px;
+      background: #E4DDD0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Thanh tab chính */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Bộ lọc */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-btn {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    select, input[type="text"], input[type="date"], input[type="number"], textarea {
+      font: inherit;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+      color: var(--text);
+    }
+
+    /* Huy hiệu môn pastel */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-TRR { background: var(--trr-bg); border-color: var(--trr-bd); color: var(--trr-tx); }
+    .badge-VLDC2 { background: var(--vldc2-bg); border-color: var(--vldc2-bd); color: var(--vldc2-tx); }
+    .badge-DSDC { background: var(--dsdc-bg); border-color: var(--dsdc-bd); color: var(--dsdc-tx); }
+    .badge-TRIET { background: var(--triet-bg); border-color: var(--triet-bd); color: var(--triet-tx); }
+    .badge-HDH { background: var(--hdh-bg); border-color: var(--hdh-bd); color: var(--hdh-tx); }
+    .badge-GTH { background: var(--gth-bg); border-color: var(--gth-bd); color: var(--gth-tx); }
+    .badge-MIX, .badge-FIXED { background: var(--mix-bg); border-color: var(--mix-bd); color: var(--mix-tx); }
+    .badge-pending {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .badge-exam {
+      background: #FBE4E6;
+      border-color: #E7A9B0;
+      color: #8E2430;
+    }
+
+    /* Thẻ ngày trong Lịch 33 ngày */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .day-card.is-today {
+      border: 1.5px solid var(--accent);
+    }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .day-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .day-stage {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .day-progress-wrap {
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .day-progress-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: right;
+      color: var(--accent);
+    }
+
+    .slots-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slot-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFEFC;
+    }
+    .slot-row.done {
+      background: #F4F9F7;
+      border-color: #CCE2D9;
+    }
+    .slot-row.done .slot-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .slot-row.type-fixed {
+      background: var(--surface-soft);
+      border-style: dashed;
+    }
+    .slot-row.type-exam {
+      background: #FFF7F7;
+      border-color: #EBC3C7;
+    }
+    .slot-check {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .slot-body { flex: 1; min-width: 0; }
+    .slot-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .slot-period {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+    .slot-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .slot-text {
+      font-size: 0.88rem;
+    }
+    .day-note-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .day-note-row label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .day-note-row input { width: 100%; }
+
+    /* Kiến thức cốt lõi */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sub-tab-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .sub-tab-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .chapter-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-title {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 6px;
+      border-top: 1px solid #F0EAE0;
+    }
+    .topic-item:first-of-type { border-top: none; }
+    .topic-item.done .topic-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .topic-main { flex: 1; min-width: 0; }
+    .topic-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topic-name { font-weight: 700; font-size: 0.88rem; }
+    .topic-summary { font-size: 0.83rem; color: var(--text); margin-top: 2px; }
+    .topic-trap { font-size: 0.78rem; color: var(--warn-text); margin-top: 2px; }
+
+    /* Nhật ký luyện đề */
+    .log-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .log-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .form-row label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    /* Gọi nhanh kỹ năng */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-cmd {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #2D333B;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Kho tài liệu & Đáp án */
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .lib-grid { grid-template-columns: 1fr; } }
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lib-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .lib-row-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .lib-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .drive-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .drive-bar input {
+      flex: 1;
+      min-width: 220px;
+    }
+    .solution-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 860px) { .solution-list { grid-template-columns: 1fr; } }
+
+    /* Modal đồng bộ Cloud */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 51, 59, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 12px 32px rgba(45, 51, 59, 0.18);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.02rem; }
+    .sync-steps {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin: 0 0 12px;
+    }
+    .sync-steps ol { margin: 4px 0 0 18px; padding: 0; }
+    .sync-steps li { margin-bottom: 3px; }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sync-status {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Theo Dõi Ôn Thi Cuối Kỳ HUST (17/12/2026 – 18/01/2027)</h1>
+        <p>Tự động lưu trên trình duyệt · Dữ liệu đồng bộ từ kế hoạch 33 ngày và bản đồ 80/20</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-soft" id="btnCloudSync">☁ Đồng bộ Cloud</button>
+        <button class="btn-primary" id="btnExportIcs">Xuất lịch .ics</button>
+        <button id="btnExportJson">Xuất JSON</button>
+        <button id="btnImportJson">Nhập JSON</button>
+        <input type="file" id="importJsonFile" accept=".json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-card">
+      <div class="section-head">
+        <h2 class="section-title">Đếm Ngược Ngày Thi (Kíp 2: 08h30–12h00)</h2>
+        <div class="pair-legend">
+          <span class="pair-pill p1">Cặp thi sát ngày 1: 07/01 (VLĐC II) → 08/01 (ĐSĐC)</span>
+          <span class="pair-pill p2">Cặp thi sát ngày 2: 14/01 (Triết) → 15/01 (HĐH)</span>
+        </div>
+      </div>
+      <div class="countdown-grid" id="countdownGrid"></div>
+      <div class="global-bars" id="globalBars"></div>
+    </section>
+
+    <nav class="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="schedule">Lịch học 33 ngày</button>
+      <button class="tab-btn" data-tab="topics">Kiến thức cốt lõi</button>
+      <button class="tab-btn" data-tab="library">Kho tài liệu &amp; Đáp án</button>
+      <button class="tab-btn" data-tab="logs">Nhật ký luyện đề</button>
+      <button class="tab-btn" data-tab="skills">Gọi nhanh Kỹ năng</button>
+    </nav>
+
+    <!-- Tab 1: Lịch học 33 ngày -->
+    <section class="panel active" id="panel-schedule">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="chip-btn active" id="btnModeToday">Hôm nay</button>
+          <button class="chip-btn" id="btnModeAll">Toàn bộ 33 ngày</button>
+          <button class="btn-sm" id="btnPrevDay">← Ngày trước</button>
+          <select id="dayPicker" aria-label="Chọn ngày"></select>
+          <button class="btn-sm" id="btnNextDay">Ngày sau →</button>
+        </div>
+        <div class="btn-group" id="scheduleSubjectFilters"></div>
+      </div>
+      <div class="days-list" id="daysList"></div>
+    </section>
+
+    <!-- Tab 2: Kiến thức cốt lõi -->
+    <section class="panel" id="panel-topics">
+      <div class="sub-tabs" id="topicSubTabs"></div>
+      <div class="toolbar">
+        <div class="btn-group">
+          <input type="text" id="topicSearch" placeholder="Tìm nhanh mục, định lý, bẫy thi..." style="min-width: 240px;">
+          <button class="chip-btn active" data-tfilter="all">Tất cả</button>
+          <button class="chip-btn" data-tfilter="todo">Chưa xong</button>
+          <button class="chip-btn" data-tfilter="done">Đã xong</button>
+        </div>
+        <div class="btn-group" id="topicStatsText" style="font-size:0.84rem;font-weight:600;"></div>
+      </div>
+      <div id="topicExtraNotice"></div>
+      <div id="topicsContainer"></div>
+    </section>
+
+    <!-- Tab 2.5: Kho tài liệu & Đáp án -->
+    <section class="panel" id="panel-library">
+      <div class="lib-grid">
+        <div class="lib-card">
+          <h3 class="section-title">4 Bản Đồ Kiến Thức Tương Tác</h3>
+          <p style="margin:0;font-size:0.83rem;color:var(--muted);">Mở trực tiếp bản đồ 80/20 kèm chứng minh 3 tầng, KaTeX và chế độ truy hồi chủ động trên mọi thiết bị.</p>
+          <div id="knowledgeMapsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="lib-card">
+          <h3 class="section-title">Kho Tài Liệu Raw (Google Drive / OneDrive)</h3>
+          <p style="margin:0;font-size:0.83rem;color:var(--muted);">Thư mục <code>Tài liệu raw/</code> (~291 MB slide, giáo trình, đề gốc PDF) được lưu trên Drive để GitHub Pages tải nhanh. Dán link thư mục Drive của bạn tại đây (được đồng bộ cùng tiến độ):</p>
+          <div class="drive-bar">
+            <input type="url" id="rawDriveInput" placeholder="https://drive.google.com/drive/folders/...">
+            <button type="button" class="btn-primary" id="btnSaveDriveUrl">Lưu link</button>
+            <a class="btn btn-soft" id="openDriveLink" href="#" target="_blank" rel="noopener" style="display:none;">Mở kho Drive ↗</a>
+          </div>
+          <div style="font-size:0.79rem;color:var(--muted);">Mẹo trên điện thoại: mở trang này bằng Chrome/Safari → chọn <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong> để dùng như ứng dụng.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3 class="section-title">Kho Đáp Án Đề Thi Cuối Kỳ (35 đề)</h3>
+          <span id="libraryCountText" style="font-size:0.82rem;color:var(--muted);font-weight:600;"></span>
+        </div>
+        <div class="toolbar">
+          <div class="btn-group" id="librarySubjectFilters"></div>
+          <div class="btn-group">
+            <input type="text" id="librarySearch" placeholder="Tìm mã đề (vd: 20251, K64, KSTN)..." style="min-width:220px;">
+          </div>
+        </div>
+        <div class="solution-list" id="solutionList"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Nhật ký luyện đề -->
+    <section class="panel" id="panel-logs">
+      <div class="log-grid">
+        <form class="card" id="examLogForm">
+          <h3 class="section-title" style="margin-bottom:10px;">Ghi Nhật Ký Luyện Đề</h3>
+          <div class="form-row">
+            <label for="logSubject">Môn học</label>
+            <select id="logSubject" required>
+              <option value="TRR">Toán rời rạc (MI3010)</option>
+              <option value="VLDC2">Vật lý đại cương II (PH1120)</option>
+              <option value="DSDC">Đại số đại cương (MI2150)</option>
+              <option value="TRIET">Triết học Mác - Lênin (SSH1111)</option>
+              <option value="HDH">Hệ điều hành (MI3370)</option>
+              <option value="GTH">Cơ sở giải tích hàm (MI2060)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="logName">Tên đề / Bộ câu hỏi</label>
+            <input type="text" id="logName" list="examNameList" placeholder="Ví dụ: DSDC_CK_20251" required>
+            <datalist id="examNameList"></datalist>
+          </div>
+          <div class="form-row">
+            <label for="logDate">Ngày làm</label>
+            <input type="date" id="logDate" required>
+          </div>
+          <div class="form-row">
+            <label for="logScore">Điểm ước lượng (thang 10)</label>
+            <input type="number" id="logScore" min="0" max="10" step="0.25" placeholder="Ví dụ: 7.5" required>
+          </div>
+          <div class="form-row">
+            <label for="logError">Lỗi sai cần tránh</label>
+            <textarea id="logError" rows="3" placeholder="Ghi ngắn lỗi công thức, thiếu bước kiểm tra hoặc nhầm đơn vị..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Lưu vào nhật ký</button>
+        </form>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Danh Sách Đề Đã Luyện</h3>
+            <select id="logFilterSubject" aria-label="Lọc nhật ký theo môn">
+              <option value="ALL">Tất cả môn</option>
+              <option value="TRR">Toán rời rạc</option>
+              <option value="VLDC2">Vật lý đại cương II</option>
+              <option value="DSDC">Đại số đại cương</option>
+              <option value="TRIET">Triết học Mác - Lênin</option>
+              <option value="HDH">Hệ điều hành</option>
+              <option value="GTH">Cơ sở giải tích hàm</option>
+            </select>
+          </div>
+          <div id="logStats" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Môn</th>
+                  <th>Tên đề</th>
+                  <th>Điểm</th>
+                  <th>Lỗi sai cần tránh</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="examLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Gọi nhanh Kỹ năng -->
+    <section class="panel" id="panel-skills">
+      <div class="card" style="margin-bottom:12px;">
+        <strong>Cách dùng:</strong> Bấm <em>Sao chép</em> ở câu lệnh phù hợp rồi dán vào khung trò chuyện để kích hoạt đúng kỹ năng tự học.
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="syncModalTitle">☁ Đồng Bộ Tiến Độ Qua GitHub Secret Gist</h3>
+        <button type="button" class="btn-sm" id="btnCloseSyncModal">Đóng</button>
+      </div>
+      <div class="sync-steps">
+        <strong>Thiết lập 1 lần cho mỗi thiết bị (miễn phí, riêng tư):</strong>
+        <ol>
+          <li>Mở <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=HUST-Study-Tracker-Sync" target="_blank" rel="noopener">tạo GitHub Personal Access Token (chỉ tick quyền <code>gist</code>) ↗</a> rồi sao chép mã token.</li>
+          <li>Dán token vào ô bên dưới. Để trống <em>Gist ID</em> nếu là máy đầu tiên (hệ thống sẽ tự tạo 1 Secret Gist riêng tư).</li>
+          <li>Ở điện thoại/máy khác, nhập cùng Token và <em>Gist ID</em> đó để tự động đồng bộ tick xanh, ghi chú ngày và nhật ký đề.</li>
+        </ol>
+      </div>
+      <div class="form-row">
+        <label for="syncTokenInput">GitHub Personal Access Token (chỉ lưu cục bộ trên máy này)</label>
+        <input type="password" id="syncTokenInput" placeholder="ghp_... hoặc github_pat_...">
+      </div>
+      <div class="form-row">
+        <label for="syncGistIdInput">Gist ID (để trống để tự tạo Gist mới)</label>
+        <input type="text" id="syncGistIdInput" placeholder="Ví dụ: a1b2c3d4e5f6...">
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+        <input type="checkbox" id="syncAutoCheck" style="width:auto;">
+        Tự động đồng bộ lên/xuống khi mở trang hoặc thay đổi tiến độ
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="btnSyncConnect">Lưu &amp; Kết nối Gist</button>
+        <button type="button" class="btn-soft" id="btnSyncPush">Đẩy lên Cloud (Push)</button>
+        <button type="button" class="btn-soft" id="btnSyncPull">Tải từ Cloud (Pull)</button>
+        <button type="button" id="btnSyncClear">Xóa cấu hình máy này</button>
+      </div>
+      <div class="sync-status" id="syncStatusText">Chưa cấu hình đồng bộ Cloud.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const APP_DATA = {"exams": [{"code": "TRR", "name": "Toán rời rạc", "course": "MI3010", "date": "2027-01-04", "displayDate": "04/01/2027", "time": "Kíp 2 (08h30–12h00)", "goal": "Điểm tối đa", "pair": null, "pending": true}, {"code": "VLDC2", "name": "Vật lý đại cương II", "course": "PH1120", "date": "2027-01-07", "displayDate": "07/01/2027", "time": "Kíp 2 (08h30–12h00)", "goal": "Qua môn an toàn (≥ 4đ)", "pair": "Cặp sát ngày 07–08/01", "pending": false}, {"code": "DSDC", "name": "Đại số đại cương", "course": "MI2150", "date": "2027-01-08", "displayDate": "08/01/2027", "time": "Kíp 2 (08h30–12h00)", "goal": "Điểm tối đa", "pair": "Cặp sát ngày 07–08/01", "pending": false}, {"code": "TRIET", "name": "Triết học Mác - Lênin", "course": "SSH1111", "date": "2027-01-14", "displayDate": "14/01/2027", "time": "Kíp 2 (08h30–12h00)", "goal": "Điểm tối đa", "pair": "Cặp sát ngày 14–15/01", "pending": false}, {"code": "HDH", "name": "Hệ điều hành", "course": "MI3370", "date": "2027-01-15", "displayDate": "15/01/2027", "time": "Kíp 2 (08h30–12h00)", "goal": "Điểm tối đa", "pair": "Cặp sát ngày 14–15/01", "pending": false}, {"code": "GTH", "name": "Cơ sở giải tích hàm", "course": "MI2060", "date": "2027-01-18", "displayDate": "18/01/2027", "time": "Kíp 2 (08h30–12h00)", "goal": "Qua môn an toàn (≥ 4đ)", "pair": null, "pending": true}], "schedule": [{"date": "2026-12-17", "displayDate": "17/12/2026", "weekday": "Thứ 5", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-17-1", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC Ch.1 — Logic, Tập hợp, Quan hệ tương đương, Ánh xạ (slide B1–B4 + 7 mục bản đồ kiến thức).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-17-2", "period": "Chiều", "start": "12:30", "end": "17:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.1 — Trường tĩnh điện, điện thế, công của lực điện trường.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-17-3", "period": "Tối", "start": "20:15", "end": "23:30", "subject": "TRR", "type": "study", "text": "TRR Ch.1 — Tập hợp, Quan hệ, Nguyên lý cộng/bù trừ, Tổ hợp lặp .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2026-12-18", "displayDate": "18/12/2026", "weekday": "Thứ 6", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-18-4", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC Ch.2 (P1) — Phép toán hai ngôi, Nửa nhóm, Nhóm, Nhóm con (slide B5–B7).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-18-5", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.2 — Vật dẫn, Tụ điện phẳng/cầu/trụ, năng lượng tụ điện.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-18-6", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "TRR", "type": "study", "text": "TRR Ch.1 (BT) — Luyện bài tập đếm & truy hồi (BT_C1, BT_C2_3) .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2026-12-19", "displayDate": "19/12/2026", "weekday": "Thứ 7", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-19-7", "period": "Sáng", "start": "06:30", "end": "07:45", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Ôn thẻ công thức Ch.1–2.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-19-8", "period": "Sáng", "start": "10:15", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC Ch.2 (P2) — Nhóm con chuẩn tắc, Nhóm thương, Đồng cấu nhóm (slide B8–B9).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-19-9", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "TRR", "type": "study", "text": "TRR Ch.2 — Bài toán tồn tại, Dirichlet, Phương pháp sinh, Quay lui .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-19-10", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "HDH", "type": "study", "text": "HĐH Ch.1 — Tổng quan, Tiến trình/Luồng, Lời gọi hệ thống, Chế độ Người dùng/Nhân.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-20", "displayDate": "20/12/2026", "weekday": "Chủ nhật", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-20-11", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC Ch.2 (P3) — Nhóm đối xứng Sₙ, Định lý Lagrange, bài tập Nhóm (slide B10–B11).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-20-12", "period": "Chiều", "start": "12:30", "end": "13:20", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Rà lỗi sai Ch.1–2 trên bản đồ kiến thức.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-20-13", "period": "Tối", "start": "19:45", "end": "23:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.3 — Điện môi, Định lý Ostrogradski–Gauss, tụ ghép điện môi.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-21", "displayDate": "21/12/2026", "weekday": "Thứ 2", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-21-14", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC Ch.3 — Vành, Miền nguyên, Trường, Ideal, Vành thương, ℤₙ, Định lý Trung Hoa CRT (slide B12–B15).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-21-15", "period": "Chiều", "start": "12:30", "end": "17:30", "subject": "TRR", "type": "study", "text": "TRR Ch.3 — Độ phức tạp O, Ω, Θ, lớp P/NP, Thuật toán Nhánh cận (Ba lô & người du lịch) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-21-16", "period": "Tối", "start": "20:15", "end": "23:30", "subject": "HDH", "type": "study", "text": "HĐH Ch.2 (P1) — 5 trạng thái tiến trình, PCB, Điều phối CPU (FCFS, SJF, SRTF, RR).", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-22", "displayDate": "22/12/2026", "weekday": "Thứ 3", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-22-17", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC Ch.4 — Quan hệ thứ tự, Biểu đồ Hasse, Dàn, Đại số Boole, Bìa Karnaugh & vẽ mạch (slide B16–B19).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-22-18", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.4 — Từ trường, cảm ứng từ B, lực Lorentz, từ thông.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-22-19", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Truy hồi chủ động 30 mục cốt lõi trên bản đồ kiến thức.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-23", "displayDate": "23/12/2026", "weekday": "Thứ 4", "stage": "Chặng 1 (17/12 – 23/12): Dựng khung 80/20 cho ĐSĐC, TRR, VLĐC II và khởi động HĐH", "slots": [{"id": "slot-2026-12-23-20", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR Ch.4 — Đại cương đồ thị, Bậc/Định lý bắt tay, Đẳng cấu, Liên thông, Ma trận kề, BFS/DFS, Dijkstra .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-23-21", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.5 — Cảm ứng điện từ, tự cảm, thanh dẫn chuyển động, năng lượng từ trường.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-23-22", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Giải 2 đề CK đầu tiên (DSDC_CK_20221, DSDC_CK_20231).", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-24", "displayDate": "24/12/2026", "weekday": "Thứ 5", "stage": "Chặng 2 (24/12 – 29/12): Hoàn tất TRR, VLĐC II, luyện đề ĐSĐC và đặt nền HĐH, GTH", "slots": [{"id": "slot-2026-12-24-23", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR Ch.5 — Euler, Fleury, Hamilton, Cây, Kruskal/Prim, Đồ thị phẳng & tô màu .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-24-24", "period": "Chiều", "start": "12:30", "end": "17:30", "subject": "HDH", "type": "study", "text": "HĐH Ch.2 (P2) — Đồng bộ Semaphore, Bế tắc, Thuật toán Banker.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-24-25", "period": "Tối", "start": "20:15", "end": "23:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.6 — Hệ phương trình Maxwell, dòng điện dịch.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-25", "displayDate": "25/12/2026", "weekday": "Thứ 6", "stage": "Chặng 2 (24/12 – 29/12): Hoàn tất TRR, VLĐC II, luyện đề ĐSĐC và đặt nền HĐH, GTH", "slots": [{"id": "slot-2026-12-25-26", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Giải đề DSDC_CK_20241 & DSDC_CK_20251 (bấm giờ 90 phút/đề, đối chiếu phong cách slide).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-25-27", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "VLDC2", "type": "study", "text": "VLĐC II Ch.7 — Dao động & sóng điện từ, mạch dao động, tắt dần, cưỡng bức.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-25-28", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "TRR", "type": "study", "text": "TRR — Truy hồi chủ động 26 mục cốt lõi trên bản đồ kiến thức .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2026-12-26", "displayDate": "26/12/2026", "weekday": "Thứ 7", "stage": "Chặng 2 (24/12 – 29/12): Hoàn tất TRR, VLĐC II, luyện đề ĐSĐC và đặt nền HĐH, GTH", "slots": [{"id": "slot-2026-12-26-29", "period": "Sáng", "start": "06:30", "end": "07:45", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Rà công thức Ch.5–7.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-26-30", "period": "Sáng", "start": "10:15", "end": "12:00", "subject": "GTH", "type": "study", "text": "GTH Ch.1 — Không gian metric, tập mở/đóng, bao đóng, Định lý Banach điểm bất động .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-26-31", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "HDH", "type": "study", "text": "HĐH Ch.3 — Phân trang <p, d>, thời gian truy cập hiệu dụng (EAT), thay thế trang FIFO/LRU/LFU, cấp phát bộ nhớ khối đôi.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-26-32", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "TRR", "type": "study", "text": "TRR (BT) — Luyện bài tập tự luận C4–C10 (BT-C5..BT-C11 + tệp lời giải mẫu) .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2026-12-27", "displayDate": "27/12/2026", "weekday": "Chủ nhật", "stage": "Chặng 2 (24/12 – 29/12): Hoàn tất TRR, VLĐC II, luyện đề ĐSĐC và đặt nền HĐH, GTH", "slots": [{"id": "slot-2026-12-27-33", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Luyện nhóm câu hay mất điểm (vành đa thức ℤ₂[x]/⟨ p⟩, đếm tự đồng cấu ℤₙ, chứng minh đẳng cấu dàn).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-27-34", "period": "Chiều", "start": "12:30", "end": "13:20", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Lập bảng lỗi sai hay gặp.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-27-35", "period": "Tối", "start": "19:45", "end": "23:30", "subject": "HDH", "type": "study", "text": "HĐH Ch.4 & Ch.5 — Hệ thống tệp FAT/địa chỉ LBA/ánh xạ khối, 5 bước xử lý ngắt, điều phối đĩa SCAN/C-SCAN.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-28", "displayDate": "28/12/2026", "weekday": "Thứ 2", "stage": "Chặng 2 (24/12 – 29/12): Hoàn tất TRR, VLĐC II, luyện đề ĐSĐC và đặt nền HĐH, GTH", "slots": [{"id": "slot-2026-12-28-36", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "GTH", "type": "study", "text": "GTH Ch.3 — Không gian định chuẩn, toán tử tuyến tính liên tục tương đương bị chặn, bài toán tính chuẩn $\\", "pendingMaterial": false, "sleepReminder": false}, {"id": "2026-12-28-note", "period": "Chiều", "start": "", "end": "", "subject": "MIX", "type": "note", "text": "T\\", "pendingMaterial": false, "sleepReminder": false}, {"id": "2026-12-28-note", "period": "Tối", "start": "", "end": "", "subject": "MIX", "type": "note", "text": "$ [Chờ bổ sung tài liệu].", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-29", "displayDate": "29/12/2026", "weekday": "Thứ 3", "stage": "Chặng 2 (24/12 – 29/12): Hoàn tất TRR, VLĐC II, luyện đề ĐSĐC và đặt nền HĐH, GTH", "slots": [{"id": "slot-2026-12-29-37", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR — Tổng ôn bài toán Đếm, Truy hồi, Sinh/Quay lui, Nhánh cận .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-29-38", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Luyện trắc nghiệm nhanh 7 chương (nhận diện công thức & đổi đơn vị).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-29-39", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "GTH", "type": "study", "text": "GTH Ch.4 — Không gian Hilbert, hệ trực chuẩn, hội tụ chuỗi ∑ cₙ eₙ, tìm toán tử liên hợp T∗ .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2026-12-30", "displayDate": "30/12/2026", "weekday": "Thứ 4", "stage": "Chặng 3 (30/12 – 03/01): Nước rút Toán rời rạc (thi 04/01) và giữ phong độ ĐSĐC, VLĐC II", "slots": [{"id": "slot-2026-12-30-40", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR — Giải trọn đề TRR_CK_20191 (bấm giờ 90 phút) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-30-41", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "TRR", "type": "study", "text": "TRR — Giải đề TRR_CK_20211_K64_KSTN + chấm sửa từng câu .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-30-42", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Giải nhanh đề DSDC_CK_20201 để giữ cảm giác làm bài.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2026-12-31", "displayDate": "31/12/2026", "weekday": "Thứ 5", "stage": "Chặng 3 (30/12 – 03/01): Nước rút Toán rời rạc (thi 04/01) và giữ phong độ ĐSĐC, VLĐC II", "slots": [{"id": "slot-2026-12-31-43", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR — Luyện đề TRR_CK_20221 (nhóm câu đại diện 7 phần + giả mã Phần 9) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2026-12-31-44", "period": "Chiều", "start": "12:30", "end": "17:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Làm thử bộ 15 câu trắc nghiệm + 2 tự luận tổng hợp.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2026-12-31-45", "period": "Tối", "start": "20:15", "end": "23:30", "subject": "TRR", "type": "study", "text": "TRR — Rà lại toàn bộ thuật toán (Dijkstra, Kruskal, Prim, Fleury, Nhánh cận, Quay lui) .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2027-01-01", "displayDate": "01/01/2027", "weekday": "Thứ 6", "stage": "Chặng 3 (30/12 – 03/01): Nước rút Toán rời rạc (thi 04/01) và giữ phong độ ĐSĐC, VLĐC II", "slots": [{"id": "slot-2027-01-01-46", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR — Luyện bổ sung theo tài liệu mới cập nhật & chứng minh đồ thị (đẳng cấu, đường kính, cây, đồ thị phẳng) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-01-47", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "TRR", "type": "study", "text": "TRR — Luyện dạng đếm khó (tổ hợp lặp có ràng buộc, nguyên lý bù trừ, công thức truy hồi) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-01-48", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Ôn lại 9 trang Công thức VL2 (PH1120).pdf.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-02", "displayDate": "02/01/2027", "weekday": "Thứ 7", "stage": "Chặng 3 (30/12 – 03/01): Nước rút Toán rời rạc (thi 04/01) và giữ phong độ ĐSĐC, VLĐC II", "slots": [{"id": "slot-2027-01-02-49", "period": "Sáng", "start": "06:30", "end": "07:45", "subject": "TRR", "type": "study", "text": "TRR — Nhẩm công thức đếm & độ phức tạp.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-02-50", "period": "Sáng", "start": "10:15", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR — Thi thử đề tự chọn bấm giờ 90 phút .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-02-51", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "TRR", "type": "study", "text": "TRR — Chấm sửa, chuẩn hóa cách trình bày chứng minh & kẻ bảng mô phỏng thuật toán .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-02-52", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Rà lại 5 dạng câu trong đề 20241–20251.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-03", "displayDate": "03/01/2027", "weekday": "Chủ nhật", "stage": "Chặng 3 (30/12 – 03/01): Nước rút Toán rời rạc (thi 04/01) và giữ phong độ ĐSĐC, VLĐC II", "slots": [{"id": "slot-2027-01-03-53", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRR", "type": "study", "text": "TRR — Tổng rà 26 mục cốt lõi + sổ lỗi sai + tự viết lại các định lý và giả mã trụ không nhìn vở .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-03-54", "period": "Chiều", "start": "12:30", "end": "13:20", "subject": "TRR", "type": "study", "text": "TRR — Xem lại mẹo trình bày ngắn gọn.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-03-55", "period": "Tối", "start": "19:45", "end": "22:30", "subject": "TRR", "type": "study", "text": "TRR — Ôn nhẹ các bài mẫu, chuẩn bị thẻ sinh viên/bút. Ngủ lúc 22h30.", "pendingMaterial": false, "sleepReminder": true}]}, {"date": "2027-01-04", "displayDate": "04/01/2027", "weekday": "Thứ 2", "stage": "Chặng 4 (04/01 – 08/01): Vượt ải TRR (04/01) và cặp thi liền kề VLĐC II (07/01), ĐSĐC (08/01)", "slots": [{"id": "slot-2027-01-04-56", "period": "Sáng", "start": "06:30", "end": "08:15", "subject": "TRR", "type": "study", "text": "TRR — Đọc lướt tóm tắt.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-04-57", "period": "Sáng", "start": "08:30", "end": "12:00", "subject": "TRR", "type": "exam", "text": "THI TOÁN RỜI RẠC (Kíp 2).**", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-04-58", "period": "Chiều", "start": "12:00", "end": "13:15", "subject": "FIXED", "type": "fixed", "text": "Ăn trưa & nghỉ.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-04-59", "period": "Chiều", "start": "13:15", "end": "17:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Tổng ôn Ch.1–4 (công thức + bài tập điện trường, tụ điện, từ trường).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-04-60", "period": "Tối", "start": "18:00", "end": "20:00", "subject": "FIXED", "type": "fixed", "text": "Học trực tuyến.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-04-61", "period": "Tối", "start": "20:15", "end": "23:30", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Giải lại đề DSDC_CK_20191 & rà nhóm/vành.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-05", "displayDate": "05/01/2027", "weekday": "Thứ 3", "stage": "Chặng 4 (04/01 – 08/01): Vượt ải TRR (04/01) và cặp thi liền kề VLĐC II (07/01), ĐSĐC (08/01)", "slots": [{"id": "slot-2027-01-05-62", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Tổng luyện đề 20241 & 20251 (căn giờ 90 phút, soát kỹ bước kiểm tra xác định tốt & vẽ bìa Karnaugh).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-05-63", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Tổng ôn Ch.5–7 (Cảm ứng điện từ, Maxwell, Dao động điện từ) + luyện 2 câu tự luận mẫu.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-05-64", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Làm đề trắc nghiệm nhanh 15 câu.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-06", "displayDate": "06/01/2027", "weekday": "Thứ 4", "stage": "Chặng 4 (04/01 – 08/01): Vượt ải TRR (04/01) và cặp thi liền kề VLĐC II (07/01), ĐSĐC (08/01)", "slots": [{"id": "slot-2027-01-06-65", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Luyện 2 bộ đề đầy đủ (15 câu trắc nghiệm + 2 câu tự luận, bấm giờ).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-06-66", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Chữa lỗi sai, học thuộc bảng hằng số (ε₀, μ₀, k, e, m_e), rà công thức 9 trang.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-06-67", "period": "Tối", "start": "19:00", "end": "22:30", "subject": "VLDC2", "type": "study", "text": "ĐSĐC ôn nhẹ 30 mục cốt lõi (1,5 giờ) + VLĐC II rà tờ công thức (1 giờ). Ngủ lúc 22h30.", "pendingMaterial": false, "sleepReminder": true}]}, {"date": "2027-01-07", "displayDate": "07/01/2027", "weekday": "Thứ 5", "stage": "Chặng 4 (04/01 – 08/01): Vượt ải TRR (04/01) và cặp thi liền kề VLĐC II (07/01), ĐSĐC (08/01)", "slots": [{"id": "slot-2027-01-07-68", "period": "Sáng", "start": "06:30", "end": "08:15", "subject": "VLDC2", "type": "study", "text": "VLĐC II — Rà nhanh công thức & đơn vị.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-07-69", "period": "Sáng", "start": "08:30", "end": "12:00", "subject": "VLDC2", "type": "exam", "text": "THI VẬT LÝ ĐẠI CƯƠNG II (Kíp 2).**", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-07-70", "period": "Chiều", "start": "12:00", "end": "13:15", "subject": "FIXED", "type": "fixed", "text": "Ăn trưa & nghỉ.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-07-71", "period": "Chiều", "start": "13:15", "end": "17:30", "subject": "DSDC", "type": "study", "text": "100% ĐSĐC — Luyện trọn bộ 5 dạng câu chắc thi (Hasse/Thứ tự, CRT, Nhóm thương & tự đồng cấu ℤₙ, Vành ℤ₂[x]/⟨ p⟩, Karnaugh & mạch).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-07-72", "period": "Tối", "start": "18:00", "end": "20:00", "subject": "FIXED", "type": "fixed", "text": "Học trực tuyến.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-07-73", "period": "Tối", "start": "20:15", "end": "22:30", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Rà sổ lỗi sai (đảo dấu (ab)⁻¹, quên kiểm tra tính đóng/chuẩn tắc, mã Gray Karnaugh). Ngủ lúc 22h30.", "pendingMaterial": false, "sleepReminder": true}]}, {"date": "2027-01-08", "displayDate": "08/01/2027", "weekday": "Thứ 6", "stage": "Chặng 4 (04/01 – 08/01): Vượt ải TRR (04/01) và cặp thi liền kề VLĐC II (07/01), ĐSĐC (08/01)", "slots": [{"id": "slot-2027-01-08-74", "period": "Sáng", "start": "06:30", "end": "08:15", "subject": "DSDC", "type": "study", "text": "ĐSĐC — Đọc lướt 5 khung lời giải mẫu.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-08-75", "period": "Sáng", "start": "08:30", "end": "12:00", "subject": "DSDC", "type": "exam", "text": "THI ĐẠI SỐ ĐẠI CƯƠNG (Kíp 2).**", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-08-76", "period": "Chiều", "start": "12:00", "end": "13:30", "subject": "FIXED", "type": "fixed", "text": "Ăn trưa & nghỉ phục hồi.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-08-77", "period": "Chiều", "start": "13:30", "end": "17:50", "subject": "TRIET", "type": "study", "text": "Triết học — Học sâu CĐ 1, 2, 3 (Vấn đề cơ bản, Biện chứng–Siêu hình, Vật chất–Ý thức).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-08-78", "period": "Tối", "start": "17:50", "end": "21:10", "subject": "FIXED", "type": "fixed", "text": "Đi dạy + đệm.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-08-79", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "HDH", "type": "study", "text": "HĐH — Rà lại bản đồ kiến thức C1–C5 (21 mục cốt lõi).", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-09", "displayDate": "09/01/2027", "weekday": "Thứ 7", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-09-80", "period": "Sáng", "start": "06:30", "end": "07:45", "subject": "TRIET", "type": "study", "text": "Triết học — Truy hồi CĐ 1–3.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-09-81", "period": "Sáng", "start": "10:15", "end": "12:00", "subject": "HDH", "type": "study", "text": "HĐH — Luyện bài tập điều phối CPU (SJF/SRTF) & thuật toán Banker.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-09-82", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "TRIET", "type": "study", "text": "Triết học — Học sâu CĐ 4, 5, 6 (Mối liên hệ phổ biến, Lượng–Chất, Quá trình nhận thức).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-09-83", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "HDH", "type": "study", "text": "HĐH — Luyện bộ nhớ ảo (<p, d>, EAT, FIFO/LRU/LFU, cấp phát khối đôi) + giải đề HDH_CK_20211_K64.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-10", "displayDate": "10/01/2027", "weekday": "Chủ nhật", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-10-84", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "HDH", "type": "study", "text": "HĐH — Luyện Hệ thống tệp (FAT/khối/LBA), điều phối đĩa (SCAN/C-SCAN) + học chắc Phần mềm tự do (GPL) & lệnh Linux (chmod, chown, useradd, -rwxrw-r-x).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-10-85", "period": "Chiều", "start": "12:30", "end": "13:20", "subject": "TRIET", "type": "study", "text": "Triết học — Nhẩm sơ đồ CĐ 4–6.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-10-86", "period": "Tối", "start": "19:45", "end": "23:30", "subject": "TRIET", "type": "study", "text": "Triết học — Học sâu CĐ 7, 8 (QHSX–LLSX, Tồn tại XH–Ý thức XH) → hoàn tất đủ 8 chủ đề.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-11", "displayDate": "11/01/2027", "weekday": "Thứ 2", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-11-87", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "HDH", "type": "study", "text": "HĐH — Bấm giờ giải 2 đề mới nhất (HDH_CK_20221_K66, HDH_CK_20241) và đối chiếu lời giải.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-11-88", "period": "Chiều", "start": "12:30", "end": "17:30", "subject": "TRIET", "type": "study", "text": "Triết học — Luyện viết khung trả lời câu 4đ & 6đ (gồm liên hệ bản thân/Việt Nam) cho CĐ 1–4.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-11-89", "period": "Tối", "start": "20:15", "end": "23:30", "subject": "GTH", "type": "study", "text": "GTH — Ôn lại câu 1–3 đề GTH_CK_20221 & GTH_CK_20231 .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2027-01-12", "displayDate": "12/01/2027", "weekday": "Thứ 3", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-12-90", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "HDH", "type": "study", "text": "HĐH — Giải thêm đề HDH_CK_20201_K64 + lập bảng so sánh lý thuyết (Hạt nhân, Tiến trình/Luồng, Trưng dụng/Không trưng dụng, 3 PP phân phối tệp).", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-12-91", "period": "Chiều", "start": "12:30", "end": "17:50", "subject": "TRIET", "type": "study", "text": "Triết học — Luyện viết khung câu 4đ & 6đ cho CĐ 5–8.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-12-92", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "TRIET", "type": "study", "text": "Triết học — Tự truy hồi không nhìn vở đủ 8 chủ đề.", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-13", "displayDate": "13/01/2027", "weekday": "Thứ 4", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-13-93", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "TRIET", "type": "study", "text": "Triết học — Thi thử 1 đề 75 phút (1 câu 4đ + 1 câu 6đ) và rà thiếu ý theo đề cương CLB HTHT.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-13-94", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "TRIET", "type": "study", "text": "Triết học — Hệ thống hóa từ khóa chốt cho cả 8 chủ đề + 4 đoạn liên hệ thực tiễn dùng chung.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-13-95", "period": "Tối", "start": "19:00", "end": "22:30", "subject": "TRIET", "type": "study", "text": "HĐH rà nhanh 21 mục cốt lõi & công thức tính toán (1,5 giờ) + Triết học đọc nhẩm 8 sơ đồ (1 giờ). Ngủ lúc 22h30.", "pendingMaterial": false, "sleepReminder": true}]}, {"date": "2027-01-14", "displayDate": "14/01/2027", "weekday": "Thứ 5", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-14-96", "period": "Sáng", "start": "06:30", "end": "08:15", "subject": "TRIET", "type": "study", "text": "Triết học — Đọc lướt 8 khung ý chính.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-14-97", "period": "Sáng", "start": "08:30", "end": "12:00", "subject": "TRIET", "type": "exam", "text": "THI TRIẾT HỌC MÁC - LÊNIN (Kíp 2).**", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-14-98", "period": "Chiều", "start": "12:00", "end": "13:15", "subject": "FIXED", "type": "fixed", "text": "Ăn trưa & nghỉ.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-14-99", "period": "Chiều", "start": "13:15", "end": "17:30", "subject": "HDH", "type": "study", "text": "100% HĐH — Giải lại nhanh toàn bộ bài tự luận tủ (Banker, phân trang + EAT, khối đôi, FIFO/LRU/LFU, tệp/FAT, SCAN/C-SCAN) + ôn kỹ Linux & GPL.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-14-100", "period": "Tối", "start": "18:00", "end": "20:00", "subject": "FIXED", "type": "fixed", "text": "Học trực tuyến.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-14-101", "period": "Tối", "start": "20:15", "end": "22:30", "subject": "HDH", "type": "study", "text": "HĐH — Rà sổ lỗi hay gặp (đổi đơn vị ns/ms, 1 KB = 1024 B, hoàn trả trạng thái Banker, quyền rwx). Ngủ lúc 22h30.", "pendingMaterial": false, "sleepReminder": true}]}, {"date": "2027-01-15", "displayDate": "15/01/2027", "weekday": "Thứ 6", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-15-102", "period": "Sáng", "start": "06:30", "end": "08:15", "subject": "HDH", "type": "study", "text": "HĐH — Rà nhanh công thức & lệnh Linux.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-15-103", "period": "Sáng", "start": "08:30", "end": "12:00", "subject": "HDH", "type": "exam", "text": "THI HỆ ĐIỀU HÀNH (Kíp 2).**", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-15-104", "period": "Chiều", "start": "12:00", "end": "13:30", "subject": "FIXED", "type": "fixed", "text": "Ăn trưa & nghỉ phục hồi.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-15-105", "period": "Chiều", "start": "13:30", "end": "17:50", "subject": "GTH", "type": "study", "text": "100% GTH — Khóa chặt nhóm câu ăn 5–6đ (tập mở/đóng/bao đóng, chứng minh ĐL Banach điểm bất động, chứng minh liên tục ⇔ bị chặn) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-15-106", "period": "Tối", "start": "17:50", "end": "21:10", "subject": "FIXED", "type": "fixed", "text": "Đi dạy + đệm.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-15-107", "period": "Tối", "start": "21:10", "end": "23:30", "subject": "GTH", "type": "study", "text": "GTH — Luyện tính chuẩn toán tử $\\", "pendingMaterial": false, "sleepReminder": false}]}, {"date": "2027-01-16", "displayDate": "16/01/2027", "weekday": "Thứ 7", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-16-108", "period": "Sáng", "start": "06:30", "end": "07:45", "subject": "GTH", "type": "study", "text": "GTH — Tự viết lại chứng minh ĐL Banach.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-16-109", "period": "Sáng", "start": "10:15", "end": "12:00", "subject": "GTH", "type": "study", "text": "GTH — Luyện không gian Hilbert (xét hội tụ chuỗi ∑ cₙ eₙ qua ∑ cₙ² < infty, tìm toán tử liên hợp T∗) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-16-110", "period": "Chiều", "start": "12:30", "end": "17:45", "subject": "GTH", "type": "study", "text": "GTH — Giải trọn đề GTH_CK_20241 & GTH_CK_20251 (bám chắc câu 1–4 + câu 5a để đạt 6–7đ an toàn) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-16-111", "period": "Tối", "start": "19:00", "end": "23:30", "subject": "GTH", "type": "study", "text": "GTH — Xem thêm phần Độ đo/Tích phân Lebesgue (Beppo Levi, Fatou) và toán tử compact ở đề 20221–20231 .", "pendingMaterial": true, "sleepReminder": false}]}, {"date": "2027-01-17", "displayDate": "17/01/2027", "weekday": "Chủ nhật", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-17-112", "period": "Sáng", "start": "06:30", "end": "12:00", "subject": "GTH", "type": "study", "text": "GTH — Bấm giờ giải 1 đề tổng hợp không xem tài liệu + rà lỗi trình bày chứng minh (quên kiểm tra X đầy, quên kiểm tra tuyến tính, quên chỉ ra phần tử đạt dấu bằng) .", "pendingMaterial": true, "sleepReminder": false}, {"id": "slot-2027-01-17-113", "period": "Chiều", "start": "12:30", "end": "13:20", "subject": "GTH", "type": "study", "text": "GTH — Tóm tắt 1 trang các khung chứng minh tủ.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-17-114", "period": "Tối", "start": "19:45", "end": "22:30", "subject": "GTH", "type": "study", "text": "GTH — Đọc lại tờ tóm tắt 1 trang & tự truy hồi 4 định lý cốt lõi. Ngủ lúc 22h30.", "pendingMaterial": false, "sleepReminder": true}]}, {"date": "2027-01-18", "displayDate": "18/01/2027", "weekday": "Thứ 2", "stage": "Chặng 5 (09/01 – 18/01): Cặp thi liền kề Triết (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)", "slots": [{"id": "slot-2027-01-18-115", "period": "Sáng", "start": "06:30", "end": "08:15", "subject": "GTH", "type": "study", "text": "GTH — Đọc lướt 1 trang khung chứng minh.", "pendingMaterial": false, "sleepReminder": false}, {"id": "slot-2027-01-18-116", "period": "Sáng", "start": "08:30", "end": "12:00", "subject": "GTH", "type": "exam", "text": "THI CƠ SỞ GIẢI TÍCH HÀM (Kíp 2).**", "pendingMaterial": false, "sleepReminder": false}, {"id": "2027-01-18-note", "period": "Chiều", "start": "", "end": "", "subject": "MIX", "type": "note", "text": "Hoàn thành 6 môn thi chính.", "pendingMaterial": false, "sleepReminder": false}]}], "topics": {"GTH": [{"id": "GTH-c1-def-1-1", "chapter": "Chương 1: Không gian Metric", "title": "ĐN 1.1: Không gian metric", "summary": "d: X × X → ℝ thỏa 3 tiên đề: không âm (d=0 ⇔ x=y), đối xứng, BĐT tam giác", "trap": "Quên kiểm tra d(x,y)=0 ⇒ x=y hoặc chứng minh thiếu BĐT tam giác", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-def-1-1"}, {"id": "GTH-c1-def-1-2", "chapter": "Chương 1: Không gian Metric", "title": "ĐN 1.2: Sự hội tụ của dãy điểm", "summary": "xₙ → x ⇔ lim_n → infty d(xₙ, x) = 0", "trap": "Đánh đồng hội tụ trong C[a,b] (hội tụ đều) với hội tụ từng điểm hoặc hội tụ C^L[a,b]", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-def-1-2"}, {"id": "GTH-c1-def-1-5", "chapter": "Chương 1: Không gian Metric", "title": "ĐN 1.5: Điểm trong, tập mở & đóng", "summary": "Mở: mọi điểm đều có B(x₀, ε) ⊂ A; Đóng: phần bù X ∖ A mở", "trap": "Nghĩ một tập chỉ có thể mở hoặc đóng (thực tế vừa đóng vừa mở hoặc không cả hai)", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-def-1-5"}, {"id": "GTH-c1-prop-1-4", "chapter": "Chương 1: Không gian Metric", "title": "MĐ 1.4: Đặc trưng tập đóng theo dãy", "summary": "A đóng ⇔ mọi dãy xₙ ⊂ A hội tụ trong X đều có giới hạn ∈ A", "trap": "Nhầm \"lấy xₙ ⊂ A hội tụ\" thành chứng minh sự tồn tại giới hạn", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-prop-1-4"}, {"id": "GTH-c1-thm-1-2", "chapter": "Chương 1: Không gian Metric", "title": "ĐL 1.2: Cấu trúc mở/đóng trên ℝ", "summary": "Tập mở trên ℝ là hợp hữu hạn/đếm được khoảng mở rời nhau", "trap": "Quên điều kiện rời nhau dẫn đến không cộng được độ dài trực tiếp", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-thm-1-2"}, {"id": "GTH-c1-def-2-2", "chapter": "Chương 1: Không gian Metric", "title": "ĐN 2.2: Không gian metric đầy", "summary": "Mọi dãy Cauchy trong X đều hội tụ tới phần tử thuộc X", "trap": "Nhầm dãy hội tụ trong không gian lớn supset X với hội tụ trong chính X", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-def-2-2"}, {"id": "GTH-c1-thm-2-2", "chapter": "Chương 1: Không gian Metric", "title": "ĐL 2.2: Bao đầy không gian metric", "summary": "Mọi (X, ρ) đều nhúng đẳng cự trù mật vào không gian đầy (X̂, ρ̂)", "trap": "Quên tính chất trù mật của ảnh đẳng cự Y trong X̂", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-thm-2-2"}, {"id": "GTH-c1-thm-3-1", "chapter": "Chương 1: Không gian Metric", "title": "ĐL 3.1: Đặc trưng Hausdorff", "summary": "Compact ⇒ đóng + hoàn toàn bị chặn; đảo lại đúng khi X đầy đủ", "trap": "Kết luận đóng + hoàn toàn bị chặn ⇒ compact mà quên kiểm tra X đầy", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-thm-3-1"}, {"id": "GTH-c1-def-4-1", "chapter": "Chương 1: Không gian Metric", "title": "ĐN 4.1: Ánh xạ liên tục", "summary": "d_X(x, x₀) < δ ⇒ d_Y(f(x), f(x₀)) < ε", "trap": "Nhầm liên tục tại điểm với liên tục đều (δ phụ thuộc x₀)", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-def-4-1"}, {"id": "GTH-c1-thm-4-1", "chapter": "Chương 1: Không gian Metric", "title": "ĐL 4.1: Nguyên lý điểm bất động Banach", "summary": "d(Tx, Ty) ≤ α d(x, y) (α < 1) trên X đầy ⇒ ∃! x∗ = Tx∗", "trap": "Chỉ kiểm tra co yếu d(Tx,Ty) < d(x,y) hoặc quên kiểm tra X đầy / T(F) ⊂ F", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-thm-4-1"}, {"id": "GTH-c1-thm-4-2", "chapter": "Chương 1: Không gian Metric", "title": "ĐL 4.2: Không gian C(X, Y)", "summary": "(X) compact, (Y) đầy ⇒ (C(X,Y), sup d_Y) là metric đầy", "trap": "Dùng metric sup khi miền X không compact hoặc hàm không bị chặn", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-thm-4-2"}, {"id": "GTH-c1-thm-4-4", "chapter": "Chương 1: Không gian Metric", "title": "ĐL 4.4: Metric Hausdorff (𝒦, dₕ)", "summary": "X đầy ⇒ (𝒦, dₕ) đầy", "trap": "Nhầm dₕ(A, B) chỉ một chiều sup_a ∈ A d(a, B) mà thiếu đối xứng", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c1-thm-4-4"}, {"id": "GTH-c2-prop-1-1", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "MĐ 1.1: 3 tiên đề σ-đại số", "summary": "Chứa X, đóng qua phần bù X ∖ A, đóng qua hợp đếm được", "trap": "Hợp bất kỳ (không đếm được) không bảo đảm nằm trong ℱ", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-prop-1-1"}, {"id": "GTH-c2-def-1-3", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "ĐN 1.3: Không gian đo (X, ℱ, μ)", "summary": "μ(∅) = 0 và cộng tính σ-đếm được trên các tập rời nhau", "trap": "Quên tính rời nhau từng đôi một Aᵢ ∩ Aⱼ = ∅ khi lấy tổng ∑ μ(Aᵢ)", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-def-1-3"}, {"id": "GTH-c2-def-2-1", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "ĐN 2.1: Hàm số đo được", "summary": "x ∈ X : f(x) > a ∈ ℱ, ∀ a ∈ ℝ", "trap": "Quên kiểm tra trên miền (X) hoặc nhầm f: X → \\overlineℝ với hàm hữu hạn", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-def-2-1"}, {"id": "GTH-c2-thm-2-2", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "ĐL 2.2: Cấu trúc hàm đo được", "summary": "Mọi hàm đo được f ≥ 0 đều là giới hạn tăng của dãy hàm đơn giản 0 ≤ fₙ ↗ f", "trap": "Dùng chiều tăng fₙ ↗ f cho hàm đổi dấu", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-thm-2-2"}, {"id": "GTH-c2-def-3-2", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "ĐN 3.2: Tích phân Lebesgue", "summary": "Không âm: lim ∈t_A fₙ; tổng quát: f khả tích ⇔ ∈t_A f^+, ∈t_A f⁻ < infty", "trap": "Định nghĩa ∈t f = ∈t f^+ - ∈t f⁻ khi cả hai cùng bằng +infty", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-def-3-2"}, {"id": "GTH-c2-prop-3-5", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "MĐ 3.5: Thứ tự (h.k.n) & Tuyến tính", "summary": "f ≤ g h.k.n ⇒ ∈t f ≤ ∈t g; ∈t (α f + β g) = α ∈t f + β ∈t g", "trap": "Khai triển tuyến tính trước khi kiểm tra f, g đều khả tích", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-prop-3-5"}, {"id": "GTH-c2-thm-3-2", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "ĐL 3.2: Hội tụ đơn điệu (Beppo Levi)", "summary": "0 ≤ fₙ ↗ f ⇒ lim ∈t_A fₙ = ∈t_A f", "trap": "Áp dụng cho dãy giảm fₙ ↓ f mà quên kiểm tra ∈t f₁ < infty", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-thm-3-2"}, {"id": "GTH-c2-thm-3-3", "chapter": "Chương 2: Độ đo & Tích phân Lebesgue", "title": "ĐL 3.3: Bổ đề Fatou", "summary": "fₙ ≥ 0 ⇒ ∈t_A lim inf fₙ ≤ lim inf ∈t_A fₙ", "trap": "Đảo chiều bất đẳng thức hoặc bỏ giả thiết fₙ ≥ 0", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c2-thm-3-3"}, {"id": "GTH-c3-def-1", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐN 1: KG vector trên 𝕂", "summary": "8 tiên đề cộng vector và nhân vô hướng", "trap": "Nhầm phần tử không \\theta trên KG hàm với số 0 thực", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-def-1"}, {"id": "GTH-c3-rem-1", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "Chú ý 1.1: Chuẩn sinh metric", "summary": "$d(x, y) = \\", "trap": "$ đồng nhất tôpô định chuẩn với metric", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-rem-1"}, {"id": "GTH-c3-def-2", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐN 2: Chuẩn & KG định chuẩn", "summary": "$\\", "trap": "\\ge 0,\\", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-def-2"}, {"id": "GTH-c3-def-3", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐN 3: Không gian Banach", "summary": "Không gian định chuẩn đầy đủ", "trap": "Quên chứng minh không gian con đóng trước khi suy ra nó là Banach", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-def-3"}, {"id": "GTH-c3-thm-2", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐN 6 & ĐL 2: Liên tục ⇔ Bị chặn", "summary": "A tuyến tính: liên tục $\\iff \\exists K>0:\\; \\", "trap": "\\le K\\", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-thm-2"}, {"id": "GTH-c3-def-7", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐN 7: Chuẩn toán tử ‖A‖", "summary": "$\\", "trap": "= \\inf\\{K : \\", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-def-7"}, {"id": "GTH-c3-thm-4", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐL 4: Không gian ℒ(X, Y) Banach", "summary": "Y Banach ⇒ ℒ(X, Y) Banach dưới chuẩn toán tử", "trap": "Nhầm giả thiết đòi hỏi cả X phải đầy", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-thm-4"}, {"id": "GTH-c3-def-dual", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "KN 2.4: Không gian liên hợp X∗", "summary": "X∗ = ℒ(X, ℝ), X∗∗ = (X∗)∗", "trap": "Nhầm không gian đối ngẫu X∗ là đối ngẫu đại số", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-def-dual"}, {"id": "GTH-c3-def-9", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐN 9 & ĐN 12: Song tuyến tính & Chuỗi", "summary": "Bị chặn $\\", "trap": "\\le C\\", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-def-9"}, {"id": "GTH-c3-thm-10", "chapter": "Chương 3: Không gian Định chuẩn & Lᵖ", "title": "ĐL 8 & ĐL 10: BĐT Hölder & Lᵖ Banach", "summary": "Lᵖ(X, μ) với $\\", "trap": "_{L^p} = (\\int_X", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c3-thm-10"}, {"id": "GTH-c4-prop-1-1", "chapter": "Chương 4: Không gian Hilbert", "title": "MĐ 1.1: Cauchy–Schwarz & Hình bình hành", "summary": "$", "trap": "\\le \\", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-prop-1-1"}, {"id": "GTH-c4-thm-1-1", "chapter": "Chương 4: Không gian Hilbert", "title": "ĐL 1.1: Hình chiếu ℋ = M ⊕ M^⊥", "summary": "M con đóng ⇒ ∀ x, ∃! x = y + z (y ∈ M, z ∈ M^⊥), y gần x nhất", "trap": "Quên điều kiện M đóng trước khi viết ℋ = M ⊕ M^⊥", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-thm-1-1"}, {"id": "GTH-c4-thm-1-2", "chapter": "Chương 4: Không gian Hilbert", "title": "ĐL 1.2: 5 ĐKTĐ & Đẳng thức Parseval", "summary": "Hệ trực chuẩn đầy đủ $\\iff x = \\sum (x, e_n)e_n \\iff \\", "trap": "^2 = \\sum x_n^2$", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-thm-1-2"}, {"id": "GTH-c4-thm-2-1", "chapter": "Chương 4: Không gian Hilbert", "title": "ĐL 2.1: Định lí biểu diễn Riesz", "summary": "∀ f ∈ ℋ∗, ∃! a ∈ ℋ: f(x) = (a, x) và $\\", "trap": "= \\", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-thm-2-1"}, {"id": "GTH-c4-prop-3-2", "chapter": "Chương 4: Không gian Hilbert", "title": "MĐ 3.2: Giá trị riêng & KG bất biến", "summary": "Tự liên hợp A=A∗: vector riêng λ₁ ≠ λ₂ trực giao; A(N) ⊂ N ⇒ A(N^⊥) ⊂ N^⊥", "trap": "Dùng trực giao vector riêng khi A không tự liên hợp", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-prop-3-2"}, {"id": "GTH-c4-def-3-3", "chapter": "Chương 4: Không gian Hilbert", "title": "ĐN 3.3: Toán tử compact", "summary": "Biến tập bị chặn → compact tương đối; hữu hạn chiều liên tục ⇒ compact", "trap": "Nghĩ mọi toán tử liên tục đều compact (phản ví dụ: I trên không gian vô hạn chiều)", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-def-3-3"}, {"id": "GTH-c4-thm-3-4", "chapter": "Chương 4: Không gian Hilbert", "title": "ĐL 3.4: Định lí Hilbert (Khai triển phổ)", "summary": "T compact tự liên hợp ⇒ x = ∑ (x, eⱼ)eⱼ + z (Tz = 0) và Tx = ∑ λⱼ(x, eⱼ)eⱼ", "trap": "Quên thành phần z ∈ ker T trong khai triển của x", "mapHref": "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html#c4-thm-3-4"}], "DSDC": [{"id": "DSDC-c1-def-1-1", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 1.1: Mệnh đề & Chân lý", "summary": "Giá trị T/F và phép toán logic cơ bản", "trap": "Nhầm kéo theo P ⇒ Q khi P sai (giá trị vẫn là T)", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-1-1"}, {"id": "DSDC-c1-def-2-4", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 2.4: Lực lượng tập hợp", "summary": "Hữu hạn, vô hạn đếm được, không đếm được qua song ánh", "trap": "Đồng nhất lực lượng vô hạn chỉ là 1 cỡ", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-2-4"}, {"id": "DSDC-c1-def-3-1", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 3.1: Quan hệ hai ngôi", "summary": "R ⊆ A × B", "trap": "Nhầm thứ tự cặp (a, b) và (b, a)", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-3-1"}, {"id": "DSDC-c1-def-3-2", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 3.2: 4 tính chất quan hệ", "summary": "Phản xạ, Đối xứng, Phản đối xứng (aRb ∧ bRa ⇒ a=b), Bắc cầu", "trap": "Nhầm phản đối xứng với phủ định của đối xứng", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-3-2"}, {"id": "DSDC-c1-def-3-6", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 3.6: Quan hệ tương đương", "summary": "Phản xạ + Đối xứng + Bắc cầu; tập thương A/ℛ phân hoạch A", "trap": "Chứng minh đối xứng bằng ví dụ số cụ thể hoặc viết vòng lặp thừa nhận phản xạ", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-3-6"}, {"id": "DSDC-c1-def-4-1", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 4.1: Ánh xạ", "summary": "Mỗi a ∈ A có duy nhất f(a) ∈ B", "trap": "Quên kiểm tra tính xác định tốt (well-defined) khi ánh xạ đi từ tập thương", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-4-1"}, {"id": "DSDC-c1-def-4-3", "chapter": "Chương 1: Logic · Tập hợp · Quan hệ · Ánh xạ", "title": "ĐN 4.3: Đơn, Toàn, Song ánh", "summary": "Đơn: f(a₁)=f(a₂) ⇒ a₁=a₂; Toàn: ∀ b ∈ B, ∃ a: f(a)=b", "trap": "Tìm được công thức x cho f(x)=y nhưng quên kiểm tra x ∈ A (miền xác định)", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c1-def-4-3"}, {"id": "DSDC-c2a-def-1-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "Định nghĩa 2.1: Phép toán hai ngôi và Magma", "summary": "*: A × A → A; tính đóng", "trap": "Quên kiểm tra tính đóng của phép toán trên tập A", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2a-def-1-1"}, {"id": "DSDC-c2a-def-1-3", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "Định nghĩa 2.3: Các tính chất cơ bản của phép toán hai ngôi", "summary": "Kết hợp, giao hoán, phần tử đơn vị, phần tử khả nghịch", "trap": "Quên kiểm tra tính đóng của phép toán trên tập A", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2a-def-1-3"}, {"id": "DSDC-c2a-def-2-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "ĐN 2.9: Nửa nhóm & Vị nhóm", "summary": "Kết hợp (ab)c = a(bc) (vị nhóm thêm phần tử đơn vị e)", "trap": "Nhầm nửa nhóm có sẵn phần tử đơn vị", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2a-def-2-1"}, {"id": "DSDC-c2a-def-3-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "ĐN 2.15: Nhóm & Nhóm Abel", "summary": "Kết hợp + Có đơn vị e + Mọi phần tử có nghịch đảo", "trap": "Hoán vị a b = b a khi G không Abel", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2a-def-3-1"}, {"id": "DSDC-c2a-prop-3-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "MĐ 2.16: Tính chất cơ bản nhóm", "summary": "e, a⁻¹ duy nhất; (ab)⁻¹ = b⁻¹a⁻¹; luật giản ước", "trap": "Viết nhầm (ab)⁻¹ = a⁻¹b⁻¹ trong nhóm không giao hoán", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2a-prop-3-1"}, {"id": "DSDC-c2b-def-4-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "Định nghĩa 2.4.1: Nhóm con chuẩn tắc", "summary": "N ⊴ G ⇔ gNg⁻¹ ⊆ N", "trap": "Lập nhóm thương G/H khi H chưa phải nhóm con chuẩn tắc", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2b-def-4-1"}, {"id": "DSDC-c2b-def-4-3", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "Định nghĩa 2.4.3: Nhóm thương G/N", "summary": "Phép nhân lớp kề (gN)(hN) = (gh)N", "trap": "Lập nhóm thương G/H khi H chưa phải nhóm con chuẩn tắc", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2b-def-4-3"}, {"id": "DSDC-c2b-def-5-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "Định nghĩa 2.5.1: Đồng cấu nhóm & Đẳng cấu nhóm", "summary": "f(ab) = f(a)f(b); tính bảo toàn phép toán", "trap": "Xây ánh xạ f̄(gN)=f(g) nhưng quên chứng minh f̄ xác định tốt", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2b-def-5-1"}, {"id": "DSDC-c2b-thm-5-5", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "Định lý 2.5.5: Định lý đồng cấu nhóm thứ nhất", "summary": "ker f ⊴ G và G/ker f ≅ Im f", "trap": "Xây ánh xạ f̄(gN)=f(g) nhưng quên chứng minh f̄ xác định tốt", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2b-thm-5-5"}, {"id": "DSDC-c2b-def-6-1", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "ĐN 2.6.1: Nhóm đối xứng Sₙ", "summary": "Song ánh trên 1,…,n, $\\", "trap": "= n!$, phân tích xích rời & dấu", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2b-def-6-1"}, {"id": "DSDC-c2b-thm-7-2", "chapter": "Chương 2: Phép toán · Nửa nhóm · Nhóm", "title": "ĐL 2.7.2: Định lý Lagrange", "summary": "G hữu hạn, $H \\le G \\implies", "trap": "\\mid", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c2b-thm-7-2"}, {"id": "DSDC-c3-def-1-1", "chapter": "Chương 3: Vành & Trường", "title": "ĐN 3.1: Vành (Ring)", "summary": "(R,+) Abel, nhân kết hợp, phân phối 2 phía", "trap": "Nghĩ vành mặc nhiên phải giao hoán hoặc có đơn vị 1", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-def-1-1"}, {"id": "DSDC-c3-def-1-2", "chapter": "Chương 3: Vành & Trường", "title": "Định nghĩa 3.2: Miền nguyên (Integral Domain)", "summary": "Vành giao hoán có đơn vị 1 ≠ 0 và không có ước của 0", "trap": "Giản ước ab = ac ⇒ b = c trong vành có ước của 0 (như ℤ_6)", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-def-1-2"}, {"id": "DSDC-c3-def-1-3", "chapter": "Chương 3: Vành & Trường", "title": "Định nghĩa 3.3: Trường (Field)", "summary": "Mọi phần tử a ≠ 0 đều khả nghịch", "trap": "Giản ước ab = ac ⇒ b = c trong vành có ước của 0 (như ℤ_6)", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-def-1-3"}, {"id": "DSDC-c3-def-1-5", "chapter": "Chương 3: Vành & Trường", "title": "ĐN 3.5: Ideal & Vành thương R/I", "summary": "I ≤ (R,+) và ∀ r ∈ R, a ∈ I ⇒ ra ∈ I", "trap": "Chỉ kiểm tra I là vành con mà quên tính \"hấp thụ\" ra ∈ I", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-def-1-5"}, {"id": "DSDC-c3-def-2-1", "chapter": "Chương 3: Vành & Trường", "title": "ĐN 3.7: Vành modulo ℤₙ", "summary": "ℤₙ là trường ⇔ ℤₙ miền nguyên ⇔ n nguyên tố", "trap": "Cho rằng ℤₙ có n hợp số vẫn có nghịch đảo cho mọi [a] ≠ [0]", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-def-2-1"}, {"id": "DSDC-c3-thm-3-3", "chapter": "Chương 3: Vành & Trường", "title": "ĐL 3.7: Định lý Trung Hoa CRT", "summary": "nᵢ đôi một nguyên tố cùng nhau ⇒ hệ đồng dư có nghiệm duy nhất \\bmod ∏ nᵢ", "trap": "Áp dụng công thức CRT khi các môđun chưa nguyên tố cùng nhau từng đôi một", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-thm-3-3"}, {"id": "DSDC-c3-thm-4-1", "chapter": "Chương 3: Vành & Trường", "title": "ĐL 3.8: Đặc số & 𝔽ₚ", "summary": "Đặc số miền nguyên/trường bằng 0 hoặc nguyên tố p", "trap": "Kết luận đặc số của một vành hữu hạn bất kỳ phải là số nguyên tố", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c3-thm-4-1"}, {"id": "DSDC-c4-def-1-4", "chapter": "Chương 4: Thứ tự · Dàn · Đại số Boole", "title": "ĐN 4.4: Biểu đồ Hasse", "summary": "Vẽ quan hệ phủ trực tiếp a ⋖ b, bỏ cạnh phản xạ & bắc cầu", "trap": "Vẽ nhầm cả cạnh suy ra từ bắc cầu hoặc nhầm thứ tự dưới–trên", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c4-def-1-4"}, {"id": "DSDC-c4-def-1-5", "chapter": "Chương 4: Thứ tự · Dàn · Đại số Boole", "title": "Định nghĩa 4.5: Lattice (Dàn) theo góc nhìn thứ tự và ứng dụng của biểu đồ Hasse", "summary": "Mọi cặp (a, b) đều có cận dưới đúng inf và cận trên đúng sup", "trap": "Kiểm tra inf/sup thiếu cặp phần tử không so sánh được", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c4-def-1-5"}, {"id": "DSDC-c4-thm-2-1", "chapter": "Chương 4: Thứ tự · Dàn · Đại số Boole", "title": "Định lý 4.1: Sự tương đương giữa định nghĩa thứ tự và định nghĩa đại số của dàn", "summary": "(L, ∧, ∨) thỏa giao hoán, kết hợp, lũy đẳng, hấp thụ", "trap": "Kiểm tra inf/sup thiếu cặp phần tử không so sánh được", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c4-thm-2-1"}, {"id": "DSDC-c4-def-3-1", "chapter": "Chương 4: Thứ tự · Dàn · Đại số Boole", "title": "ĐN 4.10: Đại số Boole", "summary": "Dàn phân phối, có 0, 1, mọi phần tử có phần bù a'", "trap": "Nghĩ mọi dàn đều phân phối (quên kiểm tra M₃ hay N_5)", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c4-def-3-1"}, {"id": "DSDC-c4-alg-4-1", "chapter": "Chương 4: Thứ tự · Dàn · Đại số Boole", "title": "PP 4.1: Rút gọn Karnaugh / QMC", "summary": "Nhóm ô 2ᵏ kề theo mã Gray trên bìa Karnaugh để tối tiểu hóa SOP", "trap": "Đánh số cột không theo mã Gray (00,01,11,10), khoanh nhóm 3, 6 ô hoặc quên bọc biên", "mapHref": "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html#c4-alg-4-1"}], "HDH": [{"id": "HDH-c1-prop-1-2", "chapter": "Chương 1: Tổng quan Hệ điều hành", "title": "Chức năng 1.2: Quản lý tài nguyên", "summary": "Cấp phát công bằng, hiệu quả CPU, RAM, I/O, tránh xung đột", "trap": "Nhầm vai trò HĐH với trình biên dịch hoặc phần mềm ứng dụng", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c1-prop-1-2"}, {"id": "HDH-c1-def-3-1", "chapter": "Chương 1: Tổng quan Hệ điều hành", "title": "KN 3.1: Tiến trình & Luồng", "summary": "Process = chương trình đang chạy (code, data, stack, PC, thanh ghi)", "trap": "Cho rằng các Thread cùng Process dùng chung Stack & thanh ghi", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c1-def-3-1"}, {"id": "HDH-c1-def-3-4", "chapter": "Chương 1: Tổng quan Hệ điều hành", "title": "KN 3.4: System Calls", "summary": "Cổng giao tiếp app ≤ftrightarrow Kernel qua ngắt phần mềm (trap)", "trap": "Coi System Call giống lời gọi hàm C thường chạy ở User mode", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c1-def-3-4"}, {"id": "HDH-c1-prop-4-3", "chapter": "Chương 1: Tổng quan Hệ điều hành", "title": "Mục 6.2: User/Kernel & Dịch vụ", "summary": "Bit mode: 1 = User mode, 0 = Kernel mode (Dual-mode protection)", "trap": "Đảo ngược mode bit: ghi nhầm 1 là Kernel, 0 là User", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c1-prop-4-3"}, {"id": "HDH-c2-def-process", "chapter": "Chương 2: Tiến trình · Điều phối CPU · Đồng bộ & Bế tắc", "title": "ĐN 2.1: 5 Trạng thái Tiến trình", "summary": "New → Ready ≤ftrightarrow Running → Waiting → Ready → Terminated", "trap": "Vẽ mũi tên nhảy thẳng Waiting → Running hoặc New → Running", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c2-def-process"}, {"id": "HDH-c2-def-pcb", "chapter": "Chương 2: Tiến trình · Điều phối CPU · Đồng bộ & Bế tắc", "title": "ĐN 2.2: PCB (Process Control Block)", "summary": "Cấu trúc lưu PID, trạng thái, PC, thanh ghi, thông tin bộ nhớ, I/O", "trap": "Nghĩ khi đổi ngữ cảnh chỉ cần lưu mỗi PC", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c2-def-pcb"}, {"id": "HDH-c2-def-thread", "chapter": "Chương 2: Tiến trình · Điều phối CPU · Đồng bộ & Bế tắc", "title": "ĐN 2.7: Luồng (Thread)", "summary": "Đơn vị điều phối dùng chung Code, Data, Files; riêng PC, Registers, Stack", "trap": "Nhầm các Process khác nhau dùng chung Heap", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c2-def-thread"}, {"id": "HDH-c2-alg-sjf-srtf", "chapter": "Chương 2: Tiến trình · Điều phối CPU · Đồng bộ & Bế tắc", "title": "TT 2.13: SJF & SRTF", "summary": "Tối ưu thời gian chờ TB; SRTF là phiên bản có trưng dụng khi có tiến trình ngắn hơn đến", "trap": "Trong SRTF chỉ tính thời điểm chạy lần đầu trừ thời điểm đến làm Waiting Time", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c2-alg-sjf-srtf"}, {"id": "HDH-c2-alg-semaphore", "chapter": "Chương 2: Tiến trình · Điều phối CPU · Đồng bộ & Bế tắc", "title": "TT 2.20: Semaphore (Dijkstra)", "summary": "Hai thao tác nguyên tử wait(S) (P) và signal(S) (V) dùng hàng đợi chặn", "trap": "Đặt ngược thứ tự wait(mutex) trước wait(empty) gây bế tắc", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c2-alg-semaphore"}, {"id": "HDH-c2-alg-banker", "chapter": "Chương 2: Tiến trình · Điều phối CPU · Đồng bộ & Bế tắc", "title": "TT 2.28: Banker's Algorithm", "summary": "Tìm chuỗi an toàn qua Need = Max - Allocation; kiểm tra cấp phát thử → Safe()", "trap": "Thử cấp phát xong Safe() == FALSE nhưng quên rollback Available/Allocation", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c2-alg-banker"}, {"id": "HDH-c3-def-mem-hierarchy", "chapter": "Chương 3: Bộ nhớ & Bộ nhớ ảo", "title": "ĐN 3.1 (Bảng T31): Phân cấp bộ nhớ", "summary": "Register → Cache → RAM → Đĩa; đánh đổi Tốc độ vs Dung lượng vs Giá", "trap": "Hiểu nhầm CPU truy xuất thẳng từng byte trên đĩa mà không nạp lên RAM", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c3-def-mem-hierarchy"}, {"id": "HDH-c3-def-paging", "chapter": "Chương 3: Bộ nhớ & Bộ nhớ ảo", "title": "ĐN 3.8: Phân trang <p, d>", "summary": "Địa chỉ logic = (p, d) → (f, d); kích thước trang 2ᵏ ⇒ d chiếm k bit", "trap": "Nhầm 1 KB = 1000 B thay vì 1024 = 2¹⁰ B khi chia số bit của p, d", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c3-def-paging"}, {"id": "HDH-c3-alg-page-fault", "chapter": "Chương 3: Bộ nhớ & Bộ nhớ ảo", "title": "TT 3.3: Lỗi trang & Công thức EAT", "summary": "6 bước xử lý v/i = i; EAT = (1-p)· ma + p· t_lỗi trang", "trap": "Đổi sai đơn vị giữa ms (đĩa) và ns (RAM), hoặc đảo nhầm p và (1-p)", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c3-alg-page-fault"}, {"id": "HDH-c3-alg-fifo-belady", "chapter": "Chương 3: Bộ nhớ & Bộ nhớ ảo", "title": "TT 3.4: FIFO & Nghịch lý Bélády", "summary": "Thay trang nạp lâu nhất; FIFO có thể tăng số lỗi trang khi tăng số khung trang", "trap": "Khẳng định tăng số khung trang luôn làm giảm lỗi trang cho mọi thuật toán", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c3-alg-fifo-belady"}, {"id": "HDH-c4-def-file-attr-ops", "chapter": "Chương 4: Hệ thống File & Đĩa từ", "title": "ĐN 4.2: Thuộc tính & Thao tác File", "summary": "7 thuộc tính (trong Directory entry), 6 thao tác (Create, Write, Read, Reposition, Delete, Truncate)", "trap": "Nhầm Truncate (xóa nội dung, giữ thuộc tính) với Delete (xóa hẳn file)", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c4-def-file-attr-ops"}, {"id": "HDH-c4-def-alloc-methods", "chapter": "Chương 4: Hệ thống File & Đĩa từ", "title": "Bảng T35: 3 PP phân phối vùng lưu trữ", "summary": "Liên tục (Contiguous) · Danh sách liên kết (+ FAT) · Chỉ mục (Indexed / i-node)", "trap": "Xếp FAT vào nhóm Chỉ mục (Indexed) thay vì Danh sách liên kết", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c4-def-alloc-methods"}, {"id": "HDH-c4-def-disk-chs-lba", "chapter": "Chương 4: Hệ thống File & Đĩa từ", "title": "ĐN 4.7: Cấu trúc <H, C, S> & LBA", "summary": "\\textLBA = (C × Nₕ + H) × N_S + (S - 1)", "trap": "Quên trừ 1 ở thành phần S (S đánh số từ 1, còn C, H, \\textLBA từ 0)", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c4-def-disk-chs-lba"}, {"id": "HDH-c4-alg-fat-chain-lfn", "chapter": "Chương 4: Hệ thống File & Đĩa từ", "title": "TT 4.2: Chuỗi FAT & Bản ghi ROOT/LFN", "summary": "Lần chuỗi cluster từ FAT đến EOF, bỏ qua E5h, giải mã LFN 0Fh & Little-Endian", "trap": "Đọc sai chiều byte Little-Endian khi tính FirstCluster hoặc ngày giờ", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c4-alg-fat-chain-lfn"}, {"id": "HDH-c5-alg-interrupt-flow", "chapter": "Chương 5: Vào/Ra & Điều phối Đĩa", "title": "QT 5.1 (Hộp T44): 5 Bước xử lý ngắt", "summary": "Hoàn tất lệnh hiện tại → Lưu PC, PSW → Tra IVT → Chạy ISR → Khôi phục tiếp tục", "trap": "Quên bước lưu ngữ cảnh (PC, PSW, thanh ghi) trước khi nhảy vào ISR", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c5-alg-interrupt-flow"}, {"id": "HDH-c5-alg-scan-disk", "chapter": "Chương 5: Vào/Ra & Điều phối Đĩa", "title": "TT 5.3: Điều phối đĩa SCAN", "summary": "Quét một chiều chạm biên (0 hoặc 199) rồi đảo chiều phục vụ ngược lại", "trap": "Quên đi chạm hẳn biên đĩa (0) trước khi đảo chiều (nhầm sang LOOK)", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c5-alg-scan-disk"}, {"id": "HDH-c5-alg-cscan-disk", "chapter": "Chương 5: Vào/Ra & Điều phối Đĩa", "title": "TT 5.4: C-SCAN (Circular SCAN)", "summary": "Quét một chiều tăng dần tới biên (199), nhảy về 0 (không phục vụ lúc về)", "trap": "Tính nhầm có phục vụ các yêu cầu trên đường quay về 199 → 0", "mapHref": "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html#c5-alg-cscan-disk"}], "TRR": [{"id": "TRR-c1-def-1-1", "chapter": "Chương 1: Tập hợp · Quan hệ · Ánh xạ & Đếm", "title": "ĐN 1.1: Tập hợp & Lực lượng", "summary": "A ⊂ B, hợp/giao/hiệu, tập lũy thừa $", "trap": "= 2^{", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c1-def-1-1"}, {"id": "TRR-c1-def-1-3", "chapter": "Chương 1: Tập hợp · Quan hệ · Ánh xạ & Đếm", "title": "ĐN 1.3: Quan hệ hai ngôi", "summary": "R ⊂ A × B", "trap": "Quên điều kiện trên tập tích Descartes có thứ tự", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c1-def-1-3"}, {"id": "TRR-c1-def-1-10", "chapter": "Chương 1: Tập hợp · Quan hệ · Ánh xạ & Đếm", "title": "ĐN 1.10: Phần nguyên, Dãy, Ma trận", "summary": "⌊ x ⌋ ≤ x < ⌊ x ⌋ + 1; ⌈ x ⌉", "trap": "Nhầm ⌊ -2.3 ⌋ = -2 (đúng phải là -3)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c1-def-1-10"}, {"id": "TRR-c1-prop-2-1", "chapter": "Chương 1: Tập hợp · Quan hệ · Ánh xạ & Đếm", "title": "MĐ 2.1: Nguyên lý cộng", "summary": "Việc rời nhau: n₁ + n₂; mở rộng hai tập: $", "trap": "=", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c1-prop-2-1"}, {"id": "TRR-c1-def-2-2", "chapter": "Chương 1: Tập hợp · Quan hệ · Ánh xạ & Đếm", "title": "ĐN 2.2: Tổ hợp & Tổ hợp lặp", "summary": "C(n,k) và tổ hợp lặp C(n+k-1,k) (bài toán chia kẹo / x₁+…+xₙ=k)", "trap": "Đảo nhầm n (số loại / số ẩn) và k (tổng số chọn) trong C(n+k-1,k)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c1-def-2-2"}, {"id": "TRR-c1-alg-2-1", "chapter": "Chương 1: Tập hợp · Quan hệ · Ánh xạ & Đếm", "title": "TT 2.1: Đệ quy Tháp Hà Nội", "summary": "rₙ = 2r_n-1 + 1 ⇒ rₙ = 2ⁿ - 1", "trap": "Quên trừ 1 trong nghiệm 2ⁿ - 1 hoặc giải nhầm nghiệm riêng", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c1-alg-2-1"}, {"id": "TRR-c2-def-1-1", "chapter": "Chương 2: Bài toán Tồn tại & Liệt kê", "title": "KN 1.1: Bài toán tồn tại & Chứng minh", "summary": "Cấu trúc chứng minh đúng chuẩn (trực tiếp, phản đề, phản chứng, quy nạp, phản VD)", "trap": "Chứng minh một mệnh đề ∀ chỉ bằng một vài ví dụ cụ thể", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c2-def-1-1"}, {"id": "TRR-c2-thm-2-1", "chapter": "Chương 2: Bài toán Tồn tại & Liệt kê", "title": "ĐL 2.1: Chuồng chim bồ câu (Dirichlet)", "summary": "n+1 vật vào n hộp ⇒ ∃ hộp ≥ 2 vật; dạng tổng quát ⌈ N/k ⌉", "trap": "Xác định nhầm đâu là \"chim\" (vật phân bổ) và đâu là \"chuồng\" (phân loại)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c2-thm-2-1"}, {"id": "TRR-c2-alg-4-1", "chapter": "Chương 2: Bài toán Tồn tại & Liệt kê", "title": "TT 4.1: PP Sinh tuần tự tổng quát", "summary": "Sắp thứ tự cấu hình + quy tắc tìm cấu hình kế tiếp cho tới cấu hình cuối", "trap": "Khởi tạo sai điều kiện dừng (cấu hình cuối) hoặc quên duyệt ngược từ phải sang", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c2-alg-4-1"}, {"id": "TRR-c2-alg-5-1", "chapter": "Chương 2: Bài toán Tồn tại & Liệt kê", "title": "TT 5.1: Khung Quay lui Try(i)", "summary": "Chọn aᵢ hợp lệ → Cập nhật trạng thái → Đệ quy Try(i+1) → Hoàn trả", "trap": "Quên khôi phục trạng thái (used[v] = false) sau khi đệ quy trả về", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c2-alg-5-1"}, {"id": "TRR-c3-def-1-1", "chapter": "Chương 3: Độ phức tạp & Tối ưu Tổ hợp", "title": "ĐN 1.1: Thuật toán & 5 đặc trưng", "summary": "Input, Output, Dừng, Xác định, Hiệu quả", "trap": "Nhầm một thủ tục lặp vô hạn là thuật toán (vi phạm tính dừng)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c3-def-1-1"}, {"id": "TRR-c3-def-1-3", "chapter": "Chương 3: Độ phức tạp & Tối ưu Tổ hợp", "title": "ĐN 1.4: Ký hiệu O, Ω, Θ", "summary": "Cận trên t(n) ≤ c f(n), cận dưới t(n) ≥ c f(n), cận chặt Θ", "trap": "Viết O(…) với cận trên quá lỏng hoặc nhầm O với Θ", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c3-def-1-3"}, {"id": "TRR-c3-prop-1-1", "chapter": "Chương 3: Độ phức tạp & Tối ưu Tổ hợp", "title": "QT 1.5: Quy tắc cộng, nhân & đa thức", "summary": "Đa thức bậc k ⇒ O(nᵏ); tuần tự lấy max, lồng nhau lấy tích", "trap": "Thấy 3 vòng for lồng nhau liền kết luận ngay O(n³) mà không xét cận biến chạy", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c3-prop-1-1"}, {"id": "TRR-c3-def-1-5", "chapter": "Chương 3: Độ phức tạp & Tối ưu Tổ hợp", "title": "ĐN 1.12: Lớp P, NP & NP-khó", "summary": "P: giải trong đa thức; NP: kiểm chứng phương án trong đa thức", "trap": "Hiểu nhầm NP là viết tắt của \"Not Polynomial\"", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c3-def-1-5"}, {"id": "TRR-c3-alg-2-1", "chapter": "Chương 3: Độ phức tạp & Tối ưu Tổ hợp", "title": "TT 2.3: Thuật toán Nhánh cận", "summary": "Mở rộng Quay lui bằng hàm cận g: với bài toán min, cắt nhánh khi g > f̄", "trap": "Dùng nhầm dấu cắt g > f̄ của bài toán min (TSP) cho bài toán max (Ba lô: cắt khi g ≤ f̄)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c3-alg-2-1"}, {"id": "TRR-c4-def-1-1", "chapter": "Chương 4: Đại cương Đồ thị & Thuật toán Đồ thị", "title": "ĐN 1.1: Đơn đồ thị vô hướng", "summary": "G = (V, E), không khuyên, không cạnh song song", "trap": "Áp dụng bất đẳng thức deg(v) ≤ n - 1 lên đa đồ thị / giả đồ thị", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c4-def-1-1"}, {"id": "TRR-c4-def-2-1", "chapter": "Chương 4: Đại cương Đồ thị & Thuật toán Đồ thị", "title": "ĐN 2.1: Bậc đỉnh & Bắt tay", "summary": "$\\sum_{v \\in V} \\deg(v) = 2", "trap": "(khuyên cộng2$ vào bậc)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c4-def-2-1"}, {"id": "TRR-c4-def-3-1", "chapter": "Chương 4: Đại cương Đồ thị & Thuật toán Đồ thị", "title": "ĐN 3.1: Đường đi & Chu trình", "summary": "Sơ cấp: không lặp đỉnh; Đơn: không lặp cạnh; độ dài = số cạnh", "trap": "Nhầm độ dài đường đi x₁, …, xₖ là k (số đỉnh) thay vì k - 1 (số cạnh)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c4-def-3-1"}, {"id": "TRR-c4-def-3-3", "chapter": "Chương 4: Đại cương Đồ thị & Thuật toán Đồ thị", "title": "ĐN 3.3: Đồ thị liên thông", "summary": "Mọi cặp đỉnh đều có đường đi; phân rã thành các thành phần liên thông", "trap": "Nhầm liên thông mạnh và liên thông yếu ở đồ thị có hướng", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c4-def-3-3"}, {"id": "TRR-c4-def-5-1", "chapter": "Chương 4: Đại cương Đồ thị & Thuật toán Đồ thị", "title": "ĐN 5.1: Ma trận kề & Trọng số", "summary": "Ma trận A_n × n; (i, j) ghi trọng số hoặc infty/0", "trap": "Quên tính đối xứng A = Aᵗ chỉ đúng cho đồ thị vô hướng", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c4-def-5-1"}, {"id": "TRR-c4-alg-6-3", "chapter": "Chương 4: Đại cương Đồ thị & Thuật toán Đồ thị", "title": "TT 6.3: Duyệt BFS & Tìm đường", "summary": "Dùng Queue; tìm đường đi ít cạnh nhất từ s đến t qua mảng cha π[·]", "trap": "Dùng mảng π[·] của DFS để khẳng định tìm được đường đi ngắn nhất", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c4-alg-6-3"}, {"id": "TRR-c5-thm-1-1", "chapter": "Chương 5: Euler · Hamilton & Cây", "title": "ĐL 1.1: Định lý Euler", "summary": "Vô hướng liên thông là Euler ⇔ mọi đỉnh đều bậc chẵn", "trap": "Thấy mọi đỉnh bậc chẵn mà quên kiểm tra tính liên thông (hoặc đỉnh cô lập)", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c5-thm-1-1"}, {"id": "TRR-c5-alg-1-2", "chapter": "Chương 5: Euler · Hamilton & Cây", "title": "TT 1.2: Thuật toán Fleury", "summary": "Qua cầu chỉ khi không còn cạnh lựa chọn nào khác", "trap": "Bước đi qua cầu sớm khiến phần đồ thị còn lại bị tách đôi, bỏ sót cạnh", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c5-alg-1-2"}, {"id": "TRR-c5-def-1-3", "chapter": "Chương 5: Euler · Hamilton & Cây", "title": "ĐN 1.3: Đồ thị Hamilton", "summary": "Chu trình sơ cấp đi qua mọi đỉnh đúng 1 lần", "trap": "Nhầm tính chất bậc của Euler sang Hamilton hoặc coi Dirac là ĐK cần", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c5-def-1-3"}, {"id": "TRR-c5-thm-2-1", "chapter": "Chương 5: Euler · Hamilton & Cây", "title": "TC 2.1: Số cạnh Cây & Rừng", "summary": "Cây n đỉnh ⇔ liên thông n - 1 cạnh; Rừng n đỉnh, k TPLT có n - k cạnh", "trap": "Quên kiểm tra điều kiện liên thông hoặc không chu trình khi thấy $", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c5-thm-2-1"}, {"id": "TRR-c5-alg-2-2", "chapter": "Chương 5: Euler · Hamilton & Cây", "title": "TT 2.2: Thuật toán Kruskal", "summary": "Sắp cạnh tăng dần theo trọng số; chọn cạnh không tạo chu trình đến đủ n - 1 cạnh", "trap": "Quên loại cạnh tạo chu trình hoặc dừng trước khi chọn đủ n - 1 cạnh", "mapHref": "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html#c5-alg-2-2"}], "TRIET": [{"id": "TRIET-1", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 1: Vấn Đề Cơ Bản Của Triết Học", "summary": "Hai mặt vấn đề cơ bản; phân biệt duy vật – duy tâm, khả tri – bất khả tri.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-2", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 2: Phương Pháp Tư Duy Biện Chứng Và Phương Pháp Tư Duy Siêu Hình", "summary": "So sánh trực tiếp 2 phương pháp về mối liên hệ, vận động và nguồn gốc phát triển.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-3", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 3: Phạm Trù Vật Chất Và Ý Thức", "summary": "Định nghĩa Vật chất của Lênin; nguồn gốc, bản chất Ý thức; mối quan hệ biện chứng.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-4", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 4: Nguyên Lý Về Mối Liên Hệ Phổ Biến", "summary": "Tính khách quan, phổ biến, đa dạng; nguyên tắc toàn diện và lịch sử – cụ thể.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-5", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 5: Quy Luật Lượng- Chất", "summary": "Chất, Lượng, Độ, Điểm nút, Bước nhảy; tránh tả khuynh và hữu khuynh.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-6", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 6: Hai Giai Đoạn Cơ Bản Của Quá Trình Nhận Thức", "summary": "Nhận thức cảm tính và nhận thức lý tính; vai trò thực tiễn đối với nhận thức.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-7", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 7: Quy Luật Quan Hệ Sản Xuất Phù Hợp Với Trình Độ Phát Triển Của Lực Lượng Sản Xuất", "summary": "Lực lượng sản xuất, Quan hệ sản xuất; quy luật phù hợp là quy luật cơ bản nhất.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}, {"id": "TRIET-8", "chapter": "8 Chủ đề ôn tập Kỳ 2026.1", "title": "Chủ đề 8: Quy Luật Tồn Tại Xã Hội Quyết Định Ý Thức Xã Hội", "summary": "Tồn tại xã hội quyết định Ý thức xã hội và tính độc lập tương đối của Ý thức xã hội.", "trap": "Luôn trình bày đủ khung 4 tầng: Khái niệm → Nội dung → Ý nghĩa phương pháp luận → Liên hệ.", "mapHref": ""}], "VLDC2": [{"id": "VLDC2-TL1", "chapter": "4 Dạng Tự Luận Tủ (40%)", "title": "Dạng 1: Điện trường, điện thế & công lực điện", "summary": "Vật đối xứng: cầu đặc/rỗng, trụ đặc/rỗng, 2 mặt cầu đồng tâm, 2 mặt trụ đồng trục.", "trap": "Nhớ chọn đúng công thức trong/ngoài mặt cầu hoặc trụ; kiểm tra đơn vị SI.", "mapHref": ""}, {"id": "VLDC2-TL2", "chapter": "4 Dạng Tự Luận Tủ (40%)", "title": "Dạng 2: Tụ điện, ghép tụ, điện môi & năng lượng", "summary": "Tính C phẳng/cầu/trụ, chèn tấm điện môi d', công/vận tốc electron trong tụ.", "trap": "Phân biệt tụ mắc nguồn (U không đổi) và ngắt nguồn (Q không đổi).", "mapHref": ""}, {"id": "VLDC2-TL3", "chapter": "4 Dạng Tự Luận Tủ (40%)", "title": "Dạng 3: Từ trường, lực Lorentz & từ thông", "summary": "Tính B (dây thẳng, vòng dây, ống dây), bán kính/bước xoắn ốc, từ thông khung chữ nhật.", "trap": "Đổi cm/mm sang mét; nhớ góc α giữa vận tốc v và vector B.", "mapHref": ""}, {"id": "VLDC2-TL4", "chapter": "4 Dạng Tự Luận Tủ (40%)", "title": "Dạng 4: Cảm ứng điện từ, tự cảm & mạch dao động", "summary": "Thanh dẫn chuyển động (Ec = Blv), ống dây quay, mạch ngắt khóa K, mạch LC tắt dần/cưỡng bức.", "trap": "Kiểm tra dấu và đổi đơn vị mH → H, μF → F.", "mapHref": ""}, {"id": "VLDC2-CH1", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương I: Trường tĩnh điện", "summary": "Lực Coulomb, E của 7 dạng hình học, điện thế V, công lực điện.", "trap": "Quên E = 0 bên trong quả cầu/trụ rỗng; nhầm r < R và r > R.", "mapHref": ""}, {"id": "VLDC2-CH2", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương II: Vật dẫn – Tụ điện", "summary": "Điện dung phẳng/cầu/trụ, ghép nối tiếp/song song, mật độ năng lượng w.", "trap": "Nhớ hằng số e = 1,6·10⁻¹⁹ C và mₑ = 9,1·10⁻³¹ kg.", "mapHref": ""}, {"id": "VLDC2-CH3", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương III: Điện môi", "summary": "Vector điện cảm D, Định lý Ostrogradski–Gauss, mật độ điện tích liên kết σ'.", "trap": "Nhớ hệ số (ε − 1) trong công thức σ' và vị trí d' khi chèn điện môi.", "mapHref": ""}, {"id": "VLDC2-CH4", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương IV: Từ trường", "summary": "Định luật Biot–Savart cho dây thẳng/vòng dây/trục, lực Lorentz, từ thông Φ.", "trap": "Nửa vòng dây nhân 1/2; không quên μ₀ = 4π·10⁻⁷ H/m.", "mapHref": ""}, {"id": "VLDC2-CH5", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương V: Cảm ứng điện từ", "summary": "Suất điện động cảm ứng/tự cảm, hệ số tự cảm ống dây L, năng lượng từ trường.", "trap": "Mạch ngắt khóa K dùng hàm mũ suy giảm I = I₀·e^(-(R+r)t/L).", "mapHref": ""}, {"id": "VLDC2-CH6", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương VI: Trường điện từ & Maxwell", "summary": "4 phương trình Maxwell, mật độ dòng điện dịch j_d = ε₀ε·∂E/∂t.", "trap": "Phân biệt dòng điện dẫn và dòng điện dịch trong tụ điện.", "mapHref": ""}, {"id": "VLDC2-CH7", "chapter": "7 Chương Công Thức (60% Trắc nghiệm)", "title": "Chương VII: Dao động và sóng điện từ", "summary": "Mạch dao động LC (ω₀ = 1/√(LC)), dao động tắt dần β = R/(2L), cưỡng bức.", "trap": "Đổi đúng chu kỳ T và kiểm tra điều kiện cộng hưởng Ω = ω₀.", "mapHref": ""}]}, "quickSkills": [{"skill": "@hust-exam-solver", "title": "Giải đề chuẩn tự luận HUST", "desc": "Đối chiếu slide giáo trình, trình bày 3 phần chuẩn và cấm rút gọn.", "cmd": "Dùng @hust-exam-solver giải trọn đề DSDC_CK_20251 theo đúng ký hiệu slide bài giảng."}, {"skill": "@hust-exam-solver", "title": "Mô phỏng chạy tay thuật toán", "desc": "Kẻ bảng chạy tay từng bước cho Toán rời rạc và Hệ điều hành.", "cmd": "Dùng @hust-exam-solver giải câu Banker và SRTF trong đề HDH_CK_20241, kẻ bảng chạy tay từng bước."}, {"skill": "@triet-outline-drill", "title": "Kiểm tra chủ động 8 chủ đề Triết", "desc": "Ra đề 4đ hoặc 6đ, chờ bạn phác dàn ý 4 tầng rồi mới chấm và chốt từ khóa.", "cmd": "Dùng @triet-outline-drill hỏi tôi 1 câu 6 điểm thuộc chủ đề 5 (Quy luật Lượng - Chất)."}, {"skill": "@vldc2-formula-quiz", "title": "Luyện trắc nghiệm & công thức VLĐC II", "desc": "Hỏi từng câu một (nhận diện hình học, đổi đơn vị SI, 4 dạng tự luận tủ).", "cmd": "Dùng @vldc2-formula-quiz luyện Chế độ A (chương 1–2), hỏi từng câu một và chờ tôi trả lời."}, {"skill": "@retrieve-first-gate", "title": "Truy hồi kiến thức trước khi giảng", "desc": "Kiểm tra trí nhớ 1 trong 114 mục bản đồ kiến thức trước khi xem lý thuyết.", "cmd": "Dùng @retrieve-first-gate kiểm tra tôi mục Định lý Banach điểm bất động trong bản đồ Giải tích hàm."}, {"skill": "@progressive-hint-ladder", "title": "Gợi ý từng nấc khi bí chứng minh", "desc": "Chỉ gợi ý từng bước để bạn tự nghĩ tiếp, không xả đáp án ngay.", "cmd": "Dùng @progressive-hint-ladder gợi ý từng bước bài chứng minh G/ker(f) đẳng cấu Im(f), đừng giải hết."}, {"skill": "@unassisted-evidence-checkpoint", "title": "Kiểm tra độc lập không tài liệu", "desc": "Ra 1 bài kiểm tra độc lập sau khi ôn xong một mục để xác nhận tự làm được.", "cmd": "Dùng @unassisted-evidence-checkpoint ra 1 bài kiểm tra độc lập về thuật toán Kruskal và đánh giá bài làm của tôi."}], "examSuggestions": ["TRR_CK_20191", "TRR_CK_20211_K64_KSTN", "TRR_CK_20221", "VLDC2_De_Tu_Tong_Hop_1", "VLDC2_De_Tu_Tong_Hop_2", "DSDC_CK_20191_K63", "DSDC_CK_20201_K64", "DSDC_CK_20221_K66", "DSDC_CK_20231_K67", "DSDC_CK_20241", "DSDC_CK_20251", "Triet_De_Thu_8_Chu_De_1", "Triet_De_Thu_8_Chu_De_2", "HDH_CK_20201_K64", "HDH_CK_20211_K64", "HDH_CK_20221_K66", "HDH_CK_20241", "GTH_CK_20221", "GTH_CK_20231", "GTH_CK_20241", "GTH_CK_20251"]};
+
+    const STORAGE_KEY = "hust_exam_tracker_v1";
+    const SYNC_CFG_KEY = "hust_exam_tracker_gist_cfg_v1";
+    const GIST_FILENAME = "hust_study_tracker_state.json";
+    const LIBRARY_DATA = {
+      maps: [
+        { subject: "DSDC", title: "Đại số đại cương — Bản đồ 4 Chương", href: "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html" },
+        { subject: "TRR", title: "Toán rời rạc — Bản đồ 5 Chương", href: "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html" },
+        { subject: "HDH", title: "Hệ điều hành — Bản đồ Chương 1–5", href: "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html" },
+        { subject: "GTH", title: "Cơ sở giải tích hàm — Bản đồ Tuần 1–11", href: "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html" }
+      ],
+      solutions: [
+        { subject: "DSDC", title: "DSDC CK 20121 K56", html: "./dap_an/DSDC/DSDC_CK_20121_K56_Dap_An.html", pdf: "./dap_an/DSDC/DSDC_CK_20121_K56_Dap_An.pdf", docx: "./dap_an/DSDC/DSDC_CK_20121_K56_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20182 K62", html: "./dap_an/DSDC/DSDC_CK_20182_K62_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20182_K62_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20191 K63", html: "./dap_an/DSDC/DSDC_CK_20191_K63_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20191_K63_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20201 K64", html: "./dap_an/DSDC/DSDC_CK_20201_K64_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20201_K64_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20221 K66", html: "./dap_an/DSDC/DSDC_CK_20221_K66_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20221_K66_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20231 K67", html: "./dap_an/DSDC/DSDC_CK_20231_K67_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20231_K67_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20241", html: "./dap_an/DSDC/DSDC_CK_20241_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20241_Dap_An.docx" },
+        { subject: "DSDC", title: "DSDC CK 20251", html: "./dap_an/DSDC/DSDC_CK_20251_Dap_An.html", pdf: null, docx: "./dap_an/DSDC/DSDC_CK_20251_Dap_An.docx" },
+        { subject: "TRR", title: "TRR CK 20191", html: "./dap_an/TRR/TRR_CK_20191_Dap_An.html", pdf: null, docx: "./dap_an/TRR/TRR_CK_20191_Dap_An.docx" },
+        { subject: "TRR", title: "TRR CK 20211 K64 KSTN", html: "./dap_an/TRR/TRR_CK_20211_K64_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/TRR/TRR_CK_20211_K64_KSTN_Dap_An.docx" },
+        { subject: "TRR", title: "TRR CK 20221", html: "./dap_an/TRR/TRR_CK_20221_Dap_An.html", pdf: null, docx: "./dap_an/TRR/TRR_CK_20221_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20151 KSTN K58", html: "./dap_an/HDH/HDH_CK_20151_KSTN_K58_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20151_KSTN_K58_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20161 KSTN K59", html: "./dap_an/HDH/HDH_CK_20161_KSTN_K59_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20161_KSTN_K59_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20171 K61", html: "./dap_an/HDH/HDH_CK_20171_K61_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20171_K61_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20181 K62", html: "./dap_an/HDH/HDH_CK_20181_K62_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20181_K62_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20191 K64 HTTTQL", html: "./dap_an/HDH/HDH_CK_20191_K64_HTTTQL_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20191_K64_HTTTQL_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20201 K62 TT", html: "./dap_an/HDH/HDH_CK_20201_K62_TT_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20201_K62_TT_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20201 K64", html: "./dap_an/HDH/HDH_CK_20201_K64_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20201_K64_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20201 KSTN K63", html: "./dap_an/HDH/HDH_CK_20201_KSTN_K63_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20201_KSTN_K63_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20211 K64", html: "./dap_an/HDH/HDH_CK_20211_K64_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20211_K64_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20221 K66", html: "./dap_an/HDH/HDH_CK_20221_K66_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20221_K66_Dap_An.docx" },
+        { subject: "HDH", title: "HDH CK 20241", html: "./dap_an/HDH/HDH_CK_20241_Dap_An.html", pdf: null, docx: "./dap_an/HDH/HDH_CK_20241_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20131 K57 KSTN", html: "./dap_an/GTH/GTH_CK_20131_K57_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20131_K57_KSTN_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20141 K58 KSTN", html: "./dap_an/GTH/GTH_CK_20141_K58_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20141_K58_KSTN_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20151 K59 KSTN", html: "./dap_an/GTH/GTH_CK_20151_K59_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20151_K59_KSTN_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20161 K60", html: "./dap_an/GTH/GTH_CK_20161_K60_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20161_K60_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20161 K60 KSTN", html: "./dap_an/GTH/GTH_CK_20161_K60_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20161_K60_KSTN_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20171 K61", html: "./dap_an/GTH/GTH_CK_20171_K61_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20171_K61_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20171 K61 KSTN", html: "./dap_an/GTH/GTH_CK_20171_K61_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20171_K61_KSTN_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20181 K62", html: "./dap_an/GTH/GTH_CK_20181_K62_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20181_K62_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20201 K64 KSTN", html: "./dap_an/GTH/GTH_CK_20201_K64_KSTN_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20201_K64_KSTN_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20221", html: "./dap_an/GTH/GTH_CK_20221_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20221_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20231", html: "./dap_an/GTH/GTH_CK_20231_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20231_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20241", html: "./dap_an/GTH/GTH_CK_20241_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20241_Dap_An.docx" },
+        { subject: "GTH", title: "GTH CK 20251", html: "./dap_an/GTH/GTH_CK_20251_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20251_Dap_An.docx" }
+      ]
+    };
+    const SUBJECT_LABELS = {
+      TRR: "Toán rời rạc",
+      VLDC2: "VLĐC II",
+      DSDC: "Đại số đại cương",
+      TRIET: "Triết học",
+      HDH: "Hệ điều hành",
+      GTH: "Giải tích hàm",
+      MIX: "Tổng hợp",
+      FIXED: "Lịch cố định"
+    };
+
+    function getLocalIsoToday() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function findDefaultDayIso() {
+      const today = getLocalIsoToday();
+      const dates = APP_DATA.schedule.map(d => d.date);
+      if (dates.includes(today)) return today;
+      if (today < dates[0]) return dates[0];
+      return dates[dates.length - 1];
+    }
+
+    function loadState() {
+      const fallback = {
+        completedSlots: {},
+        topicDone: {},
+        dayNotes: {},
+        examLogs: [],
+        activeTab: "schedule",
+        scheduleMode: "today",
+        selectedDay: findDefaultDayIso(),
+        scheduleSubject: "ALL",
+        activeTopicSub: "DSDC",
+        topicFilter: "all",
+        librarySubject: "ALL",
+        rawDriveUrl: "",
+        updatedAt: 0
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Object.assign(fallback, parsed || {});
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let syncTimer = null;
+
+    function loadSyncConfig() {
+      const def = { token: "", gistId: "", autoSync: true, lastSyncedAt: "" };
+      try {
+        const raw = localStorage.getItem(SYNC_CFG_KEY);
+        return raw ? Object.assign(def, JSON.parse(raw) || {}) : def;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function saveSyncConfig(cfg) {
+      try {
+        localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    function saveState(options = {}) {
+      if (!options.preserveUpdatedAt) {
+        state.updatedAt = Date.now();
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (!options.skipCloudSync) {
+        scheduleAutoPush();
+      }
+    }
+
+    function isValidHttpUrl(url) {
+      try {
+        const parsed = new URL(String(url || "").trim());
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function diffDaysFromToday(targetIso) {
+      const todayIso = getLocalIsoToday();
+      const [y1, m1, d1] = todayIso.split("-").map(Number);
+      const [y2, m2, d2] = targetIso.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    function getAllTopicIds() {
+      const ids = [];
+      Object.keys(APP_DATA.topics).forEach(k => {
+        APP_DATA.topics[k].forEach(item => ids.push(item.id));
+      });
+      return ids;
+    }
+
+    function getTrackableSlots() {
+      const arr = [];
+      APP_DATA.schedule.forEach(d => {
+        d.slots.forEach(s => {
+          if (s.type === "study" || s.type === "exam") arr.push(s);
+        });
+      });
+      return arr;
+    }
+
+    function renderTopSummary() {
+      const grid = document.getElementById("countdownGrid");
+      grid.innerHTML = APP_DATA.exams.map(ex => {
+        const diff = diffDaysFromToday(ex.date);
+        let statusText = "";
+        if (diff > 0) statusText = `Còn ${diff} ngày`;
+        else if (diff === 0) statusText = "Thi hôm nay";
+        else statusText = "Đã thi xong";
+
+        let pairCls = "";
+        if (ex.date === "2027-01-07" || ex.date === "2027-01-08") pairCls = "pair-1";
+        if (ex.date === "2027-01-14" || ex.date === "2027-01-15") pairCls = "pair-2";
+
+        return `
+          <div class="exam-card ${pairCls}">
+            <div class="exam-card-top">
+              <span class="badge badge-${ex.code}">${ex.course}</span>
+              <span class="exam-days">${statusText}</span>
+            </div>
+            <div class="exam-name">${escapeHtml(ex.name)}</div>
+            <div class="exam-meta">${ex.displayDate} · ${ex.time}</div>
+            <div class="exam-meta">Mục tiêu: <strong>${escapeHtml(ex.goal)}</strong></div>
+            ${ex.pair ? `<span class="exam-pair-tag">${escapeHtml(ex.pair)}</span>` : ""}
+            ${ex.pending ? `<span class="badge badge-pending" style="align-self:flex-start;margin-top:2px;">[Chờ bổ sung tài liệu]</span>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const allSlots = getTrackableSlots();
+      const doneSlots = allSlots.filter(s => state.completedSlots[s.id]).length;
+      const pctSlots = allSlots.length ? Math.round((doneSlots / allSlots.length) * 100) : 0;
+
+      const allTopics = getAllTopicIds();
+      const doneTopics = allTopics.filter(id => state.topicDone[id]).length;
+      const pctTopics = allTopics.length ? Math.round((doneTopics / allTopics.length) * 100) : 0;
+
+      document.getElementById("globalBars").innerHTML = `
+        <div class="bar-box">
+          <div class="bar-label">
+            <span>Tiến độ ca học 33 ngày</span>
+            <span>${doneSlots}/${allSlots.length} ca (${pctSlots}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pctSlots}%"></div></div>
+        </div>
+        <div class="bar-box">
+          <div class="bar-label">
+            <span>Kiến thức cốt lõi (114 mục 80/20 + 8 Triết + 11 VLĐC II)</span>
+            <span>${doneTopics}/${allTopics.length} mục (${pctTopics}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pctTopics}%"></div></div>
+        </div>
+      `;
+    }
+
+    function renderScheduleFilters() {
+      const picker = document.getElementById("dayPicker");
+      picker.innerHTML = APP_DATA.schedule.map(d =>
+        `<option value="${d.date}" ${d.date === state.selectedDay ? "selected" : ""}>${d.displayDate} (${d.weekday})</option>`
+      ).join("");
+
+      document.getElementById("btnModeToday").classList.toggle("active", state.scheduleMode === "today");
+      document.getElementById("btnModeAll").classList.toggle("active", state.scheduleMode === "all");
+
+      const filters = [
+        ["ALL", "Tất cả môn"],
+        ["TRR", "TRR"],
+        ["VLDC2", "VLĐC II"],
+        ["DSDC", "ĐSĐC"],
+        ["TRIET", "Triết"],
+        ["HDH", "HĐH"],
+        ["GTH", "GTH"]
+      ];
+      const wrap = document.getElementById("scheduleSubjectFilters");
+      wrap.innerHTML = filters.map(([code, label]) =>
+        `<button class="chip-btn ${state.scheduleSubject === code ? "active" : ""}" data-sfilter="${code}">${label}</button>`
+      ).join("");
+    }
+
+    function slotMatchesSubject(slot, subjFilter) {
+      if (subjFilter === "ALL") return true;
+      if (slot.subject === subjFilter) return true;
+      if (slot.subject === "MIX") {
+        const mapName = {
+          TRR: "TRR",
+          VLDC2: "VLĐC II",
+          DSDC: "ĐSĐC",
+          TRIET: "Triết",
+          HDH: "HĐH",
+          GTH: "GTH"
+        };
+        return slot.text.includes(mapName[subjFilter]);
+      }
+      return false;
+    }
+
+    function renderSchedule() {
+      renderScheduleFilters();
+      const todayIso = getLocalIsoToday();
+      let daysToShow = APP_DATA.schedule;
+      if (state.scheduleMode === "today") {
+        daysToShow = APP_DATA.schedule.filter(d => d.date === state.selectedDay);
+      }
+
+      const container = document.getElementById("daysList");
+      const cards = [];
+
+      daysToShow.forEach(day => {
+        const visibleSlots = day.slots.filter(s => slotMatchesSubject(s, state.scheduleSubject));
+        if (visibleSlots.length === 0) return;
+
+        const trackable = day.slots.filter(s => s.type === "study" || s.type === "exam");
+        const doneCount = trackable.filter(s => state.completedSlots[s.id]).length;
+        const pct = trackable.length ? Math.round((doneCount / trackable.length) * 100) : 100;
+        const isToday = day.date === todayIso;
+
+        const slotsHtml = visibleSlots.map(s => {
+          const isDone = !!state.completedSlots[s.id];
+          const canCheck = s.type === "study" || s.type === "exam";
+          const rowCls = [
+            "slot-row",
+            isDone ? "done" : "",
+            s.type === "fixed" ? "type-fixed" : "",
+            s.type === "exam" ? "type-exam" : ""
+          ].filter(Boolean).join(" ");
+
+          return `
+            <div class="${rowCls}">
+              ${canCheck
+                ? `<input type="checkbox" class="slot-check" data-slot-id="${s.id}" ${isDone ? "checked" : ""}>`
+                : `<span style="width:18px;text-align:center;color:var(--muted);">•</span>`
+              }
+              <div class="slot-body">
+                <div class="slot-meta">
+                  <span class="slot-period">${s.period}</span>
+                  ${s.start ? `<span class="slot-time">${s.start}–${s.end}</span>` : ""}
+                  <span class="badge badge-${s.subject}">${SUBJECT_LABELS[s.subject] || s.subject}</span>
+                  ${s.type === "exam" ? `<span class="badge badge-exam">LỊCH THI CHÍNH THỨC</span>` : ""}
+                  ${s.pendingMaterial ? `<span class="badge badge-pending">[Chờ bổ sung tài liệu]</span>` : ""}
+                </div>
+                <div class="slot-text">${escapeHtml(s.text)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        cards.push(`
+          <article class="day-card ${isToday ? "is-today" : ""}">
+            <div class="day-head">
+              <div>
+                <div class="day-title">${day.displayDate} (${day.weekday}) ${isToday ? '<span class="badge badge-HDH">Hôm nay</span>' : ""}</div>
+                <div class="day-stage">${escapeHtml(day.stage)}</div>
+              </div>
+              <div class="day-progress-wrap">
+                <div class="day-progress-text">Hoàn thành: ${doneCount}/${trackable.length} ca (${pct}%)</div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+            </div>
+            <div class="slots-wrap">${slotsHtml}</div>
+            <div class="day-note-row">
+              <label for="note-${day.date}">Ghi chú lỗi sai / điểm cần nhớ ngày ${day.displayDate}:</label>
+              <input type="text" id="note-${day.date}" data-note-date="${day.date}" value="${escapeHtml(state.dayNotes[day.date] || "")}" placeholder="Ví dụ: hay quên bước kiểm tra tính đóng, nhầm đơn vị ns/ms...">
+            </div>
+          </article>
+        `);
+      });
+
+      container.innerHTML = cards.length
+        ? cards.join("")
+        : `<div class="card">Không có ca học nào khớp bộ lọc hiện tại.</div>`;
+    }
+
+    function renderTopics() {
+      const subOrder = [
+        ["DSDC", "Đại số đại cương (30)"],
+        ["TRR", "Toán rời rạc (26)"],
+        ["HDH", "Hệ điều hành (21)"],
+        ["GTH", "Cơ sở giải tích hàm (37)"],
+        ["TRIET", "Triết học (8)"],
+        ["VLDC2", "VLĐC II (4+7)"]
+      ];
+
+      document.getElementById("topicSubTabs").innerHTML = subOrder.map(([code, name]) => {
+        const list = APP_DATA.topics[code];
+        const done = list.filter(x => state.topicDone[x.id]).length;
+        const pct = Math.round((done / list.length) * 100);
+        return `<button class="sub-tab-btn ${state.activeTopicSub === code ? "active" : ""}" data-sub="${code}">${name} · ${pct}%</button>`;
+      }).join("");
+
+      const activeList = APP_DATA.topics[state.activeTopicSub] || [];
+      const doneTotal = activeList.filter(x => state.topicDone[x.id]).length;
+      const pctTotal = activeList.length ? Math.round((doneTotal / activeList.length) * 100) : 0;
+      document.getElementById("topicStatsText").textContent = `Đã xong: ${doneTotal}/${activeList.length} (${pctTotal}%)`;
+
+      const noticeEl = document.getElementById("topicExtraNotice");
+      if (state.activeTopicSub === "HDH") {
+        noticeEl.innerHTML = `<div class="notice-box"><strong>Lưu ý ôn bổ sung ngoài giáo trình C1–C5:</strong> Đề cuối kỳ 20221 &amp; 20241 có câu 2 điểm về <strong>Phần mềm tự do (4 quyền tự do, GPL)</strong> và <strong>lệnh phân quyền Linux (<code>chmod</code>, <code>useradd</code>, <code>-rwxrw-r-x</code>)</strong>.</div>`;
+      } else if (state.activeTopicSub === "TRR" || state.activeTopicSub === "GTH") {
+        noticeEl.innerHTML = `<div class="notice-box"><strong>[Chờ bổ sung tài liệu]:</strong> Đã nạp đầy đủ khung mục cốt lõi 80/20 từ bản đồ kiến thức; có thể ôn trước ngay phần này và bổ sung đề/tài liệu sau.</div>`;
+      } else if (state.activeTopicSub === "TRIET") {
+        noticeEl.innerHTML = `<div class="notice-box"><strong>Khung trả lời 4 tầng:</strong> (1) Khái niệm → (2) Nội dung cốt lõi → (3) Ý nghĩa phương pháp luận → (4) Liên hệ thực tiễn bản thân/Việt Nam.</div>`;
+      } else {
+        noticeEl.innerHTML = "";
+      }
+
+      const query = (document.getElementById("topicSearch").value || "").trim().toLowerCase();
+      const tfilter = state.topicFilter || "all";
+
+      const filtered = activeList.filter(item => {
+        const isDone = !!state.topicDone[item.id];
+        if (tfilter === "done" && !isDone) return false;
+        if (tfilter === "todo" && isDone) return false;
+        if (query) {
+          const blob = `${item.chapter} ${item.title} ${item.summary} ${item.trap}`.toLowerCase();
+          if (!blob.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const groups = new Map();
+      filtered.forEach(item => {
+        if (!groups.has(item.chapter)) groups.set(item.chapter, []);
+        groups.get(item.chapter).push(item);
+      });
+
+      const container = document.getElementById("topicsContainer");
+      if (groups.size === 0) {
+        container.innerHTML = `<div class="card">Không tìm thấy mục kiến thức phù hợp.</div>`;
+        return;
+      }
+
+      let htmlOut = "";
+      groups.forEach((items, chapName) => {
+        const chapDone = items.filter(x => state.topicDone[x.id]).length;
+        htmlOut += `
+          <section class="chapter-group">
+            <h3 class="chapter-title">
+              <span>${escapeHtml(chapName)}</span>
+              <span style="font-size:0.78rem;color:var(--muted);">${chapDone}/${items.length} mục</span>
+            </h3>
+            ${items.map(item => {
+              const isDone = !!state.topicDone[item.id];
+              return `
+                <div class="topic-item ${isDone ? "done" : ""}">
+                  <input type="checkbox" class="slot-check topic-check" data-topic-id="${item.id}" ${isDone ? "checked" : ""}>
+                  <div class="topic-main">
+                    <div class="topic-head">
+                      <span class="topic-name">${escapeHtml(item.title)}</span>
+                      ${item.mapHref ? `<a class="btn btn-sm btn-soft" href="${item.mapHref}" target="_blank" rel="noopener">Mở bản đồ ↗</a>` : ""}
+                    </div>
+                    <div class="topic-summary">${escapeHtml(item.summary)}</div>
+                    ${item.trap ? `<div class="topic-trap"><strong>Bẫy cần tránh:</strong> ${escapeHtml(item.trap)}</div>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </section>
+        `;
+      });
+      container.innerHTML = htmlOut;
+    }
+
+    function renderExamLogs() {
+      const filterSubj = document.getElementById("logFilterSubject").value;
+      const logs = state.examLogs || [];
+      const statsWrap = document.getElementById("logStats");
+
+      const bySubj = {};
+      logs.forEach(l => {
+        if (!bySubj[l.subject]) bySubj[l.subject] = [];
+        bySubj[l.subject].push(Number(l.score));
+      });
+
+      statsWrap.innerHTML = Object.keys(bySubj).length
+        ? Object.keys(bySubj).map(code => {
+            const arr = bySubj[code];
+            const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2);
+            return `<span class="badge badge-${code}">${SUBJECT_LABELS[code]}: ${arr.length} đề · TB ${avg}đ</span>`;
+          }).join("")
+        : `<span style="font-size:0.82rem;color:var(--muted);">Chưa có đề nào được ghi lại.</span>`;
+
+      const filtered = filterSubj === "ALL" ? logs : logs.filter(l => l.subject === filterSubj);
+      const tbody = document.getElementById("examLogBody");
+      tbody.innerHTML = filtered.length
+        ? filtered.map(l => `
+            <tr>
+              <td>${escapeHtml(l.date)}</td>
+              <td><span class="badge badge-${l.subject}">${SUBJECT_LABELS[l.subject] || l.subject}</span></td>
+              <td><strong>${escapeHtml(l.name)}</strong></td>
+              <td><strong>${escapeHtml(l.score)}</strong></td>
+              <td>${escapeHtml(l.error || "—")}</td>
+              <td><button type="button" class="btn-sm" data-del-log="${l.id}">Xóa</button></td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">Chưa có dữ liệu khớp bộ lọc.</td></tr>`;
+    }
+
+    function renderSkills() {
+      document.getElementById("skillsGrid").innerHTML = APP_DATA.quickSkills.map((s, idx) => `
+        <article class="skill-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:0.94rem;">${escapeHtml(s.title)}</strong>
+            <span class="badge badge-HDH">${escapeHtml(s.skill)}</span>
+          </div>
+          <div style="font-size:0.83rem;color:var(--muted);">${escapeHtml(s.desc)}</div>
+          <div class="skill-cmd">${escapeHtml(s.cmd)}</div>
+          <button type="button" class="btn-soft btn-sm" data-copy-idx="${idx}" style="align-self:flex-start;">Sao chép câu lệnh</button>
+        </article>
+      `).join("");
+    }
+
+    function renderLibrary() {
+      const mapsEl = document.getElementById("knowledgeMapsList");
+      if (mapsEl) {
+        mapsEl.innerHTML = LIBRARY_DATA.maps.map(m => `
+          <div class="lib-row">
+            <div class="lib-row-info">
+              <span class="badge badge-${m.subject}">${SUBJECT_LABELS[m.subject] || m.subject}</span>
+              <strong style="font-size:0.86rem;">${escapeHtml(m.title)}</strong>
+            </div>
+            <a class="btn btn-sm btn-soft" href="${m.href}" target="_blank" rel="noopener">Mở bản đồ ↗</a>
+          </div>
+        `).join("");
+      }
+
+      const driveInput = document.getElementById("rawDriveInput");
+      const openDriveLink = document.getElementById("openDriveLink");
+      if (driveInput && openDriveLink) {
+        driveInput.value = state.rawDriveUrl || "";
+        if (isValidHttpUrl(state.rawDriveUrl)) {
+          openDriveLink.href = state.rawDriveUrl;
+          openDriveLink.style.display = "inline-block";
+        } else {
+          openDriveLink.href = "#";
+          openDriveLink.style.display = "none";
+        }
+      }
+
+      const filters = [
+        ["ALL", "Tất cả (35)"],
+        ["DSDC", "ĐSĐC (8)"],
+        ["TRR", "TRR (3)"],
+        ["HDH", "HĐH (11)"],
+        ["GTH", "GTH (13)"]
+      ];
+      const filterWrap = document.getElementById("librarySubjectFilters");
+      if (filterWrap) {
+        filterWrap.innerHTML = filters.map(([code, label]) =>
+          `<button type="button" class="chip-btn ${state.librarySubject === code ? "active" : ""}" data-lfilter="${code}">${label}</button>`
+        ).join("");
+      }
+
+      const q = (document.getElementById("librarySearch")?.value || "").trim().toLowerCase();
+      const filtered = LIBRARY_DATA.solutions.filter(item => {
+        if (state.librarySubject && state.librarySubject !== "ALL" && item.subject !== state.librarySubject) return false;
+        if (q) {
+          const hay = `${item.subject} ${SUBJECT_LABELS[item.subject] || ""} ${item.title}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById("libraryCountText");
+      if (countEl) countEl.textContent = `Hiển thị ${filtered.length}/${LIBRARY_DATA.solutions.length} đề`;
+
+      const solEl = document.getElementById("solutionList");
+      if (solEl) {
+        solEl.innerHTML = filtered.length
+          ? filtered.map(item => `
+              <div class="lib-row">
+                <div class="lib-row-info">
+                  <span class="badge badge-${item.subject}">${item.subject}</span>
+                  <strong style="font-size:0.86rem;">${escapeHtml(item.title)}</strong>
+                </div>
+                <div class="lib-actions">
+                  <a class="btn btn-sm btn-soft" href="${item.html}" target="_blank" rel="noopener">Xem online ↗</a>
+                  ${item.pdf ? `<a class="btn btn-sm" href="${item.pdf}" target="_blank" rel="noopener">PDF</a>` : ""}
+                  ${item.docx ? `<a class="btn btn-sm" href="${item.docx}" target="_blank" rel="noopener">DOCX</a>` : ""}
+                </div>
+              </div>
+            `).join("")
+          : `<div style="font-size:0.85rem;color:var(--muted);">Không tìm thấy đề phù hợp.</div>`;
+      }
+    }
+
+    function updateSyncStatusUI(msg) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = msg;
+      const btn = document.getElementById("btnCloudSync");
+      const cfg = loadSyncConfig();
+      if (btn) {
+        btn.textContent = (cfg.token && cfg.gistId) ? "☁ Cloud: Đã kết nối" : "☁ Đồng bộ Cloud";
+      }
+    }
+
+    function openSyncModal() {
+      const cfg = loadSyncConfig();
+      document.getElementById("syncTokenInput").value = cfg.token || "";
+      document.getElementById("syncGistIdInput").value = cfg.gistId || "";
+      document.getElementById("syncAutoCheck").checked = cfg.autoSync !== false;
+      const status = cfg.gistId
+        ? `Đã kết nối Gist (${cfg.gistId}). ${cfg.lastSyncedAt ? "Lần đồng bộ cuối: " + cfg.lastSyncedAt : ""}`
+        : "Chưa cấu hình đồng bộ Cloud.";
+      updateSyncStatusUI(status);
+      document.getElementById("syncModal").classList.add("open");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.remove("open");
+    }
+
+    function formatGistHttpError(status) {
+      if (status === 401 || status === 403) return "Token không hợp lệ hoặc thiếu quyền `gist` (HTTP " + status + ").";
+      if (status === 404) return "Không tìm thấy Gist ID (HTTP 404). Hãy kiểm tra lại Gist ID hoặc để trống để tạo mới.";
+      return "Lỗi kết nối GitHub Gist (HTTP " + status + ").";
+    }
+
+    function scheduleAutoPush() {
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { pushToGist(true); }, 1800);
+    }
+
+    async function pushToGist(silent = false) {
+      const cfg = loadSyncConfig();
+      if (!cfg.token) {
+        if (!silent) updateSyncStatusUI("Vui lòng nhập GitHub Token trước.");
+        return;
+      }
+      const payload = JSON.stringify(state, null, 2);
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + cfg.token,
+        "Content-Type": "application/json"
+      };
+      try {
+        let res;
+        if (!cfg.gistId) {
+          res = await fetch("https://api.github.com/gists", {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              description: "HUST Study Tracker State Sync",
+              public: false,
+              files: { [GIST_FILENAME]: { content: payload } }
+            })
+          });
+        } else {
+          res = await fetch("https://api.github.com/gists/" + encodeURIComponent(cfg.gistId), {
+            method: "PATCH",
+            headers,
+            body: JSON.stringify({
+              files: { [GIST_FILENAME]: { content: payload } }
+            })
+          });
+        }
+        if (!res.ok) {
+          const errMsg = formatGistHttpError(res.status);
+          if (!silent) updateSyncStatusUI(errMsg);
+          return;
+        }
+        const data = await res.json();
+        cfg.gistId = data.id;
+        cfg.lastSyncedAt = new Date().toLocaleString("vi-VN");
+        saveSyncConfig(cfg);
+        const gistInput = document.getElementById("syncGistIdInput");
+        if (gistInput) gistInput.value = cfg.gistId;
+        updateSyncStatusUI(`Đã đẩy tiến độ lên Secret Gist (${cfg.gistId}) lúc ${cfg.lastSyncedAt}.`);
+        if (!silent) showToast("Đã đẩy tiến độ lên Cloud ✓");
+      } catch (e) {
+        if (!silent) updateSyncStatusUI("Không thể kết nối mạng tới GitHub API.");
+      }
+    }
+
+    function hasLocalProgress(st) {
+      return Object.keys(st.completedSlots || {}).length > 0
+        || Object.keys(st.topicDone || {}).length > 0
+        || (st.examLogs || []).length > 0
+        || Object.keys(st.dayNotes || {}).length > 0;
+    }
+
+    async function pullFromGist(silent = false) {
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.gistId) {
+        if (!silent) updateSyncStatusUI("Cần có cả Token và Gist ID để tải dữ liệu về.");
+        return;
+      }
+      try {
+        const res = await fetch("https://api.github.com/gists/" + encodeURIComponent(cfg.gistId), {
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": "Bearer " + cfg.token
+          }
+        });
+        if (!res.ok) {
+          if (!silent) updateSyncStatusUI(formatGistHttpError(res.status));
+          return;
+        }
+        const data = await res.json();
+        const fileObj = data.files && data.files[GIST_FILENAME];
+        if (!fileObj || !fileObj.content) {
+          if (!silent) updateSyncStatusUI("Gist chưa có tệp " + GIST_FILENAME + ".");
+          return;
+        }
+        const remote = JSON.parse(fileObj.content);
+        if (!remote || typeof remote !== "object") return;
+
+        const remoteUpdated = Number(remote.updatedAt || 0);
+        const localUpdated = Number(state.updatedAt || 0);
+        if (silent && hasLocalProgress(state) && remoteUpdated <= localUpdated) {
+          updateSyncStatusUI(`Dữ liệu máy này đã mới nhất (${cfg.lastSyncedAt || "đã đồng bộ"}).`);
+          return;
+        }
+
+        state = Object.assign(loadState(), remote);
+        saveState({ skipCloudSync: true, preserveUpdatedAt: true });
+        renderTopSummary();
+        renderSchedule();
+        renderTopics();
+        renderLibrary();
+        renderExamLogs();
+        switchTab(state.activeTab || "schedule", { skipSave: true });
+        cfg.lastSyncedAt = new Date().toLocaleString("vi-VN");
+        saveSyncConfig(cfg);
+        updateSyncStatusUI(`Đã tải tiến độ từ Cloud lúc ${cfg.lastSyncedAt}.`);
+        showToast("Đã đồng bộ tiến độ từ Cloud ✓");
+      } catch (e) {
+        if (!silent) updateSyncStatusUI("Không thể tải dữ liệu từ GitHub Gist.");
+      }
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép ✓")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã sao chép ✓");
+      } catch (e) {
+        showToast("Không thể tự động sao chép, hãy bôi đen thủ công.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function foldIcsLine(line) {
+      const encoder = new TextEncoder();
+      if (encoder.encode(line).length <= 75) return line;
+      const parts = [];
+      let current = "";
+      let currentBytes = 0;
+      for (const ch of line) {
+        const b = encoder.encode(ch).length;
+        const limit = parts.length === 0 ? 75 : 74;
+        if (currentBytes + b > limit) {
+          parts.push(current);
+          current = " " + ch;
+          currentBytes = 1 + b;
+        } else {
+          current += ch;
+          currentBytes += b;
+        }
+      }
+      if (current) parts.push(current);
+      return parts.join("\r\n");
+    }
+
+    function escapeIcsText(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+    }
+
+    function buildICSString() {
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//HUST Study Tracker//On Thi Cuoi Ky 2026-2027//VI",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Ôn Thi Cuối Kỳ HUST 2026-2027",
+        "X-WR-TIMEZONE:Asia/Ho_Chi_Minh",
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Ho_Chi_Minh",
+        "BEGIN:STANDARD",
+        "DTSTART:19700101T000000",
+        "TZOFFSETFROM:+0700",
+        "TZOFFSETTO:+0700",
+        "TZNAME:+07",
+        "END:STANDARD",
+        "END:VTIMEZONE"
+      ];
+
+      const stamp = "20261217T000000Z";
+      APP_DATA.schedule.forEach(day => {
+        const ymd = day.date.replace(/-/g, "");
+        day.slots.forEach(slot => {
+          if (slot.type !== "study" && slot.type !== "exam") return;
+          if (!slot.start || !slot.end) return;
+          const st = slot.start.replace(":", "") + "00";
+          const en = slot.end.replace(":", "") + "00";
+          const prefix = slot.type === "exam" ? "[THI] " : `[${SUBJECT_LABELS[slot.subject] || slot.subject}] `;
+          const pendingTag = slot.pendingMaterial ? " [Chờ bổ sung tài liệu]" : "";
+          const summary = prefix + slot.text;
+          const desc = `${day.stage} (${slot.period})${pendingTag}`;
+
+          lines.push("BEGIN:VEVENT");
+          lines.push(`UID:${slot.id}@hust-study-tracker`);
+          lines.push(`DTSTAMP:${stamp}`);
+          lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${ymd}T${st}`);
+          lines.push(`DTEND;TZID=Asia/Ho_Chi_Minh:${ymd}T${en}`);
+          lines.push(foldIcsLine("SUMMARY:" + escapeIcsText(summary)));
+          lines.push(foldIcsLine("DESCRIPTION:" + escapeIcsText(desc)));
+          lines.push("BEGIN:VALARM");
+          lines.push("ACTION:DISPLAY");
+          lines.push("DESCRIPTION:Nhắc trước 15 phút");
+          lines.push("TRIGGER:-PT15M");
+          lines.push("END:VALARM");
+          lines.push("END:VEVENT");
+        });
+      });
+
+      lines.push("END:VCALENDAR");
+      return lines.join("\r\n") + "\r\n";
+    }
+
+    function exportICS() {
+      const content = buildICSString();
+      const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lich_on_thi_HUST_2026_2027.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất tệp lịch .ics ✓");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sao_luu_on_thi_${getLocalIsoToday()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất tệp sao lưu JSON ✓");
+    }
+
+    function switchTab(tabName, options = {}) {
+      state.activeTab = tabName;
+      if (!options.skipSave) {
+        saveState({ skipCloudSync: true });
+      }
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabName}`));
+    }
+
+    function initApp() {
+      // Nạp gợi ý tên đề & ngày mặc định
+      document.getElementById("examNameList").innerHTML = APP_DATA.examSuggestions.map(n => `<option value="${escapeHtml(n)}">`).join("");
+      document.getElementById("logDate").value = getLocalIsoToday();
+
+      renderTopSummary();
+      renderSchedule();
+      renderTopics();
+      renderLibrary();
+      renderExamLogs();
+      renderSkills();
+      switchTab(state.activeTab || "schedule", { skipSave: true });
+      updateSyncStatusUI("");
+
+      const initialCfg = loadSyncConfig();
+      if (initialCfg.token && initialCfg.gistId && initialCfg.autoSync) {
+        pullFromGist(true);
+      }
+
+      // Chuyển tab chính
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Điều khiển lịch học
+      document.getElementById("btnModeToday").addEventListener("click", () => {
+        state.scheduleMode = "today";
+        state.selectedDay = findDefaultDayIso();
+        saveState();
+        renderSchedule();
+      });
+      document.getElementById("btnModeAll").addEventListener("click", () => {
+        state.scheduleMode = "all";
+        saveState();
+        renderSchedule();
+      });
+      document.getElementById("dayPicker").addEventListener("change", e => {
+        state.scheduleMode = "today";
+        state.selectedDay = e.target.value;
+        saveState();
+        renderSchedule();
+      });
+      document.getElementById("btnPrevDay").addEventListener("click", () => {
+        const idx = APP_DATA.schedule.findIndex(d => d.date === state.selectedDay);
+        if (idx > 0) {
+          state.scheduleMode = "today";
+          state.selectedDay = APP_DATA.schedule[idx - 1].date;
+          saveState();
+          renderSchedule();
+        }
+      });
+      document.getElementById("btnNextDay").addEventListener("click", () => {
+        const idx = APP_DATA.schedule.findIndex(d => d.date === state.selectedDay);
+        if (idx >= 0 && idx < APP_DATA.schedule.length - 1) {
+          state.scheduleMode = "today";
+          state.selectedDay = APP_DATA.schedule[idx + 1].date;
+          saveState();
+          renderSchedule();
+        }
+      });
+      document.getElementById("scheduleSubjectFilters").addEventListener("click", e => {
+        const btn = e.target.closest("[data-sfilter]");
+        if (!btn) return;
+        state.scheduleSubject = btn.dataset.sfilter;
+        saveState();
+        renderSchedule();
+      });
+
+      document.getElementById("daysList").addEventListener("change", e => {
+        if (e.target.matches("[data-slot-id]")) {
+          const id = e.target.dataset.slotId;
+          if (e.target.checked) state.completedSlots[id] = true;
+          else delete state.completedSlots[id];
+          saveState();
+          renderTopSummary();
+          renderSchedule();
+        }
+      });
+      document.getElementById("daysList").addEventListener("input", e => {
+        if (e.target.matches("[data-note-date]")) {
+          const d = e.target.dataset.noteDate;
+          state.dayNotes[d] = e.target.value;
+          saveState();
+        }
+      });
+
+      // Kiến thức cốt lõi
+      document.getElementById("topicSubTabs").addEventListener("click", e => {
+        const btn = e.target.closest("[data-sub]");
+        if (!btn) return;
+        state.activeTopicSub = btn.dataset.sub;
+        saveState();
+        renderTopics();
+      });
+      document.getElementById("topicSearch").addEventListener("input", () => renderTopics());
+      document.querySelectorAll("[data-tfilter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.topicFilter = btn.dataset.tfilter;
+          document.querySelectorAll("[data-tfilter]").forEach(b => b.classList.toggle("active", b === btn));
+          saveState();
+          renderTopics();
+        });
+      });
+      document.getElementById("topicsContainer").addEventListener("change", e => {
+        if (e.target.matches("[data-topic-id]")) {
+          const id = e.target.dataset.topicId;
+          if (e.target.checked) state.topicDone[id] = true;
+          else delete state.topicDone[id];
+          saveState();
+          renderTopSummary();
+          renderTopics();
+        }
+      });
+
+      // Nhật ký luyện đề
+      document.getElementById("examLogForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const subject = document.getElementById("logSubject").value;
+        const name = document.getElementById("logName").value.trim();
+        const date = document.getElementById("logDate").value;
+        const score = document.getElementById("logScore").value;
+        const error = document.getElementById("logError").value.trim();
+        if (!name) return;
+        state.examLogs.unshift({
+          id: "log-" + Date.now(),
+          subject,
+          name,
+          date,
+          score,
+          error
+        });
+        saveState();
+        document.getElementById("logName").value = "";
+        document.getElementById("logScore").value = "";
+        document.getElementById("logError").value = "";
+        renderExamLogs();
+        showToast("Đã lưu vào nhật ký ✓");
+      });
+      document.getElementById("logFilterSubject").addEventListener("change", () => renderExamLogs());
+      document.getElementById("examLogBody").addEventListener("click", e => {
+        const btn = e.target.closest("[data-del-log]");
+        if (!btn) return;
+        const id = btn.dataset.delLog;
+        state.examLogs = (state.examLogs || []).filter(x => x.id !== id);
+        saveState();
+        renderExamLogs();
+      });
+
+      // Sao chép câu lệnh kỹ năng
+      document.getElementById("skillsGrid").addEventListener("click", e => {
+        const btn = e.target.closest("[data-copy-idx]");
+        if (!btn) return;
+        const item = APP_DATA.quickSkills[Number(btn.dataset.copyIdx)];
+        if (item) copyText(item.cmd);
+      });
+
+      // Kho tài liệu & Đáp án
+      document.getElementById("librarySubjectFilters").addEventListener("click", e => {
+        const btn = e.target.closest("[data-lfilter]");
+        if (!btn) return;
+        state.librarySubject = btn.dataset.lfilter;
+        saveState({ skipCloudSync: true });
+        renderLibrary();
+      });
+      document.getElementById("librarySearch").addEventListener("input", () => renderLibrary());
+      document.getElementById("btnSaveDriveUrl").addEventListener("click", () => {
+        const url = document.getElementById("rawDriveInput").value.trim();
+        if (url && !isValidHttpUrl(url)) {
+          showToast("Link phải bắt đầu bằng https:// hoặc http://");
+          return;
+        }
+        state.rawDriveUrl = url;
+        saveState();
+        renderLibrary();
+        showToast(url ? "Đã lưu link Google Drive ✓" : "Đã xóa link Drive");
+      });
+
+      // Đồng bộ Cloud (GitHub Gist)
+      document.getElementById("btnCloudSync").addEventListener("click", openSyncModal);
+      document.getElementById("btnCloseSyncModal").addEventListener("click", closeSyncModal);
+      document.getElementById("syncModal").addEventListener("click", e => {
+        if (e.target.id === "syncModal") closeSyncModal();
+      });
+      document.getElementById("btnSyncConnect").addEventListener("click", async () => {
+        const token = document.getElementById("syncTokenInput").value.trim();
+        const gistId = document.getElementById("syncGistIdInput").value.trim();
+        const autoSync = document.getElementById("syncAutoCheck").checked;
+        if (!token) {
+          updateSyncStatusUI("Vui lòng dán GitHub Token (có quyền gist).");
+          return;
+        }
+        const cfg = loadSyncConfig();
+        cfg.token = token;
+        cfg.gistId = gistId;
+        cfg.autoSync = autoSync;
+        saveSyncConfig(cfg);
+        if (gistId) {
+          await pullFromGist(false);
+        } else {
+          await pushToGist(false);
+        }
+      });
+      document.getElementById("btnSyncPush").addEventListener("click", async () => {
+        const token = document.getElementById("syncTokenInput").value.trim();
+        const gistId = document.getElementById("syncGistIdInput").value.trim();
+        const autoSync = document.getElementById("syncAutoCheck").checked;
+        const cfg = loadSyncConfig();
+        if (token) cfg.token = token;
+        if (gistId) cfg.gistId = gistId;
+        cfg.autoSync = autoSync;
+        saveSyncConfig(cfg);
+        await pushToGist(false);
+      });
+      document.getElementById("btnSyncPull").addEventListener("click", async () => {
+        const token = document.getElementById("syncTokenInput").value.trim();
+        const gistId = document.getElementById("syncGistIdInput").value.trim();
+        const autoSync = document.getElementById("syncAutoCheck").checked;
+        const cfg = loadSyncConfig();
+        if (token) cfg.token = token;
+        if (gistId) cfg.gistId = gistId;
+        cfg.autoSync = autoSync;
+        saveSyncConfig(cfg);
+        await pullFromGist(false);
+      });
+      document.getElementById("btnSyncClear").addEventListener("click", () => {
+        try { localStorage.removeItem(SYNC_CFG_KEY); } catch (e) {}
+        document.getElementById("syncTokenInput").value = "";
+        document.getElementById("syncGistIdInput").value = "";
+        updateSyncStatusUI("Đã xóa cấu hình đồng bộ trên máy này.");
+        showToast("Đã xóa cấu hình Cloud ✓");
+      });
+
+      // Xuất / Nhập dữ liệu
+      document.getElementById("btnExportIcs").addEventListener("click", exportICS);
+      document.getElementById("btnExportJson").addEventListener("click", exportJSON);
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        document.getElementById("importJsonFile").click();
+      });
+      document.getElementById("importJsonFile").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!imported || typeof imported !== "object") throw new Error("Dữ liệu không hợp lệ");
+            state = Object.assign(loadState(), imported);
+            saveState();
+            renderTopSummary();
+            renderSchedule();
+            renderTopics();
+            renderLibrary();
+            renderExamLogs();
+            switchTab(state.activeTab || "schedule", { skipSave: true });
+            showToast("Đã khôi phục dữ liệu JSON ✓");
+          } catch (err) {
+            showToast("Tệp JSON không hợp lệ.");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+        e.target.value = "";
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+    window.__TRACKER_API__ = { APP_DATA, buildICSString };
+  </script>
+</body>
+</html>

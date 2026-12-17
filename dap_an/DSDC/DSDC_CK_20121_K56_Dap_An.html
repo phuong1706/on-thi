@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20121 (K56, Đề 1) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20121 (<code>DSDC_CK_20121_K56.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1</a>
+<a class="toc-h3" href="#sec-8">Câu 2</a>
+<a class="toc-h3" href="#sec-13">Câu 3</a>
+<a class="toc-h3" href="#sec-18">Câu 4</a>
+<a class="toc-h3" href="#sec-23">Câu 5</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20121 (K56, Đề 1) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20121_K56.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20121 (<code>DSDC_CK_20121_K56.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho tập hợp <span class="math-inline">$X = \{1, 2, 3, 4, 5, 6, 7\}$</span>.<br>
+a) Xây dựng một quan hệ <span class="math-inline">$A$</span> nào đó trên <span class="math-inline">$X$</span>, biết <span class="math-inline">$A$</span> có <span class="math-inline">$12$</span> phần tử. Biểu diễn ma trận <span class="math-inline">$D$</span> của quan hệ <span class="math-inline">$A$</span>.<br>
+b) Tìm một quan hệ tương đương có <span class="math-inline">$8$</span> phần tử trên tập hợp <span class="math-inline">$X$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Quan hệ hai ngôi và biểu diễn ma trận (Bài giảng <code>B3</code>):</strong></p>
+<ul><li>Quan hệ <span class="math-inline">$A$</span> trên tập <span class="math-inline">$X = \{1, 2, \dots, 7\}$</span> là một tập con <span class="math-inline">$A \subseteq X \times X$</span>.</li><li>Ma trận <span class="math-inline">$D = (d_{ij})_{7 \times 7}$</span> của quan hệ <span class="math-inline">$A$</span> xác định bởi <span class="math-inline">$d_{ij} = 1$</span> nếu <span class="math-inline">$(i, j) \in A$</span> và <span class="math-inline">$d_{ij} = 0$</span> nếu <span class="math-inline">$(i, j) \notin A$</span>. Tổng số phần tử bằng <span class="math-inline">$1$</span> trong <span class="math-inline">$D$</span> chính bằng <span class="math-inline">$|A|$</span>.</li></ul></li><li><p><strong>Quan hệ tương đương và phân hoạch (Bài giảng <code>B3</code>):</strong></p>
+<ul><li>Quan hệ <span class="math-inline">$R \subseteq X \times X$</span> là <em>quan hệ tương đương</em> nếu thỏa mãn <span class="math-inline">$3$</span> tính chất: phản xạ (<span class="math-inline">$\forall x \in X,\ (x, x) \in R$</span>), đối xứng (<span class="math-inline">$(x, y) \in R \implies (y, x) \in R$</span>) và bắc cầu (<span class="math-inline">$(x, y) \in R \text{ và } (y, z) \in R \implies (x, z) \in R$</span>).</li><li>Mọi quan hệ tương đương trên <span class="math-inline">$X$</span> tương ứng <span class="math-inline">$1-1$</span> với một phân hoạch <span class="math-inline">$X = X_1 \sqcup X_2 \sqcup \dots \sqcup X_m$</span> thành các lớp tương đương, và khi đó số cặp thuộc <span class="math-inline">$R$</span> là <span class="math-inline">$|R| = \sum_{k=1}^m |X_k|^2$</span>.</li></ul></li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Ý (a) xây dựng quan hệ kích thước <span class="math-inline">$12$</span> và ma trận biểu diễn; ý (b) câu hỏi kiểm tra bản chất chẵn/lẻ của số phần tử trong quan hệ tương đương trên tập <span class="math-inline">$7$</span> phần tử!</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): chọn một quan hệ thật gọn và dễ kiểm đếm (ví dụ lấy <span class="math-inline">$7$</span> cặp hàng <span class="math-inline">$1$</span> là <span class="math-inline">$(1, 1), \dots, (1, 7)$</span> và <span class="math-inline">$5$</span> cặp hàng <span class="math-inline">$2$</span> là <span class="math-inline">$(2, 1), \dots, (2, 5)$</span>) rồi viết tường minh ma trận <span class="math-inline">$7 \times 7$</span> với tổng đúng <span class="math-inline">$12$</span> số <span class="math-inline">$1$</span>.</li><li><p>Ý (b): <strong>KHÔNG TỒN TẠI</strong> quan hệ tương đương nào có <span class="math-inline">$8$</span> phần tử trên tập <span class="math-inline">$X$</span> gồm <span class="math-inline">$7$</span> phần tử! Chứng minh bằng <span class="math-inline">$2$</span> cách song song cho cực kỳ chắc chắn:</p>
+<ul><li><em>Cách 1 (tính chẵn lẻ từ phản xạ và đối xứng):</em> Mọi quan hệ tương đương <span class="math-inline">$R$</span> trên <span class="math-inline">$X$</span> đều chứa <span class="math-inline">$7$</span> cặp đường chéo <span class="math-inline">$(1,1), \dots, (7,7)$</span> (do tính phản xạ). Các cặp ngoài đường chéo <span class="math-inline">$(a, b)$</span> (<span class="math-inline">$a \neq b$</span>) luôn xuất hiện theo từng đôi phân biệt <span class="math-inline">$\{(a, b), (b, a)\}$</span> (do tính đối xứng). Vậy <span class="math-inline">$|R| = 7 + 2k$</span> (<span class="math-inline">$k \in \mathbb{N}$</span>) luôn là <strong>số lẻ</strong>, không thể bằng <span class="math-inline">$8$</span>!</li><li><em>Cách 2 (qua tổng bình phương kích thước phân hoạch):</em> <span class="math-inline">$8 = \sum |X_k|^2$</span> với <span class="math-inline">$\sum |X_k| = 7$</span> vô nghiệm nguyên dương (tổng nhỏ nhất lớn hơn <span class="math-inline">$7$</span> là <span class="math-inline">$2^2 + 1^2 + 1^2 + 1^2 + 1^2 + 1^2 = 9$</span>).</li></ul></li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (b), cố gắng ghép đại <span class="math-inline">$8$</span> cặp bất chấp làm mất tính phản xạ (chỉ lấy <span class="math-inline">$6$</span> cặp đường chéo <span class="math-inline">$+ 2$</span> cặp đối xứng) hoặc mất tính đối xứng (thêm đúng <span class="math-inline">$1$</span> cặp <span class="math-inline">$(1, 2)$</span> vào <span class="math-inline">$7$</span> cặp đường chéo để được <span class="math-inline">$8$</span> cặp)! Nếu làm thế là sai hoàn toàn.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Xây dựng quan hệ <span class="math-inline">$A$</span> có <span class="math-inline">$12$</span> phần tử trên <span class="math-inline">$X$</span> và biểu diễn ma trận <span class="math-inline">$D$</span>:</strong></p>
+<p>Chọn quan hệ <span class="math-inline">$A \subseteq X \times X$</span> gồm <span class="math-inline">$12$</span> cặp có thứ tự sau (lấy <span class="math-inline">$7$</span> cặp có thành phần đầu bằng <span class="math-inline">$1$</span> và <span class="math-inline">$5$</span> cặp đầu tiên có thành phần đầu bằng <span class="math-inline">$2$</span>):</p>
+<div class="math-display">$$A = \big\{(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5)\big\}.$$</div>
+<p>Rõ ràng <span class="math-inline">$A \subseteq X \times X$</span> và <span class="math-inline">$|A| = 7 + 5 = 12$</span>.</p>
+<p>Ma trận <span class="math-inline">$D = (d_{ij})_{7 \times 7}$</span> biểu diễn quan hệ <span class="math-inline">$A$</span> (với <span class="math-inline">$d_{ij} = 1$</span> nếu <span class="math-inline">$(i, j) \in A$</span>, và <span class="math-inline">$d_{ij} = 0$</span> nếu <span class="math-inline">$(i, j) \notin A$</span>) là:</p>
+<div class="math-display">$$D = \begin{bmatrix}
+1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 \\
+1 &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0
+\end{bmatrix}.$$</div>
+<p><strong>b) Tìm một quan hệ tương đương có <span class="math-inline">$8$</span> phần tử trên tập hợp <span class="math-inline">$X$</span>:</strong></p>
+<p><strong>Trả lời:</strong> <strong>Không tồn tại</strong> quan hệ tương đương nào trên <span class="math-inline">$X = \{1, 2, 3, 4, 5, 6, 7\}$</span> có đúng <span class="math-inline">$8$</span> phần tử.</p>
+<p><em>Chứng minh:</em><br>
+Giả sử <span class="math-inline">$R \subseteq X \times X$</span> là một quan hệ tương đương bất kỳ trên <span class="math-inline">$X$</span> (<span class="math-inline">$|X| = 7$</span>). Ta phân tích cấu trúc của tập <span class="math-inline">$R$</span>:</p>
+<ol><li><strong>Các cặp trên đường chéo:</strong> Do tính phản xạ của quan hệ tương đương, với mọi <span class="math-inline">$i \in \{1, 2, \dots, 7\}$</span> ta đều phải có <span class="math-inline">$(i, i) \in R$</span>. Có đúng <span class="math-inline">$7$</span> cặp như vậy.</li><li><strong>Các cặp ngoài đường chéo:</strong> Ký hiệu <span class="math-inline">$R' = \{(a, b) \in R \mid a \neq b\}$</span>. Khi đó <span class="math-inline">$R = \{(i, i) \mid i \in X\} \sqcup R'$</span>, nên <span class="math-inline">$|R| = 7 + |R'|$</span>.<br>
+Do tính đối xứng của <span class="math-inline">$R$</span>, với mọi cặp <span class="math-inline">$(a, b) \in R'$</span> (<span class="math-inline">$a \neq b$</span>), ta cũng có <span class="math-inline">$(b, a) \in R'$</span> và <span class="math-inline">$(b, a) \neq (a, b)$</span>. Vì vậy tập <span class="math-inline">$R'$</span> chia thành các cặp đôi rời nhau dạng <span class="math-inline">$\{(a, b), (b, a)\}$</span> (với <span class="math-inline">$a &lt; b$</span>), suy ra <span class="math-inline">$|R'| = 2k$</span> là một <strong>số chẵn</strong> (<span class="math-inline">$k \in \mathbb{N}$</span>).</li><li><p>Từ đó, số phần tử của mọi quan hệ tương đương <span class="math-inline">$R$</span> trên <span class="math-inline">$X$</span> đều có dạng:</p>
+<div class="math-display">$$|R| = 7 + 2k \quad (k \in \mathbb{N}),$$</div>
+<p>tức là <span class="math-inline">$|R|$</span> luôn phải là một <strong>số lẻ</strong> (và <span class="math-inline">$|R| \ge 7$</span>). Do <span class="math-inline">$8$</span> là số chẵn nên không thể có <span class="math-inline">$|R| = 8$</span>.</p></li></ol>
+<p><em>(Kiểm chứng bổ sung qua phân hoạch lớp tương đương: Nếu các lớp tương đương của <span class="math-inline">$R$</span> có kích thước <span class="math-inline">$n_1, n_2, \dots, n_m \ge 1$</span> với <span class="math-inline">$n_1 + \dots + n_m = 7$</span>, thì <span class="math-inline">$|R| = \sum_{j=1}^m n_j^2$</span>. Nếu tất cả <span class="math-inline">$n_j = 1$</span> thì <span class="math-inline">$|R| = 7$</span>; nếu có ít nhất một <span class="math-inline">$n_j \ge 2$</span> thì <span class="math-inline">$n_j^2 \ge n_j + 2$</span>, suy ra <span class="math-inline">$|R| \ge 7 + 2 = 9$</span>).</em></p>
+<p>Vậy không tồn tại quan hệ tương đương nào có <span class="math-inline">$8$</span> phần tử trên <span class="math-inline">$X$</span>.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Cho <span class="math-inline">$G$</span> là <span class="math-inline">$1$</span> nhóm giao hoán (với <span class="math-inline">$e$</span> là phần tử đơn vị) có đúng <span class="math-inline">$n$</span> phần tử khác nhau là <span class="math-inline">$x_1, x_2, x_3, \dots, x_n$</span>. Chứng minh <span class="math-inline">$\left(\prod_{i=1}^n x_i\right)^2 = e$</span>.<br>
+b) Trong nhóm các phép thế <span class="math-inline">$S_9$</span>, cho phép thế sau:</p>
+<div class="math-display">$$\sigma = \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9 \\ 3 &amp; 8 &amp; 6 &amp; 9 &amp; 1 &amp; 7 &amp; 5 &amp; 2 &amp; 4 \end{pmatrix}.$$</div>
+<p>Tìm số nghịch thế và dấu của <span class="math-inline">$\sigma^3$</span>.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tính chất phần tử nghịch đảo trong nhóm giao hoán (Bài giảng <code>B7</code>):</strong> Phép tương ứng <span class="math-inline">$x \mapsto x^{-1}$</span> là một song ánh từ <span class="math-inline">$G$</span> lên chính nó (vì <span class="math-inline">$(x^{-1})^{-1} = x$</span>). Trong nhóm giao hoán, <span class="math-inline">$(ab)^2 = a^2 b^2$</span> và có thể sắp xếp lại thứ tự các nhân tử tùy ý.</li><li><p><strong>Nhóm đối xứng <span class="math-inline">$S_n$</span>, tích phép thế, nghịch thế và dấu (Bài giảng <code>B10</code>):</strong></p>
+<ul><li>Hợp thành (tích) phép thế <span class="math-inline">$\sigma^3 = \sigma \circ \sigma \circ \sigma$</span> tác động từ phải sang trái: <span class="math-inline">$\sigma^3(k) = \sigma(\sigma(\sigma(k)))$</span>.</li><li>Số nghịch thế của phép thế <span class="math-inline">$\tau \in S_n$</span> là số cặp chỉ số <span class="math-inline">$(i, j)$</span> sao cho <span class="math-inline">$1 \le i &lt; j \le n$</span> và <span class="math-inline">$\tau(i) &gt; \tau(j)$</span>.</li><li>Dấu của phép thế: <span class="math-inline">$\operatorname{sgn}(\tau) = (-1)^{N(\tau)}$</span>, trong đó <span class="math-inline">$N(\tau)$</span> là số nghịch thế của <span class="math-inline">$\tau$</span>.</li></ul></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Ý (a) là bài tập kinh điển về tích mọi phần tử của nhóm Abel hữu hạn (một dạng tổng quát của Định lý Wilson); ý (b) tính lũy thừa phép thế trong <span class="math-inline">$S_9$</span> rồi đếm số nghịch thế và xác định dấu.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Đặt <span class="math-inline">$P = \prod_{i=1}^n x_i$</span>. Vì <span class="math-inline">$G$</span> giao hoán, có thể bình phương thành <span class="math-inline">$P^2 = P \cdot P$</span>, mặt khác ánh xạ <span class="math-inline">$x \mapsto x^{-1}$</span> là song ánh trên <span class="math-inline">$G$</span> nên <span class="math-inline">$\{x_1^{-1}, \dots, x_n^{-1}\} = \{x_1, \dots, x_n\}$</span>, suy ra <span class="math-inline">$\prod_{i=1}^n x_i^{-1} = P$</span> (hoặc ghép cặp các phần tử với nghịch đảo của chúng, chú ý các phần tử thỏa <span class="math-inline">$x_i^2 = e$</span> khi bình phương cũng bằng <span class="math-inline">$e$</span>). Cách dùng song ánh <span class="math-inline">$x \mapsto x^{-1}$</span> kết hợp tính giao hoán cực kỳ sạch và không sót trường hợp.</li><li><p>Ý (b): Phân tích <span class="math-inline">$\sigma$</span> thành các xích (chu trình) rời nhau để tính <span class="math-inline">$\sigma^3$</span> nhanh và tránh nhầm: <span class="math-inline">$\sigma = (1\; 3\; 6\; 7\; 5)(2\; 8)(4\; 9)$</span>. Vì các xích rời nhau giao hoán với nhau:</p>
+<ul><li><span class="math-inline">$(1\; 3\; 6\; 7\; 5)^3 = (1\; 7\; 6\; 5\; 3)$</span>? Khoan, kiểm tra cẩn thận! <span class="math-inline">$1 \to 3 \to 6 \to 7$</span>, <span class="math-inline">$7 \to 5 \to 1 \to 3$</span>, <span class="math-inline">$3 \to 6 \to 7 \to 5$</span>, <span class="math-inline">$5 \to 1 \to 3 \to 6$</span>, <span class="math-inline">$6 \to 7 \to 5 \to 1$</span> <span class="math-inline">$\implies (1\; 7\; 3\; 5\; 6)$</span>!</li><li><span class="math-inline">$(2\; 8)^3 = (2\; 8)$</span>; <span class="math-inline">$(4\; 9)^3 = (4\; 9)$</span>.<br>
+Viết ra dạng bảng <span class="math-inline">$2$</span> hàng cho <span class="math-inline">$\sigma^3$</span>, rồi đếm số nghịch thế từng cột từ <span class="math-inline">$i = 1$</span> đến <span class="math-inline">$9$</span> (không nhảy bước!) để cộng tổng <span class="math-inline">$N(\sigma^3) = 26$</span>, suy ra <span class="math-inline">$\operatorname{sgn}(\sigma^3) = +1$</span>.</li></ul></li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (a) viết <span class="math-inline">$\left(\prod x_i\right)^2 = \prod x_i^2$</span> mà quên giải thích dựa vào tính <strong>giao hoán</strong>; ở ý (b) đếm thiếu/thừa nghịch thế (chú ý đề hỏi <em>số nghịch thế</em> và <em>dấu</em> của <strong><span class="math-inline">$\sigma^3$</span></strong>, không phải của <span class="math-inline">$\sigma$</span>!).</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Chứng minh <span class="math-inline">$\left(\prod_{i=1}^n x_i\right)^2 = e$</span>:</strong></p>
+<p>Đặt <span class="math-inline">$P = \prod_{i=1}^n x_i = x_1 x_2 \cdots x_n$</span>.<br>
+Xét ánh xạ <span class="math-inline">$f: G \to G$</span> xác định bởi <span class="math-inline">$f(x) = x^{-1}$</span>.</p>
+<ul><li>Ánh xạ <span class="math-inline">$f$</span> là đơn ánh: nếu <span class="math-inline">$f(x) = f(y) \implies x^{-1} = y^{-1} \implies (x^{-1})^{-1} = (y^{-1})^{-1} \implies x = y$</span>.</li><li>Ánh xạ <span class="math-inline">$f$</span> là toàn ánh: với mọi <span class="math-inline">$y \in G$</span>, phần tử <span class="math-inline">$y^{-1} \in G$</span> thỏa mãn <span class="math-inline">$f(y^{-1}) = (y^{-1})^{-1} = y$</span>.<br>
+Do đó <span class="math-inline">$f$</span> là một song ánh trên <span class="math-inline">$G$</span>, nghĩa là dãy <span class="math-inline">$(x_1^{-1}, x_2^{-1}, \dots, x_n^{-1})$</span> chỉ là một hoán vị của dãy <span class="math-inline">$(x_1, x_2, \dots, x_n)$</span>.</li></ul>
+<p>Vì <span class="math-inline">$G$</span> là nhóm giao hoán, tích các phần tử không phụ thuộc vào thứ tự nhân các nhân tử. Do đó:</p>
+<div class="math-display">$$\prod_{i=1}^n x_i^{-1} = \prod_{i=1}^n x_i = P.$$</div>
+<p>Mặt khác, trong nhóm giao hoán ta cũng có <span class="math-inline">$(ab)^{-1} = b^{-1}a^{-1} = a^{-1}b^{-1}$</span>, và quy nạp cho <span class="math-inline">$n$</span> phần tử được:</p>
+<div class="math-display">$$P^{-1} = (x_1 x_2 \cdots x_n)^{-1} = x_n^{-1} \cdots x_2^{-1} x_1^{-1} = x_1^{-1} x_2^{-1} \cdots x_n^{-1} = \prod_{i=1}^n x_i^{-1} = P.$$</div>
+<p>Nhân hai vế của đẳng thức <span class="math-inline">$P = P^{-1}$</span> với <span class="math-inline">$P$</span>, ta thu được:</p>
+<div class="math-display">$$P^2 = P \cdot P = P \cdot P^{-1} = e.$$</div>
+<p>Vậy <span class="math-inline">$\left(\prod_{i=1}^n x_i\right)^2 = e$</span>.</p>
+<p><strong>b) Tìm số nghịch thế và dấu của <span class="math-inline">$\sigma^3$</span> trong <span class="math-inline">$S_9$</span>:</strong></p>
+<p><strong>Bước 1: Tính <span class="math-inline">$\sigma^3$</span>:</strong><br>
+Từ bảng biểu diễn của <span class="math-inline">$\sigma$</span>:</p>
+<div class="math-display">$$\sigma = \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9 \\ 3 &amp; 8 &amp; 6 &amp; 9 &amp; 1 &amp; 7 &amp; 5 &amp; 2 &amp; 4 \end{pmatrix}.$$</div>
+<p>Phân tích <span class="math-inline">$\sigma$</span> thành tích các chu trình (xích) rời nhau:</p>
+<ul><li><span class="math-inline">$1 \mapsto 3 \mapsto 6 \mapsto 7 \mapsto 5 \mapsto 1 \implies (1\; 3\; 6\; 7\; 5)$</span> (xích độ dài <span class="math-inline">$5$</span>);</li><li><span class="math-inline">$2 \mapsto 8 \mapsto 2 \implies (2\; 8)$</span> (chuyển vị, độ dài <span class="math-inline">$2$</span>);</li><li><span class="math-inline">$4 \mapsto 9 \mapsto 4 \implies (4\; 9)$</span> (chuyển vị, độ dài <span class="math-inline">$2$</span>).</li></ul>
+<p>Vậy <span class="math-inline">$\sigma = (1\; 3\; 6\; 7\; 5)(2\; 8)(4\; 9)$</span>. Vì các chu trình rời nhau giao hoán với nhau nên:</p>
+<div class="math-display">$$\sigma^3 = (1\; 3\; 6\; 7\; 5)^3 (2\; 8)^3 (4\; 9)^3.$$</div>
+<p>Tính từng lũy thừa:</p>
+<ul><li><span class="math-inline">$(1\; 3\; 6\; 7\; 5)^3$</span>:<br>
+<span class="math-inline">$1 \mapsto 3 \mapsto 6 \mapsto 7$</span>; <span class="math-inline">$7 \mapsto 5 \mapsto 1 \mapsto 3$</span>; <span class="math-inline">$3 \mapsto 6 \mapsto 7 \mapsto 5$</span>; <span class="math-inline">$5 \mapsto 1 \mapsto 3 \mapsto 6$</span>; <span class="math-inline">$6 \mapsto 7 \mapsto 5 \mapsto 1$</span>, tức <span class="math-inline">$(1\; 7\; 3\; 5\; 6)$</span>.</li><li><span class="math-inline">$(2\; 8)^3 = (2\; 8)^2 (2\; 8) = \operatorname{id} \cdot (2\; 8) = (2\; 8)$</span>.</li><li><span class="math-inline">$(4\; 9)^3 = (4\; 9)^2 (4\; 9) = \operatorname{id} \cdot (4\; 9) = (4\; 9)$</span>.</li></ul>
+<p>Viết <span class="math-inline">$\sigma^3$</span> dưới dạng bảng <span class="math-inline">$2$</span> dòng:</p>
+<div class="math-display">$$\sigma^3 = \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; 9 \\ 7 &amp; 8 &amp; 5 &amp; 9 &amp; 6 &amp; 1 &amp; 3 &amp; 2 &amp; 4 \end{pmatrix}.$$</div>
+<p><strong>Bước 2: Đếm số nghịch thế <span class="math-inline">$N(\sigma^3)$</span>:</strong><br>
+Đếm với mỗi vị trí <span class="math-inline">$i \in \{1, 2, \dots, 8\}$</span> số các chỉ số <span class="math-inline">$j &gt; i$</span> sao cho <span class="math-inline">$\sigma^3(i) &gt; \sigma^3(j)$</span> (tức đếm số phần tử đứng bên phải <span class="math-inline">$\sigma^3(i)$</span> ở hàng dưới nhưng nhỏ hơn <span class="math-inline">$\sigma^3(i)$</span>):</p>
+<ul><li>Với <span class="math-inline">$i = 1$</span> (<span class="math-inline">$\sigma^3(1) = 7$</span>): các số đứng sau nhỏ hơn <span class="math-inline">$7$</span> là <span class="math-inline">$5, 6, 1, 3, 2, 4 \implies 6$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 2$</span> (<span class="math-inline">$\sigma^3(2) = 8$</span>): các số đứng sau nhỏ hơn <span class="math-inline">$8$</span> là <span class="math-inline">$5, 6, 1, 3, 2, 4 \implies 6$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 3$</span> (<span class="math-inline">$\sigma^3(3) = 5$</span>): các số đứng sau nhỏ hơn <span class="math-inline">$5$</span> là <span class="math-inline">$1, 3, 2, 4 \implies 4$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 4$</span> (<span class="math-inline">$\sigma^3(4) = 9$</span>): các số đứng sau nhỏ hơn <span class="math-inline">$9$</span> là <span class="math-inline">$6, 1, 3, 2, 4 \implies 5$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 5$</span> (<span class="math-inline">$\sigma^3(5) = 6$</span>): các số đứng sau nhỏ hơn <span class="math-inline">$6$</span> là <span class="math-inline">$1, 3, 2, 4 \implies 4$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 6$</span> (<span class="math-inline">$\sigma^3(6) = 1$</span>): không có số nào đứng sau nhỏ hơn <span class="math-inline">$1 \implies 0$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 7$</span> (<span class="math-inline">$\sigma^3(7) = 3$</span>): số đứng sau nhỏ hơn <span class="math-inline">$3$</span> là <span class="math-inline">$2 \implies 1$</span> nghịch thế.</li><li>Với <span class="math-inline">$i = 8$</span> (<span class="math-inline">$\sigma^3(8) = 2$</span>): không có số nào đứng sau nhỏ hơn <span class="math-inline">$2 \implies 0$</span> nghịch thế.</li></ul>
+<p>Tổng số nghịch thế của <span class="math-inline">$\sigma^3$</span> là:</p>
+<div class="math-display">$$N(\sigma^3) = 6 + 6 + 4 + 5 + 4 + 0 + 1 + 0 = 26.$$</div>
+<p><strong>Bước 3: Xác định dấu của <span class="math-inline">$\sigma^3$</span>:</strong></p>
+<div class="math-display">$$\operatorname{sgn}(\sigma^3) = (-1)^{N(\sigma^3)} = (-1)^{26} = +1.$$</div>
+<p><em>(Kiểm chứng độc lập qua phân tích xích: <span class="math-inline">$\sigma = (1\; 3\; 6\; 7\; 5)(2\; 8)(4\; 9)$</span> là tích của <span class="math-inline">$1$</span> xích độ dài <span class="math-inline">$5$</span> (dấu <span class="math-inline">$(-1)^{5-1} = +1$</span>) và <span class="math-inline">$2$</span> chuyển vị (mỗi chuyển vị dấu <span class="math-inline">$-1$</span>), nên <span class="math-inline">$\operatorname{sgn}(\sigma) = (+1)(-1)(-1) = +1$</span>, suy ra <span class="math-inline">$\operatorname{sgn}(\sigma^3) = (\operatorname{sgn}(\sigma))^3 = (+1)^3 = +1$</span> — hoàn toàn khớp).</em></p>
+<p><strong>Kết luận:</strong> Phép thế <span class="math-inline">$\sigma^3$</span> có số nghịch thế là <strong><span class="math-inline">$26$</span></strong> và dấu là <strong><span class="math-inline">$+1$</span></strong> (phép thế chẵn).</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Chứng minh rằng:</p>
+<div class="math-display">$$\mathbb{Q}(\sqrt[3]{2}, \sqrt[3]{4}) = \{a + b\sqrt[3]{2} + c\sqrt[3]{4} \mid a, b, c \in \mathbb{Q}\}$$</div>
+<p>với <span class="math-inline">$2$</span> phép toán cộng, nhân thông thường là một trường.<br>
+b) Trong trường <span class="math-inline">$\mathbb{Z}_{997}$</span> giải phương trình sau:</p>
+<div class="math-display">$$\overline{213} \cdot \bar{x} + \overline{441} = \overline{159}.$$</div>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tiêu chuẩn trường con của <span class="math-inline">$\mathbb{R}$</span> (Bài giảng <code>B12</code>):</strong> Tập con <span class="math-inline">$K \subseteq \mathbb{R}$</span> là một trường với phép cộng và nhân thông thường nếu chứa <span class="math-inline">$0, 1$</span>, đóng dưới phép cộng, phép lấy đối, phép nhân và mọi phần tử khác <span class="math-inline">$0$</span> đều có nghịch đảo trong <span class="math-inline">$K$</span>.</li><li><strong>Giải phương trình bậc nhất trong trường <span class="math-inline">$\mathbb{Z}_p$</span> và thuật toán Euclid mở rộng (Bài giảng <code>B13</code>, <code>B14</code>):</strong> Với <span class="math-inline">$p = 997$</span> là số nguyên tố, phương trình <span class="math-inline">$\bar{a} \cdot \bar{x} + \bar{b} = \bar{c}$</span> (<span class="math-inline">$\bar{a} \neq \bar{0}$</span>) có nghiệm duy nhất <span class="math-inline">$\bar{x} = \bar{a}^{-1}(\bar{c} - \bar{b})$</span>, trong đó <span class="math-inline">$\bar{a}^{-1}$</span> tìm bằng thuật toán Euclid mở rộng.</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Ý (a) chứng minh mở rộng trường <span class="math-inline">$\mathbb{Q}(\sqrt[3]{2})$</span> là một trường; ý (b) giải phương trình tuyến tính trên trường hữu hạn lớn <span class="math-inline">$\mathbb{Z}_{997}$</span> (không thể thử tay, bắt buộc dùng thuật toán Euclid mở rộng).</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Đặt <span class="math-inline">$\alpha = \sqrt[3]{2}$</span> (<span class="math-inline">$\alpha^2 = \sqrt[3]{4}$</span>, <span class="math-inline">$\alpha^3 = 2$</span>). Kiểm tra đủ <span class="math-inline">$4$</span> điều kiện trường con; tìm nghịch đảo <span class="math-inline">$u^{-1}$</span> bằng cách nhân với <span class="math-inline">$w = (a^2 - 2bc) + (2c^2 - ab)\alpha + (b^2 - ac)\alpha^2$</span> được <span class="math-inline">$u \cdot w = D = a^3 + 2b^3 + 4c^3 - 6abc$</span>, rồi chứng minh <span class="math-inline">$D \neq 0$</span> khi <span class="math-inline">$(a, b, c) \neq (0, 0, 0)$</span> bằng phương pháp xuống thang chia hết cho <span class="math-inline">$2$</span>.</li><li>Ý (b): Chuyển vế <span class="math-inline">$\overline{213} \cdot \bar{x} = \overline{159} - \overline{441} = \overline{-282} = \overline{715}$</span>. Tìm <span class="math-inline">$\overline{213}^{-1}$</span> trên <span class="math-inline">$\mathbb{Z}_{997}$</span> bằng thuật toán Euclid mở rộng (<span class="math-inline">$997 = 4 \cdot 213 + 145 \dots$</span>), thu được <span class="math-inline">$\overline{213}^{-1} = \overline{220}$</span>. Cuối cùng nhân <span class="math-inline">$\overline{220} \cdot \overline{715} \bmod 997 = \overline{771}$</span> và thử lại vào phương trình gốc.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (a) bỏ qua chứng minh mẫu số <span class="math-inline">$D = a^3 + 2b^3 + 4c^3 - 6abc \neq 0$</span>; ở ý (b) nhầm dấu khi tính <span class="math-inline">$\overline{159} - \overline{441} \pmod{997}$</span>, tính sai bước thế ngược Euclid, hoặc nhân sai <span class="math-inline">$220 \cdot 715 \bmod 997$</span>.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Chứng minh <span class="math-inline">$K = \mathbb{Q}(\sqrt[3]{2}, \sqrt[3]{4}) = \{a + b\sqrt[3]{2} + c\sqrt[3]{4} \mid a, b, c \in \mathbb{Q}\}$</span> là một trường:</strong></p>
+<p>Đặt <span class="math-inline">$\alpha = \sqrt[3]{2}$</span>, suy ra <span class="math-inline">$\alpha^2 = \sqrt[3]{4}$</span> và <span class="math-inline">$\alpha^3 = 2$</span>. Khi đó <span class="math-inline">$K = \{a + b\alpha + c\alpha^2 \mid a, b, c \in \mathbb{Q}\} \subseteq \mathbb{R}$</span>.<br>
+Vì <span class="math-inline">$K$</span> là tập con của trường <span class="math-inline">$(\mathbb{R}, +, \cdot)$</span>, phép cộng và nhân trên <span class="math-inline">$K$</span> tự động có tính kết hợp, giao hoán và phân phối. Ta kiểm tra <span class="math-inline">$4$</span> điều kiện của trường con:</p>
+<ol><li><p><strong>Chứa <span class="math-inline">$0$</span> và <span class="math-inline">$1$</span> (<span class="math-inline">$1 \neq 0$</span>):</strong></p>
+<ul><li><span class="math-inline">$0 = 0 + 0\alpha + 0\alpha^2 \in K$</span>; <span class="math-inline">$1 = 1 + 0\alpha + 0\alpha^2 \in K$</span>; và <span class="math-inline">$1 \neq 0$</span>.</li></ul></li></ol>
+<ol><li><p><strong>Tính đóng dưới phép cộng và phép lấy phần tử đối:</strong><br>
+Với <span class="math-inline">$u = a + b\alpha + c\alpha^2 \in K$</span> và <span class="math-inline">$v = a' + b'\alpha + c'\alpha^2 \in K$</span> (<span class="math-inline">$a, b, c, a', b', c' \in \mathbb{Q}$</span>):</p>
+<ul><li><span class="math-inline">$u + v = (a + a') + (b + b')\alpha + (c + c')\alpha^2 \in K$</span> (do <span class="math-inline">$a + a', b + b', c + c' \in \mathbb{Q}$</span>);</li><li><span class="math-inline">$-u = (-a) + (-b)\alpha + (-c)\alpha^2 \in K$</span> (do <span class="math-inline">$-a, -b, -c \in \mathbb{Q}$</span>).</li></ul></li></ol>
+<ol><li><p><strong>Tính đóng dưới phép nhân:</strong><br>
+Thay <span class="math-inline">$\alpha^3 = 2$</span> và <span class="math-inline">$\alpha^4 = 2\alpha$</span>, ta tính:</p>
+<div class="math-display">$$\begin{aligned}
+   u \cdot v &amp;= (a + b\alpha + c\alpha^2)(a' + b'\alpha + c'\alpha^2) \\
+             &amp;= aa' + (ab' + ba')\alpha + (ac' + bb' + ca')\alpha^2 + (bc' + cb')\alpha^3 + cc'\alpha^4 \\
+             &amp;= (aa' + 2bc' + 2cb') + (ab' + ba' + 2cc')\alpha + (ac' + bb' + ca')\alpha^2 \in K,
+   \end{aligned}$$</div>
+<p>vì cả <span class="math-inline">$3$</span> hệ số mới đều thuộc <span class="math-inline">$\mathbb{Q}$</span>.</p></li></ol>
+<ol><li><p><strong>Tồn tại phần tử nghịch đảo trong <span class="math-inline">$K$</span> cho mọi <span class="math-inline">$u \in K \setminus \{0\}$</span>:</strong><br>
+Cho <span class="math-inline">$u = a + b\alpha + c\alpha^2 \neq 0$</span> (<span class="math-inline">$a, b, c \in \mathbb{Q}$</span> không đồng thời bằng <span class="math-inline">$0$</span>). Xét phần tử:</p>
+<div class="math-display">$$w = (a^2 - 2bc) + (2c^2 - ab)\alpha + (b^2 - ac)\alpha^2 \in K.$$</div>
+<p>Tính trực tiếp tích <span class="math-inline">$u \cdot w$</span> (với <span class="math-inline">$\alpha^3 = 2$</span>, <span class="math-inline">$\alpha^4 = 2\alpha$</span>):</p>
+<div class="math-display">$$\begin{aligned}
+   u \cdot w &amp;= \big[a(a^2 - 2bc) + 2b(b^2 - ac) + 2c(2c^2 - ab)\big] \\
+             &amp;\quad + \big[a(2c^2 - ab) + b(a^2 - 2bc) + 2c(b^2 - ac)\big]\alpha \\
+             &amp;\quad + \big[a(b^2 - ac) + b(2c^2 - ab) + c(a^2 - 2bc)\big]\alpha^2 \\
+             &amp;= (a^3 + 2b^3 + 4c^3 - 6abc) + (2ac^2 - a^2b + a^2b - 2b^2c + 2b^2c - 2ac^2)\alpha \\
+             &amp;\quad + (ab^2 - a^2c + 2bc^2 - ab^2 + a^2c - 2bc^2)\alpha^2 \\
+             &amp;= a^3 + 2b^3 + 4c^3 - 6abc.
+   \end{aligned}$$</div>
+<p>Đặt <span class="math-inline">$D = a^3 + 2b^3 + 4c^3 - 6abc \in \mathbb{Q}$</span>.</p>
+<p><em>Chứng minh <span class="math-inline">$D \neq 0$</span>:</em> Giả sử phản chứng <span class="math-inline">$D = 0$</span>. Quy đồng mẫu số chung dương <span class="math-inline">$M$</span> của <span class="math-inline">$a, b, c$</span> và chia cho ước chung lớn nhất, ta thu được bộ ba số nguyên <span class="math-inline">$(p, q, r) \neq (0, 0, 0)$</span> với <span class="math-inline">$\gcd(p, q, r) = 1$</span> thỏa mãn:</p>
+<div class="math-display">$$p^3 + 2q^3 + 4r^3 = 6pqr.$$</div>
+<ul><li>Từ <span class="math-inline">$p^3 = 2(3pqr - q^3 - 2r^3)$</span>, suy ra <span class="math-inline">$2 \mid p^3 \implies 2 \mid p$</span>. Đặt <span class="math-inline">$p = 2p_1$</span> (<span class="math-inline">$p_1 \in \mathbb{Z}$</span>).</li><li>Thay vào phương trình và chia hai vế cho <span class="math-inline">$2$</span>: <span class="math-inline">$4p_1^3 + q^3 + 2r^3 = 6p_1 q r \implies q^3 = 2(3p_1 q r - 2p_1^3 - r^3)$</span>, suy ra <span class="math-inline">$2 \mid q$</span>. Đặt <span class="math-inline">$q = 2q_1$</span> (<span class="math-inline">$q_1 \in \mathbb{Z}$</span>).</li><li>Thay vào phương trình trên và chia hai vế cho <span class="math-inline">$2$</span>: <span class="math-inline">$2p_1^3 + 4q_1^3 + r^3 = 6p_1 q_1 r \implies r^3 = 2(3p_1 q_1 r - p_1^3 - 2q_1^3)$</span>, suy ra <span class="math-inline">$2 \mid r$</span>.<br>
+Như vậy <span class="math-inline">$2$</span> là ước chung của <span class="math-inline">$p, q, r$</span>, mâu thuẫn với <span class="math-inline">$\gcd(p, q, r) = 1$</span>. Do đó <span class="math-inline">$D \neq 0$</span>.</li></ul>
+<p>Chia hai vế của <span class="math-inline">$u \cdot w = D$</span> cho <span class="math-inline">$D \in \mathbb{Q} \setminus \{0\}$</span>, ta được:</p>
+<div class="math-display">$$u^{-1} = \frac{a^2 - 2bc}{D} + \frac{2c^2 - ab}{D}\sqrt[3]{2} + \frac{b^2 - ac}{D}\sqrt[3]{4} \in K.$$</div>
+<p>Hiển nhiên <span class="math-inline">$u \cdot u^{-1} = u^{-1} \cdot u = 1$</span>.</p></li></ol>
+<p>Vậy <span class="math-inline">$(K, +, \cdot)$</span> là một trường.</p>
+<p><strong>b) Giải phương trình <span class="math-inline">$\overline{213} \cdot \bar{x} + \overline{441} = \overline{159}$</span> trong trường <span class="math-inline">$\mathbb{Z}_{997}$</span>:</strong></p>
+<p><strong>Bước 1: Chuyển vế rút gọn phương trình:</strong></p>
+<div class="math-display">$$\overline{213} \cdot \bar{x} = \overline{159} - \overline{441} = \overline{159 - 441} = \overline{-282}.$$</div>
+<p>Vì <span class="math-inline">$-282 + 997 = 715$</span>, phương trình trở thành:</p>
+<div class="math-display">$$\overline{213} \cdot \bar{x} = \overline{715}.$$</div>
+<p><strong>Bước 2: Tìm phần tử nghịch đảo <span class="math-inline">$\overline{213}^{-1}$</span> trong <span class="math-inline">$\mathbb{Z}_{997}$</span> bằng thuật toán Euclid mở rộng:</strong><br>
+Thực hiện các phép chia có dư liên tiếp:</p>
+<div class="math-display">$$\begin{aligned}
+997 &amp;= 4 \cdot 213 + 145 \\
+213 &amp;= 1 \cdot 145 + 68 \\
+145 &amp;= 2 \cdot 68 + 9 \\
+68 &amp;= 7 \cdot 9 + 5 \\
+9 &amp;= 1 \cdot 5 + 4 \\
+5 &amp;= 1 \cdot 4 + 1 \\
+4 &amp;= 4 \cdot 1 + 0.
+\end{aligned}$$</div>
+<p>Suy ra <span class="math-inline">$\gcd(213, 997) = 1$</span>. Thế ngược từ dưới lên để biểu diễn <span class="math-inline">$1$</span> theo <span class="math-inline">$213$</span> và <span class="math-inline">$997$</span>:</p>
+<div class="math-display">$$\begin{aligned}
+1 &amp;= 5 - 1 \cdot 4 \\
+  &amp;= 5 - (9 - 1 \cdot 5) = 2 \cdot 5 - 9 \\
+  &amp;= 2 \cdot (68 - 7 \cdot 9) - 9 = 2 \cdot 68 - 15 \cdot 9 \\
+  &amp;= 2 \cdot 68 - 15 \cdot (145 - 2 \cdot 68) = 32 \cdot 68 - 15 \cdot 145 \\
+  &amp;= 32 \cdot (213 - 1 \cdot 145) - 15 \cdot 145 = 32 \cdot 213 - 47 \cdot 145 \\
+  &amp;= 32 \cdot 213 - 47 \cdot (997 - 4 \cdot 213) \\
+  &amp;= 220 \cdot 213 - 47 \cdot 997.
+\end{aligned}$$</div>
+<p>Lấy modulo <span class="math-inline">$997$</span>, ta được <span class="math-inline">$220 \cdot 213 \equiv 1 \pmod{997}$</span>, suy ra <span class="math-inline">$\overline{213}^{-1} = \overline{220}$</span>.<br>
+<em>(Kiểm chứng: <span class="math-inline">$220 \cdot 213 = 46860 = 47 \cdot 997 + 1$</span>).</em></p>
+<p><strong>Bước 3: Nhân hai vế phương trình với <span class="math-inline">$\overline{220}$</span>:</strong></p>
+<div class="math-display">$$\bar{x} = \overline{220} \cdot \overline{715} = \overline{157300}.$$</div>
+<p>Thực hiện phép chia có dư <span class="math-inline">$157300$</span> cho <span class="math-inline">$997$</span>:</p>
+<ul><li><span class="math-inline">$157300 = 157 \cdot 997 + 771$</span> (vì <span class="math-inline">$157 \cdot 997 = 157 \cdot (1000 - 3) = 157000 - 471 = 156529$</span>, và <span class="math-inline">$157300 - 156529 = 771$</span>).</li></ul>
+<p>Do đó <span class="math-inline">$\bar{x} = \overline{771}$</span>.</p>
+<p><strong>Kiểm chứng lại nghiệm:</strong></p>
+<div class="math-display">$$213 \cdot 771 + 441 = 164223 + 441 = 164664 = 165 \cdot 997 + 159 \equiv 159 \pmod{997}.$$</div>
+<p><strong>Kết luận:</strong> Nghiệm duy nhất của phương trình trong <span class="math-inline">$\mathbb{Z}_{997}$</span> là <strong><span class="math-inline">$\bar{x} = \overline{771}$</span></strong>.</p>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Vẽ biểu đồ Hasse cho đại số Boole <span class="math-inline">$B$</span> trên tập có <span class="math-inline">$3$</span> phần tử <span class="math-inline">$X = \{1, 2, 3\}$</span>.<br>
+b) Tìm tất cả các đại số Boole con của <span class="math-inline">$B$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Đại số Boole các tập con <span class="math-inline">$\mathcal{P}(X)$</span> (Bài giảng <code>B18</code>):</strong> Với <span class="math-inline">$X = \{1, 2, 3\}$</span>, tập các tập con <span class="math-inline">$B = \mathcal{P}(X)$</span> cùng các phép toán hợp <span class="math-inline">$\cup$</span>, giao <span class="math-inline">$\cap$</span>, lấy phần bù <span class="math-inline">$A' = X \setminus A$</span>, phần tử nhỏ nhất <span class="math-inline">$\emptyset$</span>, phần tử lớn nhất <span class="math-inline">$X$</span>, và thứ tự bao hàm <span class="math-inline">$\subseteq$</span> là một đại số Boole có <span class="math-inline">$2^3 = 8$</span> phần tử.</li><li><p><strong>Đại số Boole con (Bài giảng <code>B18</code>):</strong> Tập con <span class="math-inline">$S \subseteq B$</span> là một <em>đại số Boole con</em> của <span class="math-inline">$B$</span> nếu:</p>
+<ol><li><span class="math-inline">$\emptyset \in S$</span> và <span class="math-inline">$X \in S$</span> (chứa <span class="math-inline">$0_B$</span> và <span class="math-inline">$1_B$</span>);</li><li><span class="math-inline">$\forall A, C \in S,\ A \cup C \in S$</span> và <span class="math-inline">$A \cap C \in S$</span>;</li><li><span class="math-inline">$\forall A \in S,\ A' = X \setminus A \in S$</span>.</li></ol></li><li><strong>Định lý biểu diễn Stone hữu hạn và phân loại đại số Boole con:</strong> Mọi đại số Boole con <span class="math-inline">$S$</span> của <span class="math-inline">$B = \mathcal{P}(X)$</span> đều phải có số phần tử là <span class="math-inline">$2^k$</span> (<span class="math-inline">$k \le |X| = 3$</span>), và các nguyên tử của <span class="math-inline">$S$</span> tạo thành một phân hoạch của <span class="math-inline">$X$</span>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Vẽ biểu đồ Hasse hình lập phương <span class="math-inline">$3$</span> chiều của <span class="math-inline">$\mathcal{P}(\{1, 2, 3\})$</span> và liệt kê toàn bộ các đại số Boole con.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Xếp <span class="math-inline">$8$</span> tập con theo <span class="math-inline">$4$</span> tầng lực lượng (<span class="math-inline">$0, 1, 2, 3$</span> phần tử): tầng <span class="math-inline">$0$</span>: <span class="math-inline">$\emptyset$</span>; tầng <span class="math-inline">$1$</span>: <span class="math-inline">$\{1\}, \{2\}, \{3\}$</span>; tầng <span class="math-inline">$2$</span>: <span class="math-inline">$\{1,2\}, \{1,3\}, \{2,3\}$</span>; tầng <span class="math-inline">$3$</span>: <span class="math-inline">$\{1, 2, 3\}$</span>. Nối các cạnh phủ <span class="math-inline">$A \subset A \cup \{i\}$</span>.</li><li><p>Ý (b): Để không bỏ sót hoặc kể thừa dàn con không phải đại số Boole con, dùng đúng <strong>phân hoạch của <span class="math-inline">$X = \{1, 2, 3\}$</span></strong> (hoặc xét theo số phần tử <span class="math-inline">$2^k$</span> với <span class="math-inline">$k \in \{1, 2, 3\}$</span>, lưu ý <span class="math-inline">$k=0$</span> không xảy ra vì <span class="math-inline">$0_B = \emptyset \neq X = 1_B$</span> nên <span class="math-inline">$S$</span> phải chứa ít nhất <span class="math-inline">$2$</span> phần tử <span class="math-inline">$\emptyset$</span> và <span class="math-inline">$X$</span>):</p>
+<ul><li><span class="math-inline">$k = 1$</span> (<span class="math-inline">$|S| = 2$</span>): chỉ có <span class="math-inline">$S_1 = \{\emptyset, X\}$</span>.</li><li><span class="math-inline">$k = 2$</span> (<span class="math-inline">$|S| = 4$</span>): <span class="math-inline">$S$</span> có dạng <span class="math-inline">$\{\emptyset, A, A', X\}$</span> với <span class="math-inline">$\emptyset \neq A \subsetneq X$</span>. Vì có <span class="math-inline">$6$</span> tập con thực sự khác rỗng và chia thành <span class="math-inline">$3$</span> cặp bù nhau (<span class="math-inline">$\{1\}-\{2,3\}$</span>, <span class="math-inline">$\{2\}-\{1,3\}$</span>, <span class="math-inline">$\{3\}-\{1,2\}$</span>), có đúng <span class="math-inline">$3$</span> đại số Boole con <span class="math-inline">$4$</span> phần tử.</li><li><span class="math-inline">$k = 3$</span> (<span class="math-inline">$|S| = 8$</span>): chỉ có <span class="math-inline">$S_5 = B = \mathcal{P}(X)$</span>.<br>
+Tổng cộng có đúng <strong><span class="math-inline">$5$</span> đại số Boole con</strong> (bằng số Bell <span class="math-inline">$B_3 = 5$</span>!).</li></ul></li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm chứng <span class="math-inline">$S$</span> phải chứa cả <span class="math-inline">$\emptyset$</span> và <span class="math-inline">$X$</span>, hoặc nhầm lẫn đưa thêm các dàn con không có <span class="math-inline">$0_B, 1_B$</span> (như <span class="math-inline">$\{\{1\}, \{1, 2\}\}$</span>) hoặc không đóng phép lấy phần bù (như <span class="math-inline">$\{\emptyset, \{1\}, X\}$</span>); hoặc đếm trùng hai cặp bù nhau thành <span class="math-inline">$6$</span> đại số Boole con cấp <span class="math-inline">$4$</span> thay vì <span class="math-inline">$3$</span>.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Biểu đồ Hasse của đại số Boole <span class="math-inline">$B = \mathcal{P}(\{1, 2, 3\})$</span>:</strong></p>
+<p>Đại số Boole <span class="math-inline">$B = (\mathcal{P}(X), \cup, \cap, ', \emptyset, X)$</span> gồm <span class="math-inline">$2^3 = 8$</span> tập con của <span class="math-inline">$X = \{1, 2, 3\}$</span> với quan hệ thứ tự bao hàm <span class="math-inline">$\subseteq$</span>. Biểu đồ Hasse của <span class="math-inline">$B$</span> (dạng hình lập phương <span class="math-inline">$4$</span> tầng theo số phần tử) như sau:</p>
+<pre class="diagram"><code>               {1, 2, 3}
+              /    |    \
+             /     |     \
+        {1, 2}  {1, 3}  {2, 3}
+         |  \   /   \   /  |
+         |   \ /     \ /   |
+         |    X       X    |
+         |   / \     / \   |
+         |  /   \   /   \  |
+         {1}     {2}     {3}
+           \      |      /
+            \     |     /
+                  ∅</code></pre>
+<p><em>(Các cạnh phủ cụ thể: <span class="math-inline">$\emptyset \prec \{1\}, \{2\}, \{3\}$</span>; <span class="math-inline">$\{1\} \prec \{1, 2\}, \{1, 3\}$</span>; <span class="math-inline">$\{2\} \prec \{1, 2\}, \{2, 3\}$</span>; <span class="math-inline">$\{3\} \prec \{1, 3\}, \{2, 3\}$</span>; và <span class="math-inline">$\{1, 2\}, \{1, 3\}, \{2, 3\} \prec \{1, 2, 3\}$</span>).</em></p>
+<p><strong>b) Tìm tất cả các đại số Boole con của <span class="math-inline">$B$</span>:</strong></p>
+<p>Một tập con <span class="math-inline">$S \subseteq B$</span> là một đại số Boole con của <span class="math-inline">$B$</span> khi và chỉ khi:</p>
+<ol><li><span class="math-inline">$\emptyset \in S$</span> và <span class="math-inline">$X \in S$</span>;</li><li><span class="math-inline">$S$</span> đóng dưới các phép toán <span class="math-inline">$\cup$</span>, <span class="math-inline">$\cap$</span> và phép lấy phần bù <span class="math-inline">$A' = X \setminus A$</span>.</li></ol>
+<p>Vì bản thân <span class="math-inline">$(S, \cup, \cap, ', \emptyset, X)$</span> là một đại số Boole hữu hạn (với <span class="math-inline">$\emptyset \neq X$</span>), theo định lý biểu diễn đại số Boole hữu hạn, số phần tử <span class="math-inline">$|S|$</span> bắt buộc phải có dạng <span class="math-inline">$2^k$</span> với <span class="math-inline">$1 \le k \le 3$</span>, tức là <span class="math-inline">$|S| \in \{2, 4, 8\}$</span>. Ta xét hết tất cả các trường hợp:</p>
+<ol><li><p><strong>Trường hợp <span class="math-inline">$|S| = 2$</span> (<span class="math-inline">$k = 1$</span>):</strong><br>
+Vì <span class="math-inline">$\emptyset \in S$</span> và <span class="math-inline">$X \in S$</span>, nên bắt buộc <span class="math-inline">$S$</span> chỉ gồm hai phần tử này:</p>
+<div class="math-display">$$S_1 = \{\emptyset,\; \{1, 2, 3\}\}.$$</div>
+<p><em>Kiểm tra:</em> Đóng dưới <span class="math-inline">$\cup, \cap$</span> và <span class="math-inline">$\emptyset' = X,\ X' = \emptyset \in S_1$</span>. Vậy <span class="math-inline">$S_1$</span> là đại số Boole con.</p></li></ol>
+<ol><li><p><strong>Trường hợp <span class="math-inline">$|S| = 4$</span> (<span class="math-inline">$k = 2$</span>):</strong><br>
+Ngoài <span class="math-inline">$\emptyset$</span> và <span class="math-inline">$X$</span>, <span class="math-inline">$S$</span> phải chứa một tập con thực sự khác rỗng <span class="math-inline">$A \in B \setminus \{\emptyset, X\}$</span>. Khi đó phần bù <span class="math-inline">$A' = X \setminus A$</span> cũng phải thuộc <span class="math-inline">$S$</span> (và <span class="math-inline">$A' \notin \{\emptyset, A, X\}$</span> vì <span class="math-inline">$X \neq \emptyset$</span> và <span class="math-inline">$A \neq X \setminus A$</span>).<br>
+Do <span class="math-inline">$S$</span> đã đủ <span class="math-inline">$4$</span> phần tử <span class="math-inline">$\{\emptyset, A, A', X\}$</span>, ta kiểm tra tập này luôn đóng dưới <span class="math-inline">$\cup, \cap$</span> và <span class="math-inline">$'$</span>:</p>
+<ul><li><span class="math-inline">$A \cup A' = X \in S$</span>, <span class="math-inline">$A \cap A' = \emptyset \in S$</span>;</li><li><span class="math-inline">$(A')' = A \in S$</span>.<br>
+Mỗi cặp <span class="math-inline">$\{A, A'\}$</span> tạo ra một đại số Boole con duy nhất (không phụ thuộc chọn <span class="math-inline">$A$</span> hay <span class="math-inline">$A'$</span>). Có <span class="math-inline">$6$</span> tập con thực sự khác rỗng chia thành đúng <strong><span class="math-inline">$3$</span> cặp bù nhau</strong>, tương ứng với <span class="math-inline">$3$</span> đại số Boole con:</li><li><span class="math-inline">$S_2 = \big\{\emptyset,\; \{1\},\; \{2, 3\},\; \{1, 2, 3\}\big\}$</span>;</li><li><span class="math-inline">$S_3 = \big\{\emptyset,\; \{2\},\; \{1, 3\},\; \{1, 2, 3\}\big\}$</span>;</li><li><span class="math-inline">$S_4 = \big\{\emptyset,\; \{3\},\; \{1, 2\},\; \{1, 2, 3\}\big\}$</span>.</li></ul></li></ol>
+<ol><li><p><strong>Trường hợp <span class="math-inline">$|S| = 8$</span> (<span class="math-inline">$k = 3$</span>):</strong><br>
+Vì <span class="math-inline">$|B| = 8$</span>, đại số Boole con có <span class="math-inline">$8$</span> phần tử duy nhất là chính toàn bộ <span class="math-inline">$B$</span>:</p>
+<div class="math-display">$$S_5 = B = \big\{\emptyset,\; \{1\},\; \{2\},\; \{3\},\; \{1, 2\},\; \{1, 3\},\; \{2, 3\},\; \{1, 2, 3\}\big\}.$$</div>
+<p><em>(Chứng minh không còn trường hợp nào khác: giả sử <span class="math-inline">$S$</span> chứa ít nhất <span class="math-inline">$2$</span> tập con khác nhau không bù nhau <span class="math-inline">$A, C \notin \{\emptyset, X\}$</span> sao cho <span class="math-inline">$|S| &gt; 4$</span>, khi đó giao của các phần tử khác rỗng tối tiểu trong <span class="math-inline">$S$</span> sinh ra phân hoạch gồm <span class="math-inline">$3$</span> nguyên tử đơn phần tử <span class="math-inline">$\{1\}, \{2\}, \{3\}$</span>, suy ra <span class="math-inline">$S$</span> chứa cả <span class="math-inline">$\{1\}, \{2\}, \{3\}$</span>, từ đó đóng dưới phép hợp sinh ra toàn bộ <span class="math-inline">$8$</span> phần tử của <span class="math-inline">$B$</span>).</em></p></li></ol>
+<p><strong>Kết luận:</strong> Đại số Boole <span class="math-inline">$B = \mathcal{P}(\{1, 2, 3\})$</span> có tất cả <strong><span class="math-inline">$5$</span> đại số Boole con</strong> là <span class="math-inline">$S_1, S_2, S_3, S_4, S_5$</span> như đã liệt kê ở trên.</p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Phát biểu <span class="math-inline">$2$</span> ứng dụng của lý thuyết vành và trường trong khoa học và thực tiễn.</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Ứng dụng của vành, trường hữu hạn, vành đa thức và Định lý Trung Hoa (Bài giảng <code>B12</code>, <code>B13</code>, <code>B14</code>, <code>B15</code>):</strong> Mã hóa sửa lỗi dữ liệu số, mật mã khóa công khai và mật mã khối.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Câu hỏi lý thuyết gắn kết môn Đại số đại cương với ứng dụng thực tiễn (đặc biệt trong Công nghệ thông tin và Toán tin).</li><li><p><strong>Hướng tư duy:</strong> Chọn <span class="math-inline">$2$</span> ứng dụng tiêu biểu, trình bày rõ ràng <strong>cơ sở đại số</strong> (dùng vành/trường gì, phép toán gì) và <strong>vai trò thực tiễn</strong> (giải quyết bài toán gì):</p>
+<ol><li><strong>Mã kiểm tra và sửa lỗi trong truyền thông và lưu trữ dữ liệu (Mã vòng CRC, mã Reed–Solomon, mã BCH):</strong> Dùng cấu trúc vành thương đa thức <span class="math-inline">$\mathbb{Z}_2[x]/(g(x))$</span> và trường hữu hạn <span class="math-inline">$\mathbb{F}_{2^m}$</span>.</li><li><strong>Mật mã học và an toàn thông tin (hệ mã khối AES và hệ mật mã khóa công khai RSA):</strong> Dùng trường hữu hạn <span class="math-inline">$\mathbb{F}_{2^8} \cong \mathbb{Z}_2[x]/(x^8 + x^4 + x^3 + x + 1)$</span> trong thuật toán mã hóa chuẩn <code>AES</code> (tính nghịch đảo trong hộp thế <code>S-box</code> và nhân đa thức trong bước <code>MixColumns</code>), hoặc dùng vành <span class="math-inline">$\mathbb{Z}_n$</span> cùng Định lý Trung Hoa về phần dư trong <code>RSA</code> (tăng tốc giải mã <code>CRT-RSA</code>).</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ nêu tên chung chung ("dùng trong mật mã", "dùng trong truyền tin") mà không nêu rõ cụ thể cấu trúc vành/trường nào được sử dụng.</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Dưới đây là <span class="math-inline">$2$</span> ứng dụng tiêu biểu của lý thuyết vành và trường trong khoa học máy tính, viễn thông và an toàn thông tin:</p>
+<p><strong>Ứng dụng 1: Mã phát hiện và sửa lỗi trong truyền tin và lưu trữ dữ liệu (Mã vòng <code>CRC</code>, <code>Reed–Solomon</code>, <code>BCH</code>)</strong></p>
+<ul><li><strong>Cơ sở toán học:</strong> Dữ liệu nhị phân độ dài <span class="math-inline">$n$</span> bit được biểu diễn thành đa thức <span class="math-inline">$m(x)$</span> trong vành đa thức <span class="math-inline">$\mathbb{Z}_2[x]$</span> (hoặc <span class="math-inline">$\mathbb{F}_{q}[x]$</span>). Các từ mã của một mã vòng (cyclic code) là các phần tử thuộc một <strong>ideal</strong> sinh bởi đa thức sinh <span class="math-inline">$g(x)$</span> trong vành thương <span class="math-inline">$\mathbb{Z}_2[x]/(x^n - 1)$</span>; còn mã <code>Reed–Solomon</code> sử dụng phép nội suy và chia đa thức trên <strong>trường hữu hạn</strong> <span class="math-inline">$\mathbb{F}_{2^m}$</span> (đặc số <span class="math-inline">$2$</span>).</li><li><strong>Ứng dụng thực tiễn:</strong> Cho phép phát hiện sai bit truyền dẫn trong các giao thức mạng (Ethernet, Wi-Fi, USB dùng <code>CRC-32</code>) và tự động khôi phục dữ liệu bị xước/nhiễu trên mã <code>QR</code>, đĩa <code>CD/DVD/Blu-ray</code>, hệ thống lưu trữ phân tán <code>RAID</code> và truyền thông vệ tinh/không gian sâu (dùng mã <code>Reed–Solomon</code>).</li></ul>
+<p><strong>Ứng dụng 2: Mật mã học hiện đại (Chuẩn mã hóa <code>AES</code> và hệ mật mã <code>RSA</code>)</strong></p>
+<ul><li><p><strong>Cơ sở toán học:</strong></p>
+<ul><li>Trong chuẩn mã hóa đối xứng <code>AES</code> (Advanced Encryption Standard), mỗi byte dữ liệu (<span class="math-inline">$8$</span> bit) được xem là một phần tử của <strong>trường hữu hạn</strong> <span class="math-inline">$\mathbb{F}_{2^8} = \mathbb{Z}_2[x]/(x^8 + x^4 + x^3 + x + 1)$</span> (trong đó đa thức <span class="math-inline">$x^8 + x^4 + x^3 + x + 1$</span> bất khả quy trên <span class="math-inline">$\mathbb{Z}_2$</span>). Các bước biến đổi phi tuyến (<code>SubBytes</code>) thực chất là phép tìm <strong>phần tử nghịch đảo</strong> trên trường <span class="math-inline">$\mathbb{F}_{2^8}$</span>, còn bước trộn cột (<code>MixColumns</code>) là phép nhân ma trận trong vành đa thức trên <span class="math-inline">$\mathbb{F}_{2^8}$</span>.</li><li>Trong hệ mật mã khóa công khai <code>RSA</code>, phép mã hóa và giải mã thực hiện phép lũy thừa trên vành <span class="math-inline">$\mathbb{Z}_n$</span> (<span class="math-inline">$n = pq$</span>); việc giải mã tối ưu sử dụng đẳng cấu vành <span class="math-inline">$\mathbb{Z}_{pq} \cong \mathbb{Z}_p \times \mathbb{Z}_q$</span> theo <strong>Định lý Trung Hoa về phần dư</strong> (<code>CRT-RSA</code>) giúp tăng tốc độ tính toán lên khoảng <span class="math-inline">$4$</span> lần.</li></ul></li><li><strong>Ứng dụng thực tiễn:</strong> Bảo mật giao dịch ngân hàng, chữ ký số, giao thức kết nối web an toàn (<code>HTTPS/TLS</code>), bảo vệ dữ liệu đĩa cứng và truyền thông quân sự – dân dụng.</li></ul>
+    </main>
+  </div>
+</body>
+</html>

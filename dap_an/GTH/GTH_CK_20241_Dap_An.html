@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20241 — Cơ Sở Giải Tích Hàm (MI2060)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề thi cuối kỳ môn Cơ Sở Giải Tích Hàm 2024.1 (<code>GTH_CK_20241.pdf</code>, 90 phút)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (2 điểm)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (2 điểm)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (2 điểm)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (2 điểm)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (2 điểm)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20241 — Cơ Sở Giải Tích Hàm (MI2060)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Cơ sở giải tích hàm_Giải tích hàm (MI2060_MI2063)\Cuối kỳ\GTH_CK_20241.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\GTH\</code> và <code>Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề thi cuối kỳ môn Cơ Sở Giải Tích Hàm 2024.1 (<code>GTH_CK_20241.pdf</code>, 90 phút)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (2 điểm)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>CMR một tập hợp compắc thì hoàn toàn bị chặn.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tập compact trong không gian metric (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 3.1; Bản đồ kiến thức mục 38):</strong> Cho không gian metric <span class="math-inline">$(X, d)$</span> và tập con <span class="math-inline">$A \subset X$</span>. Tập <span class="math-inline">$A$</span> được gọi là <em>compact</em> nếu từ mọi dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty$</span> trong <span class="math-inline">$A$</span> đều trích ra được một dãy con <span class="math-inline">$\{x_{n_k}\}_{k=1}^\infty$</span> hội tụ đến một điểm <span class="math-inline">$x \in A$</span>.</li><li><p><strong>Tập hoàn toàn bị chặn (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 3.1; Bản đồ kiến thức mục 40):</strong> Tập con <span class="math-inline">$A \subset X$</span> được gọi là <em>hoàn toàn bị chặn</em> nếu với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại hữu hạn hình cầu mở <span class="math-inline">$B(x_1, \varepsilon), B(x_2, \varepsilon), \dots, B(x_k, \varepsilon)$</span> bán kính <span class="math-inline">$\varepsilon$</span> sao cho</p><div class="math-display">$$A \subset \bigcup_{i=1}^k B(x_i, \varepsilon).$$</div></li><li><strong>Dãy Cauchy và dãy hội tụ (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 2.1; Bản đồ kiến thức mục 25–26):</strong> Dãy <span class="math-inline">$\{y_k\}_{k=1}^\infty$</span> trong <span class="math-inline">$(X, d)$</span> là <em>dãy Cauchy</em> nếu với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại <span class="math-inline">$K_0 \in \mathbb{N}^*$</span> sao cho <span class="math-inline">$d(y_k, y_l) &lt; \varepsilon$</span> với mọi <span class="math-inline">$k, l \ge K_0$</span>. Mọi dãy hội tụ trong không gian metric đều là dãy Cauchy.</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Nhận dạng bài toán:</strong> Đây là một chiều của <strong>Định lý đặc trưng Hausdorff của tập compact</strong> (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, mục 3.1, trang 52–54).</li><li><p><strong>Hướng tư duy:</strong></p><ul><li>Xét riêng trường hợp biên <span class="math-inline">$A = \emptyset$</span> trước để phép lấy phần tử <span class="math-inline">$x_1 \in A$</span> sau đó luôn hợp lệ.</li><li>Với <span class="math-inline">$A \neq \emptyset$</span>, chứng minh bằng <strong>phản chứng</strong>: giả sử <span class="math-inline">$A$</span> compact nhưng không hoàn toàn bị chặn. Khi đó tồn tại <span class="math-inline">$\varepsilon_0 &gt; 0$</span> để không có họ hữu hạn hình cầu mở bán kính <span class="math-inline">$\varepsilon_0$</span> nào phủ được <span class="math-inline">$A$</span>.</li><li>Dùng quy nạp xây dựng một dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset A$</span> mà khoảng cách giữa hai phần tử bất kỳ khác chỉ số luôn thỏa mãn <span class="math-inline">$d(x_m, x_n) \ge \varepsilon_0$</span>.</li><li>Chỉ ra mọi dãy con <span class="math-inline">$\{x_{n_k}\}$</span> của <span class="math-inline">$\{x_n\}$</span> cũng có <span class="math-inline">$d(x_{n_k}, x_{n_l}) \ge \varepsilon_0$</span> với <span class="math-inline">$k \neq l$</span> nên không phải dãy Cauchy, do đó không thể hội tụ, mâu thuẫn với tính compact của <span class="math-inline">$A$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Bỏ qua trường hợp <span class="math-inline">$A = \emptyset$</span>; không chứng minh chặt chẽ phép dựng quy nạp phần tử <span class="math-inline">$x_{n+1} \in A \setminus \bigcup_{i=1}^n B(x_i, \varepsilon_0)$</span>; hoặc viết thiếu bước giải thích vì sao khoảng cách <span class="math-inline">$\ge \varepsilon_0$</span> kéo theo không tồn tại dãy con hội tụ (qua tính chất dãy hội tụ phải là dãy Cauchy). Lưu ý không dùng phủ mở Heine–Borel để suy ngược lại vì trong giáo trình HUST, tính chất compact <span class="math-inline">$\implies$</span> hoàn toàn bị chặn được dùng để chứng minh định lý Heine–Borel.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Cho <span class="math-inline">$(X, d)$</span> là một không gian metric và <span class="math-inline">$A \subset X$</span> là một tập hợp compact. Ta cần chứng minh <span class="math-inline">$A$</span> hoàn toàn bị chặn.</p>
+<p><strong>Trường hợp 1:</strong> Nếu <span class="math-inline">$A = \emptyset$</span>, khi đó với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, hợp của họ rỗng gồm <span class="math-inline">$0$</span> hình cầu mở bán kính <span class="math-inline">$\varepsilon$</span> bằng <span class="math-inline">$\emptyset$</span> và bao hàm <span class="math-inline">$A$</span> (hoặc nếu <span class="math-inline">$X \neq \emptyset$</span> thì với <span class="math-inline">$x_0 \in X$</span> bất kỳ ta có <span class="math-inline">$\emptyset \subset B(x_0, \varepsilon)$</span>). Vậy <span class="math-inline">$A = \emptyset$</span> là tập hoàn toàn bị chặn.</p>
+<p><strong>Trường hợp 2:</strong> Xét <span class="math-inline">$A \neq \emptyset$</span>. Ta chứng minh bằng phản chứng.</p>
+<p>Giả sử <span class="math-inline">$A$</span> <strong>không</strong> hoàn toàn bị chặn. Khi đó, theo phủ định của định nghĩa tập hoàn toàn bị chặn, tồn tại một số thực <span class="math-inline">$\varepsilon_0 &gt; 0$</span> sao cho <span class="math-inline">$A$</span> không thể được phủ bởi bất kỳ họ hữu hạn hình cầu mở nào có bán kính <span class="math-inline">$\varepsilon_0$</span>.</p>
+<p>Ta xây dựng bằng quy nạp một dãy điểm <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset A$</span> thỏa mãn điều kiện <span class="math-inline">$d(x_m, x_n) \ge \varepsilon_0$</span> với mọi <span class="math-inline">$m, n \in \mathbb{N}^*, m \neq n$</span>:</p>
+<ul><li><em>Với <span class="math-inline">$n = 1$</span>:</em> Do <span class="math-inline">$A \neq \emptyset$</span>, ta chọn được một phần tử <span class="math-inline">$x_1 \in A$</span>.</li><li><p><em>Bước quy nạp:</em> Giả sử đã chọn được <span class="math-inline">$n$</span> phần tử <span class="math-inline">$x_1, x_2, \dots, x_n \in A$</span> (<span class="math-inline">$n \ge 1$</span>) sao cho <span class="math-inline">$d(x_i, x_j) \ge \varepsilon_0$</span> với mọi <span class="math-inline">$1 \le i &lt; j \le n$</span>. Theo giả thiết phản chứng, họ hữu hạn gồm <span class="math-inline">$n$</span> hình cầu mở <span class="math-inline">$\{B(x_1, \varepsilon_0), B(x_2, \varepsilon_0), \dots, B(x_n, \varepsilon_0)\}$</span> không thể phủ hết tập <span class="math-inline">$A$</span>, tức là:</p><p>Suy ra tồn tại phần tử <span class="math-inline">$x_{n+1} \in A$</span> sao cho <span class="math-inline">$x_{n+1} \notin \bigcup_{i=1}^n B(x_i, \varepsilon_0)$</span>. Điều này có nghĩa là với mọi <span class="math-inline">$i \in \{1, 2, \dots, n\}$</span>, ta có <span class="math-inline">$x_{n+1} \notin B(x_i, \varepsilon_0)$</span>, tức là:</p><div class="math-display">$$A \not\subset \bigcup_{i=1}^n B(x_i, \varepsilon_0).$$</div><div class="math-display">$$d(x_{n+1}, x_i) \ge \varepsilon_0, \quad \forall i \in \{1, 2, \dots, n\}.$$</div></li></ul>
+<p>Theo nguyên lý quy nạp toán học, ta thu được dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset A$</span> thỏa mãn:</p>
+<div class="math-display">$$d(x_m, x_n) \ge \varepsilon_0, \quad \forall m, n \in \mathbb{N}^*, \; m \neq n.$$</div>
+<p>Bây giờ, xét một dãy con bất kỳ <span class="math-inline">$\{x_{n_k}\}_{k=1}^\infty$</span> của dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty$</span> (với <span class="math-inline">$1 \le n_1 &lt; n_2 &lt; \dots &lt; n_k &lt; \dots$</span>). Với mọi <span class="math-inline">$k, l \in \mathbb{N}^*$</span> mà <span class="math-inline">$k \neq l$</span>, ta có <span class="math-inline">$n_k \neq n_l$</span>, nên:</p>
+<div class="math-display">$$d(x_{n_k}, x_{n_l}) \ge \varepsilon_0 > 0.$$</div>
+<p>Ta khẳng định dãy con <span class="math-inline">$\{x_{n_k}\}_{k=1}^\infty$</span> không thể hội tụ đến bất kỳ điểm <span class="math-inline">$x \in A$</span> nào. Thật vậy, nếu tồn tại <span class="math-inline">$x \in A$</span> sao cho <span class="math-inline">$\lim_{k \to \infty} x_{n_k} = x$</span>, thì tồn tại <span class="math-inline">$K_0 \in \mathbb{N}^*$</span> sao cho với mọi <span class="math-inline">$k \ge K_0$</span>, ta có <span class="math-inline">$d(x_{n_k}, x) &lt; \frac{\varepsilon_0}{2}$</span>. Khi đó, với hai chỉ số <span class="math-inline">$k = K_0$</span> và <span class="math-inline">$l = K_0 + 1$</span> (<span class="math-inline">$k \neq l$</span>), theo bất đẳng thức tam giác ta được:</p>
+<div class="math-display">$$d(x_{n_k}, x_{n_l}) \le d(x_{n_k}, x) + d(x, x_{n_l}) < \frac{\varepsilon_0}{2} + \frac{\varepsilon_0}{2} = \varepsilon_0,$$</div>
+<p>mâu thuẫn với <span class="math-inline">$d(x_{n_k}, x_{n_l}) \ge \varepsilon_0$</span>.</p>
+<p>Như vậy, dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset A$</span> không chứa bất kỳ dãy con nào hội tụ trong <span class="math-inline">$A$</span>, trái với giả thiết <span class="math-inline">$A$</span> là tập compact.</p>
+<p>Điều mâu thuẫn chứng tỏ giả sử phản chứng là sai. Vậy mọi tập hợp compact <span class="math-inline">$A$</span> trong không gian metric <span class="math-inline">$(X, d)$</span> đều hoàn toàn bị chặn.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (2 điểm)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Toán tử tuyến tính <span class="math-inline">$A$</span> được gọi là giới nội nếu</p>
+<div class="math-display">$$\exists M > 0 \text{ để } \forall x \in X : \|Ax\| \le M\|x\|.$$</div>
+<p>CMR toán tử tuyến tính <span class="math-inline">$A$</span> liên tục khi và chỉ khi nó giới nội.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian định chuẩn và toán tử tuyến tính (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 1.1 &amp; mục 2.1; Bản đồ kiến thức mục 103, 114):</strong> Cho hai không gian định chuẩn <span class="math-inline">$(X, \|\cdot\|_X)$</span> và <span class="math-inline">$(Y, \|\cdot\|_Y)$</span> trên cùng trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (mặc định <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình HUST). Ánh xạ <span class="math-inline">$A : X \to Y$</span> là <em>toán tử tuyến tính</em> nếu <span class="math-inline">$A(x_1 + x_2) = Ax_1 + Ax_2$</span> và <span class="math-inline">$A(\alpha x) = \alpha Ax$</span> với mọi <span class="math-inline">$x_1, x_2, x \in X$</span> và <span class="math-inline">$\alpha \in \mathbb{K}$</span>. Từ đây suy ra <span class="math-inline">$A(0) = A(0 \cdot 0) = 0 \cdot A(0) = 0$</span>.</li><li><p><strong>Toán tử tuyến tính liên tục và bị chặn (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 2.1–2.2; Bản đồ kiến thức mục 115, 117):</strong></p><ul><li>Toán tử tuyến tính <span class="math-inline">$A : X \to Y$</span> gọi là <em>liên tục tại <span class="math-inline">$x_0 \in X$</span></em> nếu với mọi dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset X$</span> mà <span class="math-inline">$x_n \to x_0$</span> (tức <span class="math-inline">$\lim_{n \to \infty} \|x_n - x_0\|_X = 0$</span>), ta có <span class="math-inline">$Ax_n \to Ax_0$</span> trong <span class="math-inline">$Y$</span> (tức <span class="math-inline">$\lim_{n \to \infty} \|Ax_n - Ax_0\|_Y = 0$</span>). Toán tử <span class="math-inline">$A$</span> gọi là <em>liên tục</em> trên <span class="math-inline">$X$</span> nếu nó liên tục tại mọi điểm <span class="math-inline">$x_0 \in X$</span>.</li><li>Toán tử tuyến tính <span class="math-inline">$A : X \to Y$</span> gọi là <em>giới nội</em> (hay <em>bị chặn</em>) nếu tồn tại hằng số <span class="math-inline">$M &gt; 0$</span> sao cho <span class="math-inline">$\|Ax\|_Y \le M\|x\|_X$</span> với mọi <span class="math-inline">$x \in X$</span>.</li></ul></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Nhận dạng bài toán:</strong> Đây là <strong>Định lý 2</strong> trong <code>Tuan_9-11.Kgian_dinh_chuan.pdf</code> (mục 2.2, trang 24) về tính tương đương giữa liên tục và bị chặn đối với toán tử tuyến tính.</li><li><p><strong>Hướng tư duy:</strong></p><ul><li>Chiều <strong>giới nội <span class="math-inline">$\implies$</span> liên tục</strong>: Lấy <span class="math-inline">$x_0 \in X$</span> bất kỳ và dãy <span class="math-inline">$x_n \to x_0$</span>, dùng tính tuyến tính <span class="math-inline">$Ax_n - Ax_0 = A(x_n - x_0)$</span> và bất đẳng thức giới nội để chặn <span class="math-inline">$\|Ax_n - Ax_0\|_Y \le M\|x_n - x_0\|_X \to 0$</span>.</li><li>Chiều <strong>liên tục <span class="math-inline">$\implies$</span> giới nội</strong>: Dùng phản chứng. Nếu <span class="math-inline">$A$</span> không giới nội thì với mỗi <span class="math-inline">$M = n \in \mathbb{N}^*$</span>, tìm được <span class="math-inline">$x_n \in X$</span> sao cho <span class="math-inline">$\|Ax_n\|_Y &gt; n\|x_n\|_X$</span>. Giải thích rõ vì sao <span class="math-inline">$x_n \neq 0$</span>, sau đó chuẩn hóa <span class="math-inline">$x'_n = \frac{x_n}{n\|x_n\|_X}$</span> để thu được <span class="math-inline">$x'_n \to 0$</span> nhưng <span class="math-inline">$\|Ax'_n\|_Y &gt; 1$</span>, mâu thuẫn với tính liên tục tại <span class="math-inline">$0$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên chứng minh <span class="math-inline">$x_n \neq 0$</span> trước khi chia cho <span class="math-inline">$\|x_n\|_X$</span>; không sử dụng tính tuyến tính để viết <span class="math-inline">$A(0) = 0$</span> và <span class="math-inline">$A\left(\frac{x_n}{n\|x_n\|_X}\right) = \frac{1}{n\|x_n\|_X}Ax_n$</span>; hoặc chỉ chứng minh liên tục tại <span class="math-inline">$0$</span> mà không kết luận liên tục tại mọi <span class="math-inline">$x_0 \in X$</span>.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét toán tử tuyến tính <span class="math-inline">$A : X \to Y$</span> giữa hai không gian định chuẩn <span class="math-inline">$(X, \|\cdot\|_X)$</span> và <span class="math-inline">$(Y, \|\cdot\|_Y)$</span> trên cùng trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo mặc định của giáo trình HUST). Để gọn ký hiệu, ta viết chuẩn trong <span class="math-inline">$X$</span> và trong <span class="math-inline">$Y$</span> cùng là <span class="math-inline">$\|\cdot\|$</span> khi không gây nhầm lẫn (hoặc phân biệt <span class="math-inline">$\|\cdot\|_X, \|\cdot\|_Y$</span> khi cần nhấn mạnh).</p>
+<p><strong>Chiều đảo (<span class="math-inline">$\Leftarrow$</span>): Giả sử <span class="math-inline">$A$</span> giới nội, chứng minh <span class="math-inline">$A$</span> liên tục.</strong></p>
+<p>Theo giả thiết <span class="math-inline">$A$</span> giới nội, tồn tại hằng số <span class="math-inline">$M &gt; 0$</span> sao cho:</p>
+<div class="math-display">$$\|Ax\|_Y \le M\|x\|_X, \quad \forall x \in X.$$</div>
+<p>Lấy một điểm <span class="math-inline">$x_0 \in X$</span> bất kỳ và xét một dãy <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset X$</span> bất kỳ hội tụ về <span class="math-inline">$x_0$</span> trong <span class="math-inline">$X$</span>, tức là <span class="math-inline">$\lim_{n \to \infty} \|x_n - x_0\|_X = 0$</span>.</p>
+<p>Vì <span class="math-inline">$A$</span> là toán tử tuyến tính nên <span class="math-inline">$Ax_n - Ax_0 = A(x_n - x_0)$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Áp dụng bất đẳng thức giới nội cho phần tử <span class="math-inline">$x_n - x_0 \in X$</span>, ta có:</p>
+<div class="math-display">$$0 \le \|Ax_n - Ax_0\|_Y = \|A(x_n - x_0)\|_Y \le M\|x_n - x_0\|_X, \quad \forall n \ge 1.$$</div>
+<p>Khi <span class="math-inline">$n \to \infty$</span>, vì <span class="math-inline">$\|x_n - x_0\|_X \to 0$</span> và <span class="math-inline">$M &gt; 0$</span> cố định nên <span class="math-inline">$M\|x_n - x_0\|_X \to 0$</span>. Theo nguyên lý kẹp, ta suy ra:</p>
+<div class="math-display">$$\lim_{n \to \infty} \|Ax_n - Ax_0\|_Y = 0,$$</div>
+<p>tức là <span class="math-inline">$Ax_n \to Ax_0$</span> trong <span class="math-inline">$Y$</span>. Do <span class="math-inline">$x_0 \in X$</span> và dãy <span class="math-inline">$x_n \to x_0$</span> được chọn bất kỳ, toán tử <span class="math-inline">$A$</span> liên tục tại mọi điểm của <span class="math-inline">$X$</span>, nghĩa là <span class="math-inline">$A$</span> liên tục.</p>
+<p><strong>Chiều thuận (<span class="math-inline">$\Rightarrow$</span>): Giả sử <span class="math-inline">$A$</span> liên tục, chứng minh <span class="math-inline">$A$</span> giới nội.</strong></p>
+<p>Ta chứng minh bằng phản chứng. Giả sử <span class="math-inline">$A$</span> liên tục trên <span class="math-inline">$X$</span> (nói riêng là liên tục tại <span class="math-inline">$0 \in X$</span>) nhưng <span class="math-inline">$A$</span> <strong>không</strong> giới nội.</p>
+<p>Theo phủ định của định nghĩa toán tử giới nội, không tồn tại số thực <span class="math-inline">$M &gt; 0$</span> nào thỏa mãn <span class="math-inline">$\forall x \in X : \|Ax\|_Y \le M\|x\|_X$</span>. Nghĩa là, với mọi <span class="math-inline">$M &gt; 0$</span>, đều tồn tại phần tử <span class="math-inline">$x \in X$</span> sao cho <span class="math-inline">$\|Ax\|_Y &gt; M\|x\|_X$</span>.</p>
+<p>Ứng với mỗi <span class="math-inline">$M = n \in \mathbb{N}^*$</span> (<span class="math-inline">$n = 1, 2, 3, \dots$</span>), tồn tại phần tử <span class="math-inline">$x_n \in X$</span> sao cho:</p>
+<div class="math-display">$$\|Ax_n\|_Y > n\|x_n\|_X.$$</div>
+<p>Nhận xét rằng <span class="math-inline">$x_n \neq 0$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Thật vậy, nếu <span class="math-inline">$x_n = 0$</span> thì do tính tuyến tính của <span class="math-inline">$A$</span> ta có <span class="math-inline">$Ax_n = A(0) = A(0 \cdot 0) = 0 \cdot A(0) = 0$</span>, dẫn đến <span class="math-inline">$\|Ax_n\|_Y = 0$</span> và <span class="math-inline">$n\|x_n\|_X = 0$</span>, mâu thuẫn với bất đẳng thức ngặt <span class="math-inline">$0 &gt; 0$</span>. Vì vậy <span class="math-inline">$\|x_n\|_X &gt; 0$</span> với mọi <span class="math-inline">$n \ge 1$</span>.</p>
+<p>Ta xét dãy điểm <span class="math-inline">$\{x'_n\}_{n=1}^\infty \subset X$</span> xác định bởi:</p>
+<div class="math-display">$$x'_n = \frac{x_n}{n\|x_n\|_X}, \quad n \ge 1.$$</div>
+<p>Khi đó:</p>
+<ol><li><p>Về chuẩn trong <span class="math-inline">$X$</span>: với mọi <span class="math-inline">$n \ge 1$</span>, theo tính thuần nhất của chuẩn và vì <span class="math-inline">$\frac{1}{n\|x_n\|_X} &gt; 0$</span>, ta có:</p><p>Do <span class="math-inline">$\lim_{n \to \infty} \frac{1}{n} = 0$</span>, dãy <span class="math-inline">$\{x'_n\}_{n=1}^\infty$</span> hội tụ về <span class="math-inline">$0$</span> trong <span class="math-inline">$X$</span>.</p><div class="math-display">$$\|x'_n\|_X = \left\|\frac{x_n}{n\|x_n\|_X}\right\|_X = \frac{1}{n\|x_n\|_X} \cdot \|x_n\|_X = \frac{1}{n}.$$</div></li><li><p>Về chuẩn của ảnh trong <span class="math-inline">$Y$</span>: sử dụng tính tuyến tính của <span class="math-inline">$A$</span>, với mọi <span class="math-inline">$n \ge 1$</span> ta có:</p><div class="math-display">$$\|Ax'_n\|_Y = \left\|A\!\left(\frac{x_n}{n\|x_n\|_X}\right)\right\|_Y = \frac{1}{n\|x_n\|_X} \|Ax_n\|_Y > \frac{n\|x_n\|_X}{n\|x_n\|_X} = 1.$$</div></li></ol>
+<p>Mặt khác, vì <span class="math-inline">$A$</span> liên tục tại <span class="math-inline">$0 \in X$</span> và <span class="math-inline">$x'_n \to 0$</span> trong <span class="math-inline">$X$</span>, nên ta phải có <span class="math-inline">$Ax'_n \to A(0) = 0$</span> trong <span class="math-inline">$Y$</span>, tức là:</p>
+<div class="math-display">$$\lim_{n \to \infty} \|Ax'_n\|_Y = 0.$$</div>
+<p>Điều này mâu thuẫn với <span class="math-inline">$\|Ax'_n\|_Y &gt; 1$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Vậy giả sử phản chứng là sai, tức là <span class="math-inline">$A$</span> phải giới nội.</p>
+<p><strong>Kết luận:</strong> Toán tử tuyến tính <span class="math-inline">$A$</span> liên tục khi và chỉ khi nó giới nội.</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (2 điểm)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$\{e_i\}_1^\infty$</span> là hệ trực chuẩn trong không gian Hinbe <span class="math-inline">$H$</span> (tức là tiền Hinbe và đầy đủ) và chuỗi số dương <span class="math-inline">$\sum_{n=1}^\infty c_n^2$</span> hội tụ. Khi đó <span class="math-inline">$\exists x \in H$</span> để <span class="math-inline">$c_n$</span> là hệ số Fourier của <span class="math-inline">$x$</span>, tức là</p>
+<div class="math-display">$$c_n = (x, e_n) \forall n.$$</div>
+<p>Ngoài ra ta có đẳng thức Parseval: <span class="math-inline">$\sum_{n=1}^\infty c_n^2 = \|x\|^2$</span>.</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian Hilbert và tích vô hướng (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 1.1; Bản đồ kiến thức mục 152–154):</strong> Theo giáo trình HUST, <span class="math-inline">$H$</span> là không gian Hilbert thực (trên trường <span class="math-inline">$\mathbb{R}$</span>, phù hợp với giả thiết <span class="math-inline">$\sum_{n=1}^\infty c_n^2$</span> là chuỗi số thực không âm và <span class="math-inline">$c_n \in \mathbb{R}$</span>) được trang bị tích vô hướng <span class="math-inline">$(\cdot, \cdot)$</span> song tuyến tính, đối xứng, xác định dương, cùng chuẩn cảm sinh <span class="math-inline">$\|x\| = \sqrt{(x, x)}$</span>, và đầy đủ đối với chuẩn đó.</li><li><strong>Bất đẳng thức Cauchy–Schwarz (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 1.1; Bản đồ kiến thức mục 153):</strong> Với mọi <span class="math-inline">$x, y \in H$</span>, <span class="math-inline">$|(x, y)| \le \|x\| \cdot \|y\|$</span>. Từ đó tích vô hướng liên tục theo từng biến: nếu <span class="math-inline">$S_N \to x$</span> trong <span class="math-inline">$H$</span> thì <span class="math-inline">$(S_N, y) \to (x, y)$</span> với mọi <span class="math-inline">$y \in H$</span>.</li><li><strong>Hệ trực chuẩn và hệ số Fourier (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 1.3; Bản đồ kiến thức mục 158–162):</strong> Hệ <span class="math-inline">$\{e_n\}_{n=1}^\infty \subset H$</span> là <em>hệ trực chuẩn</em> nếu <span class="math-inline">$(e_i, e_j) = \delta_{ij}$</span> với mọi <span class="math-inline">$i, j \ge 1$</span> (trong đó <span class="math-inline">$\delta_{ij} = 1$</span> nếu <span class="math-inline">$i = j$</span> và <span class="math-inline">$\delta_{ij} = 0$</span> nếu <span class="math-inline">$i \neq j$</span>). Với <span class="math-inline">$x \in H$</span>, số <span class="math-inline">$(x, e_n)$</span> gọi là <em>hệ số Fourier</em> của <span class="math-inline">$x$</span> đối với <span class="math-inline">$e_n$</span>.</li><li><strong>Tiêu chuẩn hội tụ chuỗi trực chuẩn trong không gian Hilbert (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 1.3, trang 16–19):</strong> Chuỗi <span class="math-inline">$\sum_{n=1}^\infty c_n e_n$</span> hội tụ trong <span class="math-inline">$H$</span> khi và chỉ khi <span class="math-inline">$\sum_{n=1}^\infty c_n^2 &lt; \infty$</span>.</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Nhận dạng bài toán:</strong> Đây là nội dung của <strong>Định lý Riesz–Fischer</strong> trong trường hợp hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> bất kỳ (chú ý đề bài <strong>không</strong> giả thiết <span class="math-inline">$\{e_n\}$</span> là hệ trực chuẩn <em>đầy đủ</em>, nên không được mặc định tính duy nhất của <span class="math-inline">$x$</span> hoặc viện dẫn trực tiếp đẳng thức Parseval cho phần tử <span class="math-inline">$x$</span> bất kỳ).</li><li><p><strong>Hướng tư duy:</strong></p><ol><li>Xác định rõ trường vô hướng là <span class="math-inline">$\mathbb{R}$</span> (<span class="math-inline">$c_n \in \mathbb{R}$</span>, tương ứng giả thiết <span class="math-inline">$\sum_{n=1}^\infty c_n^2$</span> hội tụ).</li><li>Lập dãy tổng riêng <span class="math-inline">$S_N = \sum_{n=1}^N c_n e_n$</span> của chuỗi <span class="math-inline">$\sum_{n=1}^\infty c_n e_n$</span>. Tính chính xác <span class="math-inline">$\|S_M - S_N\|^2 = \sum_{n=N+1}^M c_n^2$</span> nhờ tính trực chuẩn <span class="math-inline">$(e_i, e_j) = \delta_{ij}$</span>, từ đó chứng minh <span class="math-inline">$\{S_N\}$</span> là dãy Cauchy trong <span class="math-inline">$H$</span>.</li><li>Dùng tính đầy đủ của không gian Hilbert <span class="math-inline">$H$</span> để suy ra tồn tại giới hạn <span class="math-inline">$x = \lim_{N \to \infty} S_N = \sum_{n=1}^\infty c_n e_n \in H$</span>.</li><li>Kiểm tra <span class="math-inline">$c_n = (x, e_n)$</span> bằng cách tính <span class="math-inline">$(S_N, e_k) = c_k$</span> với <span class="math-inline">$N \ge k$</span> rồi cho <span class="math-inline">$N \to \infty$</span> (nhờ tính liên tục của tích vô hướng theo BĐT Cauchy–Schwarz).</li><li>Chứng minh đẳng thức Parseval <span class="math-inline">$\|x\|^2 = \sum_{n=1}^\infty c_n^2$</span> cho phần tử <span class="math-inline">$x$</span> vừa dựng bằng cách tính <span class="math-inline">$\|S_N\|^2 = \sum_{n=1}^N c_n^2$</span> rồi chuyển qua giới hạn <span class="math-inline">$N \to \infty$</span> nhờ tính liên tục của chuẩn.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ viết "theo Định lý Riesz–Fischer suy ra ngay" mà không chứng minh; hoặc áp dụng tiêu chuẩn Leibniz/so sánh chuỗi số thực cho chuỗi vector <span class="math-inline">$\sum c_n e_n$</span> thay vì kiểm tra dãy Cauchy trong <span class="math-inline">$H$</span> qua <span class="math-inline">$\|S_M - S_N\|^2 = \sum_{n=N+1}^M c_n^2$</span>; hoặc quên chứng minh <span class="math-inline">$c_n = (x, e_n)$</span> và <span class="math-inline">$\|x\|^2 = \sum_{n=1}^\infty c_n^2$</span> qua giới hạn tổng riêng.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Theo giáo trình chuẩn của học phần, <span class="math-inline">$H$</span> là không gian Hilbert thực (trên trường <span class="math-inline">$\mathbb{R}$</span>), nên <span class="math-inline">$c_n \in \mathbb{R}$</span> với mọi <span class="math-inline">$n \ge 1$</span> và tích vô hướng <span class="math-inline">$(\cdot, \cdot)$</span> là song tuyến tính, đối xứng, xác định dương với chuẩn cảm sinh <span class="math-inline">$\|u\| = \sqrt{(u, u)}$</span>.</p>
+<p>Ta chứng minh bài toán qua <span class="math-inline">$3$</span> bước sau:</p>
+<p><strong>Bước 1: Chứng minh chuỗi <span class="math-inline">$\sum_{n=1}^\infty c_n e_n$</span> hội tụ trong <span class="math-inline">$H$</span>.</strong></p>
+<p>Với mỗi <span class="math-inline">$N \in \mathbb{N}^*$</span>, xét tổng riêng thứ <span class="math-inline">$N$</span>:</p>
+<div class="math-display">$$S_N = \sum_{n=1}^N c_n e_n \in H.$$</div>
+<p>Với hai chỉ số bất kỳ <span class="math-inline">$M &gt; N \ge 1$</span>, ta có <span class="math-inline">$S_M - S_N = \sum_{n=N+1}^M c_n e_n$</span>. Áp dụng tính song tuyến tính của tích vô hướng và tính chất trực chuẩn <span class="math-inline">$(e_n, e_k) = \delta_{nk}$</span> (bằng <span class="math-inline">$1$</span> nếu <span class="math-inline">$n = k$</span> và bằng <span class="math-inline">$0$</span> nếu <span class="math-inline">$n \neq k$</span>), ta tính được:</p>
+<div class="math-display">$$\|S_M - S_N\|^2 = (S_M - S_N, S_M - S_N) = \left(\sum_{n=N+1}^M c_n e_n, \sum_{k=N+1}^M c_k e_k\right) = \sum_{n=N+1}^M \sum_{k=N+1}^M c_n c_k (e_n, e_k) = \sum_{n=N+1}^M c_n^2.$$</div>
+<p>Đặt <span class="math-inline">$\sigma_N = \sum_{n=1}^N c_n^2$</span>. Vì chuỗi số dương (các số hạng không âm) <span class="math-inline">$\sum_{n=1}^\infty c_n^2$</span> hội tụ trong <span class="math-inline">$\mathbb{R}$</span>, nên dãy tổng riêng <span class="math-inline">$\{\sigma_N\}_{N=1}^\infty$</span> là dãy hội tụ và do đó là dãy Cauchy trong <span class="math-inline">$\mathbb{R}$</span>. Nghĩa là với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại <span class="math-inline">$N_0 \in \mathbb{N}^*$</span> sao cho với mọi <span class="math-inline">$M &gt; N \ge N_0$</span>, ta có:</p>
+<div class="math-display">$$\sum_{n=N+1}^M c_n^2 = |\sigma_M - \sigma_N| < \varepsilon^2.$$</div>
+<p>Suy ra với mọi <span class="math-inline">$M &gt; N \ge N_0$</span>:</p>
+<div class="math-display">$$\|S_M - S_N\| = \sqrt{\sum_{n=N+1}^M c_n^2} < \varepsilon.$$</div>
+<p>Như vậy <span class="math-inline">$\{S_N\}_{N=1}^\infty$</span> là một dãy Cauchy trong <span class="math-inline">$H$</span>. Vì <span class="math-inline">$H$</span> là không gian Hilbert nên <span class="math-inline">$H$</span> đầy đủ đối với chuẩn cảm sinh <span class="math-inline">$\|\cdot\|$</span>. Do đó tồn tại phần tử <span class="math-inline">$x \in H$</span> sao cho:</p>
+<div class="math-display">$$x = \lim_{N \to \infty} S_N = \sum_{n=1}^\infty c_n e_n.$$</div>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$c_n = (x, e_n)$</span> với mọi <span class="math-inline">$n \ge 1$</span>.</strong></p>
+<p>Cố định một chỉ số <span class="math-inline">$k \in \mathbb{N}^*$</span> bất kỳ. Với mọi <span class="math-inline">$N \ge k$</span>, sử dụng tính tuyến tính theo biến thứ nhất của tích vô hướng và tính trực chuẩn của hệ <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>, ta có:</p>
+<div class="math-display">$$(S_N, e_k) = \left(\sum_{n=1}^N c_n e_n, e_k\right) = \sum_{n=1}^N c_n (e_n, e_k) = \sum_{n=1}^N c_n \delta_{nk} = c_k.$$</div>
+<p>Mặt khác, theo bất đẳng thức Cauchy–Schwarz trong không gian tiền Hilbert <span class="math-inline">$H$</span>, với mọi <span class="math-inline">$N \ge k$</span> ta có:</p>
+<div class="math-display">$$0 \le |(S_N, e_k) - (x, e_k)| = |(S_N - x, e_k)| \le \|S_N - x\| \cdot \|e_k\|.$$</div>
+<p>Vì <span class="math-inline">$\|e_k\| = \sqrt{(e_k, e_k)} = 1$</span> và <span class="math-inline">$\lim_{N \to \infty} \|S_N - x\| = 0$</span>, ta thu được <span class="math-inline">$\lim_{N \to \infty} (S_N, e_k) = (x, e_k)$</span>.</p>
+<p>Kết hợp với <span class="math-inline">$(S_N, e_k) = c_k$</span> với mọi <span class="math-inline">$N \ge k$</span>, qua giới hạn khi <span class="math-inline">$N \to \infty$</span> ta suy ra:</p>
+<div class="math-display">$$(x, e_k) = \lim_{N \to \infty} (S_N, e_k) = c_k.$$</div>
+<p>Vì <span class="math-inline">$k \in \mathbb{N}^*$</span> bất kỳ nên <span class="math-inline">$c_n = (x, e_n)$</span> với mọi <span class="math-inline">$n \ge 1$</span>, tức là <span class="math-inline">$c_n$</span> là các hệ số Fourier của <span class="math-inline">$x$</span> đối với hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>.</p>
+<p><strong>Bước 3: Chứng minh đẳng thức Parseval <span class="math-inline">$\sum_{n=1}^\infty c_n^2 = \|x\|^2$</span>.</strong></p>
+<p>Với mọi <span class="math-inline">$N \in \mathbb{N}^*$</span>, tính trực tiếp <span class="math-inline">$\|S_N\|^2$</span> bằng tính song tuyến tính và tính trực chuẩn của <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>:</p>
+<div class="math-display">$$\|S_N\|^2 = (S_N, S_N) = \left(\sum_{n=1}^N c_n e_n, \sum_{k=1}^N c_k e_k\right) = \sum_{n=1}^N \sum_{k=1}^N c_n c_k (e_n, e_k) = \sum_{n=1}^N c_n^2.$$</div>
+<p>Mặt khác, theo bất đẳng thức tam giác ngược trong không gian định chuẩn <span class="math-inline">$H$</span>, ta có:</p>
+<div class="math-display">$$0 \le \left|\|S_N\| - \|x\|\right| \le \|S_N - x\| \xrightarrow{N \to \infty} 0,$$</div>
+<p>nên <span class="math-inline">$\lim_{N \to \infty} \|S_N\| = \|x\|$</span>, kéo theo <span class="math-inline">$\lim_{N \to \infty} \|S_N\|^2 = \|x\|^2$</span>. Do đó:</p>
+<div class="math-display">$$\|x\|^2 = \lim_{N \to \infty} \|S_N\|^2 = \lim_{N \to \infty} \sum_{n=1}^N c_n^2 = \sum_{n=1}^\infty c_n^2.$$</div>
+<p><em>(Ghi chú: Nếu trong trường hợp xét thêm giả thiết <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> là hệ trực chuẩn đầy đủ thì phần tử <span class="math-inline">$x \in H$</span> thỏa mãn điều kiện trên là duy nhất; ở đây đề bài không giả thiết tính đầy đủ của <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span>, nhưng sự tồn tại của <span class="math-inline">$x = \sum_{n=1}^\infty c_n e_n \in H$</span> thỏa mãn <span class="math-inline">$c_n = (x, e_n)$</span> và đẳng thức <span class="math-inline">$\|x\|^2 = \sum_{n=1}^\infty c_n^2$</span> vẫn đúng hoàn toàn như đã chứng minh ở trên.)</em></p>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (2 điểm)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hàm số <span class="math-inline">$\varphi : [0, 1] \to \mathbb{R}$</span> liên tục. CMR ánh xạ <span class="math-inline">$A : C_{[0,1]} \to C_{[0,1]}$</span> xác định bởi <span class="math-inline">$(Ax)(t) = \varphi(t)x(t), t \in [0, 1]$</span> là một toán tử tuyến tính bị chặn và tính <span class="math-inline">$\|A\|$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Không gian định chuẩn <span class="math-inline">$C_{[0,1]}$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 1.1, trang 9 &amp; trang 13; Bản đồ kiến thức mục 105):</strong> <span class="math-inline">$C_{[0,1]}$</span> (hay <span class="math-inline">$C[0, 1]$</span>) là không gian các hàm số thực liên tục trên đoạn <span class="math-inline">$[0, 1]$</span> (trên trường vô hướng <span class="math-inline">$\mathbb{R}$</span>), được trang bị chuẩn chuẩn mực (chuẩn <span class="math-inline">$\sup$</span> / chuẩn đều):</p><div class="math-display">$$\|x\| = \max_{t \in [0, 1]} |x(t)| = \sup_{t \in [0, 1]} |x(t)|.$$</div></li><li><p><strong>Toán tử tuyến tính bị chặn và chuẩn toán tử (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 2.1–2.2, trang 21, 25, 27; Bản đồ kiến thức mục 115, 118–119, 121):</strong></p><ul><li>Toán tử tuyến tính <span class="math-inline">$A : X \to X$</span> bị chặn nếu tồn tại <span class="math-inline">$M &gt; 0$</span> sao cho <span class="math-inline">$\|Ax\| \le M\|x\|$</span> với mọi <span class="math-inline">$x \in X$</span>.</li><li><p>Chuẩn của toán tử <span class="math-inline">$A$</span> là số <span class="math-inline">$K \ge 0$</span> bé nhất thỏa mãn <span class="math-inline">$\|Ax\| \le K\|x\|$</span> (<span class="math-inline">$\forall x \in X$</span>), đồng thời (khi <span class="math-inline">$X \neq \{0\}$</span>):</p><div class="math-display">$$\|A\| = \sup_{x \neq 0} \frac{\|Ax\|}{\|x\|} = \sup_{\|x\| = 1} \|Ax\|.$$</div></li></ul></li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Nhận dạng bài toán:</strong> Đây chính là <strong>Ví dụ 9</strong> trong <code>Tuan_9-11.Kgian_dinh_chuan.pdf</code> (mục 2.2, trang 27) — bài toán tính chuẩn của toán tử nhân trên <span class="math-inline">$C_{[0,1]}$</span>.</li><li><p><strong>Hướng tư duy:</strong></p><ol><li>Nêu rõ chuẩn đang xét trên <span class="math-inline">$C_{[0,1]}$</span> là chuẩn đều <span class="math-inline">$\|x\| = \max_{t \in [0, 1]} |x(t)|$</span>.</li><li>Kiểm tra tính <strong>xác định tốt</strong> của <span class="math-inline">$A$</span>: <span class="math-inline">$x, \varphi \in C_{[0,1]} \implies Ax = \varphi \cdot x \in C_{[0,1]}$</span>.</li><li>Kiểm tra <strong>tính tuyến tính</strong> của <span class="math-inline">$A$</span>: <span class="math-inline">$A(\alpha x + \beta y) = \alpha Ax + \beta Ay$</span>.</li><li>Chứng minh <strong>tính bị chặn</strong> và đánh giá <strong>cận trên</strong> <span class="math-inline">$\|Ax\| \le \|\varphi\| \cdot \|x\| \implies \|A\| \le \|\varphi\|$</span> (lưu ý giải thích rõ trường hợp <span class="math-inline">$\varphi \equiv 0$</span> vẫn tồn tại <span class="math-inline">$M = \|\varphi\| + 1 &gt; 0$</span> để thỏa mãn <span class="math-inline">$\exists M &gt; 0$</span> như định nghĩa ở Câu 2).</li><li>Chỉ ra cụ thể <strong>phần tử đạt dấu bằng</strong>: <span class="math-inline">$x_0(t) \equiv 1$</span> trên <span class="math-inline">$[0, 1]$</span> (<span class="math-inline">$x_0 \in C_{[0,1]}$</span>, <span class="math-inline">$\|x_0\| = 1 \neq 0$</span>, <span class="math-inline">$\|Ax_0\| = \|\varphi\|$</span>) để suy ra <span class="math-inline">$\|A\| \ge \|\varphi\|$</span>, kết luận <span class="math-inline">$\|A\| = \|\varphi\|$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên nêu rõ chuẩn sử dụng trên <span class="math-inline">$C_{[0,1]}$</span>; quên chứng minh <span class="math-inline">$Ax \in C_{[0,1]}$</span> và tính tuyến tính của <span class="math-inline">$A$</span>; hoặc chỉ suy ra <span class="math-inline">$\|A\| \le \|\varphi\|$</span> mà quên chỉ ra hàm thử <span class="math-inline">$x_0(t) = 1$</span> để chứng minh <span class="math-inline">$\|A\| \ge \|\varphi\|$</span>.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian định chuẩn thực <span class="math-inline">$C_{[0,1]}$</span> gồm các hàm số thực liên tục trên <span class="math-inline">$[0, 1]$</span>, trang bị chuẩn chuẩn mực (chuẩn đều):</p>
+<div class="math-display">$$\|x\| = \max_{t \in [0, 1]} |x(t)|, \quad \forall x \in C_{[0,1]}.$$</div>
+<p>Vì <span class="math-inline">$\varphi : [0, 1] \to \mathbb{R}$</span> liên tục trên đoạn compact <span class="math-inline">$[0, 1]$</span> nên <span class="math-inline">$\varphi \in C_{[0,1]}$</span> và <span class="math-inline">$|\varphi(t)|$</span> đạt giá trị lớn nhất trên <span class="math-inline">$[0, 1]$</span>, tức là <span class="math-inline">$\|\varphi\| = \max_{t \in [0, 1]} |\varphi(t)| &lt; +\infty$</span>.</p>
+<p><strong>1. Kiểm tra ánh xạ <span class="math-inline">$A$</span> xác định tốt và tuyến tính:</strong></p>
+<ul><li><em>Tính xác định tốt:</em> Với mỗi <span class="math-inline">$x \in C_{[0,1]}$</span>, cả <span class="math-inline">$\varphi$</span> và <span class="math-inline">$x$</span> đều liên tục trên <span class="math-inline">$[0, 1]$</span>, nên tích <span class="math-inline">$(Ax)(t) = \varphi(t)x(t)$</span> cũng là một hàm số thực liên tục trên <span class="math-inline">$[0, 1]$</span>. Suy ra <span class="math-inline">$Ax \in C_{[0,1]}$</span>, tức là <span class="math-inline">$A : C_{[0,1]} \to C_{[0,1]}$</span> xác định tốt.</li><li><p><em>Tính tuyến tính:</em> Với mọi <span class="math-inline">$x, y \in C_{[0,1]}$</span> và mọi <span class="math-inline">$\alpha, \beta \in \mathbb{R}$</span>, tại mỗi <span class="math-inline">$t \in [0, 1]$</span> ta có:</p><p>Do đó <span class="math-inline">$A(\alpha x + \beta y) = \alpha Ax + \beta Ay$</span>, nghĩa là <span class="math-inline">$A$</span> là một toán tử tuyến tính trên <span class="math-inline">$C_{[0,1]}$</span>.</p><div class="math-display">$$\bigl(A(\alpha x + \beta y)\bigr)(t) = \varphi(t)\bigl(\alpha x(t) + \beta y(t)\bigr) = \alpha \varphi(t)x(t) + \beta \varphi(t)y(t) = \alpha (Ax)(t) + \beta (Ay)(t) = (\alpha Ax + \beta Ay)(t).$$</div></li></ul>
+<p><strong>2. Chứng minh <span class="math-inline">$A$</span> bị chặn và đánh giá cận trên của <span class="math-inline">$\|A\|$</span>:</strong></p>
+<p>Với mọi <span class="math-inline">$x \in C_{[0,1]}$</span> và mọi <span class="math-inline">$t \in [0, 1]$</span>, ta có <span class="math-inline">$|x(t)| \le \max_{s \in [0, 1]} |x(s)| = \|x\|$</span> và <span class="math-inline">$|\varphi(t)| \le \max_{s \in [0, 1]} |\varphi(s)| = \|\varphi\|$</span>, nên:</p>
+<div class="math-display">$$|(Ax)(t)| = |\varphi(t) x(t)| = |\varphi(t)| \cdot |x(t)| \le \|\varphi\| \cdot \|x\|, \quad \forall t \in [0, 1].$$</div>
+<p>Lấy giá trị lớn nhất theo <span class="math-inline">$t \in [0, 1]$</span> ở hai vế, ta thu được:</p>
+<div class="math-display">$$\|Ax\| = \max_{t \in [0, 1]} |(Ax)(t)| \le \|\varphi\| \cdot \|x\|, \quad \forall x \in C_{[0,1]}. \quad (*)$$</div>
+<p>Từ <span class="math-inline">$(*)$</span>, đặt <span class="math-inline">$M = \|\varphi\| + 1 &gt; 0$</span>, ta có <span class="math-inline">$\|Ax\| \le \|\varphi\|\|x\| \le M\|x\|$</span> với mọi <span class="math-inline">$x \in C_{[0,1]}$</span> (cách chọn <span class="math-inline">$M = \|\varphi\| + 1 &gt; 0$</span> bảo đảm tồn tại hằng số dương <span class="math-inline">$M &gt; 0$</span> ngay cả khi <span class="math-inline">$\varphi \equiv 0$</span>). Vậy <span class="math-inline">$A$</span> là toán tử tuyến tính bị chặn trên <span class="math-inline">$C_{[0,1]}$</span>.</p>
+<p>Hơn nữa, theo định nghĩa chuẩn toán tử <span class="math-inline">$\|A\| = \inf\{K \ge 0 \mid \|Ax\| \le K\|x\|, \; \forall x \in C_{[0,1]}\}$</span>, từ <span class="math-inline">$(*)$</span> và <span class="math-inline">$\|\varphi\| \ge 0$</span> ta suy ra:</p>
+<div class="math-display">$$\|A\| \le \|\varphi\| = \max_{t \in [0, 1]} |\varphi(t)|.$$</div>
+<p><strong>3. Đánh giá cận dưới và kết luận <span class="math-inline">$\|A\|$</span>:</strong></p>
+<p>Xét hàm hằng <span class="math-inline">$x_0 : [0, 1] \to \mathbb{R}$</span> xác định bởi:</p>
+<div class="math-display">$$x_0(t) = 1, \quad \forall t \in [0, 1].$$</div>
+<p>Rõ ràng <span class="math-inline">$x_0$</span> là hàm liên tục trên <span class="math-inline">$[0, 1]$</span> nên <span class="math-inline">$x_0 \in C_{[0,1]}$</span>, với chuẩn:</p>
+<div class="math-display">$$\|x_0\| = \max_{t \in [0, 1]} |1| = 1 \neq 0.$$</div>
+<p>Ảnh của <span class="math-inline">$x_0$</span> qua toán tử <span class="math-inline">$A$</span> là <span class="math-inline">$(Ax_0)(t) = \varphi(t) \cdot 1 = \varphi(t)$</span> với mọi <span class="math-inline">$t \in [0, 1]$</span>, hay <span class="math-inline">$Ax_0 = \varphi$</span>, suy ra <span class="math-inline">$\|Ax_0\| = \|\varphi\|$</span>. Theo công thức chuẩn của toán tử:</p>
+<div class="math-display">$$\|A\| = \sup_{x \in C_{[0,1]} \setminus \{0\}} \frac{\|Ax\|}{\|x\|} \ge \frac{\|Ax_0\|}{\|x_0\|} = \frac{\|\varphi\|}{1} = \|\varphi\|.$$</div>
+<p>Kết hợp hai bất đẳng thức <span class="math-inline">$\|A\| \le \|\varphi\|$</span> và <span class="math-inline">$\|A\| \ge \|\varphi\|$</span>, ta kết luận:</p>
+<div class="math-display">$$\|A\| = \|\varphi\| = \max_{t \in [0, 1]} |\varphi(t)|.$$</div>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (2 điểm)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Giả sử <span class="math-inline">$X$</span> là một không gian Banach, <span class="math-inline">$A : X \to X$</span> tuyến tính liên tục và <span class="math-inline">$A^2 = 0$</span>. Toán tử <span class="math-inline">$A$</span> có giá trị riêng khác không hay không?</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian Banach và toán tử tuyến tính liên tục (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 1.2 &amp; 2.1; Bản đồ kiến thức mục 108, 114–115):</strong> <span class="math-inline">$(X, \|\cdot\|)$</span> là không gian Banach trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (mặc định <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình HUST); <span class="math-inline">$A^2 = A \circ A : X \to X$</span> là toán tử hợp thành xác định bởi <span class="math-inline">$A^2 x = A(Ax)$</span> với mọi <span class="math-inline">$x \in X$</span>. Ký hiệu <span class="math-inline">$A^2 = 0$</span> nghĩa là <span class="math-inline">$A^2 x = 0$</span> với mọi <span class="math-inline">$x \in X$</span>.</li><li><p><strong>Giá trị riêng và vector riêng (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 3.1, trang 38; Bản đồ kiến thức mục 173):</strong> Cho toán tử tuyến tính <span class="math-inline">$A : X \to X$</span>. Số vô hướng <span class="math-inline">$\lambda \in \mathbb{K}$</span> được gọi là một <em>giá trị riêng</em> của <span class="math-inline">$A$</span> nếu tồn tại vector <span class="math-inline">$x \in X$</span>, <span class="math-inline">$x \neq 0$</span> (gọi là <em>vector riêng</em> ứng với <span class="math-inline">$\lambda$</span>) sao cho:</p><div class="math-display">$$Ax = \lambda x.$$</div></li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Nhận dạng bài toán:</strong> Bài toán kiểm tra định nghĩa giá trị riêng và tính chất toán tử lũy linh bậc <span class="math-inline">$2$</span> (<span class="math-inline">$A^2 = 0$</span>).</li><li><p><strong>Hướng tư duy:</strong></p><ul><li>Trả lời thẳng câu hỏi: <strong>Không</strong>, toán tử <span class="math-inline">$A$</span> <strong>không có giá trị riêng nào khác <span class="math-inline">$0$</span></strong>.</li><li>Chứng minh bằng phản chứng: giả sử tồn tại giá trị riêng <span class="math-inline">$\lambda \neq 0$</span> với vector riêng <span class="math-inline">$x \neq 0$</span> thỏa mãn <span class="math-inline">$Ax = \lambda x$</span>.</li><li>Tác động <span class="math-inline">$A$</span> lên cả hai vế của <span class="math-inline">$Ax = \lambda x$</span> để tính <span class="math-inline">$A^2 x = \lambda^2 x$</span>, đối chiếu với giả thiết <span class="math-inline">$A^2 = 0$</span> thu được <span class="math-inline">$\lambda^2 x = 0$</span>.</li><li>Từ tính chất không gian vector với <span class="math-inline">$x \neq 0$</span>, suy ra <span class="math-inline">$\lambda^2 = 0 \implies \lambda = 0$</span>, mâu thuẫn.</li><li>Bổ sung một nhận xét ngắn về khả năng có giá trị riêng <span class="math-inline">$\lambda = 0$</span> (khi <span class="math-inline">$X \neq \{0\}$</span>) để làm rõ cấu trúc phổ điểm của <span class="math-inline">$A$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên nêu điều kiện <span class="math-inline">$x \neq 0$</span> trong định nghĩa vector riêng (mà nếu <span class="math-inline">$x = 0$</span> thì mọi <span class="math-inline">$\lambda$</span> đều thỏa mãn <span class="math-inline">$A(0) = \lambda \cdot 0$</span>, nên bước rút <span class="math-inline">$\lambda^2 = 0$</span> từ <span class="math-inline">$\lambda^2 x = 0$</span> bắt buộc phải viện dẫn <span class="math-inline">$x \neq 0$</span>); hoặc nhầm lẫn giá trị riêng với phần tử thuộc phổ liên tục/phần dư (ở đây đề chỉ hỏi <em>giá trị riêng</em>).</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Trả lời:</strong> <strong>Không.</strong> Toán tử <span class="math-inline">$A$</span> <strong>không có giá trị riêng nào khác <span class="math-inline">$0$</span></strong>.</p>
+<p><strong>Chứng minh:</strong></p>
+<p>Giả sử <span class="math-inline">$X$</span> là không gian Banach trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn).</p>
+<p>Giả sử phản chứng rằng toán tử <span class="math-inline">$A$</span> có một giá trị riêng <span class="math-inline">$\lambda \in \mathbb{K}$</span> với <span class="math-inline">$\lambda \neq 0$</span>.</p>
+<p>Theo định nghĩa giá trị riêng, tồn tại một vector riêng <span class="math-inline">$x \in X$</span>, <span class="math-inline">$x \neq 0$</span> sao cho:</p>
+<div class="math-display">$$Ax = \lambda x.$$</div>
+<p>Tác động toán tử <span class="math-inline">$A$</span> vào hai vế của đẳng thức trên và sử dụng tính tuyến tính của <span class="math-inline">$A$</span>, ta có:</p>
+<div class="math-display">$$A^2 x = A(Ax) = A(\lambda x) = \lambda (Ax) = \lambda (\lambda x) = \lambda^2 x.$$</div>
+<p>Mặt khác, theo giả thiết <span class="math-inline">$A^2 = 0$</span> (tức <span class="math-inline">$A^2$</span> là toán tử không biến mọi phần tử của <span class="math-inline">$X$</span> thành vector <span class="math-inline">$0$</span>), ta có:</p>
+<div class="math-display">$$A^2 x = 0.$$</div>
+<p>Từ hai đẳng thức trên, suy ra:</p>
+<div class="math-display">$$\lambda^2 x = 0.$$</div>
+<p>Vì <span class="math-inline">$x \neq 0$</span> trong không gian vector <span class="math-inline">$X$</span> trên trường <span class="math-inline">$\mathbb{K}$</span>, nên bắt buộc phải có <span class="math-inline">$\lambda^2 = 0$</span> (thật vậy, nếu <span class="math-inline">$\lambda^2 \neq 0$</span> thì nhân hai vế với nghịch đảo <span class="math-inline">$(\lambda^2)^{-1} \in \mathbb{K}$</span> ta sẽ được <span class="math-inline">$x = (\lambda^2)^{-1}(\lambda^2 x) = (\lambda^2)^{-1} \cdot 0 = 0$</span>, vô lý).</p>
+<p>Từ <span class="math-inline">$\lambda^2 = 0$</span> suy ra <span class="math-inline">$\lambda = 0$</span>, điều này mâu thuẫn với giả thiết <span class="math-inline">$\lambda \neq 0$</span>.</p>
+<p><strong>Kết luận:</strong> Toán tử <span class="math-inline">$A$</span> <strong>không có giá trị riêng khác <span class="math-inline">$0$</span></strong>.</p>
+<p><em>(Nhận xét bổ sung: Giá trị riêng duy nhất có thể có của <span class="math-inline">$A$</span> là <span class="math-inline">$\lambda = 0$</span>. Cụ thể, nếu <span class="math-inline">$X = \{0\}$</span> thì không tồn tại vector <span class="math-inline">$x \neq 0$</span> nên <span class="math-inline">$A$</span> không có giá trị riêng nào; còn nếu <span class="math-inline">$X \neq \{0\}$</span> thì <span class="math-inline">$\lambda = 0$</span> luôn là giá trị riêng của <span class="math-inline">$A$</span>, vì: nếu <span class="math-inline">$A = 0$</span> thì mọi <span class="math-inline">$x \in X \setminus \{0\}$</span> đều thỏa <span class="math-inline">$Ax = 0 \cdot x$</span>; còn nếu <span class="math-inline">$A \neq 0$</span> thì tồn tại <span class="math-inline">$y \in X$</span> sao cho <span class="math-inline">$x_0 = Ay \neq 0$</span>, khi đó <span class="math-inline">$Ax_0 = A(Ay) = A^2 y = 0 = 0 \cdot x_0$</span>, nên <span class="math-inline">$x_0$</span> là vector riêng ứng với <span class="math-inline">$\lambda = 0$</span>.)</em></p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20251 (Đề 1 &amp; Đề 2) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20251 (<code>DSDC_CK_20251.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (2đ)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (2đ)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (2đ)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (2đ)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (2đ)</a>
+<a class="toc-h2" href="#sec-28">Đề 2 — Kỳ 20251 (<code>DSDC_CK_20251.pdf</code>)</a>
+<a class="toc-h3" href="#sec-29">Câu 1 (2đ)</a>
+<a class="toc-h3" href="#sec-34">Câu 2 (2đ)</a>
+<a class="toc-h3" href="#sec-39">Câu 3 (2đ)</a>
+<a class="toc-h3" href="#sec-44">Câu 4 (2đ)</a>
+<a class="toc-h3" href="#sec-49">Câu 5 (2đ)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20251 (Đề 1 &amp; Đề 2) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20251.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20251 (<code>DSDC_CK_20251.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (2đ)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho tập hợp <span class="math-inline">$X = \{F, A, M, I\}$</span>.<br>
+a) Định nghĩa một quan hệ thứ tự trên tập hợp <span class="math-inline">$X$</span>.<br>
+b) Vẽ các biểu đồ Hasse tương ứng với các quan hệ thứ tự trên <span class="math-inline">$X$</span> sao cho với quan hệ thứ tự đó có <span class="math-inline">$2$</span> phần tử tối đại và <span class="math-inline">$1$</span> phần tử tối tiểu.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa quan hệ thứ tự (Bài giảng <code>B3</code>, <code>B16</code>):</strong> Quan hệ hai ngôi <span class="math-inline">$\preceq$</span> trên tập hợp <span class="math-inline">$X$</span> (tức <span class="math-inline">$\preceq \; \subseteq X \times X$</span>) là một quan hệ thứ tự nếu thỏa mãn <span class="math-inline">$3$</span> tính chất: phản xạ, phản đối xứng và bắc cầu.</li><li><p><strong>Phần tử tối đại, phần tử tối tiểu (Bài giảng <code>B16</code>):</strong> Trong tập sắp thứ tự <span class="math-inline">$(X, \preceq)$</span>:</p>
+<ul><li>Phần tử <span class="math-inline">$a \in X$</span> là <em>phần tử tối đại</em> nếu không tồn tại <span class="math-inline">$x \in X$</span> sao cho <span class="math-inline">$a \preceq x$</span> và <span class="math-inline">$x \neq a$</span>.</li><li>Phần tử <span class="math-inline">$b \in X$</span> là <em>phần tử tối tiểu</em> nếu không tồn tại <span class="math-inline">$x \in X$</span> sao cho <span class="math-inline">$x \preceq b$</span> và <span class="math-inline">$x \neq b$</span>.</li></ul></li><li><strong>Quan hệ phủ và biểu đồ Hasse (Bài giảng <code>B16</code>):</strong> Phần tử <span class="math-inline">$y$</span> phủ <span class="math-inline">$x$</span> (ký hiệu <span class="math-inline">$x \prec y$</span>) nếu <span class="math-inline">$x \preceq y$</span>, <span class="math-inline">$x \neq y$</span> và không tồn tại <span class="math-inline">$z \in X$</span> sao cho <span class="math-inline">$x \prec z \prec y$</span>. Biểu đồ Hasse bỏ qua các khuyên phản xạ và các cạnh suy ra từ tính bắc cầu, đồng thời quy ước phần tử lớn hơn nằm phía trên.</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Ý (a) kiểm tra thuộc lòng định nghĩa chặt chẽ; ý (b) yêu cầu phân loại cấu trúc tập sắp thứ tự hữu hạn <span class="math-inline">$4$</span> phần tử dựa vào số phần tử tối đại và tối tiểu.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ở ý (a), phải viết đầy đủ lượng từ <span class="math-inline">$\forall x, y, z \in X$</span> cho cả <span class="math-inline">$3$</span> tiên đề; nếu thiếu lượng từ hoặc nhầm phản đối xứng với đối xứng sẽ bị trừ điểm.</li><li>Ở ý (b), với <span class="math-inline">$4$</span> phần tử mà có <span class="math-inline">$2$</span> phần tử tối đại (<span class="math-inline">$u, v$</span>) và <span class="math-inline">$1$</span> phần tử tối tiểu (<span class="math-inline">$m$</span>), phần tử còn lại <span class="math-inline">$w$</span> không thể vừa tối tiểu vừa tối đại nên phải nằm giữa. Do <span class="math-inline">$X$</span> hữu hạn và chỉ có một phần tử tối tiểu <span class="math-inline">$m$</span>, nên mọi phần tử đều lớn hơn hoặc bằng <span class="math-inline">$m$</span> (tức <span class="math-inline">$m$</span> là phần tử nhỏ nhất). Xét xem <span class="math-inline">$w$</span> nằm dưới <span class="math-inline">$1$</span> phần tử tối đại hay cả <span class="math-inline">$2$</span> phần tử tối đại để tìm hết các dạng cấu trúc.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ vẽ <span class="math-inline">$1$</span> sơ đồ Hasse mà quên xét đủ các cấu trúc có thể; hoặc vẽ thêm cạnh bắc cầu <span class="math-inline">$m - u$</span> khi đã có <span class="math-inline">$m \prec w \prec u$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Định nghĩa một quan hệ thứ tự trên tập hợp <span class="math-inline">$X$</span>:</strong></p>
+<p>Một quan hệ hai ngôi <span class="math-inline">$R$</span> trên tập hợp <span class="math-inline">$X = \{F, A, M, I\}$</span> (tức là một tập con <span class="math-inline">$R \subseteq X \times X$</span>, thường ký hiệu <span class="math-inline">$x R y$</span> hoặc <span class="math-inline">$x \preceq y$</span> khi <span class="math-inline">$(x, y) \in R$</span>) được gọi là một <strong>quan hệ thứ tự</strong> trên <span class="math-inline">$X$</span> nếu <span class="math-inline">$R$</span> đồng thời thỏa mãn <span class="math-inline">$3$</span> tính chất sau:</p>
+<ol><li><strong>Tính phản xạ:</strong> Với mọi <span class="math-inline">$x \in X$</span>, ta có <span class="math-inline">$(x, x) \in R$</span> (tức là <span class="math-inline">$x \preceq x$</span>).</li><li><strong>Tính phản đối xứng:</strong> Với mọi <span class="math-inline">$x, y \in X$</span>, nếu <span class="math-inline">$(x, y) \in R$</span> và <span class="math-inline">$(y, x) \in R$</span> thì <span class="math-inline">$x = y$</span> (tức là nếu <span class="math-inline">$x \preceq y$</span> và <span class="math-inline">$y \preceq x$</span> thì <span class="math-inline">$x = y$</span>).</li><li><strong>Tính bắc cầu:</strong> Với mọi <span class="math-inline">$x, y, z \in X$</span>, nếu <span class="math-inline">$(x, y) \in R$</span> và <span class="math-inline">$(y, z) \in R$</span> thì <span class="math-inline">$(x, z) \in R$</span> (tức là nếu <span class="math-inline">$x \preceq y$</span> và <span class="math-inline">$y \preceq z$</span> thì <span class="math-inline">$x \preceq z$</span>).</li></ol>
+<p><strong>b) Các biểu đồ Hasse trên <span class="math-inline">$X$</span> có <span class="math-inline">$2$</span> phần tử tối đại và <span class="math-inline">$1$</span> phần tử tối tiểu:</strong></p>
+<p>Giả sử quan hệ thứ tự <span class="math-inline">$\preceq$</span> trên <span class="math-inline">$X$</span> (<span class="math-inline">$|X| = 4$</span>) có đúng <span class="math-inline">$2$</span> phần tử tối đại là <span class="math-inline">$u, v$</span> (<span class="math-inline">$u \neq v$</span>) và đúng <span class="math-inline">$1$</span> phần tử tối tiểu là <span class="math-inline">$m$</span>.</p>
+<ul><li>Vì một phần tử không thể đồng thời vừa là phần tử tối tiểu duy nhất (khi đó cả <span class="math-inline">$3$</span> phần tử còn lại đều không tối tiểu, suy ra <span class="math-inline">$u, v$</span> không thể không so sánh với <span class="math-inline">$m$</span>, và nếu <span class="math-inline">$m$</span> đồng thời tối đại thì <span class="math-inline">$m$</span> tách rời với phần còn lại, dẫn tới thành phần còn lại phải có thêm phần tử tối tiểu khác — vô lý). Do đó <span class="math-inline">$m \notin \{u, v\}$</span>.</li><li>Đặt phần tử thứ tư là <span class="math-inline">$w \in X \setminus \{m, u, v\}$</span>. Vì <span class="math-inline">$X$</span> hữu hạn và <span class="math-inline">$m$</span> là phần tử tối tiểu duy nhất, mọi phần tử <span class="math-inline">$x \in X$</span> đều có một phần tử tối tiểu nằm dưới hoặc bằng nó, nên <span class="math-inline">$m \preceq x$</span> với mọi <span class="math-inline">$x \in X$</span> (<span class="math-inline">$m$</span> là phần tử nhỏ nhất).</li><li>Vì <span class="math-inline">$w$</span> không phải phần tử tối đại nên phải tồn tại ít nhất một phần tử lớn hơn hẳn <span class="math-inline">$w$</span>, phần tử đó chỉ có thể là <span class="math-inline">$u$</span> hoặc <span class="math-inline">$v$</span> (vì <span class="math-inline">$m \prec w$</span>). Không thể có <span class="math-inline">$u \preceq v$</span> hay <span class="math-inline">$v \preceq u$</span> vì cả <span class="math-inline">$u$</span> và <span class="math-inline">$v$</span> đều tối đại.</li></ul>
+<p>Xét số phần tử tối đại nằm phía trên <span class="math-inline">$w$</span>, ta thu được đúng <strong><span class="math-inline">$2$</span> dạng biểu đồ Hasse</strong> (sai khác nhau một đẳng cấu thứ tự):</p>
+<ul><li><strong>Dạng 1 (chữ Y lệch):</strong> <span class="math-inline">$w$</span> chỉ đứng dưới đúng <span class="math-inline">$1$</span> phần tử tối đại (chẳng hạn <span class="math-inline">$w \prec u$</span>), còn <span class="math-inline">$v$</span> phủ trực tiếp <span class="math-inline">$m$</span> (<span class="math-inline">$m \prec v$</span> và <span class="math-inline">$w, v$</span> không so sánh được với nhau). Các quan hệ phủ là: <span class="math-inline">$m \prec w$</span>, <span class="math-inline">$w \prec u$</span>, <span class="math-inline">$m \prec v$</span>.<br>
+Ví dụ gắn nhãn <span class="math-inline">$m = F$</span>, <span class="math-inline">$w = A$</span>, <span class="math-inline">$u = M$</span>, <span class="math-inline">$v = I$</span>:</li></ul>
+<pre class="diagram"><code>      M
+      |
+      A     I
+       \   /
+        \ /
+         F</code></pre>
+<p><em>(Số lượng quan hệ thứ tự có gắn nhãn thuộc Dạng 1: chọn <span class="math-inline">$m$</span> có <span class="math-inline">$4$</span> cách, chọn <span class="math-inline">$w$</span> có <span class="math-inline">$3$</span> cách, chọn <span class="math-inline">$u$</span> có <span class="math-inline">$2$</span> cách, phần tử cuối là <span class="math-inline">$v$</span> có <span class="math-inline">$1$</span> cách <span class="math-inline">$\Rightarrow 4 \times 3 \times 2 \times 1 = 24$</span> quan hệ).</em></p>
+<ul><li><strong>Dạng 2 (chữ Y cân):</strong> <span class="math-inline">$w$</span> đứng dưới cả <span class="math-inline">$2$</span> phần tử tối đại (<span class="math-inline">$w \prec u$</span> và <span class="math-inline">$w \prec v$</span>), và <span class="math-inline">$m \prec w$</span>. Khi đó cạnh <span class="math-inline">$m - u$</span> và <span class="math-inline">$m - v$</span> là bắc cầu qua <span class="math-inline">$w$</span> nên không vẽ trong biểu đồ Hasse.<br>
+Ví dụ gắn nhãn <span class="math-inline">$m = F$</span>, <span class="math-inline">$w = A$</span>, <span class="math-inline">$u = M$</span>, <span class="math-inline">$v = I$</span>:</li></ul>
+<pre class="diagram"><code>      M     I
+       \   /
+        \ /
+         A
+         |
+         F</code></pre>
+<p><em>(Số lượng quan hệ thứ tự có gắn nhãn thuộc Dạng 2: chọn <span class="math-inline">$m$</span> có <span class="math-inline">$4$</span> cách, chọn <span class="math-inline">$w$</span> có <span class="math-inline">$3$</span> cách, cặp <span class="math-inline">$\{u, v\}$</span> không phân biệt thứ tự vai trò có <span class="math-inline">$1$</span> cách <span class="math-inline">$\Rightarrow 4 \times 3 = 12$</span> quan hệ).</em></p>
+<p><strong>Kết luận:</strong> Có tất cả <strong><span class="math-inline">$2$</span> dạng cấu trúc biểu đồ Hasse</strong> thỏa mãn yêu cầu đề bài (tổng cộng <span class="math-inline">$24 + 12 = 36$</span> quan hệ thứ tự có phân biệt nhãn trên <span class="math-inline">$X = \{F, A, M, I\}$</span>).</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (2đ)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Các sinh viên Toán tin K69 tập trung học quân sự tại sân vận động Bách khoa. Khi giáo viên hô <span class="math-inline">$5$</span> hàng tập hợp thì thấy dư <span class="math-inline">$2$</span> sinh viên, giáo viên hô <span class="math-inline">$7$</span> hàng tập hợp thì dư <span class="math-inline">$1$</span> sinh viên, giáo viên hô <span class="math-inline">$9$</span> hàng tập hợp thì dư <span class="math-inline">$7$</span> sinh viên. Hỏi trên sân vận động lúc đó có bao nhiêu sinh viên Toán tin K69 biết rằng những khóa gần đây chương trình Toán tin tuyển khoảng <span class="math-inline">$200$</span> đến <span class="math-inline">$300$</span> sinh viên?</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định lý Trung Hoa về phần dư (Bài giảng <code>B14</code>):</strong> Cho các số nguyên dương <span class="math-inline">$m_1, m_2, \dots, m_k$</span> đôi một nguyên tố cùng nhau (<span class="math-inline">$\gcd(m_i, m_j) = 1$</span> với <span class="math-inline">$i \neq j$</span>). Hệ phương trình đồng dư:</p>
+<div class="math-display">$$n \equiv a_i \pmod{m_i}, \quad i = 1, 2, \dots, k$$</div>
+<p>có nghiệm duy nhất theo modulo <span class="math-inline">$M = m_1 m_2 \cdots m_k$</span> cho bởi:</p>
+<div class="math-display">$$n \equiv \sum_{i=1}^k a_i M_i y_i \pmod{M},$$</div>
+<p>trong đó <span class="math-inline">$M_i = \dfrac{M}{m_i}$</span> và <span class="math-inline">$y_i$</span> là nghịch đảo của <span class="math-inline">$M_i$</span> modulo <span class="math-inline">$m_i$</span> (tức <span class="math-inline">$M_i y_i \equiv 1 \pmod{m_i}$</span>).</p></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Bài toán đếm số lượng chia hết có dư theo nhiều mô-đun đôi một nguyên tố cùng nhau kèm khoảng chặn giá trị (<span class="math-inline">$200 \le n \le 300$</span>).</li><li><strong>Hướng tư duy:</strong> Mô hình hóa thành hệ <span class="math-inline">$3$</span> phương trình đồng dư tuyến tính, kiểm tra điều kiện áp dụng Định lý Trung Hoa (<span class="math-inline">$\gcd(5, 7) = \gcd(5, 9) = \gcd(7, 9) = 1$</span>), tính <span class="math-inline">$M_i$</span> và nghịch đảo <span class="math-inline">$y_i = M_i^{-1} \bmod m_i$</span>, ghép nghiệm tổng quát modulo <span class="math-inline">$315$</span>, rồi chọn nghiệm nằm trong đoạn <span class="math-inline">$[200, 300]$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra điều kiện các mô-đun đôi một nguyên tố cùng nhau; tính nhầm nghịch đảo <span class="math-inline">$y_i$</span>; quên thử lại nghiệm vào cả <span class="math-inline">$3$</span> điều kiện đề bài.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Gọi <span class="math-inline">$n \in \mathbb{N}^*$</span> là số sinh viên Toán tin K69 có mặt trên sân vận động lúc đó (<span class="math-inline">$200 \le n \le 300$</span>).</p>
+<p>Theo giả thiết của bài toán, khi xếp thành <span class="math-inline">$5$</span> hàng, <span class="math-inline">$7$</span> hàng, <span class="math-inline">$9$</span> hàng lần lượt dư <span class="math-inline">$2, 1, 7$</span> sinh viên, ta có hệ phương trình đồng dư:</p>
+<div class="math-display">$$\begin{cases}
+n \equiv 2 \pmod{5} \\
+n \equiv 1 \pmod{7} \\
+n \equiv 7 \pmod{9}
+\end{cases}$$</div>
+<p>Ta thấy các mô-đun <span class="math-inline">$m_1 = 5$</span>, <span class="math-inline">$m_2 = 7$</span>, <span class="math-inline">$m_3 = 9$</span> thỏa mãn <span class="math-inline">$\gcd(5, 7) = 1$</span>, <span class="math-inline">$\gcd(5, 9) = 1$</span>, <span class="math-inline">$\gcd(7, 9) = 1$</span> (đôi một nguyên tố cùng nhau). Áp dụng <strong>Định lý Trung Hoa về phần dư</strong>:</p>
+<ol><li>Tính <span class="math-inline">$M = m_1 \cdot m_2 \cdot m_3 = 5 \cdot 7 \cdot 9 = 315$</span>.</li><li><p>Tính các giá trị <span class="math-inline">$M_i = \dfrac{M}{m_i}$</span> và nghịch đảo <span class="math-inline">$y_i \equiv M_i^{-1} \pmod{m_i}$</span>:</p>
+<ul><li>Với <span class="math-inline">$m_1 = 5$</span>: <span class="math-inline">$M_1 = \dfrac{315}{5} = 63$</span>.<br>
+Ta giải <span class="math-inline">$63 y_1 \equiv 1 \pmod{5} \iff 3 y_1 \equiv 1 \pmod{5}$</span>. Vì <span class="math-inline">$3 \cdot 2 = 6 \equiv 1 \pmod{5}$</span>, chọn <span class="math-inline">$y_1 = 2$</span>.</li><li>Với <span class="math-inline">$m_2 = 7$</span>: <span class="math-inline">$M_2 = \dfrac{315}{7} = 45$</span>.<br>
+Ta giải <span class="math-inline">$45 y_2 \equiv 1 \pmod{7} \iff 3 y_2 \equiv 1 \pmod{7}$</span>. Vì <span class="math-inline">$3 \cdot 5 = 15 \equiv 1 \pmod{7}$</span>, chọn <span class="math-inline">$y_2 = 5$</span>.</li><li>Với <span class="math-inline">$m_3 = 9$</span>: <span class="math-inline">$M_3 = \dfrac{315}{9} = 35$</span>.<br>
+Ta giải <span class="math-inline">$35 y_3 \equiv 1 \pmod{9} \iff 8 y_3 \equiv 1 \pmod{9} \iff -y_3 \equiv 1 \pmod{9}$</span>. Vì <span class="math-inline">$8 \cdot 8 = 64 \equiv 1 \pmod{9}$</span>, chọn <span class="math-inline">$y_3 = 8$</span>.</li></ul></li><li><p>Nghiệm duy nhất theo modulo <span class="math-inline">$315$</span> là:</p>
+<div class="math-display">$$n \equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{315}$$</div>
+<div class="math-display">$$n \equiv 2 \cdot 63 \cdot 2 + 1 \cdot 45 \cdot 5 + 7 \cdot 35 \cdot 8 = 252 + 225 + 1960 = 2437 \pmod{315}.$$</div>
+<p>Thực hiện phép chia có dư <span class="math-inline">$2437$</span> cho <span class="math-inline">$315$</span>:</p>
+<div class="math-display">$$2437 = 7 \cdot 315 + 232 \implies n \equiv 232 \pmod{315}.$$</div>
+<p>Suy ra <span class="math-inline">$n = 232 + 315k$</span> với <span class="math-inline">$k \in \mathbb{Z}$</span>.</p></li><li><p>Do điều kiện <span class="math-inline">$200 \le n \le 300$</span>, ta có:</p>
+<div class="math-display">$$200 \le 232 + 315k \le 300 \iff -32 \le 315k \le 68 \iff k = 0 \implies n = 232.$$</div></li></ol>
+<p><strong>Kiểm chứng lại:</strong></p>
+<ul><li><span class="math-inline">$232 = 5 \cdot 46 + 2 \equiv 2 \pmod{5}$</span> (đúng);</li><li><span class="math-inline">$232 = 7 \cdot 33 + 1 \equiv 1 \pmod{7}$</span> (đúng);</li><li><span class="math-inline">$232 = 9 \cdot 25 + 7 \equiv 7 \pmod{9}$</span> (đúng).</li></ul>
+<p><strong>Kết luận:</strong> Trên sân vận động lúc đó có <strong><span class="math-inline">$232$</span> sinh viên</strong> Toán tin K69.</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (2đ)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$A = \mathbb{Z}_{10}$</span> là nhóm cộng modulo <span class="math-inline">$10$</span>.<br>
+a) Các nhóm con này có phải là nhóm con chuẩn tắc không? Vì sao?<br>
+b) Mô tả và đếm số tự đồng cấu nhóm của <span class="math-inline">$A$</span>. Trong số các tự đồng cấu trên, có bao nhiêu tự đẳng cấu nhóm?</p>
+<p><em>(Lưu ý đề thi: ở ý a, đề hỏi "Các nhóm con này..." tức toàn bộ các nhóm con của nhóm cộng <span class="math-inline">$A = \mathbb{Z}_{10}$</span>).</em></p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Nhóm con của nhóm cyclic hữu hạn (Bài giảng <code>B7</code>):</strong> Mọi nhóm con của nhóm cyclic <span class="math-inline">$(\mathbb{Z}_n, +)$</span> đều là nhóm cyclic có dạng <span class="math-inline">$\langle \bar{d} \rangle$</span> với <span class="math-inline">$d \mid n$</span>, và có cấp <span class="math-inline">$\dfrac{n}{d}$</span>.</li><li><strong>Nhóm con chuẩn tắc (Bài giảng <code>B8</code>):</strong> Nhóm con <span class="math-inline">$H$</span> của nhóm <span class="math-inline">$(G, +)$</span> là nhóm con chuẩn tắc (<span class="math-inline">$H \trianglelefteq G$</span>) nếu <span class="math-inline">$g + H = H + g$</span> với mọi <span class="math-inline">$g \in G$</span> (tương đương <span class="math-inline">$g + h - g \in H$</span> với mọi <span class="math-inline">$g \in G, h \in H$</span>). Đặc biệt, mọi nhóm con của một nhóm Abel đều chuẩn tắc.</li><li><p><strong>Tự đồng cấu và tự đẳng cấu nhóm (Bài giảng <code>B9</code>):</strong></p>
+<ul><li>Tự đồng cấu nhóm của <span class="math-inline">$(A, +)$</span> là một đồng cấu nhóm <span class="math-inline">$f: A \to A$</span>, tức <span class="math-inline">$f(x + y) = f(x) + f(y)$</span> với mọi <span class="math-inline">$x, y \in A$</span>.</li><li>Tự đẳng cấu nhóm của <span class="math-inline">$A$</span> là một tự đồng cấu song ánh <span class="math-inline">$f: A \to A$</span>. Với <span class="math-inline">$A$</span> hữu hạn, <span class="math-inline">$f: A \to A$</span> là song ánh khi và chỉ khi <span class="math-inline">$f$</span> đơn ánh, tức <span class="math-inline">$\ker(f) = \{\bar{0}\}$</span>.</li></ul></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Phân tích cấu trúc của nhóm cộng cyclic hữu hạn <span class="math-inline">$\mathbb{Z}_n$</span>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ở ý (a), ta liệt kê đầy đủ tất cả các nhóm con của <span class="math-inline">$\mathbb{Z}_{10}$</span> theo các ước dương của <span class="math-inline">$10$</span>, rồi chứng minh tính chuẩn tắc dựa trên tính giao hoán (Abel) của phép cộng modulo <span class="math-inline">$10$</span>.</li><li>Ở ý (b), mọi đồng cấu từ nhóm cyclic <span class="math-inline">$\mathbb{Z}_{10} = \langle \bar{1} \rangle$</span> vào chính nó đều hoàn toàn xác định bởi ảnh của phần tử sinh: <span class="math-inline">$f(\bar{1}) = \bar{k}$</span> (<span class="math-inline">$k \in \{0, 1, \dots, 9\}$</span>). Cần chứng minh <strong>hai chiều</strong>: mỗi tự đồng cấu phải có dạng <span class="math-inline">$f_k(\bar{x}) = \overline{kx}$</span>, <strong>và ngược lại</strong> với mọi <span class="math-inline">$k \in \{0, \dots, 9\}$</span>, ánh xạ <span class="math-inline">$f_k$</span> <strong>xác định tốt</strong> (không phụ thuộc đại diện <span class="math-inline">$\bar{x}$</span>) và bảo toàn phép cộng! Cuối cùng dùng điều kiện <span class="math-inline">$\ker(f_k) = \{\bar{0}\}$</span> để tìm các tự đẳng cấu.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra <strong>tính xác định tốt</strong> (well-defined) của <span class="math-inline">$f_k(\bar{x}) = \overline{kx}$</span>; quên chứng minh chiều đảo; hoặc đếm sai số tự đẳng cấu bằng <span class="math-inline">$\varphi(10)$</span>.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Xác định các nhóm con của <span class="math-inline">$A = \mathbb{Z}_{10}$</span> và xét tính chuẩn tắc:</strong></p>
+<p>Vì <span class="math-inline">$A = (\mathbb{Z}_{10}, +)$</span> là nhóm cyclic cấp <span class="math-inline">$10$</span> sinh bởi <span class="math-inline">$\bar{1}$</span>, theo định lý cấu trúc nhóm con của nhóm cyclic hữu hạn, ứng với mỗi ước dương <span class="math-inline">$d$</span> của <span class="math-inline">$10$</span> (<span class="math-inline">$d \in \{1, 2, 5, 10\}$</span>) có duy nhất một nhóm con cấp <span class="math-inline">$\dfrac{10}{d}$</span> sinh bởi <span class="math-inline">$\bar{d}$</span> (tổng cộng <span class="math-inline">$4$</span> nhóm con):</p>
+<ul><li><span class="math-inline">$H_1 = \langle \overline{10} \rangle = \{\bar{0}\}$</span> (cấp <span class="math-inline">$1$</span>);</li><li><span class="math-inline">$H_2 = \langle \bar{5} \rangle = \{\bar{0}, \bar{5}\}$</span> (cấp <span class="math-inline">$2$</span>);</li><li><span class="math-inline">$H_3 = \langle \bar{2} \rangle = \{\bar{0}, \bar{2}, \bar{4}, \bar{6}, \bar{8}\}$</span> (cấp <span class="math-inline">$5$</span>);</li><li><span class="math-inline">$H_4 = \langle \bar{1} \rangle = \mathbb{Z}_{10}$</span> (cấp <span class="math-inline">$10$</span>).</li></ul>
+<p><strong>Tất cả các nhóm con này đều là nhóm con chuẩn tắc của <span class="math-inline">$A$</span>.</strong></p>
+<p><em>Chứng minh:</em> Phép cộng modulo <span class="math-inline">$10$</span> trên <span class="math-inline">$\mathbb{Z}_{10}$</span> có tính giao hoán: với mọi <span class="math-inline">$\bar{x}, \bar{y} \in \mathbb{Z}_{10}$</span>, ta có <span class="math-inline">$\bar{x} + \bar{y} = \overline{x + y} = \overline{y + x} = \bar{y} + \bar{x}$</span>, nên <span class="math-inline">$(\mathbb{Z}_{10}, +)$</span> là một <strong>nhóm Abel</strong>. Do đó, với mọi nhóm con <span class="math-inline">$H \le \mathbb{Z}_{10}$</span>, mọi <span class="math-inline">$g \in \mathbb{Z}_{10}$</span> và mọi <span class="math-inline">$h \in H$</span>, ta luôn có:</p>
+<div class="math-display">$$g + h + (-g) = g + (-g) + h = \bar{0} + h = h \in H$$</div>
+<p>(hay tương đương, lớp kề trái <span class="math-inline">$g + H = \{g + h \mid h \in H\} = \{h + g \mid h \in H\} = H + g$</span>). Vậy mọi nhóm con <span class="math-inline">$H$</span> của <span class="math-inline">$A = \mathbb{Z}_{10}$</span> đều là nhóm con chuẩn tắc.</p>
+<p><strong>b) Mô tả, đếm số tự đồng cấu nhóm và số tự đẳng cấu nhóm của <span class="math-inline">$A$</span>:</strong></p>
+<ul><li><p><strong>Điều kiện cần (dạng của một tự đồng cấu):</strong><br>
+Giả sử <span class="math-inline">$f: \mathbb{Z}_{10} \to \mathbb{Z}_{10}$</span> là một tự đồng cấu nhóm. Đặt <span class="math-inline">$f(\bar{1}) = \bar{k}$</span> với <span class="math-inline">$k \in \{0, 1, 2, \dots, 9\}$</span>.<br>
+Với mọi phần tử <span class="math-inline">$\bar{x} \in \mathbb{Z}_{10}$</span> (chọn đại diện <span class="math-inline">$x \in \{0, 1, \dots, 9\}$</span>), ta có <span class="math-inline">$\bar{x} = \underbrace{\bar{1} + \bar{1} + \dots + \bar{1}}_{x \text{ lần}} = x \cdot \bar{1}$</span>. Vì <span class="math-inline">$f$</span> bảo toàn phép cộng nên:</p>
+<div class="math-display">$$f(\bar{x}) = f(x \cdot \bar{1}) = x \cdot f(\bar{1}) = x \cdot \bar{k} = \overline{kx}.$$</div>
+<p>Lưu ý thêm điều kiện bậc của ảnh: <span class="math-inline">$\bar{0} = f(\bar{0}) = f(10 \cdot \bar{1}) = 10 \cdot \bar{k} = \overline{10k}$</span>, điều này luôn đúng với mọi <span class="math-inline">$k \in \mathbb{Z}$</span> vì <span class="math-inline">$10k \equiv 0 \pmod{10}$</span>.</p></li></ul>
+<ul><li><p><strong>Điều kiện đủ (kiểm tra tính xác định tốt và tính đồng cấu):</strong><br>
+Với mỗi <span class="math-inline">$k \in \{0, 1, \dots, 9\}$</span>, xét ánh xạ <span class="math-inline">$f_k: \mathbb{Z}_{10} \to \mathbb{Z}_{10}$</span> xác định bởi <span class="math-inline">$f_k(\bar{x}) = \overline{kx}$</span>.</p>
+<ol><li><em>Kiểm tra tính xác định tốt:</em> Giả sử <span class="math-inline">$\bar{x} = \bar{y}$</span> trong <span class="math-inline">$\mathbb{Z}_{10}$</span>. Khi đó <span class="math-inline">$x \equiv y \pmod{10}$</span>, tức tồn tại <span class="math-inline">$q \in \mathbb{Z}$</span> sao cho <span class="math-inline">$x - y = 10q$</span>. Nhân hai vế với <span class="math-inline">$k$</span> được <span class="math-inline">$kx - ky = 10(kq)$</span>, suy ra <span class="math-inline">$kx \equiv ky \pmod{10}$</span>, hay <span class="math-inline">$\overline{kx} = \overline{ky}$</span>. Vậy <span class="math-inline">$f_k(\bar{x}) = f_k(\bar{y})$</span>, ánh xạ <span class="math-inline">$f_k$</span> xác định tốt.</li><li><p><em>Kiểm tra tính bảo toàn phép cộng:</em> Với mọi <span class="math-inline">$\bar{x}, \bar{y} \in \mathbb{Z}_{10}$</span>, ta có:</p>
+<div class="math-display">$$f_k(\bar{x} + \bar{y}) = f_k(\overline{x + y}) = \overline{k(x + y)} = \overline{kx + ky} = \overline{kx} + \overline{ky} = f_k(\bar{x}) + f_k(\bar{y}).$$</div>
+<p>Vậy <span class="math-inline">$f_k$</span> là một tự đồng cấu nhóm của <span class="math-inline">$\mathbb{Z}_{10}$</span>.</p></li><li><em>Tính phân biệt:</em> Nếu <span class="math-inline">$f_k = f_m$</span> với <span class="math-inline">$k, m \in \{0, 1, \dots, 9\}$</span> thì <span class="math-inline">$f_k(\bar{1}) = f_m(\bar{1}) \implies \bar{k} = \bar{m} \implies k = m$</span>.</li></ol>
+<p>Do đó, tập các tự đồng cấu nhóm của <span class="math-inline">$A = \mathbb{Z}_{10}$</span> gồm đúng <strong><span class="math-inline">$10$</span> tự đồng cấu</strong>:</p>
+<div class="math-display">$$\operatorname{End}(\mathbb{Z}_{10}) = \{f_k \mid k \in \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\}, \quad \text{với } f_k(\bar{x}) = \overline{kx}.$$</div></li></ul>
+<ul><li><p><strong>Đếm số tự đẳng cấu nhóm:</strong><br>
+Vì <span class="math-inline">$\mathbb{Z}_{10}$</span> là tập hữu hạn có <span class="math-inline">$10$</span> phần tử, tự đồng cấu <span class="math-inline">$f_k: \mathbb{Z}_{10} \to \mathbb{Z}_{10}$</span> là một song ánh (tự đẳng cấu) khi và chỉ khi <span class="math-inline">$f_k$</span> là đơn ánh, tức là <span class="math-inline">$\ker(f_k) = \{\bar{0}\}$</span> (tương đương <span class="math-inline">$\operatorname{Im}(f_k) = \mathbb{Z}_{10} \iff \bar{1} \in \operatorname{Im}(f_k)$</span>).<br>
+Ta có:</p>
+<div class="math-display">$$f_k \text{ là toàn ánh} \iff \exists \bar{x} \in \mathbb{Z}_{10}: \overline{kx} = \bar{1} \iff \text{phương trình } kx \equiv 1 \pmod{10} \text{ có nghiệm} \iff \gcd(k, 10) = 1.$$</div>
+<p>Liệt kê các giá trị <span class="math-inline">$k \in \{0, 1, \dots, 9\}$</span> nguyên tố cùng nhau với <span class="math-inline">$10$</span>:</p>
+<ul><li><span class="math-inline">$\gcd(0, 10) = 10 \neq 1$</span> (loại);</li><li><span class="math-inline">$\gcd(1, 10) = 1$</span> (nhận);</li><li><span class="math-inline">$\gcd(2, 10) = 2 \neq 1$</span> (loại);</li><li><span class="math-inline">$\gcd(3, 10) = 1$</span> (nhận);</li><li><span class="math-inline">$\gcd(4, 10) = 2 \neq 1$</span> (loại);</li><li><span class="math-inline">$\gcd(5, 10) = 5 \neq 1$</span> (loại);</li><li><span class="math-inline">$\gcd(6, 10) = 2 \neq 1$</span> (loại);</li><li><span class="math-inline">$\gcd(7, 10) = 1$</span> (nhận);</li><li><span class="math-inline">$\gcd(8, 10) = 2 \neq 1$</span> (loại);</li><li><span class="math-inline">$\gcd(9, 10) = 1$</span> (nhận).</li></ul>
+<p>Vậy có đúng <strong><span class="math-inline">$\varphi(10) = 4$</span> tự đẳng cấu nhóm</strong> của <span class="math-inline">$\mathbb{Z}_{10}$</span>, đó là <span class="math-inline">$f_1, f_3, f_7, f_9$</span>.</p></li></ul>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (2đ)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Lấy một ví dụ về dàn mà không phải là đại số Boole, giải thích vì sao?<br>
+b) Chứng minh đẳng cấu giữa các dàn thì bảo toàn quan hệ thứ tự.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Dàn và quan hệ thứ tự cảm sinh (Bài giảng <code>B17</code>):</strong></p>
+<ul><li>Tập sắp thứ tự <span class="math-inline">$(L, \le)$</span> là một <em>dàn</em> nếu mọi cặp <span class="math-inline">$a, b \in L$</span> đều có chặn dưới lớn nhất <span class="math-inline">$a \wedge b = \inf\{a, b\}$</span> và chặn trên nhỏ nhất <span class="math-inline">$a \vee b = \sup\{a, b\}$</span>.</li><li><p>Mối liên hệ giữa thứ tự và phép toán dàn: với mọi <span class="math-inline">$a, b \in L$</span>, ta có:</p>
+<div class="math-display">$$a \le b \iff a \wedge b = a \iff a \vee b = b.$$</div></li></ul></li><li><strong>Đại số Boole (Bài giảng <code>B18</code>):</strong> Một đại số Boole tương đương với một <em>dàn phân phối, có chặn và có bổ sung</em> (mỗi phần tử <span class="math-inline">$a$</span> đều có phần bù <span class="math-inline">$a'$</span> sao cho <span class="math-inline">$a \wedge a' = 0$</span> và <span class="math-inline">$a \vee a' = 1$</span>).</li><li><strong>Đồng cấu và đẳng cấu dàn (Bài giảng <code>B17</code>):</strong> Ánh xạ <span class="math-inline">$f: (L_1, \wedge_1, \vee_1) \to (L_2, \wedge_2, \vee_2)$</span> là <em>đồng cấu dàn</em> nếu <span class="math-inline">$f(a \wedge_1 b) = f(a) \wedge_2 f(b)$</span> và <span class="math-inline">$f(a \vee_1 b) = f(a) \vee_2 f(b)$</span> với mọi <span class="math-inline">$a, b \in L_1$</span>. Nếu <span class="math-inline">$f$</span> còn là một song ánh thì <span class="math-inline">$f$</span> được gọi là <em>đẳng cấu dàn</em>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Câu lý thuyết Chương 4 kết hợp giữa phản ví dụ cấu trúc (dàn <span class="math-inline">$\not\Rightarrow$</span> đại số Boole) và chứng minh tính chất cơ bản của đẳng cấu dàn.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Có nhiều ví dụ đơn giản nhất: lấy xích <span class="math-inline">$3$</span> phần tử <span class="math-inline">$L = \{0, a, 1\}$</span> với thứ tự <span class="math-inline">$0 &lt; a &lt; 1$</span> (hoặc <span class="math-inline">$D_4 = \{1, 2, 4\}$</span> với quan hệ chia hết). Chứng minh đầy đủ <span class="math-inline">$L$</span> là dàn (mọi cặp đều so sánh được nên tồn tại <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span>), rồi chỉ rõ phần tử <span class="math-inline">$a$</span> (hoặc <span class="math-inline">$2$</span>) không có phần tử bù nên không thể là đại số Boole.</li><li>Ý (b): Bảo toàn quan hệ thứ tự của một <em>đẳng cấu</em> giữa hai dàn được hiểu đầy đủ theo <strong>cả hai chiều</strong>: <span class="math-inline">$a \le_1 b \iff f(a) \le_2 f(b)$</span> với mọi <span class="math-inline">$a, b \in L_1$</span>. Chiều thuận chỉ cần tính bảo toàn <span class="math-inline">$\wedge$</span> (hoặc <span class="math-inline">$\vee$</span>); chiều đảo cần dùng thêm tính <strong>đơn ánh</strong> của <span class="math-inline">$f$</span> (hoặc ánh xạ ngược <span class="math-inline">$f^{-1}$</span> cũng là đẳng cấu dàn).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (a), chỉ nêu tên ví dụ mà không chứng minh nó là dàn và không kiểm tra hết mọi phần tử để chỉ ra thiếu phần tử bù; ở ý (b), chỉ chứng minh một chiều (<span class="math-inline">$a \le_1 b \implies f(a) \le_2 f(b)$</span>) mà quên chứng minh chiều đảo.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Ví dụ về dàn mà không phải là đại số Boole:</strong></p>
+<p>Xét tập hợp <span class="math-inline">$L = \{1, 2, 4\}$</span> với quan hệ chia hết thông thường <span class="math-inline">$a \mid b$</span> (tức <span class="math-inline">$a \le b \iff a \mid b$</span>).</p>
+<ul><li><p><strong>Chứng minh <span class="math-inline">$(L, \mid)$</span> là một dàn:</strong><br>
+Vì <span class="math-inline">$1 \mid 2$</span> và <span class="math-inline">$2 \mid 4$</span> nên <span class="math-inline">$(L, \mid)$</span> là một xích (tập được sắp thứ tự toàn phần): <span class="math-inline">$1 &lt; 2 &lt; 4$</span>.<br>
+Với mọi cặp phần tử <span class="math-inline">$x, y \in L$</span>, do <span class="math-inline">$x$</span> và <span class="math-inline">$y$</span> luôn so sánh được với nhau (giả sử <span class="math-inline">$x \le y$</span>), nên:</p>
+<ul><li><span class="math-inline">$\inf\{x, y\} = x \wedge y = \gcd(x, y) = x \in L$</span>;</li><li><span class="math-inline">$\sup\{x, y\} = x \vee y = \operatorname{lcm}(x, y) = y \in L$</span>.<br>
+Kiểm tra trực tiếp mọi cặp:</li><li><span class="math-inline">$(1, 1)$</span>: <span class="math-inline">$\inf = 1, \sup = 1$</span>; <span class="math-inline">$(2, 2)$</span>: <span class="math-inline">$\inf = 2, \sup = 2$</span>; <span class="math-inline">$(4, 4)$</span>: <span class="math-inline">$\inf = 4, \sup = 4$</span>;</li><li><span class="math-inline">$(1, 2)$</span>: <span class="math-inline">$\inf = 1, \sup = 2$</span>; <span class="math-inline">$(1, 4)$</span>: <span class="math-inline">$\inf = 1, \sup = 4$</span>; <span class="math-inline">$(2, 4)$</span>: <span class="math-inline">$\inf = 2, \sup = 4$</span>.<br>
+Vậy <span class="math-inline">$(L, \mid)$</span> là một dàn (hơn nữa là dàn có chặn với phần tử nhỏ nhất <span class="math-inline">$0_L = 1$</span> và phần tử lớn nhất <span class="math-inline">$1_L = 4$</span>).</li></ul></li></ul>
+<ul><li><p><strong>Giải thích vì sao <span class="math-inline">$(L, \mid)$</span> không phải là đại số Boole:</strong><br>
+Theo định lý đặc trưng đại số Boole, mọi đại số Boole phải là dàn có bổ sung, tức là mọi phần tử <span class="math-inline">$x \in L$</span> đều phải tồn tại phần tử bù <span class="math-inline">$x' \in L$</span> thỏa mãn <span class="math-inline">$x \wedge x' = 0_L = 1$</span> và <span class="math-inline">$x \vee x' = 1_L = 4$</span>.<br>
+Xét phần tử <span class="math-inline">$x = 2 \in L$</span>, ta thử với toàn bộ <span class="math-inline">$3$</span> phần tử của <span class="math-inline">$L$</span>:</p>
+<ul><li>Với <span class="math-inline">$y = 1$</span>: <span class="math-inline">$2 \vee 1 = 2 \neq 4$</span>;</li><li>Với <span class="math-inline">$y = 2$</span>: <span class="math-inline">$2 \wedge 2 = 2 \neq 1$</span> và <span class="math-inline">$2 \vee 2 = 2 \neq 4$</span>;</li><li>Với <span class="math-inline">$y = 4$</span>: <span class="math-inline">$2 \wedge 4 = 2 \neq 1$</span>.<br>
+Như vậy, phần tử <span class="math-inline">$2$</span> không có phần tử bù trong <span class="math-inline">$L$</span>. (Ngoài ra, một đại số Boole hữu hạn phải có số phần tử là <span class="math-inline">$2^n$</span>, trong khi <span class="math-inline">$|L| = 3 \neq 2^n$</span>). Do đó <span class="math-inline">$(L, \mid)$</span> là một dàn nhưng <strong>không phải là đại số Boole</strong>.</li></ul></li></ul>
+<p><strong>b) Chứng minh đẳng cấu giữa các dàn thì bảo toàn quan hệ thứ tự:</strong></p>
+<p>Cho hai dàn <span class="math-inline">$(L_1, \wedge_1, \vee_1)$</span> và <span class="math-inline">$(L_2, \wedge_2, \vee_2)$</span> với các quan hệ thứ tự cảm sinh tương ứng ký hiệu là <span class="math-inline">$\le_1$</span> và <span class="math-inline">$\le_2$</span>. Giả sử <span class="math-inline">$f: L_1 \to L_2$</span> là một <strong>đẳng cấu dàn</strong>, nghĩa là <span class="math-inline">$f$</span> là một song ánh thỏa mãn với mọi <span class="math-inline">$a, b \in L_1$</span>:</p>
+<div class="math-display">$$f(a \wedge_1 b) = f(a) \wedge_2 f(b) \quad \text{và} \quad f(a \vee_1 b) = f(a) \vee_2 f(b).$$</div>
+<p>Ta cần chứng minh <span class="math-inline">$f$</span> bảo toàn quan hệ thứ tự theo cả hai chiều, tức là với mọi <span class="math-inline">$a, b \in L_1$</span>:</p>
+<div class="math-display">$$a \le_1 b \iff f(a) \le_2 f(b).$$</div>
+<p><em>Chứng minh:</em></p>
+<ul><li><p><strong>Chiều thuận (<span class="math-inline">$\Rightarrow$</span>):</strong> Giả sử <span class="math-inline">$a \le_1 b$</span>. Theo tính chất liên hệ giữa thứ tự và phép toán dàn trên <span class="math-inline">$L_1$</span>, ta có <span class="math-inline">$a \wedge_1 b = a$</span>.<br>
+Áp dụng tính đồng cấu của <span class="math-inline">$f$</span>:</p>
+<div class="math-display">$$f(a) \wedge_2 f(b) = f(a \wedge_1 b) = f(a).$$</div>
+<p>Theo tính chất liên hệ giữa thứ tự và phép toán dàn trên <span class="math-inline">$L_2$</span>, đẳng thức <span class="math-inline">$f(a) \wedge_2 f(b) = f(a)$</span> tương đương với <span class="math-inline">$f(a) \le_2 f(b)$</span>.</p></li></ul>
+<ul><li><p><strong>Chiều đảo (<span class="math-inline">$\Leftarrow$</span>):</strong> Giả sử <span class="math-inline">$f(a) \le_2 f(b)$</span>. Theo tính chất trên <span class="math-inline">$L_2$</span>, ta có <span class="math-inline">$f(a) \wedge_2 f(b) = f(a)$</span>.<br>
+Sử dụng tính đồng cấu của <span class="math-inline">$f$</span>:</p>
+<div class="math-display">$$f(a \wedge_1 b) = f(a) \wedge_2 f(b) = f(a).$$</div>
+<p>Vì <span class="math-inline">$f$</span> là đẳng cấu nên <span class="math-inline">$f$</span> là song ánh, do đó <span class="math-inline">$f$</span> là <strong>đơn ánh</strong>. Từ <span class="math-inline">$f(a \wedge_1 b) = f(a)$</span> suy ra:</p>
+<div class="math-display">$$a \wedge_1 b = a.$$</div>
+<p>Theo tính chất trên <span class="math-inline">$L_1$</span>, đẳng thức <span class="math-inline">$a \wedge_1 b = a$</span> tương đương với <span class="math-inline">$a \le_1 b$</span>.</p></li></ul>
+<p>Vậy với mọi <span class="math-inline">$a, b \in L_1$</span>, ta có <span class="math-inline">$a \le_1 b \iff f(a) \le_2 f(b)$</span>, tức là đẳng cấu giữa các dàn bảo toàn hoàn toàn quan hệ thứ tự.</p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (2đ)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hàm Boole <span class="math-inline">$F(x, y, z)$</span> xác định bởi bảng dưới đây. Xác định công thức và vẽ mạch (chỉ sử dụng cổng <code>NOT</code>, <code>OR</code> và <code>AND</code>) thực hiện hàm Boole này.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x$</span></th><th style="text-align:center"><span class="math-inline">$y$</span></th><th style="text-align:center"><span class="math-inline">$z$</span></th><th style="text-align:center"><span class="math-inline">$F$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr></tbody></table></div>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dạng chuẩn 1 (tổng các tích cực tiểu — Bài giảng <code>B19</code>):</strong> Mỗi dòng có <span class="math-inline">$F(x, y, z) = 1$</span> ứng với một tích cực tiểu (minterm) gồm đủ <span class="math-inline">$3$</span> biến, trong đó biến bằng <span class="math-inline">$1$</span> viết là <span class="math-inline">$u$</span> và biến bằng <span class="math-inline">$0$</span> viết là <span class="math-inline">$\bar{u}$</span>.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Hàng đánh nhãn <span class="math-inline">$x \in \{0, 1\}$</span>; cột đánh nhãn theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span> để hai ô kề nhau (kể cả biên trái <code>00</code> và biên phải <code>10</code> cuộn tròn) chỉ khác nhau đúng <span class="math-inline">$1$</span> bit. Gom các ô <span class="math-inline">$1$</span> thành nhóm hình chữ nhật có kích thước <span class="math-inline">$2^k$</span> lớn nhất có thể.</li><li><strong>Các cổng logic cơ bản (Bài giảng <code>B19</code>):</strong> Cổng <code>NOT</code> thực hiện <span class="math-inline">$\bar{u}$</span>; cổng <code>AND</code> thực hiện phép nhân <span class="math-inline">$u \cdot v$</span>; cổng <code>OR</code> thực hiện phép cộng <span class="math-inline">$u + v$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Cho bảng chân trị <span class="math-inline">$3$</span> biến, yêu cầu viết công thức (nên viết dạng chuẩn 1 trước, sau đó rút gọn bằng biểu đồ Karnaugh để mạch đơn giản) và vẽ mạch chỉ dùng <code>NOT</code>, <code>OR</code>, <code>AND</code>.</li><li><strong>Hướng tư duy:</strong> Đọc <span class="math-inline">$4$</span> dòng có <span class="math-inline">$F = 1$</span> là <span class="math-inline">$(0,0,0), (0,1,1), (1,0,0), (1,1,0)$</span>; điền biểu đồ Karnaugh; nhận ra hai cặp kề nhau (trong đó có cặp cuộn biên <code>100</code> và <code>110</code>) và một ô đứng riêng <code>011</code>; rồi vẽ sơ đồ mạch rõ ràng từng cổng.</li><li><strong>Lỗi dễ mất điểm:</strong> Xếp sai thứ tự mã Gray trên cột Karnaugh (<code>00, 01, 10, 11</code> thay vì <code>00, 01, 11, 10</code>); quên ghép cặp cuộn biên giữa cột <code>00</code> và cột <code>10</code>; hoặc dùng nhầm cổng <code>XOR</code>/<code>NAND</code> trong khi đề chỉ cho phép <code>NOT</code>, <code>OR</code>, <code>AND</code>.</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Bước 1: Lập công thức ở dạng chuẩn 1 (tổng các tích cực tiểu):</strong></p>
+<p>Từ bảng giá trị, <span class="math-inline">$F(x, y, z) = 1$</span> tại đúng <span class="math-inline">$4$</span> bộ giá trị:</p>
+<ul><li><span class="math-inline">$(0, 0, 0) \to \bar{x}\bar{y}\bar{z}$</span> (<span class="math-inline">$m_0$</span>)</li><li><span class="math-inline">$(0, 1, 1) \to \bar{x}yz$</span> (<span class="math-inline">$m_3$</span>)</li><li><span class="math-inline">$(1, 0, 0) \to x\bar{y}\bar{z}$</span> (<span class="math-inline">$m_4$</span>)</li><li><span class="math-inline">$(1, 1, 0) \to xy\bar{z}$</span> (<span class="math-inline">$m_6$</span>)</li></ul>
+<p>Do đó công thức dạng chuẩn 1 của <span class="math-inline">$F$</span> là:</p>
+<div class="math-display">$$F(x, y, z) = \bar{x}\bar{y}\bar{z} + \bar{x}yz + x\bar{y}\bar{z} + xy\bar{z}.$$</div>
+<p><strong>Bước 2: Rút gọn công thức bằng biểu đồ Karnaugh:</strong></p>
+<p>Lập biểu đồ Karnaugh <span class="math-inline">$3$</span> biến với hàng là <span class="math-inline">$x \in \{0, 1\}$</span> và cột theo thứ tự mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\bar{y}\bar{z}$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\bar{y}z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$yz$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y\bar{z}$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\bar{x}$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr></tbody></table></div>
+<p>Ta khoanh các nhóm ô <span class="math-inline">$1$</span> lớn nhất có thể (chỉ chứa <span class="math-inline">$2^k$</span> ô):</p>
+<ol><li><strong>Nhóm 1</strong> gồm <span class="math-inline">$2$</span> ô <span class="math-inline">$(x=0, yz=00)$</span> và <span class="math-inline">$(x=1, yz=00)$</span>: giữ nguyên <span class="math-inline">$y=0, z=0$</span>, khử biến <span class="math-inline">$x$</span> <span class="math-inline">$\implies$</span> tích <span class="math-inline">$\bar{y}\bar{z}$</span>.</li><li><strong>Nhóm 2</strong> gồm <span class="math-inline">$2$</span> ô cuộn biên <span class="math-inline">$(x=1, yz=00)$</span> và <span class="math-inline">$(x=1, yz=10)$</span>: giữ nguyên <span class="math-inline">$x=1, z=0$</span>, khử biến <span class="math-inline">$y$</span> <span class="math-inline">$\implies$</span> tích <span class="math-inline">$x\bar{z}$</span>.</li><li><strong>Nhóm 3</strong> gồm <span class="math-inline">$1$</span> ô đơn <span class="math-inline">$(x=0, yz=11)$</span> (không kề với ô <span class="math-inline">$1$</span> nào khác trên biểu đồ) <span class="math-inline">$\implies$</span> tích <span class="math-inline">$\bar{x}yz$</span>.</li></ol>
+<p>Công thức rút gọn của hàm Boole là:</p>
+<div class="math-display">$$F(x, y, z) = \bar{y}\bar{z} + x\bar{z} + \bar{x}yz.$$</div>
+<p><em>(Kiểm chứng trực tiếp tại các dòng: với <span class="math-inline">$z = 1$</span>, <span class="math-inline">$\bar{y}\bar{z} = 0$</span> và <span class="math-inline">$x\bar{z} = 0$</span>, nên <span class="math-inline">$F = \bar{x}y$</span> — tức bằng <span class="math-inline">$1$</span> duy nhất tại <span class="math-inline">$(0,1,1)$</span>, khớp bảng; với <span class="math-inline">$z = 0$</span>, <span class="math-inline">$F = \bar{y} + x$</span> — tức bằng <span class="math-inline">$0$</span> duy nhất tại <span class="math-inline">$(0,1,0)$</span> và bằng <span class="math-inline">$1$</span> tại <span class="math-inline">$(0,0,0), (1,0,0), (1,1,0)$</span>, khớp hoàn toàn bảng giá trị).</em></p>
+<p><strong>Bước 3: Vẽ mạch logic chỉ sử dụng các cổng <code>NOT</code>, <code>OR</code> và <code>AND</code>:</strong></p>
+<p>Từ công thức <span class="math-inline">$F(x, y, z) = \bar{y}\bar{z} + x\bar{z} + \bar{x}yz$</span>, mạch sử dụng:</p>
+<ul><li><span class="math-inline">$3$</span> cổng <code>NOT</code> để tạo <span class="math-inline">$\bar{x}$</span>, <span class="math-inline">$\bar{y}$</span>, <span class="math-inline">$\bar{z}$</span>;</li><li><span class="math-inline">$2$</span> cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào cho <span class="math-inline">$\bar{y}\bar{z}$</span> và <span class="math-inline">$x\bar{z}$</span>; <span class="math-inline">$1$</span> cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào cho <span class="math-inline">$\bar{x}yz$</span> (nếu chỉ dùng cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào thì tách thành <span class="math-inline">$(\bar{x} \cdot y) \cdot z$</span>);</li><li><span class="math-inline">$1$</span> cổng <code>OR</code> <span class="math-inline">$3$</span> đầu vào tổng hợp ra <span class="math-inline">$F(x, y, z)$</span> (hoặc ghép nối tiếp <span class="math-inline">$2$</span> cổng <code>OR</code> <span class="math-inline">$2$</span> đầu vào).</li></ul>
+<pre class="diagram"><code>x ----+---------&gt; [NOT] ----+
+      |                     |
+      |                     +---[AND]---+
+      |                     |           |
+y ----+----+----&gt; [NOT] ----+---[AND]---+---[AND]---+
+      |    |                |           |           |
+      |    +----------------+-----------+           |
+      |    |                |                       +---&gt; [OR] ---&gt; F(x,y,z)
+z ----+----+----&gt; [NOT] ----+---[AND]---------------+
+      |    |                |   (x, z&#x27;)             |
+      |    +----------------+-----------------------+ (qua đường dẫn z vào cổng AND3: x&#x27;, y, z)</code></pre>
+<p>Cụ thể kết nối từng cổng như sau:</p>
+<ul><li>Cổng <code>NOT_1</code>: đầu vào <span class="math-inline">$x \to$</span> đầu ra <span class="math-inline">$\bar{x}$</span>.</li><li>Cổng <code>NOT_2</code>: đầu vào <span class="math-inline">$y \to$</span> đầu ra <span class="math-inline">$\bar{y}$</span>.</li><li>Cổng <code>NOT_3</code>: đầu vào <span class="math-inline">$z \to$</span> đầu ra <span class="math-inline">$\bar{z}$</span>.</li><li>Cổng <code>AND_1</code> (<span class="math-inline">$2$</span> đầu vào): nhận <span class="math-inline">$\bar{y}, \bar{z} \to$</span> đầu ra <span class="math-inline">$\bar{y}\bar{z}$</span>.</li><li>Cổng <code>AND_2</code> (<span class="math-inline">$2$</span> đầu vào): nhận <span class="math-inline">$x, \bar{z} \to$</span> đầu ra <span class="math-inline">$x\bar{z}$</span>.</li><li>Cổng <code>AND_3</code> (<span class="math-inline">$3$</span> đầu vào): nhận <span class="math-inline">$\bar{x}, y, z \to$</span> đầu ra <span class="math-inline">$\bar{x}yz$</span>.</li><li>Cổng <code>OR_1</code> (<span class="math-inline">$3$</span> đầu vào): nhận <span class="math-inline">$3$</span> đầu ra từ <code>AND_1</code>, <code>AND_2</code>, <code>AND_3</code> <span class="math-inline">$\to$</span> đầu ra <span class="math-inline">$F(x, y, z)$</span>.</li></ul>
+<pre class="diagram"><code>x --+--[NOT]--------------------------------+
+    |                                       |
+    +---------------------[AND_2]--+        |
+    |                       ^      |        |
+y --+--[NOT]----[AND_1]--+  |      |        |
+    |             ^      |  |      +--&gt; [OR_1] --&gt; F(x,y,z)
+    |             |      |  |      |        ^
+    +-------------+------+--+------+--------+
+    |             |      |  |               |
+z --+--[NOT]------+------+--+      +--[AND_3]
+    |             |         |      |   ^  ^
+    +-------------+---------+------+---+--+
+       (AND_1 nhận y&#x27;, z&#x27;; AND_2 nhận x, z&#x27;; AND_3 nhận x&#x27;, y, z)</code></pre>
+<hr>
+<h2 id="sec-28">Đề 2 — Kỳ 20251 (<code>DSDC_CK_20251.pdf</code>)</h2>
+<h3 id="sec-29" class="q-title">Câu 1 (2đ)</h3>
+<h4 id="sec-30" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho tập hợp <span class="math-inline">$X = \{H, U, S, T\}$</span>.<br>
+a) Định nghĩa một quan hệ thứ tự trên tập hợp <span class="math-inline">$X$</span>.<br>
+b) Vẽ các biểu đồ Hasse tương ứng với các quan hệ thứ tự trên <span class="math-inline">$X$</span> sao cho với quan hệ thứ tự đó có <span class="math-inline">$2$</span> phần tử tối tiểu và <span class="math-inline">$1$</span> phần tử tối đại.</p>
+<h4 id="sec-31" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa quan hệ thứ tự (Bài giảng <code>B3</code>, <code>B16</code>):</strong> Quan hệ hai ngôi <span class="math-inline">$\preceq$</span> trên tập hợp <span class="math-inline">$X$</span> (<span class="math-inline">$\preceq \; \subseteq X \times X$</span>) là quan hệ thứ tự nếu thỏa mãn đầy đủ <span class="math-inline">$3$</span> tính chất: phản xạ, phản đối xứng và bắc cầu.</li><li><p><strong>Phần tử tối đại, phần tử tối tiểu (Bài giảng <code>B16</code>):</strong> Trong tập sắp thứ tự <span class="math-inline">$(X, \preceq)$</span>:</p>
+<ul><li>Phần tử <span class="math-inline">$a \in X$</span> là <em>phần tử tối đại</em> nếu không tồn tại <span class="math-inline">$x \in X$</span> sao cho <span class="math-inline">$a \preceq x$</span> và <span class="math-inline">$x \neq a$</span>.</li><li>Phần tử <span class="math-inline">$b \in X$</span> là <em>phần tử tối tiểu</em> nếu không tồn tại <span class="math-inline">$x \in X$</span> sao cho <span class="math-inline">$x \preceq b$</span> và <span class="math-inline">$x \neq b$</span>.</li></ul></li><li><strong>Quan hệ phủ và biểu đồ Hasse (Bài giảng <code>B16</code>):</strong> Phần tử <span class="math-inline">$y$</span> phủ <span class="math-inline">$x$</span> (ký hiệu <span class="math-inline">$x \prec y$</span>) nếu <span class="math-inline">$x \prec y$</span> và không có <span class="math-inline">$z \in X$</span> chen giữa (<span class="math-inline">$x \prec z \prec y$</span>). Biểu đồ Hasse chỉ vẽ các cạnh ứng với quan hệ phủ, bỏ qua khuyên phản xạ và cạnh bắc cầu.</li></ul>
+<h4 id="sec-32" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Phân loại các cấu trúc thứ tự trên tập <span class="math-inline">$4$</span> phần tử khi biết trước số phần tử tối tiểu (<span class="math-inline">$2$</span>) và số phần tử tối đại (<span class="math-inline">$1$</span>).</li><li><strong>Hướng tư duy:</strong> Vì <span class="math-inline">$X$</span> hữu hạn và chỉ có duy nhất <span class="math-inline">$1$</span> phần tử tối đại <span class="math-inline">$M$</span>, nên mọi phần tử của <span class="math-inline">$X$</span> đều phải nhỏ hơn hoặc bằng <span class="math-inline">$M$</span> (<span class="math-inline">$M$</span> là phần tử lớn nhất). Gọi <span class="math-inline">$2$</span> phần tử tối tiểu là <span class="math-inline">$u, v$</span> và phần tử trung gian còn lại là <span class="math-inline">$w$</span>; xét xem <span class="math-inline">$w$</span> nằm trên <span class="math-inline">$1$</span> phần tử tối tiểu hay nằm trên cả <span class="math-inline">$2$</span> phần tử tối tiểu.</li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm điều kiện "<span class="math-inline">$2$</span> phần tử tối tiểu, <span class="math-inline">$1$</span> phần tử tối đại" thành "<span class="math-inline">$2$</span> phần tử tối đại, <span class="math-inline">$1$</span> phần tử tối tiểu"; thiếu lượng từ trong định nghĩa; hoặc vẽ dư cạnh bắc cầu lên <span class="math-inline">$M$</span>.</li></ul>
+<h4 id="sec-33" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Định nghĩa một quan hệ thứ tự trên tập hợp <span class="math-inline">$X$</span>:</strong></p>
+<p>Một quan hệ hai ngôi <span class="math-inline">$R$</span> trên tập hợp <span class="math-inline">$X = \{H, U, S, T\}$</span> (tức là một tập con <span class="math-inline">$R \subseteq X \times X$</span>, ký hiệu <span class="math-inline">$x \preceq y$</span> khi <span class="math-inline">$(x, y) \in R$</span>) được gọi là một <strong>quan hệ thứ tự</strong> trên <span class="math-inline">$X$</span> nếu thỏa mãn cả <span class="math-inline">$3$</span> tiên đề sau:</p>
+<ol><li><strong>Tính phản xạ:</strong> <span class="math-inline">$\forall x \in X,\ (x, x) \in R$</span> (hay <span class="math-inline">$x \preceq x$</span>).</li><li><strong>Tính phản đối xứng:</strong> <span class="math-inline">$\forall x, y \in X,\ \big((x, y) \in R \text{ và } (y, x) \in R\big) \implies x = y$</span>.</li><li><strong>Tính bắc cầu:</strong> <span class="math-inline">$\forall x, y, z \in X,\ \big((x, y) \in R \text{ và } (y, z) \in R\big) \implies (x, z) \in R$</span>.</li></ol>
+<p><strong>b) Các biểu đồ Hasse trên <span class="math-inline">$X$</span> có <span class="math-inline">$2$</span> phần tử tối tiểu và <span class="math-inline">$1$</span> phần tử tối đại:</strong></p>
+<p>Giả sử quan hệ thứ tự <span class="math-inline">$\preceq$</span> trên <span class="math-inline">$X$</span> (<span class="math-inline">$|X| = 4$</span>) có đúng <span class="math-inline">$2$</span> phần tử tối tiểu là <span class="math-inline">$u, v$</span> (<span class="math-inline">$u \neq v$</span>) và đúng <span class="math-inline">$1$</span> phần tử tối đại là <span class="math-inline">$M$</span>.</p>
+<ul><li>Nếu <span class="math-inline">$M \in \{u, v\}$</span> (chẳng hạn <span class="math-inline">$M = u$</span>), thì <span class="math-inline">$u$</span> vừa tối tiểu vừa tối đại nên <span class="math-inline">$u$</span> cô lập với <span class="math-inline">$3$</span> phần tử còn lại; khi đó tập <span class="math-inline">$3$</span> phần tử <span class="math-inline">$X \setminus \{u\}$</span> hữu hạn buộc phải có ít nhất <span class="math-inline">$1$</span> phần tử tối đại riêng, mâu thuẫn với giả thiết <span class="math-inline">$M$</span> là phần tử tối đại duy nhất. Vậy <span class="math-inline">$M \notin \{u, v\}$</span>.</li><li>Đặt phần tử thứ tư là <span class="math-inline">$w \in X \setminus \{u, v, M\}$</span>. Vì <span class="math-inline">$X$</span> hữu hạn và <span class="math-inline">$M$</span> là phần tử tối đại duy nhất, mọi <span class="math-inline">$x \in X$</span> đều thỏa mãn <span class="math-inline">$x \preceq M$</span> (<span class="math-inline">$M$</span> là phần tử lớn nhất).</li><li>Vì <span class="math-inline">$w$</span> không phải phần tử tối tiểu nên phải tồn tại ít nhất một phần tử nhỏ hơn hẳn <span class="math-inline">$w$</span>; phần tử đó chỉ có thể là <span class="math-inline">$u$</span> hoặc <span class="math-inline">$v$</span> (vì <span class="math-inline">$w \prec M$</span>). Đồng thời <span class="math-inline">$u, v$</span> không so sánh được với nhau vì cả hai đều là phần tử tối tiểu.</li></ul>
+<p>Xét số phần tử tối tiểu đứng phía dưới <span class="math-inline">$w$</span>, ta có đúng <strong><span class="math-inline">$2$</span> dạng biểu đồ Hasse</strong> (sai khác nhau một đẳng cấu thứ tự):</p>
+<ul><li><strong>Dạng 1 (chữ Y ngược lệch):</strong> <span class="math-inline">$w$</span> chỉ đứng trên đúng <span class="math-inline">$1$</span> phần tử tối tiểu (chẳng hạn <span class="math-inline">$u \prec w$</span>), còn <span class="math-inline">$v$</span> nằm trực tiếp dưới <span class="math-inline">$M$</span> (<span class="math-inline">$v \prec M$</span>, trong khi <span class="math-inline">$v$</span> và <span class="math-inline">$w$</span> không so sánh được). Các quan hệ phủ là: <span class="math-inline">$u \prec w$</span>, <span class="math-inline">$w \prec M$</span>, <span class="math-inline">$v \prec M$</span>.<br>
+Ví dụ gắn nhãn <span class="math-inline">$u = H$</span>, <span class="math-inline">$v = U$</span>, <span class="math-inline">$w = S$</span>, <span class="math-inline">$M = T$</span>:</li></ul>
+<pre class="diagram"><code>         T
+        / \
+       S   \
+       |    \
+       H     U</code></pre>
+<p><em>(Số lượng quan hệ thứ tự có gắn nhãn thuộc Dạng 1: chọn <span class="math-inline">$M$</span> có <span class="math-inline">$4$</span> cách, chọn <span class="math-inline">$w$</span> có <span class="math-inline">$3$</span> cách, chọn <span class="math-inline">$u$</span> có <span class="math-inline">$2$</span> cách, còn lại <span class="math-inline">$v$</span> có <span class="math-inline">$1$</span> cách <span class="math-inline">$\Rightarrow 4 \times 3 \times 2 \times 1 = 24$</span> quan hệ).</em></p>
+<ul><li><strong>Dạng 2 (chữ Y ngược cân):</strong> <span class="math-inline">$w$</span> đứng trên cả <span class="math-inline">$2$</span> phần tử tối tiểu (<span class="math-inline">$u \prec w$</span> và <span class="math-inline">$v \prec w$</span>), và <span class="math-inline">$w \prec M$</span>. Khi đó <span class="math-inline">$u \preceq M$</span> và <span class="math-inline">$v \preceq M$</span> là hệ quả bắc cầu nên không vẽ cạnh nối trực tiếp lên <span class="math-inline">$M$</span>.<br>
+Ví dụ gắn nhãn <span class="math-inline">$u = H$</span>, <span class="math-inline">$v = U$</span>, <span class="math-inline">$w = S$</span>, <span class="math-inline">$M = T$</span>:</li></ul>
+<pre class="diagram"><code>         T
+         |
+         S
+        / \
+       /   \
+      H     U</code></pre>
+<p><em>(Số lượng quan hệ thứ tự có gắn nhãn thuộc Dạng 2: chọn <span class="math-inline">$M$</span> có <span class="math-inline">$4$</span> cách, chọn <span class="math-inline">$w$</span> có <span class="math-inline">$3$</span> cách, cặp <span class="math-inline">$\{u, v\}$</span> có <span class="math-inline">$1$</span> cách <span class="math-inline">$\Rightarrow 4 \times 3 = 12$</span> quan hệ).</em></p>
+<p><strong>Kết luận:</strong> Có tất cả <strong><span class="math-inline">$2$</span> dạng cấu trúc biểu đồ Hasse</strong> thỏa mãn yêu cầu (tổng cộng <span class="math-inline">$24 + 12 = 36$</span> quan hệ thứ tự có phân biệt nhãn trên <span class="math-inline">$X = \{H, U, S, T\}$</span>).</p>
+<hr>
+<h3 id="sec-34" class="q-title">Câu 2 (2đ)</h3>
+<h4 id="sec-35" class="sub-head sub-de">1. Đề bài</h4>
+<p>Các sinh viên Toán Tin K69 tập trung học quân sự tại sân vận động Bách khoa. Khi giáo viên hô <span class="math-inline">$5$</span> hàng tập hợp thì thấy dư <span class="math-inline">$1$</span> sinh viên, giáo viên hô <span class="math-inline">$7$</span> hàng tập hợp thì dư <span class="math-inline">$5$</span> sinh viên, giáo viên hô <span class="math-inline">$9$</span> hàng tập hợp thì dư <span class="math-inline">$1$</span> sinh viên. Hỏi trên sân vận động lúc đó có bao nhiêu sinh viên Toán tin K69 biết rằng những khóa gần đây chương trình Toán tin tuyển khoảng <span class="math-inline">$200$</span> đến <span class="math-inline">$300$</span> sinh viên?</p>
+<h4 id="sec-36" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định lý Trung Hoa về phần dư (Bài giảng <code>B14</code>):</strong> Nếu <span class="math-inline">$m_1, m_2, \dots, m_k$</span> là các số nguyên dương đôi một nguyên tố cùng nhau thì hệ đồng dư:</p>
+<div class="math-display">$$n \equiv a_i \pmod{m_i} \quad (i = 1, \dots, k)$$</div>
+<p>có nghiệm duy nhất modulo <span class="math-inline">$M = m_1 m_2 \cdots m_k$</span> cho bởi:</p>
+<div class="math-display">$$n \equiv \sum_{i=1}^k a_i M_i y_i \pmod{M},$$</div>
+<p>với <span class="math-inline">$M_i = \dfrac{M}{m_i}$</span> và <span class="math-inline">$M_i y_i \equiv 1 \pmod{m_i}$</span>.</p></li></ul>
+<h4 id="sec-37" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Hệ <span class="math-inline">$3$</span> phương trình đồng dư bậc nhất ẩn <span class="math-inline">$n \in [200, 300]$</span> với các mô-đun <span class="math-inline">$5, 7, 9$</span> đôi một nguyên tố cùng nhau.</li><li><strong>Hướng tư duy:</strong> Lập hệ đồng dư, giải theo Định lý Trung Hoa về phần dư modulo <span class="math-inline">$315$</span>, sau đó chọn nghiệm duy nhất trong <span class="math-inline">$[200, 300]$</span> (có thể đối chiếu thêm bằng nhận xét <span class="math-inline">$n \equiv 1 \pmod{45}$</span> vì <span class="math-inline">$n \equiv 1 \pmod 5$</span> và <span class="math-inline">$n \equiv 1 \pmod 9$</span>).</li><li><strong>Lỗi dễ mất điểm:</strong> Sai khi tìm nghịch đảo <span class="math-inline">$y_i$</span>; nhầm dấu phép chia dư; quên thử lại cả <span class="math-inline">$3$</span> phép chia.</li></ul>
+<h4 id="sec-38" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Gọi <span class="math-inline">$n \in \mathbb{N}^*$</span> là số sinh viên Toán Tin K69 trên sân vận động (<span class="math-inline">$200 \le n \le 300$</span>).</p>
+<p>Theo giả thiết, <span class="math-inline">$n$</span> thỏa mãn hệ phương trình đồng dư:</p>
+<div class="math-display">$$\begin{cases}
+n \equiv 1 \pmod{5} \\
+n \equiv 5 \pmod{7} \\
+n \equiv 1 \pmod{9}
+\end{cases}$$</div>
+<p>Các mô-đun <span class="math-inline">$m_1 = 5$</span>, <span class="math-inline">$m_2 = 7$</span>, <span class="math-inline">$m_3 = 9$</span> thỏa mãn <span class="math-inline">$\gcd(5, 7) = \gcd(5, 9) = \gcd(7, 9) = 1$</span> (đôi một nguyên tố cùng nhau). Áp dụng <strong>Định lý Trung Hoa về phần dư</strong>:</p>
+<ol><li>Tính <span class="math-inline">$M = 5 \cdot 7 \cdot 9 = 315$</span>.</li><li><p>Tính các thừa số <span class="math-inline">$M_i = \dfrac{M}{m_i}$</span> và nghịch đảo <span class="math-inline">$y_i \equiv M_i^{-1} \pmod{m_i}$</span>:</p>
+<ul><li>Với <span class="math-inline">$m_1 = 5$</span>: <span class="math-inline">$M_1 = \dfrac{315}{5} = 63$</span>.<br>
+Giải <span class="math-inline">$63 y_1 \equiv 1 \pmod{5} \iff 3 y_1 \equiv 1 \pmod{5}$</span>. Vì <span class="math-inline">$3 \cdot 2 = 6 \equiv 1 \pmod{5}$</span>, chọn <span class="math-inline">$y_1 = 2$</span>.</li><li>Với <span class="math-inline">$m_2 = 7$</span>: <span class="math-inline">$M_2 = \dfrac{315}{7} = 45$</span>.<br>
+Giải <span class="math-inline">$45 y_2 \equiv 1 \pmod{7} \iff 3 y_2 \equiv 1 \pmod{7}$</span>. Vì <span class="math-inline">$3 \cdot 5 = 15 \equiv 1 \pmod{7}$</span>, chọn <span class="math-inline">$y_2 = 5$</span>.</li><li>Với <span class="math-inline">$m_3 = 9$</span>: <span class="math-inline">$M_3 = \dfrac{315}{9} = 35$</span>.<br>
+Giải <span class="math-inline">$35 y_3 \equiv 1 \pmod{9} \iff 8 y_3 \equiv 1 \pmod{9}$</span>. Vì <span class="math-inline">$8 \cdot 8 = 64 \equiv 1 \pmod{9}$</span>, chọn <span class="math-inline">$y_3 = 8$</span>.</li></ul></li><li><p>Nghiệm duy nhất theo modulo <span class="math-inline">$315$</span> là:</p>
+<div class="math-display">$$n \equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{315}$$</div>
+<div class="math-display">$$n \equiv 1 \cdot 63 \cdot 2 + 5 \cdot 45 \cdot 5 + 1 \cdot 35 \cdot 8 = 126 + 1125 + 280 = 1531 \pmod{315}.$$</div>
+<p>Chia <span class="math-inline">$1531$</span> cho <span class="math-inline">$315$</span>:</p>
+<div class="math-display">$$1531 = 4 \cdot 315 + 271 \implies n \equiv 271 \pmod{315}.$$</div>
+<p>Do đó <span class="math-inline">$n = 271 + 315k$</span> với <span class="math-inline">$k \in \mathbb{Z}$</span>.</p></li><li><p>Kết hợp điều kiện <span class="math-inline">$200 \le n \le 300$</span>:</p>
+<div class="math-display">$$200 \le 271 + 315k \le 300 \iff -71 \le 315k \le 29 \iff k = 0 \implies n = 271.$$</div></li></ol>
+<p><strong>Kiểm chứng lại:</strong></p>
+<ul><li><span class="math-inline">$271 = 5 \cdot 54 + 1 \equiv 1 \pmod{5}$</span> (đúng);</li><li><span class="math-inline">$271 = 7 \cdot 38 + 5 \equiv 5 \pmod{7}$</span> (đúng);</li><li><span class="math-inline">$271 = 9 \cdot 30 + 1 \equiv 1 \pmod{9}$</span> (đúng).</li></ul>
+<p><strong>Kết luận:</strong> Trên sân vận động lúc đó có <strong><span class="math-inline">$271$</span> sinh viên</strong> Toán Tin K69.</p>
+<hr>
+<h3 id="sec-39" class="q-title">Câu 3 (2đ)</h3>
+<h4 id="sec-40" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$A = \mathbb{Z}_{12}$</span> là nhóm cộng modulo <span class="math-inline">$12$</span>.<br>
+a) Các nhóm con này có phải là nhóm con chuẩn tắc không? Vì sao?<br>
+b) Mô tả và đếm số tự đồng cấu nhóm của <span class="math-inline">$A$</span>. Trong số các tự đồng cấu trên, có bao nhiêu tự đẳng cấu nhóm?</p>
+<h4 id="sec-41" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Nhóm con của nhóm cyclic hữu hạn (Bài giảng <code>B7</code>):</strong> Mọi nhóm con của <span class="math-inline">$(\mathbb{Z}_{n}, +)$</span> đều có dạng <span class="math-inline">$\langle \bar{d} \rangle$</span> với <span class="math-inline">$d \mid n$</span>, cấp của <span class="math-inline">$\langle \bar{d} \rangle$</span> là <span class="math-inline">$\dfrac{n}{d}$</span>.</li><li><strong>Nhóm con chuẩn tắc (Bài giảng <code>B8</code>):</strong> Nhóm con <span class="math-inline">$H$</span> của nhóm <span class="math-inline">$(G, +)$</span> là nhóm con chuẩn tắc nếu <span class="math-inline">$\forall g \in G,\ g + H = H + g$</span> (tương đương <span class="math-inline">$\forall g \in G, \forall h \in H,\ g + h - g \in H$</span>). Mọi nhóm con của nhóm Abel đều là nhóm con chuẩn tắc.</li><li><strong>Tự đồng cấu và tự đẳng cấu nhóm (Bài giảng <code>B9</code>):</strong> Ánh xạ <span class="math-inline">$f: A \to A$</span> là tự đồng cấu nhóm nếu <span class="math-inline">$f(x + y) = f(x) + f(y)$</span> với mọi <span class="math-inline">$x, y \in A$</span>; <span class="math-inline">$f$</span> là tự đẳng cấu nếu <span class="math-inline">$f$</span> là tự đồng cấu song ánh.</li></ul>
+<h4 id="sec-42" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Khảo sát cấu trúc nhóm con và vành tự đồng cấu của nhóm cyclic <span class="math-inline">$\mathbb{Z}_{12}$</span>.</li><li><strong>Hướng tư duy:</strong> Ở ý (a), liệt kê tất cả <span class="math-inline">$6$</span> nhóm con của <span class="math-inline">$\mathbb{Z}_{12}$</span> ứng với <span class="math-inline">$6$</span> ước dương của <span class="math-inline">$12$</span> (<span class="math-inline">$1, 2, 3, 4, 6, 12$</span>), sau đó chứng minh tính chuẩn tắc nhờ tính chất giao hoán của phép cộng modulo <span class="math-inline">$12$</span>. Ở ý (b), chứng minh ánh xạ <span class="math-inline">$f$</span> là tự đồng cấu của <span class="math-inline">$\mathbb{Z}_{12}$</span> khi và chỉ khi <span class="math-inline">$f = f_k$</span> với <span class="math-inline">$f_k(\bar{x}) = \overline{kx}$</span> (<span class="math-inline">$k \in \{0, 1, \dots, 11\}$</span>), kiểm tra chặt chẽ tính xác định tốt và tính đồng cấu, rồi lọc các giá trị <span class="math-inline">$k$</span> nguyên tố cùng nhau với <span class="math-inline">$12$</span> để đếm tự đẳng cấu.</li><li><strong>Lỗi dễ mất điểm:</strong> Quên chứng minh ánh xạ <span class="math-inline">$f_k(\bar{x}) = \overline{kx}$</span> xác định tốt (không phụ thuộc chọn đại diện); thiếu một vài nhóm con khi liệt kê; hoặc nhầm số tự đẳng cấu là <span class="math-inline">$6$</span> thay vì <span class="math-inline">$\varphi(12) = 4$</span>.</li></ul>
+<h4 id="sec-43" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Các nhóm con của <span class="math-inline">$A = \mathbb{Z}_{12}$</span> và tính chuẩn tắc:</strong></p>
+<p>Nhóm <span class="math-inline">$A = (\mathbb{Z}_{12}, +)$</span> là nhóm cyclic cấp <span class="math-inline">$12$</span> sinh bởi <span class="math-inline">$\bar{1}$</span>. Các ước dương của <span class="math-inline">$12$</span> là <span class="math-inline">$1, 2, 3, 4, 6, 12$</span>, tương ứng với đúng <strong><span class="math-inline">$6$</span> nhóm con</strong> sau đây:</p>
+<ul><li><span class="math-inline">$H_1 = \langle \overline{12} \rangle = \{\bar{0}\}$</span> (cấp <span class="math-inline">$1$</span>);</li><li><span class="math-inline">$H_2 = \langle \bar{6} \rangle = \{\bar{0}, \bar{6}\}$</span> (cấp <span class="math-inline">$2$</span>);</li><li><span class="math-inline">$H_3 = \langle \bar{4} \rangle = \{\bar{0}, \bar{4}, \bar{8}\}$</span> (cấp <span class="math-inline">$3$</span>);</li><li><span class="math-inline">$H_4 = \langle \bar{3} \rangle = \{\bar{0}, \bar{3}, \bar{6}, \bar{9}\}$</span> (cấp <span class="math-inline">$4$</span>);</li><li><span class="math-inline">$H_5 = \langle \bar{2} \rangle = \{\bar{0}, \bar{2}, \bar{4}, \bar{6}, \bar{8}, \overline{10}\}$</span> (cấp <span class="math-inline">$6$</span>);</li><li><span class="math-inline">$H_6 = \langle \bar{1} \rangle = \mathbb{Z}_{12}$</span> (cấp <span class="math-inline">$12$</span>).</li></ul>
+<p><strong>Tất cả các nhóm con này đều là nhóm con chuẩn tắc của <span class="math-inline">$A$</span>.</strong></p>
+<p><em>Chứng minh:</em> Với mọi <span class="math-inline">$\bar{x}, \bar{y} \in \mathbb{Z}_{12}$</span>, ta có <span class="math-inline">$\bar{x} + \bar{y} = \overline{x + y} = \overline{y + x} = \bar{y} + \bar{x}$</span>, suy ra <span class="math-inline">$A = (\mathbb{Z}_{12}, +)$</span> là một <strong>nhóm Abel</strong> (nhóm giao hoán). Do đó, với mọi nhóm con <span class="math-inline">$H \le A$</span>, mọi <span class="math-inline">$g \in A$</span> và mọi <span class="math-inline">$h \in H$</span>, ta có:</p>
+<div class="math-display">$$g + h + (-g) = g + (-g) + h = \bar{0} + h = h \in H$$</div>
+<p>(tức là lớp kề trái <span class="math-inline">$g + H$</span> luôn trùng với lớp kề phải <span class="math-inline">$H + g$</span> với mọi <span class="math-inline">$g \in A$</span>). Vì vậy mọi nhóm con của <span class="math-inline">$A = \mathbb{Z}_{12}$</span> đều là nhóm con chuẩn tắc.</p>
+<p><strong>b) Mô tả, đếm số tự đồng cấu nhóm và số tự đẳng cấu nhóm của <span class="math-inline">$A$</span>:</strong></p>
+<ul><li><p><strong>Chiều thuận (mọi tự đồng cấu đều có dạng <span class="math-inline">$f_k$</span>):</strong><br>
+Giả sử <span class="math-inline">$f: \mathbb{Z}_{12} \to \mathbb{Z}_{12}$</span> là một tự đồng cấu nhóm. Đặt <span class="math-inline">$f(\bar{1}) = \bar{k}$</span> với <span class="math-inline">$k \in \{0, 1, \dots, 11\}$</span>.<br>
+Với mọi <span class="math-inline">$\bar{x} \in \mathbb{Z}_{12}$</span> (chọn đại diện <span class="math-inline">$x \in \{0, 1, \dots, 11\}$</span>), do <span class="math-inline">$\bar{x} = \underbrace{\bar{1} + \dots + \bar{1}}_{x \text{ lần}} = x \cdot \bar{1}$</span> và <span class="math-inline">$f$</span> là đồng cấu cộng nên:</p>
+<div class="math-display">$$f(\bar{x}) = f(x \cdot \bar{1}) = x \cdot f(\bar{1}) = x \cdot \bar{k} = \overline{kx}.$$</div>
+<p>Kiểm tra điều kiện cần theo bậc phần tử: <span class="math-inline">$f(\bar{0}) = f(12 \cdot \bar{1}) = 12 \cdot \bar{k} = \overline{12k} = \bar{0}$</span>, luôn thỏa mãn với mọi <span class="math-inline">$k \in \{0, 1, \dots, 11\}$</span>.</p></li></ul>
+<ul><li><p><strong>Chiều đảo (kiểm tra tính xác định tốt và tính đồng cấu của <span class="math-inline">$f_k$</span>):</strong><br>
+Với mỗi <span class="math-inline">$k \in \{0, 1, \dots, 11\}$</span>, xét ánh xạ <span class="math-inline">$f_k: \mathbb{Z}_{12} \to \mathbb{Z}_{12}$</span> định nghĩa bởi <span class="math-inline">$f_k(\bar{x}) = \overline{kx}$</span>.</p>
+<ol><li><em>Tính xác định tốt:</em> Nếu <span class="math-inline">$\bar{x} = \bar{y}$</span> trong <span class="math-inline">$\mathbb{Z}_{12}$</span> thì <span class="math-inline">$x - y = 12q$</span> (<span class="math-inline">$q \in \mathbb{Z}$</span>). Suy ra <span class="math-inline">$kx - ky = 12(kq)$</span>, tức <span class="math-inline">$kx \equiv ky \pmod{12}$</span>, hay <span class="math-inline">$\overline{kx} = \overline{ky}$</span>. Do đó <span class="math-inline">$f_k(\bar{x}) = f_k(\bar{y})$</span>, ánh xạ không phụ thuộc cách chọn đại diện.</li><li><p><em>Tính bảo toàn phép cộng:</em> Với mọi <span class="math-inline">$\bar{x}, \bar{y} \in \mathbb{Z}_{12}$</span>:</p>
+<div class="math-display">$$f_k(\bar{x} + \bar{y}) = f_k(\overline{x + y}) = \overline{k(x + y)} = \overline{kx + ky} = \overline{kx} + \overline{ky} = f_k(\bar{x}) + f_k(\bar{y}).$$</div>
+<p>Suy ra <span class="math-inline">$f_k$</span> là một tự đồng cấu nhóm của <span class="math-inline">$\mathbb{Z}_{12}$</span>.</p></li><li><em>Tính phân biệt:</em> Nếu <span class="math-inline">$f_k = f_m$</span> với <span class="math-inline">$k, m \in \{0, 1, \dots, 11\}$</span> thì <span class="math-inline">$f_k(\bar{1}) = f_m(\bar{1}) \implies \bar{k} = \bar{m} \implies k = m$</span>.</li></ol>
+<p>Vậy tập hợp tất cả các tự đồng cấu nhóm của <span class="math-inline">$A = \mathbb{Z}_{12}$</span> gồm đúng <strong><span class="math-inline">$12$</span> tự đồng cấu</strong>:</p>
+<div class="math-display">$$\operatorname{End}(\mathbb{Z}_{12}) = \{f_k \mid k \in \{0, 1, 2, \dots, 11\}\}, \quad f_k(\bar{x}) = \overline{kx}.$$</div></li></ul>
+<ul><li><p><strong>Đếm số tự đẳng cấu nhóm:</strong><br>
+Vì <span class="math-inline">$\mathbb{Z}_{12}$</span> là tập hữu hạn có <span class="math-inline">$12$</span> phần tử, tự đồng cấu <span class="math-inline">$f_k: \mathbb{Z}_{12} \to \mathbb{Z}_{12}$</span> là song ánh khi và chỉ khi <span class="math-inline">$f_k$</span> là toàn ánh (tương đương đơn ánh), tức là tồn tại <span class="math-inline">$\bar{x} \in \mathbb{Z}_{12}$</span> sao cho:</p>
+<div class="math-display">$$f_k(\bar{x}) = \bar{1} \iff kx \equiv 1 \pmod{12}.$$</div>
+<p>Phương trình đồng dư <span class="math-inline">$kx \equiv 1 \pmod{12}$</span> có nghiệm khi và chỉ khi <span class="math-inline">$\gcd(k, 12) = 1$</span>.<br>
+Kiểm tra từng <span class="math-inline">$k \in \{0, 1, \dots, 11\}$</span>:</p>
+<ul><li><span class="math-inline">$\gcd(0, 12) = 12$</span>; <span class="math-inline">$\gcd(2, 12) = 2$</span>; <span class="math-inline">$\gcd(3, 12) = 3$</span>; <span class="math-inline">$\gcd(4, 12) = 4$</span>; <span class="math-inline">$\gcd(6, 12) = 6$</span>; <span class="math-inline">$\gcd(8, 12) = 4$</span>; <span class="math-inline">$\gcd(9, 12) = 3$</span>; <span class="math-inline">$\gcd(10, 12) = 2$</span> (đều khác <span class="math-inline">$1$</span>, loại).</li><li><span class="math-inline">$\gcd(1, 12) = 1$</span>; <span class="math-inline">$\gcd(5, 12) = 1$</span>; <span class="math-inline">$\gcd(7, 12) = 1$</span>; <span class="math-inline">$\gcd(11, 12) = 1$</span> (nhận).</li></ul>
+<p>Vậy có đúng <strong><span class="math-inline">$\varphi(12) = 4$</span> tự đẳng cấu nhóm</strong> của <span class="math-inline">$\mathbb{Z}_{12}$</span>, ứng với <span class="math-inline">$f_1, f_5, f_7, f_{11}$</span>.</p></li></ul>
+<hr>
+<h3 id="sec-44" class="q-title">Câu 4 (2đ)</h3>
+<h4 id="sec-45" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Lấy một ví dụ về dàn mà không phải là đại số Boole, giải thích vì sao?<br>
+b) Chứng minh đẳng cấu giữa các dàn thì bảo toàn quan hệ thứ tự.</p>
+<h4 id="sec-46" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dàn và tính chất tương đương thứ tự (Bài giảng <code>B17</code>):</strong> Tập sắp thứ tự <span class="math-inline">$(L, \le)$</span> là <em>dàn</em> nếu mọi cặp <span class="math-inline">$a, b \in L$</span> đều có <span class="math-inline">$\inf\{a, b\} = a \wedge b$</span> và <span class="math-inline">$\sup\{a, b\} = a \vee b$</span>. Khi đó <span class="math-inline">$a \le b \iff a \wedge b = a \iff a \vee b = b$</span>.</li><li><strong>Đại số Boole (Bài giảng <code>B18</code>):</strong> Đại số Boole tương đương với dàn phân phối, có chặn (<span class="math-inline">$0, 1$</span>) và có bổ sung (mọi <span class="math-inline">$a \in L$</span> đều có <span class="math-inline">$a' \in L$</span> thỏa <span class="math-inline">$a \wedge a' = 0$</span> và <span class="math-inline">$a \vee a' = 1$</span>).</li><li><strong>Đẳng cấu dàn (Bài giảng <code>B17</code>):</strong> Ánh xạ <span class="math-inline">$f: (L_1, \wedge_1, \vee_1) \to (L_2, \wedge_2, \vee_2)$</span> là đẳng cấu dàn nếu <span class="math-inline">$f$</span> là song ánh thỏa <span class="math-inline">$f(a \wedge_1 b) = f(a) \wedge_2 f(b)$</span> và <span class="math-inline">$f(a \vee_1 b) = f(a) \vee_2 f(b)$</span> với mọi <span class="math-inline">$a, b \in L_1$</span>.</li></ul>
+<h4 id="sec-47" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đưa phản ví dụ phân biệt dàn và đại số Boole; chứng minh tính bảo toàn thứ tự hai chiều của đẳng cấu dàn.</li><li><strong>Hướng tư duy:</strong> Với ý (a), chọn dàn hữu hạn <span class="math-inline">$L = \{0, a, 1\}$</span> với thứ tự toàn phần <span class="math-inline">$0 &lt; a &lt; 1$</span> (hoặc <span class="math-inline">$D_9 = \{1, 3, 9\}$</span>), kiểm tra đủ mọi cặp để chứng minh là dàn và chứng minh <span class="math-inline">$a$</span> không có phần tử bù. Với ý (b), quy đổi quan hệ thứ tự về phép toán <span class="math-inline">$\wedge$</span> (hoặc <span class="math-inline">$\vee$</span>) và dùng tính đơn ánh của song ánh <span class="math-inline">$f$</span> để chứng minh chiều đảo.</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ chứng minh chiều thuận <span class="math-inline">$a \le_1 b \implies f(a) \le_2 f(b)$</span> mà bỏ sót chiều đảo <span class="math-inline">$f(a) \le_2 f(b) \implies a \le_1 b$</span>.</li></ul>
+<h4 id="sec-48" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Ví dụ về dàn mà không phải là đại số Boole:</strong></p>
+<p>Xét tập hợp <span class="math-inline">$L = \{0, a, 1\}$</span> trang bị quan hệ thứ tự thông thường với <span class="math-inline">$0 &lt; a &lt; 1$</span> (tức là <span class="math-inline">$\le \; = \{(0,0), (a,a), (1,1), (0,a), (0,1), (a,1)\}$</span>).</p>
+<ul><li><p><strong>Chứng minh <span class="math-inline">$(L, \le)$</span> là một dàn:</strong><br>
+Vì <span class="math-inline">$0 &lt; a &lt; 1$</span> nên mọi cặp phần tử <span class="math-inline">$x, y \in L$</span> đều so sánh được với nhau. Với mọi cặp <span class="math-inline">$(x, y) \in L \times L$</span>:</p>
+<ul><li><span class="math-inline">$(0, 0)$</span>: <span class="math-inline">$\inf\{0, 0\} = 0$</span>, <span class="math-inline">$\sup\{0, 0\} = 0$</span>;</li><li><span class="math-inline">$(a, a)$</span>: <span class="math-inline">$\inf\{a, a\} = a$</span>, <span class="math-inline">$\sup\{a, a\} = a$</span>;</li><li><span class="math-inline">$(1, 1)$</span>: <span class="math-inline">$\inf\{1, 1\} = 1$</span>, <span class="math-inline">$\sup\{1, 1\} = 1$</span>;</li><li><span class="math-inline">$(0, a)$</span> và <span class="math-inline">$(a, 0)$</span>: <span class="math-inline">$\inf\{0, a\} = 0$</span>, <span class="math-inline">$\sup\{0, a\} = a$</span>;</li><li><span class="math-inline">$(0, 1)$</span> và <span class="math-inline">$(1, 0)$</span>: <span class="math-inline">$\inf\{0, 1\} = 0$</span>, <span class="math-inline">$\sup\{0, 1\} = 1$</span>;</li><li><span class="math-inline">$(a, 1)$</span> và <span class="math-inline">$(1, a)$</span>: <span class="math-inline">$\inf\{a, 1\} = a$</span>, <span class="math-inline">$\sup\{a, 1\} = 1$</span>.<br>
+Mọi cặp phần tử của <span class="math-inline">$L$</span> đều có cận dưới lớn nhất và cận trên nhỏ nhất trong <span class="math-inline">$L$</span>, nên <span class="math-inline">$(L, \le)$</span> là một <strong>dàn</strong> (có phần tử nhỏ nhất là <span class="math-inline">$0$</span> và phần tử lớn nhất là <span class="math-inline">$1$</span>).</li></ul></li></ul>
+<ul><li><p><strong>Giải thích vì sao <span class="math-inline">$(L, \le)$</span> không phải là đại số Boole:</strong><br>
+Mọi đại số Boole đều là dàn có bổ sung, tức là với mỗi phần tử <span class="math-inline">$x \in L$</span> phải tồn tại ít nhất một phần tử bù <span class="math-inline">$x' \in L$</span> sao cho <span class="math-inline">$x \wedge x' = 0$</span> và <span class="math-inline">$x \vee x' = 1$</span>.<br>
+Xét phần tử <span class="math-inline">$a \in L$</span>, ta thử tất cả <span class="math-inline">$3$</span> phần tử của <span class="math-inline">$L$</span>:</p>
+<ul><li>Với <span class="math-inline">$x = 0$</span>: <span class="math-inline">$a \vee 0 = a \neq 1$</span>;</li><li>Với <span class="math-inline">$x = a$</span>: <span class="math-inline">$a \wedge a = a \neq 0$</span> và <span class="math-inline">$a \vee a = a \neq 1$</span>;</li><li>Với <span class="math-inline">$x = 1$</span>: <span class="math-inline">$a \wedge 1 = a \neq 0$</span>.<br>
+Vậy phần tử <span class="math-inline">$a$</span> không có phần tử bù trong <span class="math-inline">$L$</span>. Do đó <span class="math-inline">$(L, \le)$</span> là một dàn nhưng <strong>không phải là đại số Boole</strong>.</li></ul></li></ul>
+<p><strong>b) Chứng minh đẳng cấu giữa các dàn thì bảo toàn quan hệ thứ tự:</strong></p>
+<p>Cho hai dàn <span class="math-inline">$(L_1, \wedge_1, \vee_1)$</span> và <span class="math-inline">$(L_2, \wedge_2, \vee_2)$</span> với các quan hệ thứ tự cảm sinh tương ứng là <span class="math-inline">$\le_1$</span> và <span class="math-inline">$\le_2$</span>. Giả sử <span class="math-inline">$f: L_1 \to L_2$</span> là một <strong>đẳng cấu dàn</strong>, nghĩa là <span class="math-inline">$f$</span> là một song ánh thỏa mãn với mọi <span class="math-inline">$a, b \in L_1$</span>:</p>
+<div class="math-display">$$f(a \wedge_1 b) = f(a) \wedge_2 f(b) \quad \text{và} \quad f(a \vee_1 b) = f(a) \vee_2 f(b).$$</div>
+<p>Ta chứng minh với mọi <span class="math-inline">$a, b \in L_1$</span>:</p>
+<div class="math-display">$$a \le_1 b \iff f(a) \le_2 f(b).$$</div>
+<ul><li><p><strong>Chiều thuận (<span class="math-inline">$\Rightarrow$</span>):</strong> Giả sử <span class="math-inline">$a \le_1 b$</span>. Theo mối liên hệ giữa thứ tự và phép toán trong dàn <span class="math-inline">$L_1$</span>, ta có <span class="math-inline">$a \vee_1 b = b$</span>.<br>
+Vì <span class="math-inline">$f$</span> là đồng cấu dàn nên:</p>
+<div class="math-display">$$f(a) \vee_2 f(b) = f(a \vee_1 b) = f(b).$$</div>
+<p>Theo mối liên hệ giữa thứ tự và phép toán trong dàn <span class="math-inline">$L_2$</span>, đẳng thức <span class="math-inline">$f(a) \vee_2 f(b) = f(b)$</span> kéo theo <span class="math-inline">$f(a) \le_2 f(b)$</span>.</p></li></ul>
+<ul><li><p><strong>Chiều đảo (<span class="math-inline">$\Leftarrow$</span>):</strong> Giả sử <span class="math-inline">$f(a) \le_2 f(b)$</span>. Trong dàn <span class="math-inline">$L_2$</span>, điều này tương đương với <span class="math-inline">$f(a) \vee_2 f(b) = f(b)$</span>.<br>
+Do <span class="math-inline">$f$</span> bảo toàn phép hợp nên:</p>
+<div class="math-display">$$f(a \vee_1 b) = f(a) \vee_2 f(b) = f(b).$$</div>
+<p>Vì <span class="math-inline">$f$</span> là đẳng cấu nên <span class="math-inline">$f$</span> là song ánh, suy ra <span class="math-inline">$f$</span> là <strong>đơn ánh</strong>. Từ <span class="math-inline">$f(a \vee_1 b) = f(b)$</span> ta suy ra:</p>
+<div class="math-display">$$a \vee_1 b = b.$$</div>
+<p>Trong dàn <span class="math-inline">$L_1$</span>, đẳng thức <span class="math-inline">$a \vee_1 b = b$</span> tương đương với <span class="math-inline">$a \le_1 b$</span>.</p></li></ul>
+<p>Từ hai chiều trên, ta kết luận đẳng cấu giữa các dàn bảo toàn quan hệ thứ tự theo cả hai chiều: <span class="math-inline">$a \le_1 b \iff f(a) \le_2 f(b)$</span> với mọi <span class="math-inline">$a, b \in L_1$</span>.</p>
+<hr>
+<h3 id="sec-49" class="q-title">Câu 5 (2đ)</h3>
+<h4 id="sec-50" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hàm Boole <span class="math-inline">$F(x, y, z)$</span> xác định bởi bảng dưới đây. Xác định công thức và vẽ mạch (chỉ sử dụng cổng <code>NOT</code>, <code>OR</code> và <code>AND</code>) thực hiện hàm Boole này.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x$</span></th><th style="text-align:center"><span class="math-inline">$y$</span></th><th style="text-align:center"><span class="math-inline">$z$</span></th><th style="text-align:center"><span class="math-inline">$F$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr></tbody></table></div>
+<h4 id="sec-51" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dạng chuẩn 1 của hàm Boole (Bài giảng <code>B19</code>):</strong> Tổng các tích cực tiểu tại các bộ <span class="math-inline">$(x, y, z)$</span> làm cho <span class="math-inline">$F(x, y, z) = 1$</span>.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Bảng <span class="math-inline">$2 \times 4$</span> với hàng <span class="math-inline">$x \in \{0, 1\}$</span>, cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>; gom các ô <span class="math-inline">$1$</span> liền kề thành nhóm <span class="math-inline">$2^k$</span> ô để rút gọn biểu thức.</li><li><strong>Mạch logic cơ bản (Bài giảng <code>B19</code>):</strong> Dùng cổng <code>NOT</code> (<span class="math-inline">$\bar{u}$</span>), <code>AND</code> (<span class="math-inline">$u \cdot v$</span>) và <code>OR</code> (<span class="math-inline">$u + v$</span>).</li></ul>
+<h4 id="sec-52" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Cho bảng chân trị <span class="math-inline">$3$</span> biến, yêu cầu tìm công thức và vẽ mạch chỉ dùng <code>NOT</code>, <code>OR</code>, <code>AND</code>.</li><li><strong>Hướng tư duy:</strong> Đọc <span class="math-inline">$4$</span> dòng có <span class="math-inline">$F = 1$</span> là <span class="math-inline">$(0,0,0), (0,0,1), (1,0,1), (1,1,0)$</span>; điền biểu đồ Karnaugh; gom <span class="math-inline">$2$</span> cặp ô liền kề <span class="math-inline">$\{m_0, m_1\}$</span> và <span class="math-inline">$\{m_1, m_5\}$</span> cùng ô đơn <span class="math-inline">$\{m_6\}$</span> (lưu ý nếu thay vào đó chỉ gom <span class="math-inline">$\{m_0, m_1\}$</span> và giữ <span class="math-inline">$m_5$</span> riêng thì không tối tiểu, còn nếu lấy thêm thừa số thì không cần thiết). Vẽ sơ đồ mạch đúng số cổng tương ứng.</li><li><strong>Lỗi dễ mất điểm:</strong> Không ghi thứ tự mã Gray đúng (<code>00, 01, 11, 10</code>); nhầm ô <span class="math-inline">$(1, 1, 0)$</span> với <span class="math-inline">$(1, 1, 1)$</span> khi điền cột <code>11</code> và <code>10</code>.</li></ul>
+<h4 id="sec-53" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Bước 1: Xác định công thức ở dạng chuẩn 1:</strong></p>
+<p>Từ bảng chân trị, <span class="math-inline">$F(x, y, z) = 1$</span> tại <span class="math-inline">$4$</span> tổ hợp đầu vào:</p>
+<ul><li><span class="math-inline">$(0, 0, 0) \to \bar{x}\bar{y}\bar{z}$</span> (<span class="math-inline">$m_0$</span>)</li><li><span class="math-inline">$(0, 0, 1) \to \bar{x}\bar{y}z$</span> (<span class="math-inline">$m_1$</span>)</li><li><span class="math-inline">$(1, 0, 1) \to x\bar{y}z$</span> (<span class="math-inline">$m_5$</span>)</li><li><span class="math-inline">$(1, 1, 0) \to xy\bar{z}$</span> (<span class="math-inline">$m_6$</span>)</li></ul>
+<p>Công thức dạng chuẩn 1 của hàm là:</p>
+<div class="math-display">$$F(x, y, z) = \bar{x}\bar{y}\bar{z} + \bar{x}\bar{y}z + x\bar{y}z + xy\bar{z}.$$</div>
+<p><strong>Bước 2: Rút gọn bằng biểu đồ Karnaugh:</strong></p>
+<p>Lập biểu đồ Karnaugh với hàng <span class="math-inline">$x \in \{0, 1\}$</span> và cột <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\bar{y}\bar{z}$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\bar{y}z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$yz$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y\bar{z}$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\bar{x}$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr></tbody></table></div>
+<p>Khoanh các tế bào lớn nhất phủ hết mọi ô <span class="math-inline">$1$</span>:</p>
+<ol><li><strong>Nhóm 1</strong> gồm <span class="math-inline">$2$</span> ô kề nhau theo hàng <span class="math-inline">$(x=0, yz=00)$</span> và <span class="math-inline">$(x=0, yz=01)$</span>: giữ nguyên <span class="math-inline">$x=0, y=0$</span>, khử biến <span class="math-inline">$z$</span> <span class="math-inline">$\implies \bar{x}\bar{y}$</span>.</li><li><strong>Nhóm 2</strong> gồm <span class="math-inline">$2$</span> ô kề nhau theo cột <span class="math-inline">$(x=0, yz=01)$</span> và <span class="math-inline">$(x=1, yz=01)$</span>: giữ nguyên <span class="math-inline">$y=0, z=1$</span>, khử biến <span class="math-inline">$x$</span> <span class="math-inline">$\implies \bar{y}z$</span>.</li><li><strong>Nhóm 3</strong> gồm <span class="math-inline">$1$</span> ô đơn <span class="math-inline">$(x=1, yz=10)$</span> (cả <span class="math-inline">$3$</span> ô kề với nó là <span class="math-inline">$(0,10)$</span>, <span class="math-inline">$(1,11)$</span>, <span class="math-inline">$(1,00)$</span> đều bằng <span class="math-inline">$0$</span>) <span class="math-inline">$\implies xy\bar{z}$</span>.</li></ol>
+<p>Công thức rút gọn tối tiểu của hàm Boole là:</p>
+<div class="math-display">$$F(x, y, z) = \bar{x}\bar{y} + \bar{y}z + xy\bar{z}.$$</div>
+<p><em>(Kiểm chứng lại bảng chân trị: với <span class="math-inline">$(0,0,0) \to \bar{x}\bar{y}=1$</span>; <span class="math-inline">$(0,0,1) \to \bar{x}\bar{y}=1$</span>; <span class="math-inline">$(0,1,0) \to 0$</span>; <span class="math-inline">$(0,1,1) \to 0$</span>; <span class="math-inline">$(1,0,0) \to 0$</span>; <span class="math-inline">$(1,0,1) \to \bar{y}z=1$</span>; <span class="math-inline">$(1,1,0) \to xy\bar{z}=1$</span>; <span class="math-inline">$(1,1,1) \to 0$</span>. Khớp <span class="math-inline">$8/8$</span> dòng).</em></p>
+<p><strong>Bước 3: Vẽ mạch thực hiện chỉ sử dụng cổng <code>NOT</code>, <code>OR</code> và <code>AND</code>:</strong></p>
+<p>Mạch gồm:</p>
+<ul><li><span class="math-inline">$3$</span> cổng <code>NOT</code> tạo <span class="math-inline">$\bar{x}$</span>, <span class="math-inline">$\bar{y}$</span>, <span class="math-inline">$\bar{z}$</span>;</li><li><span class="math-inline">$2$</span> cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào cho <span class="math-inline">$\bar{x}\bar{y}$</span> và <span class="math-inline">$\bar{y}z$</span>; <span class="math-inline">$1$</span> cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào cho <span class="math-inline">$xy\bar{z}$</span>;</li><li><span class="math-inline">$1$</span> cổng <code>OR</code> <span class="math-inline">$3$</span> đầu vào tổng hợp thành <span class="math-inline">$F(x, y, z)$</span>.</li></ul>
+<pre class="diagram"><code>x --+--[NOT]----[AND_1]--+
+    |             ^      |
+    +-------------+------+------+
+    |             |      |      |
+y --+--[NOT]------+      |      +--&gt; [OR_1] --&gt; F(x,y,z)
+    |      |             |      |      ^
+    |      +----[AND_2]--+------+      |
+    |      |      ^             |      |
+    +------+------+-------------+--[AND_3]
+           |      |             |    ^
+z ---------+------+--[NOT]------+----+
+           |      |
+           +------+  (dây z nối vào đầu vào thứ 2 của AND_2)</code></pre>
+<p>Mô tả tường minh từng cổng để đảm bảo không nhầm lẫn đường nối:</p>
+<ul><li><code>NOT_1</code><span class="math-inline">$(x) = \bar{x}$</span>; <code>NOT_2</code><span class="math-inline">$(y) = \bar{y}$</span>; <code>NOT_3</code><span class="math-inline">$(z) = \bar{z}$</span>.</li><li><code>AND_1</code> nhận <span class="math-inline">$(\bar{x}, \bar{y}) \to \bar{x}\bar{y}$</span>.</li><li><code>AND_2</code> nhận <span class="math-inline">$(\bar{y}, z) \to \bar{y}z$</span>.</li><li><code>AND_3</code> nhận <span class="math-inline">$(x, y, \bar{z}) \to xy\bar{z}$</span>.</li><li><code>OR_1</code> nhận đầu ra của <code>AND_1</code>, <code>AND_2</code>, <code>AND_3</code> <span class="math-inline">$\to \bar{x}\bar{y} + \bar{y}z + xy\bar{z} = F(x, y, z)$</span>.</li></ul>
+    </main>
+  </div>
+</body>
+</html>

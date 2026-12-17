@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20161 (K60 — Đề I &amp; Đề II) — Cơ Sở Giải Tích Hàm (MI2060)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề I — Kỳ 20161 (K60) (<code>GTH_CK_20161_K60.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1</a>
+<a class="toc-h3" href="#sec-8">Câu 2</a>
+<a class="toc-h3" href="#sec-13">Câu 3</a>
+<a class="toc-h3" href="#sec-18">Câu 4</a>
+<a class="toc-h3" href="#sec-23">Câu 5</a>
+<a class="toc-h2" href="#sec-28">Đề II — Kỳ 20161 (K60) (<code>GTH_CK_20161_K60.pdf</code>)</a>
+<a class="toc-h3" href="#sec-29">Câu 1</a>
+<a class="toc-h3" href="#sec-34">Câu 2</a>
+<a class="toc-h3" href="#sec-39">Câu 3</a>
+<a class="toc-h3" href="#sec-44">Câu 4</a>
+<a class="toc-h3" href="#sec-49">Câu 5</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20161 (K60 — Đề I &amp; Đề II) — Cơ Sở Giải Tích Hàm (MI2060)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Cơ sở giải tích hàm_Giải tích hàm (MI2060_MI2063)\Cuối kỳ\GTH_CK_20161_K60.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\GTH\</code> và <code>Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề I — Kỳ 20161 (K60) (<code>GTH_CK_20161_K60.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Chứng minh rằng: toán tử liên hợp <span class="math-inline">$A^*$</span> của toán tử tuyến tính liên tục <span class="math-inline">$A$</span> trong không gian Hilbert <span class="math-inline">$H$</span> cũng là toán tử tuyến tính liên tục, hơn nữa <span class="math-inline">$\|A^*\| = \|A\|$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian Hilbert và tích vô hướng (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 152–154):</strong> Theo quy ước của giáo trình HUST, <span class="math-inline">$H$</span> là không gian Hilbert thực (trên trường <span class="math-inline">$\mathbb{R}$</span>) với tích vô hướng <span class="math-inline">$(\cdot, \cdot)$</span> song tuyến tính, đối xứng, xác định dương và chuẩn cảm sinh <span class="math-inline">$\|x\| = \sqrt{(x, x)}$</span>. (Nếu xét trên trường phức <span class="math-inline">$\mathbb{C}$</span>, tích vô hướng tuyến tính theo biến thứ nhất và phản tuyến tính theo biến thứ hai: <span class="math-inline">$(\alpha x, y) = \alpha(x, y)$</span>, <span class="math-inline">$(x, \alpha y) = \overline{\alpha}(x, y)$</span>).</li><li><strong>Bất đẳng thức Cauchy–Schwarz (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 153):</strong> <span class="math-inline">$|(x, y)| \le \|x\| \cdot \|y\|$</span>, <span class="math-inline">$\forall x, y \in H$</span>.</li><li><strong>Định lý biểu diễn Riesz (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 167):</strong> Mọi phiếm hàm tuyến tính liên tục <span class="math-inline">$f \in H^*$</span> đều được biểu diễn duy nhất dưới dạng <span class="math-inline">$f(x) = (x, a)$</span> (hoặc <span class="math-inline">$(a, x)$</span> trong trường thực) với <span class="math-inline">$a \in H$</span> và <span class="math-inline">$\|f\| = \|a\|$</span>.</li><li><strong>Định nghĩa toán tử liên hợp (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 169–170):</strong> Với <span class="math-inline">$A \in \mathcal{L}(H)$</span>, toán tử liên hợp <span class="math-inline">$A^*: H \to H$</span> xác định duy nhất qua hệ thức <span class="math-inline">$(Ax, y) = (x, A^*y)$</span> với mọi <span class="math-inline">$x, y \in H$</span>.</li><li><strong>Chuẩn của toán tử tuyến tính liên tục (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 117–119):</strong> Toán tử tuyến tính <span class="math-inline">$T: H \to H$</span> liên tục khi và chỉ khi bị chặn (<span class="math-inline">$\exists K \ge 0: \|Tx\| \le K\|x\|, \forall x \in H$</span>), và <span class="math-inline">$\|T\| = \inf\{K \ge 0 : \|Tx\| \le K\|x\|, \forall x \in H\} = \sup_{\|x\| = 1}\|Tx\|$</span> (khi <span class="math-inline">$H \neq \{0\}$</span>).</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Xác định trường vô hướng và sự xác định của <span class="math-inline">$A^*$</span>:</strong> Trước khi chứng minh tính chất của <span class="math-inline">$A^*$</span>, cần nhắc ngắn gọn cách <span class="math-inline">$A^*y$</span> được xác định duy nhất nhờ Định lý biểu diễn Riesz để lời giải khép kín hoàn toàn, đồng thời chỉ rõ cả trường hợp thực <span class="math-inline">$\mathbb{R}$</span> (mặc định của bài giảng) và mở rộng tương ứng cho trường hợp phức <span class="math-inline">$\mathbb{C}$</span>.</li><li><p><strong>Ba ý phải chứng minh rõ ràng:</strong></p><ol><li><span class="math-inline">$A^*$</span> là toán tử tuyến tính (dùng đẳng thức <span class="math-inline">$(x, A^*(\alpha y_1 + \beta y_2) - \alpha A^* y_1 - \beta A^* y_2) = 0, \forall x \in H$</span>, rồi chọn chính <span class="math-inline">$x$</span> là vector đó để suy ra bằng <span class="math-inline">$0$</span>).</li><li><span class="math-inline">$A^*$</span> bị chặn (nên liên tục) và <span class="math-inline">$\|A^*\| \le \|A\|$</span> bằng đánh giá <span class="math-inline">$\|A^*y\|^2 = (A(A^*y), y)$</span> (tách rõ trường hợp <span class="math-inline">$A^*y = 0$</span> và <span class="math-inline">$A^*y \neq 0$</span> để không chia cho <span class="math-inline">$0$</span>).</li><li>Chiều ngược lại <span class="math-inline">$\|A\| \le \|A^*\|$</span> bằng đánh giá <span class="math-inline">$\|Ax\|^2 = (x, A^*(Ax))$</span> (cũng tách trường hợp <span class="math-inline">$Ax = 0$</span> và <span class="math-inline">$Ax \neq 0$</span>), từ đó suy ra <span class="math-inline">$\|A^*\| = \|A\|$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên chứng minh <span class="math-inline">$A^*$</span> tuyến tính; hoặc chỉ chứng minh <span class="math-inline">$\|A^*\| \le \|A\|$</span> mà quên chứng minh <span class="math-inline">$\|A\| \le \|A^*\|$</span>; hoặc chia hai vế cho <span class="math-inline">$\|A^*y\|$</span> khi chưa xét khả năng <span class="math-inline">$A^*y = 0$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian Hilbert <span class="math-inline">$H$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K}$</span> (<span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn, hoặc <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span> với quy ước tích vô hướng tuyến tính theo biến thứ nhất và phản tuyến tính theo biến thứ hai). Trước hết, với mỗi <span class="math-inline">$y \in H$</span> cố định, xét phiếm hàm <span class="math-inline">$g_y: H \to \mathbb{K}$</span> xác định bởi <span class="math-inline">$g_y(x) = (Ax, y)$</span> với mọi <span class="math-inline">$x \in H$</span>.</p>
+<ul><li>Vì <span class="math-inline">$A$</span> tuyến tính và tích vô hướng tuyến tính theo biến thứ nhất nên <span class="math-inline">$g_y$</span> là phiếm hàm tuyến tính trên <span class="math-inline">$H$</span>.</li><li>Theo bất đẳng thức Cauchy–Schwarz và tính bị chặn của <span class="math-inline">$A$</span>, với mọi <span class="math-inline">$x \in H$</span>:</li></ul>
+<div class="math-display">$$|g_y(x)| = |(Ax, y)| \le \|Ax\| \cdot \|y\| \le \|A\| \cdot \|y\| \cdot \|x\|.$$</div>
+<p>Do đó <span class="math-inline">$g_y \in H^*$</span>. Theo Định lý biểu diễn Riesz, tồn tại duy nhất một phần tử <span class="math-inline">$a \in H$</span> sao cho <span class="math-inline">$g_y(x) = (x, a)$</span> với mọi <span class="math-inline">$x \in H$</span>. Đặt <span class="math-inline">$A^*y = a$</span>, ta có ánh xạ <span class="math-inline">$A^*: H \to H$</span> xác định duy nhất bởi đẳng thức:</p>
+<div class="math-display">$$(Ax, y) = (x, A^*y), \quad \forall x, y \in H.$$</div>
+<p>Ta chứng minh <span class="math-inline">$A^*$</span> là toán tử tuyến tính liên tục và <span class="math-inline">$\|A^*\| = \|A\|$</span> qua ba bước sau:</p>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$A^*$</span> là toán tử tuyến tính.</strong></p>
+<p>Lấy <span class="math-inline">$\alpha, \beta \in \mathbb{K}$</span> và <span class="math-inline">$y_1, y_2 \in H$</span> bất kỳ. Với mọi <span class="math-inline">$x \in H$</span>:</p>
+<ul><li>Trong trường hợp <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>:</li></ul>
+<div class="math-display">$$(x, A^*(\alpha y_1 + \beta y_2)) = (Ax, \alpha y_1 + \beta y_2) = \alpha(Ax, y_1) + \beta(Ax, y_2) = \alpha(x, A^*y_1) + \beta(x, A^*y_2) = (x, \alpha A^*y_1 + \beta A^*y_2).$$</div>
+<ul><li>(Trong trường hợp <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span>, vì tích vô hướng phản tuyến tính theo biến thứ hai, ta có <span class="math-inline">$(Ax, \alpha y_1 + \beta y_2) = \overline{\alpha}(Ax, y_1) + \overline{\beta}(Ax, y_2) = \overline{\alpha}(x, A^*y_1) + \overline{\beta}(x, A^*y_2) = (x, \alpha A^*y_1 + \beta A^*y_2)$</span>).</li></ul>
+<p>Từ đó suy ra với mọi <span class="math-inline">$x \in H$</span>:</p>
+<div class="math-display">$$\bigl(x, A^*(\alpha y_1 + \beta y_2) - (\alpha A^*y_1 + \beta A^*y_2)\bigr) = 0.$$</div>
+<p>Chọn <span class="math-inline">$x = A^*(\alpha y_1 + \beta y_2) - (\alpha A^*y_1 + \beta A^*y_2) \in H$</span>, ta thu được <span class="math-inline">$\|x\|^2 = (x, x) = 0$</span>, suy ra <span class="math-inline">$x = 0$</span>, tức là:</p>
+<div class="math-display">$$A^*(\alpha y_1 + \beta y_2) = \alpha A^*y_1 + \beta A^*y_2.$$</div>
+<p>Vậy <span class="math-inline">$A^*$</span> là toán tử tuyến tính trên <span class="math-inline">$H$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$A^*$</span> bị chặn (do đó liên tục) và <span class="math-inline">$\|A^*\| \le \|A\|$</span>.</strong></p>
+<p>Với mọi <span class="math-inline">$y \in H$</span>, sử dụng đẳng thức định nghĩa toán tử liên hợp và bất đẳng thức Cauchy–Schwarz, ta có:</p>
+<div class="math-display">$$\|A^*y\|^2 = (A^*y, A^*y) = (A(A^*y), y) \le \|A(A^*y)\| \cdot \|y\| \le \|A\| \cdot \|A^*y\| \cdot \|y\|.$$</div>
+<p>Ta xét hai trường hợp cho mỗi <span class="math-inline">$y \in H$</span>:</p>
+<ul><li>Nếu <span class="math-inline">$A^*y = 0$</span> thì <span class="math-inline">$\|A^*y\| = 0 \le \|A\| \cdot \|y\|$</span>.</li><li>Nếu <span class="math-inline">$A^*y \neq 0$</span> thì <span class="math-inline">$\|A^*y\| &gt; 0$</span>; chia cả hai vế của bất đẳng thức trên cho <span class="math-inline">$\|A^*y\|$</span>, ta được <span class="math-inline">$\|A^*y\| \le \|A\| \cdot \|y\|$</span>.</li></ul>
+<p>Như vậy, trong mọi trường hợp ta đều có <span class="math-inline">$\|A^*y\| \le \|A\| \cdot \|y\|$</span> với mọi <span class="math-inline">$y \in H$</span>. Vì <span class="math-inline">$A^*$</span> tuyến tính và bị chặn nên <span class="math-inline">$A^*$</span> liên tục trên <span class="math-inline">$H$</span> (tức <span class="math-inline">$A^* \in \mathcal{L}(H)$</span>), đồng thời theo định nghĩa chuẩn toán tử:</p>
+<div class="math-display">$$\|A^*\| \le \|A\|.$$</div>
+<p><strong>Bước 3: Chứng minh <span class="math-inline">$\|A\| \le \|A^*\|$</span> và kết luận <span class="math-inline">$\|A^*\| = \|A\|$</span>.</strong></p>
+<p>Với mọi <span class="math-inline">$x \in H$</span>, áp dụng lại đẳng thức định nghĩa <span class="math-inline">$A^*$</span>, bất đẳng thức Cauchy–Schwarz và tính bị chặn của <span class="math-inline">$A^*$</span> vừa chứng minh ở Bước 2, ta có:</p>
+<div class="math-display">$$\|Ax\|^2 = (Ax, Ax) = (x, A^*(Ax)) \le \|x\| \cdot \|A^*(Ax)\| \le \|x\| \cdot \|A^*\| \cdot \|Ax\|.$$</div>
+<p>Xét hai trường hợp cho mỗi <span class="math-inline">$x \in H$</span>:</p>
+<ul><li>Nếu <span class="math-inline">$Ax = 0$</span> thì <span class="math-inline">$\|Ax\| = 0 \le \|A^*\| \cdot \|x\|$</span>.</li><li>Nếu <span class="math-inline">$Ax \neq 0$</span> thì <span class="math-inline">$\|Ax\| &gt; 0$</span>; chia hai vế cho <span class="math-inline">$\|Ax\|$</span>, ta được <span class="math-inline">$\|Ax\| \le \|A^*\| \cdot \|x\|$</span>.</li></ul>
+<p>Do đó <span class="math-inline">$\|Ax\| \le \|A^*\| \cdot \|x\|$</span> với mọi <span class="math-inline">$x \in H$</span>, suy ra <span class="math-inline">$\|A\| \le \|A^*\|$</span>.</p>
+<p>Kết hợp <span class="math-inline">$\|A^*\| \le \|A\|$</span> và <span class="math-inline">$\|A\| \le \|A^*\|$</span>, ta kết luận <span class="math-inline">$A^* \in \mathcal{L}(H)$</span> và <span class="math-inline">$\|A^*\| = \|A\|$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$\{e_i\}_1^\infty$</span> là một hệ trực chuẩn trong không gian tiền Hilbert khả ly. Chứng minh rằng hệ <span class="math-inline">$\{e_i\}_1^\infty$</span> đóng kín khi và chỉ khi nó đầy đủ.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Hệ trực chuẩn, hệ số Fourier và bất đẳng thức Bessel (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 158–159):</strong> Trong không gian tiền Hilbert <span class="math-inline">$H$</span> trên trường <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn), hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> là hệ trực chuẩn nếu <span class="math-inline">$(e_i, e_j) = \delta_{ij}$</span>. Với mọi <span class="math-inline">$x \in H$</span>, <span class="math-inline">$c_i = (x, e_i)$</span> là hệ số Fourier của <span class="math-inline">$x$</span> và ta có bất đẳng thức Bessel: <span class="math-inline">$\sum_{i=1}^\infty |c_i|^2 \le \|x\|^2$</span>.</li><li><p><strong>Hệ trực chuẩn đóng kín và hệ trực chuẩn đầy đủ (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 160–161; <code>Baitap.pdf</code>, Chương 4, bài 13):</strong></p><ul><li>Hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> gọi là <strong>đóng kín</strong> trong <span class="math-inline">$H$</span> nếu mọi phần tử <span class="math-inline">$x \in H$</span> đều là giới hạn của một dãy các tổ hợp tuyến tính hữu hạn của <span class="math-inline">$\{e_i\}$</span>, tức là <span class="math-inline">$\overline{\operatorname{span}\{e_i\}_{i=1}^\infty} = H$</span> (trong không gian Hilbert đầy đủ, điều này tương đương với khai triển Fourier <span class="math-inline">$x = \sum_{i=1}^\infty (x, e_i)e_i$</span> và đẳng thức Parseval <span class="math-inline">$\|x\|^2 = \sum_{i=1}^\infty |(x, e_i)|^2$</span> với mọi <span class="math-inline">$x \in H$</span>).</li><li>Hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> gọi là <strong>đầy đủ</strong> trong <span class="math-inline">$H$</span> nếu chỉ có vector <span class="math-inline">$0$</span> trực giao với tất cả các vector của hệ, tức là: nếu <span class="math-inline">$x \in H$</span> thỏa mãn <span class="math-inline">$(x, e_i) = 0$</span> với mọi <span class="math-inline">$i \ge 1$</span> thì <span class="math-inline">$x = 0$</span>.</li></ul></li><li><strong>Sự hội tụ của chuỗi trực giao trong không gian Hilbert đầy đủ (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 159 &amp; <code>Baitap.pdf</code>, Chương 4, bài 8):</strong> Khi <span class="math-inline">$H$</span> đầy đủ (là không gian Hilbert), chuỗi <span class="math-inline">$\sum_{i=1}^\infty c_i e_i$</span> hội tụ trong <span class="math-inline">$H$</span> khi và chỉ khi <span class="math-inline">$\sum_{i=1}^\infty |c_i|^2 &lt; \infty$</span>.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Phân tích điều kiện đề bài:</strong></p><ul><li>Chiều thuận (<strong>Đóng kín <span class="math-inline">$\implies$</span> Đầy đủ</strong>) đúng trên mọi không gian tiền Hilbert: nếu <span class="math-inline">$x$</span> trực giao với mọi <span class="math-inline">$e_i$</span> thì <span class="math-inline">$x$</span> trực giao với mọi tổ hợp tuyến tính hữu hạn <span class="math-inline">$u \in \operatorname{span}\{e_i\}$</span>, rồi chuyển qua giới hạn bằng tính liên tục của tích vô hướng khi <span class="math-inline">$u_n \to x$</span> để suy ra <span class="math-inline">$(x, x) = 0$</span>.</li><li>Chiều đảo (<strong>Đầy đủ <span class="math-inline">$\implies$</span> Đóng kín</strong>) trong giáo trình HUST (<code>Tuan_12-15</code>, trang 17–18; <code>Baitap.pdf</code> bài 13) được chứng minh bằng cách xét tổng riêng <span class="math-inline">$s_n = \sum_{i=1}^n (x, e_i)e_i$</span>. Nhờ bất đẳng thức Bessel, <span class="math-inline">$\sum_{i=1}^\infty |(x, e_i)|^2 &lt; \infty$</span>, nên <span class="math-inline">$\{s_n\}$</span> là dãy Cauchy trong <span class="math-inline">$H$</span>. Tuy nhiên, để khẳng định dãy Cauchy <span class="math-inline">$\{s_n\}$</span> <strong>hội tụ về một phần tử <span class="math-inline">$y \in H$</span></strong>, lập luận bắt buộc cần <span class="math-inline">$H$</span> là <strong>không gian Hilbert (đầy đủ)</strong>!</li><li>Nếu <span class="math-inline">$H$</span> chỉ là không gian <strong>tiền Hilbert</strong> (không đầy đủ), chiều đảo nói chung <strong>không đúng</strong> (tồn tại phản ví dụ tường minh ngay cả khi <span class="math-inline">$H$</span> khả ly).</li></ul></li><li><strong>Cách trình bày chuẩn mực:</strong> Trình bày chính xác chứng minh chiều thuận trên không gian tiền Hilbert; ở chiều đảo, trình bày đầy đủ phép chứng minh theo đúng giáo trình HUST khi <span class="math-inline">$H$</span> là không gian Hilbert khả ly (tức có tính đầy đủ), đồng thời nêu rõ phản ví dụ cho trường hợp không gian tiền Hilbert không đầy đủ để đảm bảo tuyệt đối tính chính xác toán học.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Gọi <span class="math-inline">$H$</span> là không gian tiền Hilbert khả ly trên trường <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn) và <span class="math-inline">$E = \operatorname{span}\{e_i\}_{i=1}^\infty$</span> là bao tuyến tính gồm tất cả các tổ hợp tuyến tính hữu hạn của hệ trực chuẩn <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span>.</p>
+<p>Theo giáo trình chuẩn:</p>
+<ul><li>Hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> được gọi là <strong>đóng kín</strong> trong <span class="math-inline">$H$</span> nếu <span class="math-inline">$\overline{E} = H$</span>, tức là với mọi <span class="math-inline">$x \in H$</span> và mọi <span class="math-inline">$\varepsilon &gt; 0$</span>, tồn tại tổ hợp tuyến tính hữu hạn <span class="math-inline">$u \in E$</span> sao cho <span class="math-inline">$\|x - u\| &lt; \varepsilon$</span> (hay tồn tại dãy <span class="math-inline">$\{u_n\} \subset E$</span> sao cho <span class="math-inline">$\lim_{n\to\infty} u_n = x$</span>).</li><li>Hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> được gọi là <strong>đầy đủ</strong> trong <span class="math-inline">$H$</span> nếu với <span class="math-inline">$x \in H$</span>, điều kiện <span class="math-inline">$(x, e_i) = 0$</span> với mọi <span class="math-inline">$i \ge 1$</span> kéo theo <span class="math-inline">$x = 0$</span>.</li></ul>
+<p>Ta chứng minh hai chiều tương đương:</p>
+<p><strong>Chiều thuận (<span class="math-inline">$\Rightarrow$</span>): Giả sử hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đóng kín trong không gian tiền Hilbert <span class="math-inline">$H$</span>. Chứng minh hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đầy đủ.</strong></p>
+<p>Lấy <span class="math-inline">$x \in H$</span> thỏa mãn <span class="math-inline">$(x, e_i) = 0$</span> với mọi <span class="math-inline">$i \ge 1$</span>.</p>
+<ol><li>Với mọi tổ hợp tuyến tính hữu hạn <span class="math-inline">$u = \sum_{i=1}^k \alpha_i e_i \in E$</span> (<span class="math-inline">$\alpha_i \in \mathbb{K}$</span>), do tính tuyến tính của tích vô hướng theo biến thứ hai (hoặc phản tuyến tính trong <span class="math-inline">$\mathbb{C}$</span>), ta có:</li></ol>
+<div class="math-display">$$(x, u) = \left(x, \sum_{i=1}^k \alpha_i e_i\right) = \sum_{i=1}^k \overline{\alpha_i}(x, e_i) = 0$$</div>
+<p>(trong đó <span class="math-inline">$\overline{\alpha_i} = \alpha_i$</span> nếu <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>).</p>
+<ol><li>Vì hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đóng kín nên <span class="math-inline">$\overline{E} = H$</span>. Do đó tồn tại dãy <span class="math-inline">$\{u_n\}_{n=1}^\infty \subset E$</span> sao cho <span class="math-inline">$\lim_{n\to\infty} u_n = x$</span> theo chuẩn của <span class="math-inline">$H$</span>.</li><li>Áp dụng bất đẳng thức Cauchy–Schwarz:</li></ol>
+<div class="math-display">$$|(x, x)| = |(x, x - u_n) + (x, u_n)| = |(x, x - u_n)| \le \|x\| \cdot \|x - u_n\| \xrightarrow{n \to \infty} \|x\| \cdot 0 = 0.$$</div>
+<p>Suy ra <span class="math-inline">$\|x\|^2 = (x, x) = 0$</span>, kéo theo <span class="math-inline">$x = 0$</span>. Vậy hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đầy đủ trong <span class="math-inline">$H$</span>.</p>
+<p><strong>Chiều đảo (<span class="math-inline">$\Leftarrow$</span>): Giả sử hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đầy đủ. Chứng minh hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đóng kín (trong trường hợp không gian đầy đủ, tức <span class="math-inline">$H$</span> là không gian Hilbert khả ly theo bài giảng HUST).</strong></p>
+<p><em>Lưu ý chặt chẽ về giả thiết đầy đủ của không gian:</em> Chiều thuận ở trên không cần <span class="math-inline">$H$</span> đầy đủ, nhưng để dãy tổng riêng Fourier hội tụ trong <span class="math-inline">$H$</span> ở chiều đảo dưới đây, cần giả thiết <span class="math-inline">$H$</span> là không gian Hilbert (đầy đủ). (Xem phân tích trường hợp tiền Hilbert không đầy đủ ở phần Lưu ý cuối bài).</p>
+<p>Giả sử <span class="math-inline">$H$</span> là không gian Hilbert khả ly và <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> là hệ trực chuẩn đầy đủ trong <span class="math-inline">$H$</span>. Lấy <span class="math-inline">$x \in H$</span> bất kỳ, đặt <span class="math-inline">$c_i = (x, e_i)$</span> với <span class="math-inline">$i \ge 1$</span> và xét dãy tổng riêng:</p>
+<div class="math-display">$$s_n = \sum_{i=1}^n c_i e_i \in E, \quad n \ge 1.$$</div>
+<ol><li><strong>Chứng minh bất đẳng thức Bessel và sự hội tụ của <span class="math-inline">$\{s_n\}$</span>:</strong> Với mỗi <span class="math-inline">$n \ge 1$</span>, xét <span class="math-inline">$y_n = x - s_n$</span>. Với mọi <span class="math-inline">$1 \le m \le n$</span>, ta có:</li></ol>
+<div class="math-display">$$(y_n, e_m) = \left(x - \sum_{i=1}^n c_i e_i, e_m\right) = (x, e_m) - \sum_{i=1}^n c_i (e_i, e_m) = c_m - \sum_{i=1}^n c_i \delta_{im} = 0.$$</div>
+<p>Do đó <span class="math-inline">$y_n \perp s_n$</span>. Theo định lý Pythagore trong không gian Hilbert:</p>
+<div class="math-display">$$\|x\|^2 = \|y_n + s_n\|^2 = \|y_n\|^2 + \|s_n\|^2 = \|y_n\|^2 + \sum_{i=1}^n |c_i|^2 \ge \sum_{i=1}^n |c_i|^2, \quad \forall n \ge 1.$$</div>
+<p>Cho <span class="math-inline">$n \to \infty$</span>, ta thu được bất đẳng thức Bessel <span class="math-inline">$\sum_{i=1}^\infty |c_i|^2 \le \|x\|^2 &lt; \infty$</span>.<br>
+Từ điều kiện hội tụ của chuỗi số <span class="math-inline">$\sum_{i=1}^\infty |c_i|^2$</span>, với mọi <span class="math-inline">$m &gt; n \ge 1$</span>:</p>
+<div class="math-display">$$\|s_m - s_n\|^2 = \left\|\sum_{i=n+1}^m c_i e_i\right\|^2 = \sum_{i=n+1}^m |c_i|^2 \xrightarrow{m, n \to \infty} 0.$$</div>
+<p>Vậy <span class="math-inline">$\{s_n\}$</span> là dãy Cauchy trong không gian Hilbert <span class="math-inline">$H$</span>. Vì <span class="math-inline">$H$</span> đầy đủ nên tồn tại giới hạn <span class="math-inline">$y = \lim_{n\to\infty} s_n = \sum_{i=1}^\infty c_i e_i \in H$</span>.</p>
+<ol><li><strong>Chứng minh <span class="math-inline">$x - y \perp e_m$</span> với mọi <span class="math-inline">$m \ge 1$</span>:</strong> Cố định <span class="math-inline">$m \ge 1$</span>. Với mọi <span class="math-inline">$n \ge m$</span>, ta đã có <span class="math-inline">$(x - s_n, e_m) = 0$</span>. Cho <span class="math-inline">$n \to \infty$</span> và sử dụng bất đẳng thức Cauchy–Schwarz:</li></ol>
+<div class="math-display">$$|(x - y, e_m)| = |(x - y, e_m) - (x - s_n, e_m)| = |(s_n - y, e_m)| \le \|s_n - y\| \cdot \|e_m\| = \|s_n - y\| \xrightarrow{n \to \infty} 0.$$</div>
+<p>Suy ra <span class="math-inline">$(x - y, e_m) = 0$</span> với mọi <span class="math-inline">$m \ge 1$</span>.</p>
+<ol><li><strong>Suy ra <span class="math-inline">$x \in \overline{E}$</span>:</strong> Vì hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đầy đủ nên từ <span class="math-inline">$(x - y, e_m) = 0, \forall m \ge 1$</span> suy ra <span class="math-inline">$x - y = 0$</span>, tức là <span class="math-inline">$x = y = \lim_{n\to\infty} s_n$</span>. Vì <span class="math-inline">$s_n \in E = \operatorname{span}\{e_i\}_{i=1}^\infty$</span> với mọi <span class="math-inline">$n \ge 1$</span>, nên <span class="math-inline">$x \in \overline{E}$</span>. Do <span class="math-inline">$x \in H$</span> bất kỳ, ta có <span class="math-inline">$\overline{E} = H$</span>, tức hệ <span class="math-inline">$\{e_i\}_{i=1}^\infty$</span> đóng kín.</li></ol>
+<p><strong>Lưu ý về giả thiết "không gian tiền Hilbert khả ly" trong đề bài:</strong><br>
+Nếu <span class="math-inline">$H$</span> thực sự chỉ là không gian <strong>tiền Hilbert</strong> (không đầy đủ), thì chiều đảo (<em>Đầy đủ <span class="math-inline">$\implies$</span> Đóng kín</em>) <strong>không đúng tổng quát</strong>. Chẳng hạn, xét trong <span class="math-inline">$\ell^2$</span> (với hệ cơ sở trực chuẩn chính tắc <span class="math-inline">$\{\delta_i\}_{i=1}^\infty$</span>) vector <span class="math-inline">$u = \left(1, \frac{1}{2}, \frac{1}{3}, \dots\right) \in \ell^2$</span>, và đặt <span class="math-inline">$H_0 = \operatorname{span}\bigl(\{u\} \cup \{\delta_i : i \ge 2\}\bigr) \subset \ell^2$</span> với tích vô hướng cảm sinh từ <span class="math-inline">$\ell^2$</span>. Khi đó <span class="math-inline">$H_0$</span> là không gian tiền Hilbert khả ly (trùng hợp cả tính khả ly vì chứa tổ hợp hữu tỉ đếm được trù mật trong <span class="math-inline">$H_0$</span>).</p>
+<ul><li>Hệ trực chuẩn <span class="math-inline">$\{\delta_i\}_{i=2}^\infty$</span> là <strong>đầy đủ</strong> trong <span class="math-inline">$H_0$</span>: nếu <span class="math-inline">$x = c u + \sum_{k=2}^m a_k \delta_k \in H_0$</span> trực giao với mọi <span class="math-inline">$\delta_i$</span> (<span class="math-inline">$i \ge 2$</span>), thì với <span class="math-inline">$i &gt; m$</span> ta có <span class="math-inline">$0 = (x, \delta_i) = \frac{c}{i} \implies c = 0$</span>, sau đó với <span class="math-inline">$2 \le i \le m$</span> ta có <span class="math-inline">$0 = (x, \delta_i) = a_i \implies x = 0$</span>.</li><li>Tuy nhiên hệ <span class="math-inline">$\{\delta_i\}_{i=2}^\infty$</span> <strong>không đóng kín</strong> trong <span class="math-inline">$H_0$</span>: vì <span class="math-inline">$u - \delta_1 = \sum_{k=2}^\infty \frac{1}{k}\delta_k \in \overline{\operatorname{span}\{\delta_i\}_{i \ge 2}}^{\,\ell^2}$</span> nên khoảng cách từ <span class="math-inline">$u$</span> đến <span class="math-inline">$\operatorname{span}\{\delta_i\}_{i \ge 2}$</span> trong <span class="math-inline">$H_0$</span> bằng <span class="math-inline">$\|\delta_1\|_{\ell^2} = 1 &gt; 0$</span>, suy ra <span class="math-inline">$u \notin \overline{\operatorname{span}\{\delta_i\}_{i \ge 2}}^{\,H_0}$</span>.<br>
+Do đó, đề bài K60 muốn phát biểu kết quả chuẩn trong giáo trình (<code>Baitap.pdf</code>, Chương 4, bài 13) là trên <strong>không gian Hilbert khả ly</strong>. <span class="math-inline">$\blacksquare$</span></li></ul>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Một hàm <span class="math-inline">$f(x)$</span> xác định trên tập <span class="math-inline">$A \in \mathcal{F}$</span> (<span class="math-inline">$\sigma$</span>-đại số) gọi là <em>đo được</em> trên <span class="math-inline">$A$</span> nếu <span class="math-inline">$\forall a \in \mathbb{R}$</span> tập <span class="math-inline">$\{x \in A : f(x) &lt; a\}$</span> đo được, nghĩa là thuộc <span class="math-inline">$\mathcal{F}$</span> (1).<br>
+CMR: tập <span class="math-inline">$\{x \in A : f(x) &lt; a\}$</span> có thể thay bằng một trong các tập sau trong định nghĩa (1):<br>
+(2) <span class="math-inline">$\forall a \in \mathbb{R}$</span>, tập <span class="math-inline">$\{x \in A : f(x) &gt; a\} \in \mathcal{F}$</span><br>
+(3) <span class="math-inline">$\forall a \in \mathbb{R}$</span>, tập <span class="math-inline">$\{x \in A : f(x) \le a\} \in \mathcal{F}$</span><br>
+(4) <span class="math-inline">$\forall a \in \mathbb{R}$</span>, tập <span class="math-inline">$\{x \in A : f(x) \ge a\} \in \mathcal{F}$</span></p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tính chất của <span class="math-inline">$\sigma$</span>-đại số <span class="math-inline">$\mathcal{F}$</span> (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, Chương 2, mục 64–65):</strong> <span class="math-inline">$\sigma$</span>-đại số <span class="math-inline">$\mathcal{F}$</span> trên tập nền <span class="math-inline">$X$</span> chứa <span class="math-inline">$\emptyset$</span> và <span class="math-inline">$X$</span>, đồng thời đóng kín đối với phép lấy phần bù (<span class="math-inline">$E \in \mathcal{F} \implies X \setminus E \in \mathcal{F}$</span>), phép hợp đếm được (<span class="math-inline">$\bigcup_{n=1}^\infty E_n \in \mathcal{F}$</span>), phép giao đếm được (<span class="math-inline">$\bigcap_{n=1}^\infty E_n \in \mathcal{F}$</span>), và phép hiệu hai tập (<span class="math-inline">$E, F \in \mathcal{F} \implies E \setminus F = E \cap (X \setminus F) \in \mathcal{F}$</span>).</li><li><strong>Hàm số đo được và các điều kiện tương đương (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, mục 77–78):</strong> Hàm <span class="math-inline">$f: A \to \overline{\mathbb{R}}$</span> (hoặc <span class="math-inline">$f: A \to \mathbb{R}$</span>) xác định trên <span class="math-inline">$A \in \mathcal{F}$</span> thỏa mãn tính chất đo được thông qua nghịch ảnh của các nửa đường thẳng <span class="math-inline">$(-\infty, a)$</span>, <span class="math-inline">$(a, +\infty)$</span>, <span class="math-inline">$(-\infty, a]$</span>, <span class="math-inline">$[a, +\infty)$</span>.</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Chiến lược chứng minh:</strong> Thiết lập chuỗi suy diễn khép kín theo vòng tròn <span class="math-inline">$(1) \Rightarrow (4) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$</span> để đảm bảo tất cả các điều kiện đều tương đương đôi một, không bỏ sót bất kỳ chiều nào.</li><li><p><strong>Kỹ thuật tập hợp:</strong></p><ul><li>Chuyển đổi giữa dấu ngặt/không ngặt đối ngược nhau (<span class="math-inline">$&lt;$</span> với <span class="math-inline">$\ge$</span>, và <span class="math-inline">$&gt;$</span> với <span class="math-inline">$\le$</span>) bằng phép lấy phần bù trong <span class="math-inline">$A$</span>: <span class="math-inline">$A \setminus E \in \mathcal{F}$</span> vì <span class="math-inline">$A \in \mathcal{F}$</span> và <span class="math-inline">$E \in \mathcal{F}$</span>.</li><li>Chuyển đổi giữa dấu ngặt và dấu không ngặt cùng chiều (<span class="math-inline">$&gt;$</span> từ <span class="math-inline">$\ge$</span>, và <span class="math-inline">$&lt;$</span> từ <span class="math-inline">$\le$</span>) bằng hợp đếm được với bước dịch <span class="math-inline">$\frac{1}{n}$</span> (<span class="math-inline">$n \in \mathbb{N}^*$</span>). Cần chứng minh đủ hai chiều bao hàm <span class="math-inline">$\subseteq$</span> và <span class="math-inline">$\supseteq$</span> cho đẳng thức tập hợp đó (kể cả khi <span class="math-inline">$f$</span> nhận giá trị trong <span class="math-inline">$\overline{\mathbb{R}} = [-\infty, +\infty]$</span>).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ viết công thức hợp/giao đếm được mà không chứng minh hai chiều bao hàm, hoặc viết <span class="math-inline">$X \setminus \{\dots\}$</span> thay vì <span class="math-inline">$A \setminus \{\dots\}$</span> khi <span class="math-inline">$f$</span> chỉ xác định trên tập <span class="math-inline">$A \in \mathcal{F}$</span>.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Gọi <span class="math-inline">$(X, \mathcal{F})$</span> là không gian đo được và <span class="math-inline">$A \in \mathcal{F}$</span>. Ta xét hàm <span class="math-inline">$f: A \to \overline{\mathbb{R}}$</span> (nếu <span class="math-inline">$f: A \to \mathbb{R}$</span> thì lập luận giữ nguyên và không cần xét các điểm nhận <span class="math-inline">$\pm\infty$</span>). Để chứng minh bốn điều kiện <span class="math-inline">$(1), (2), (3), (4)$</span> là tương đương với nhau, ta chứng minh vòng tròn: <span class="math-inline">$(1) \Rightarrow (4) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$</span>.</p>
+<p><strong>1. Chứng minh <span class="math-inline">$(1) \Rightarrow (4)$</span>:</strong></p>
+<p>Giả sử điều kiện <span class="math-inline">$(1)$</span> đúng, tức là với mọi <span class="math-inline">$a \in \mathbb{R}$</span>, <span class="math-inline">$\{x \in A : f(x) &lt; a\} \in \mathcal{F}$</span>.<br>
+Lấy <span class="math-inline">$a \in \mathbb{R}$</span> bất kỳ. Với mỗi <span class="math-inline">$x \in A$</span>, mệnh đề <span class="math-inline">$f(x) \ge a$</span> là phủ định của mệnh đề <span class="math-inline">$f(x) &lt; a$</span>, nên ta có:</p>
+<div class="math-display">$$\{x \in A : f(x) \ge a\} = A \setminus \{x \in A : f(x) < a\}.$$</div>
+<p>Vì <span class="math-inline">$A \in \mathcal{F}$</span>, <span class="math-inline">$\{x \in A : f(x) &lt; a\} \in \mathcal{F}$</span> và <span class="math-inline">$\sigma$</span>-đại số <span class="math-inline">$\mathcal{F}$</span> đóng kín đối với phép hiệu hai tập hợp, suy ra <span class="math-inline">$\{x \in A : f(x) \ge a\} \in \mathcal{F}$</span>. Vậy <span class="math-inline">$(4)$</span> đúng.</p>
+<p><strong>2. Chứng minh <span class="math-inline">$(4) \Rightarrow (2)$</span>:</strong></p>
+<p>Giả sử điều kiện <span class="math-inline">$(4)$</span> đúng, tức là với mọi <span class="math-inline">$b \in \mathbb{R}$</span>, <span class="math-inline">$\{x \in A : f(x) \ge b\} \in \mathcal{F}$</span>.<br>
+Lấy <span class="math-inline">$a \in \mathbb{R}$</span> bất kỳ. Ta chứng minh đẳng thức tập hợp sau:</p>
+<div class="math-display">$$\{x \in A : f(x) > a\} = \bigcup_{n=1}^\infty \left\{x \in A : f(x) \ge a + \frac{1}{n}\right\}.$$</div>
+<ul><li><em>Bao hàm chiều thuận (<span class="math-inline">$\subseteq$</span>):</em> Lấy <span class="math-inline">$x \in A$</span> sao cho <span class="math-inline">$f(x) &gt; a$</span>. Nếu <span class="math-inline">$f(x) = +\infty$</span> thì <span class="math-inline">$f(x) \ge a + 1 = a + \frac{1}{1}$</span>. Nếu <span class="math-inline">$f(x) \in \mathbb{R}$</span> thì <span class="math-inline">$f(x) - a &gt; 0$</span>; theo tính chất Archimede của <span class="math-inline">$\mathbb{R}$</span>, tồn tại số nguyên dương <span class="math-inline">$n \ge 1$</span> sao cho <span class="math-inline">$\frac{1}{n} \le f(x) - a$</span>, tức là <span class="math-inline">$f(x) \ge a + \frac{1}{n}$</span>. Trong mọi trường hợp, <span class="math-inline">$x$</span> thuộc hợp đếm được ở vế phải.</li><li><em>Bao hàm chiều đảo (<span class="math-inline">$\supseteq$</span>):</em> Lấy <span class="math-inline">$x$</span> thuộc vế phải, khi đó tồn tại <span class="math-inline">$n \ge 1$</span> sao cho <span class="math-inline">$x \in A$</span> và <span class="math-inline">$f(x) \ge a + \frac{1}{n}$</span>. Vì <span class="math-inline">$\frac{1}{n} &gt; 0$</span> nên <span class="math-inline">$f(x) &gt; a$</span>, suy ra <span class="math-inline">$x$</span> thuộc vế trái.</li></ul>
+<p>Với mỗi <span class="math-inline">$n \ge 1$</span>, đặt <span class="math-inline">$b_n = a + \frac{1}{n} \in \mathbb{R}$</span>. Theo giả thiết <span class="math-inline">$(4)$</span>, tập <span class="math-inline">$\left\{x \in A : f(x) \ge a + \frac{1}{n}\right\} \in \mathcal{F}$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Vì <span class="math-inline">$\mathcal{F}$</span> là <span class="math-inline">$\sigma$</span>-đại số (đóng kín đối với phép hợp đếm được), nên:</p>
+<div class="math-display">$$\{x \in A : f(x) > a\} = \bigcup_{n=1}^\infty \left\{x \in A : f(x) \ge a + \frac{1}{n}\right\} \in \mathcal{F}.$$</div>
+<p>Vậy <span class="math-inline">$(2)$</span> đúng.</p>
+<p><strong>3. Chứng minh <span class="math-inline">$(2) \Rightarrow (3)$</span>:</strong></p>
+<p>Giả sử điều kiện <span class="math-inline">$(2)$</span> đúng, tức là với mọi <span class="math-inline">$a \in \mathbb{R}$</span>, <span class="math-inline">$\{x \in A : f(x) &gt; a\} \in \mathcal{F}$</span>.<br>
+Lấy <span class="math-inline">$a \in \mathbb{R}$</span> bất kỳ. Với mỗi <span class="math-inline">$x \in A$</span>, mệnh đề <span class="math-inline">$f(x) \le a$</span> là phủ định của mệnh đề <span class="math-inline">$f(x) &gt; a$</span>, nên:</p>
+<div class="math-display">$$\{x \in A : f(x) \le a\} = A \setminus \{x \in A : f(x) > a\}.$$</div>
+<p>Vì <span class="math-inline">$A \in \mathcal{F}$</span> và <span class="math-inline">$\{x \in A : f(x) &gt; a\} \in \mathcal{F}$</span>, áp dụng tính đóng của <span class="math-inline">$\mathcal{F}$</span> với phép hiệu, ta được <span class="math-inline">$\{x \in A : f(x) \le a\} \in \mathcal{F}$</span>. Vậy <span class="math-inline">$(3)$</span> đúng.</p>
+<p><strong>4. Chứng minh <span class="math-inline">$(3) \Rightarrow (1)$</span>:</strong></p>
+<p>Giả sử điều kiện <span class="math-inline">$(3)$</span> đúng, tức là với mọi <span class="math-inline">$b \in \mathbb{R}$</span>, <span class="math-inline">$\{x \in A : f(x) \le b\} \in \mathcal{F}$</span>.<br>
+Lấy <span class="math-inline">$a \in \mathbb{R}$</span> bất kỳ. Ta chứng minh đẳng thức tập hợp sau:</p>
+<div class="math-display">$$\{x \in A : f(x) < a\} = \bigcup_{n=1}^\infty \left\{x \in A : f(x) \le a - \frac{1}{n}\right\}.$$</div>
+<ul><li><em>Bao hàm chiều thuận (<span class="math-inline">$\subseteq$</span>):</em> Lấy <span class="math-inline">$x \in A$</span> sao cho <span class="math-inline">$f(x) &lt; a$</span>. Nếu <span class="math-inline">$f(x) = -\infty$</span> thì <span class="math-inline">$f(x) \le a - 1 = a - \frac{1}{1}$</span>. Nếu <span class="math-inline">$f(x) \in \mathbb{R}$</span> thì <span class="math-inline">$a - f(x) &gt; 0$</span>; theo tính chất Archimede, tồn tại <span class="math-inline">$n \ge 1$</span> sao cho <span class="math-inline">$\frac{1}{n} \le a - f(x)$</span>, hay <span class="math-inline">$f(x) \le a - \frac{1}{n}$</span>. Vậy <span class="math-inline">$x$</span> thuộc vế phải.</li><li><em>Bao hàm chiều đảo (<span class="math-inline">$\supseteq$</span>):</em> Lấy <span class="math-inline">$x$</span> thuộc vế phải, khi đó tồn tại <span class="math-inline">$n \ge 1$</span> sao cho <span class="math-inline">$x \in A$</span> và <span class="math-inline">$f(x) \le a - \frac{1}{n}$</span>. Vì <span class="math-inline">$\frac{1}{n} &gt; 0$</span> nên <span class="math-inline">$f(x) &lt; a$</span>, suy ra <span class="math-inline">$x$</span> thuộc vế trái.</li></ul>
+<p>Với mỗi <span class="math-inline">$n \ge 1$</span>, đặt <span class="math-inline">$c_n = a - \frac{1}{n} \in \mathbb{R}$</span>. Theo giả thiết <span class="math-inline">$(3)$</span>, mỗi tập <span class="math-inline">$\left\{x \in A : f(x) \le a - \frac{1}{n}\right\}$</span> đều thuộc <span class="math-inline">$\mathcal{F}$</span>. Do <span class="math-inline">$\mathcal{F}$</span> đóng kín với phép hợp đếm được, ta có:</p>
+<div class="math-display">$$\{x \in A : f(x) < a\} = \bigcup_{n=1}^\infty \left\{x \in A : f(x) \le a - \frac{1}{n}\right\} \in \mathcal{F}.$$</div>
+<p>Vậy <span class="math-inline">$(1)$</span> đúng.</p>
+<p>Từ chuỗi <span class="math-inline">$(1) \Rightarrow (4) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$</span>, ta kết luận bốn điều kiện <span class="math-inline">$(1), (2), (3), (4)$</span> là tương đương nhau, tức là có thể thay tập <span class="math-inline">$\{x \in A : f(x) &lt; a\}$</span> trong định nghĩa <span class="math-inline">$(1)$</span> bằng bất kỳ tập nào trong ba điều kiện <span class="math-inline">$(2), (3), (4)$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Giả sử <span class="math-inline">$A \in \mathcal{L}(H)$</span> là một toán tử tự liên hợp trong không gian Hilbert <span class="math-inline">$H$</span>. CMR: <span class="math-inline">$\|A^2\| = \|A\|^2$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Toán tử hợp thành và chuẩn (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 126):</strong> Với <span class="math-inline">$A, B \in \mathcal{L}(H)$</span>, toán tử hợp thành <span class="math-inline">$A \circ B \in \mathcal{L}(H)$</span> và <span class="math-inline">$\|A \circ B\| \le \|A\| \cdot \|B\|$</span>. Nói riêng với <span class="math-inline">$A^2 = A \circ A$</span>, ta có <span class="math-inline">$\|A^2\| \le \|A\|^2$</span>.</li><li><strong>Toán tử tự liên hợp (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 172):</strong> Toán tử <span class="math-inline">$A \in \mathcal{L}(H)$</span> được gọi là tự liên hợp nếu <span class="math-inline">$A^* = A$</span>, tức là <span class="math-inline">$(Ax, y) = (x, Ay)$</span> với mọi <span class="math-inline">$x, y \in H$</span>.</li><li><strong>Bất đẳng thức Cauchy–Schwarz (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 153):</strong> <span class="math-inline">$|(x, y)| \le \|x\| \cdot \|y\|$</span>, <span class="math-inline">$\forall x, y \in H$</span>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Chiến lược chứng minh hai bất đẳng thức:</strong></p><ul><li>Chiều <span class="math-inline">$\|A^2\| \le \|A\|^2$</span> luôn đúng với mọi toán tử <span class="math-inline">$A \in \mathcal{L}(H)$</span> (chưa cần tính tự liên hợp), suy ra ngay từ <span class="math-inline">$\|A(Ax)\| \le \|A\|\|Ax\| \le \|A\|^2\|x\|$</span>.</li><li>Chiều <span class="math-inline">$\|A\|^2 \le \|A^2\|$</span> sử dụng tính chất tự liên hợp <span class="math-inline">$A^* = A$</span> để chuyển tích vô hướng <span class="math-inline">$\|Ax\|^2 = (Ax, Ax)$</span> thành <span class="math-inline">$(x, A^2 x)$</span>, sau đó dùng bất đẳng thức Cauchy–Schwarz và định nghĩa chuẩn toán tử của <span class="math-inline">$A^2$</span>.</li></ul></li><li><strong>Chú ý biên:</strong> Cần xử lý trọn vẹn cả trường hợp <span class="math-inline">$H = \{0\}$</span> (khi đó <span class="math-inline">$A = 0$</span> nên <span class="math-inline">$\|A^2\| = \|A\|^2 = 0$</span>) và trường hợp <span class="math-inline">$H \neq \{0\}$</span> khi lấy <span class="math-inline">$\sup_{\|x\| = 1}$</span>.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian Hilbert <span class="math-inline">$H$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn). Vì <span class="math-inline">$A \in \mathcal{L}(H)$</span> nên <span class="math-inline">$A^2 = A \circ A \in \mathcal{L}(H)$</span>. Ta chứng minh <span class="math-inline">$\|A^2\| = \|A\|^2$</span> bằng cách chứng minh hai bất đẳng thức đối chiều.</p>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$\|A^2\| \le \|A\|^2$</span>.</strong></p>
+<p>Với mọi <span class="math-inline">$x \in H$</span>, vì <span class="math-inline">$A \in \mathcal{L}(H)$</span> nên ta có tính chất <span class="math-inline">$\|Ay\| \le \|A\| \cdot \|y\|$</span> với mọi <span class="math-inline">$y \in H$</span>. Áp dụng liên tiếp cho <span class="math-inline">$y = Ax$</span> và cho <span class="math-inline">$x$</span>:</p>
+<div class="math-display">$$\|A^2x\| = \|A(Ax)\| \le \|A\| \cdot \|Ax\| \le \|A\| \cdot \bigl(\|A\| \cdot \|x\|\bigr) = \|A\|^2 \|x\|, \quad \forall x \in H.$$</div>
+<p>Theo định nghĩa chuẩn toán tử (số không âm nhỏ nhất <span class="math-inline">$K$</span> thỏa mãn <span class="math-inline">$\|A^2 x\| \le K\|x\|, \forall x \in H$</span>), suy ra:</p>
+<div class="math-display">$$\|A^2\| \le \|A\|^2.$$</div>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$\|A\|^2 \le \|A^2\|$</span>.</strong></p>
+<p>Vì <span class="math-inline">$A$</span> là toán tử tự liên hợp trên <span class="math-inline">$H$</span> nên <span class="math-inline">$A^* = A$</span>, tức là <span class="math-inline">$(Ax, y) = (x, Ay)$</span> với mọi <span class="math-inline">$x, y \in H$</span>.<br>
+Với mọi <span class="math-inline">$x \in H$</span>, áp dụng tính tự liên hợp (với <span class="math-inline">$y = Ax$</span>), bất đẳng thức Cauchy–Schwarz và định nghĩa chuẩn của <span class="math-inline">$A^2$</span>, ta có:</p>
+<div class="math-display">$$\|Ax\|^2 = (Ax, Ax) = (x, A(Ax)) = (x, A^2x) \le \|x\| \cdot \|A^2x\| \le \|x\| \cdot \bigl(\|A^2\| \cdot \|x\|\bigr) = \|A^2\| \|x\|^2.$$</div>
+<p>Lấy căn bậc hai hai vế (đều không âm), ta thu được:</p>
+<div class="math-display">$$\|Ax\| \le \sqrt{\|A^2\|} \cdot \|x\|, \quad \forall x \in H.$$</div>
+<p>Theo định nghĩa chuẩn toán tử của <span class="math-inline">$A$</span>, bất đẳng thức này kéo theo <span class="math-inline">$\|A\| \le \sqrt{\|A^2\|}$</span>, hay bình phương hai vế không âm ta được:</p>
+<div class="math-display">$$\|A\|^2 \le \|A^2\|.$$</div>
+<p><strong>Kết luận:</strong> Từ <span class="math-inline">$\|A^2\| \le \|A\|^2$</span> và <span class="math-inline">$\|A\|^2 \le \|A^2\|$</span>, suy ra <span class="math-inline">$\|A^2\| = \|A\|^2$</span>. (Đẳng thức cũng hiển nhiên đúng nếu <span class="math-inline">$H = \{0\}$</span>, vì khi đó <span class="math-inline">$\|A\| = \|A^2\| = 0$</span>). <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Giả sử <span class="math-inline">$X, Y, Z$</span> là những không gian Banach, <span class="math-inline">$\{A_n\}$</span> là dãy toán tử tuyến tính bị chặn từ <span class="math-inline">$X$</span> vào <span class="math-inline">$Y$</span>, <span class="math-inline">$\{B_n\}$</span> là dãy toán tử tuyến tính bị chặn từ <span class="math-inline">$Y$</span> vào <span class="math-inline">$Z$</span>. Chứng minh rằng nếu dãy <span class="math-inline">$\{A_n\}$</span> hội tụ điểm đến <span class="math-inline">$A \in \mathcal{L}(X, Y)$</span> và <span class="math-inline">$\{B_n\}$</span> hội tụ điểm đến <span class="math-inline">$B \in \mathcal{L}(Y, Z)$</span> thì dãy <span class="math-inline">$\{B_n \circ A_n\}$</span> hội tụ điểm đến <span class="math-inline">$B \circ A$</span>.</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Toán tử tuyến tính liên tục hợp thành (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 126):</strong> Nếu <span class="math-inline">$T_1 \in \mathcal{L}(X, Y)$</span> và <span class="math-inline">$T_2 \in \mathcal{L}(Y, Z)$</span> thì <span class="math-inline">$T_2 \circ T_1 \in \mathcal{L}(X, Z)$</span>.</li><li><strong>Sự hội tụ điểm trong <span class="math-inline">$\mathcal{L}(X, Y)$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 124):</strong> Dãy <span class="math-inline">$\{T_n\} \subset \mathcal{L}(X, Y)$</span> gọi là <em>hội tụ điểm</em> đến <span class="math-inline">$T \in \mathcal{L}(X, Y)$</span> nếu <span class="math-inline">$\lim_{n\to\infty} \|T_n x - Tx\|_Y = 0$</span> với mọi <span class="math-inline">$x \in X$</span>.</li><li><strong>Nguyên lý bị chặn đều (Định lý Banach–Steinhaus):</strong> Cho <span class="math-inline">$Y$</span> là không gian Banach, <span class="math-inline">$Z$</span> là không gian định chuẩn và họ toán tử <span class="math-inline">$\{B_n\}_{n=1}^\infty \subset \mathcal{L}(Y, Z)$</span>. Nếu với mỗi <span class="math-inline">$y \in Y$</span>, tập <span class="math-inline">$\{\|B_n y\|_Z : n \ge 1\}$</span> bị chặn (tức <span class="math-inline">$\sup_{n \ge 1} \|B_n y\|_Z &lt; \infty$</span>), thì họ chuẩn toán tử <span class="math-inline">$\{\|B_n\|\}_{n=1}^\infty$</span> bị chặn đều, tức tồn tại hằng số <span class="math-inline">$M &gt; 0$</span> sao cho <span class="math-inline">$\|B_n\| \le M$</span> với mọi <span class="math-inline">$n \ge 1$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Chốt chặn trọng tâm:</strong> Khi tách hiệu <span class="math-inline">$(B_n \circ A_n)(x) - (B \circ A)(x) = B_n(A_n x - Ax) + (B_n - B)(Ax)$</span>, ta có đánh giá:</p><p>Vì <span class="math-inline">$\|B_n\|$</span> phụ thuộc vào <span class="math-inline">$n$</span>, nếu chỉ biết <span class="math-inline">$\|A_n x - Ax\|_Y \to 0$</span> thì tích <span class="math-inline">$\|B_n\| \cdot \|A_n x - Ax\|_Y$</span> chưa chắc tiến về <span class="math-inline">$0$</span> nếu <span class="math-inline">$\{\|B_n\|\}$</span> không bị chặn!</p><div class="math-display">$$\|(B_n \circ A_n)(x) - (B \circ A)(x)\|_Z \le \|B_n\| \cdot \|A_n x - Ax\|_Y + \|B_n(Ax) - B(Ax)\|_Z.$$</div></li><li><strong>Vai trò của giả thiết Banach:</strong> Chính nhờ <span class="math-inline">$Y$</span> là không gian Banach (đầy đủ) và <span class="math-inline">$\{B_n\}$</span> hội tụ điểm đến <span class="math-inline">$B$</span> (nên <span class="math-inline">$\{B_n y\}$</span> bị chặn với mọi <span class="math-inline">$y \in Y$</span>), ta áp dụng được <strong>Định lý Banach–Steinhaus</strong> để khẳng định <span class="math-inline">$\sup_{n \ge 1} \|B_n\| \le M &lt; \infty$</span>. Từ đó kẹp tích <span class="math-inline">$\|B_n\| \cdot \|A_n x - Ax\|_Y \le M \|A_n x - Ax\|_Y \to 0$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Bỏ qua bước chứng minh <span class="math-inline">$\{\|B_n\|\}$</span> bị chặn mà viết thẳng <span class="math-inline">$\|B_n\|\|A_n x - Ax\| \to 0$</span>; hoặc quên kiểm tra <span class="math-inline">$B_n \circ A_n \in \mathcal{L}(X, Z)$</span> và <span class="math-inline">$B \circ A \in \mathcal{L}(X, Z)$</span>.</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Bước 1: Xác nhận tính tuyến tính liên tục của các toán tử hợp thành.</strong></p>
+<p>Theo giả thiết, với mọi <span class="math-inline">$n \ge 1$</span>, <span class="math-inline">$A_n \in \mathcal{L}(X, Y)$</span>, <span class="math-inline">$B_n \in \mathcal{L}(Y, Z)$</span>, và <span class="math-inline">$A \in \mathcal{L}(X, Y)$</span>, <span class="math-inline">$B \in \mathcal{L}(Y, Z)$</span>. Do hợp thành của hai toán tử tuyến tính liên tục là một toán tử tuyến tính liên tục (vì với mọi <span class="math-inline">$x \in X$</span>, <span class="math-inline">$\|(B_n \circ A_n)(x)\|_Z \le \|B_n\|\|A_n\|\|x\|_X$</span> và <span class="math-inline">$\|(B \circ A)(x)\|_Z \le \|B\|\|A\|\|x\|_X$</span>), ta có <span class="math-inline">$B_n \circ A_n \in \mathcal{L}(X, Z)$</span> với mọi <span class="math-inline">$n \ge 1$</span> và <span class="math-inline">$B \circ A \in \mathcal{L}(X, Z)$</span>.</p>
+<p><strong>Bước 2: Chứng minh dãy chuẩn <span class="math-inline">$\{\|B_n\|\}_{n=1}^\infty$</span> bị chặn bằng Nguyên lý bị chặn đều.</strong></p>
+<p>Với mỗi phần tử <span class="math-inline">$y \in Y$</span> cố định, vì dãy <span class="math-inline">$\{B_n\}$</span> hội tụ điểm đến <span class="math-inline">$B$</span> nên <span class="math-inline">$\lim_{n\to\infty} B_n y = By$</span> trong không gian định chuẩn <span class="math-inline">$Z$</span>.<br>
+Mọi dãy hội tụ trong không gian định chuẩn đều bị chặn (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, trang 12), nên tồn tại hằng số <span class="math-inline">$C_y \ge 0$</span> (phụ thuộc vào <span class="math-inline">$y$</span>) sao cho:</p>
+<div class="math-display">$$\|B_n y\|_Z \le C_y, \quad \forall n \ge 1.$$</div>
+<p>Do <span class="math-inline">$Y$</span> là <strong>không gian Banach</strong> (đầy đủ), <span class="math-inline">$Z$</span> là không gian định chuẩn và <span class="math-inline">$\{B_n\}_{n=1}^\infty \subset \mathcal{L}(Y, Z)$</span> bị chặn điểm tại mọi <span class="math-inline">$y \in Y$</span>, áp dụng <strong>Nguyên lý bị chặn đều (Định lý Banach–Steinhaus)</strong>, ta suy ra dãy chuẩn toán tử <span class="math-inline">$\{\|B_n\|\}_{n=1}^\infty$</span> bị chặn đều; tức là tồn tại hằng số <span class="math-inline">$M &gt; 0$</span> sao cho:</p>
+<div class="math-display">$$\|B_n\| \le M, \quad \forall n \ge 1.$$</div>
+<p><strong>Bước 3: Chứng minh <span class="math-inline">$\lim_{n\to\infty} (B_n \circ A_n)(x) = (B \circ A)(x)$</span> với mọi <span class="math-inline">$x \in X$</span>.</strong></p>
+<p>Lấy <span class="math-inline">$x \in X$</span> bất kỳ. Sử dụng tính tuyến tính của <span class="math-inline">$B_n$</span>, bất đẳng thức tam giác trong <span class="math-inline">$Z$</span>, tính bị chặn của <span class="math-inline">$B_n$</span> và kết quả ở Bước 2, ta đánh giá:</p>
+<div class="math-display">$$\begin{aligned}
+0 \le \|(B_n \circ A_n)(x) - (B \circ A)(x)\|_Z &= \|B_n(A_n x) - B(Ax)\|_Z \\
+&= \|B_n(A_n x) - B_n(Ax) + B_n(Ax) - B(Ax)\|_Z \\
+&\le \|B_n(A_n x - Ax)\|_Z + \|B_n(Ax) - B(Ax)\|_Z \\
+&\le \|B_n\| \cdot \|A_n x - Ax\|_Y + \|B_n(Ax) - B(Ax)\|_Z \\
+&\le M \|A_n x - Ax\|_Y + \|B_n(Ax) - B(Ax)\|_Z.
+\end{aligned}$$</div>
+<p>Ta xét giới hạn của hai số hạng ở vế phải khi <span class="math-inline">$n \to \infty$</span>:</p>
+<ul><li>Vì <span class="math-inline">$\{A_n\}$</span> hội tụ điểm đến <span class="math-inline">$A$</span> nên <span class="math-inline">$\lim_{n\to\infty} \|A_n x - Ax\|_Y = 0$</span>, kéo theo <span class="math-inline">$\lim_{n\to\infty} M \|A_n x - Ax\|_Y = 0$</span>.</li><li>Vì <span class="math-inline">$\{B_n\}$</span> hội tụ điểm đến <span class="math-inline">$B$</span>, áp dụng tại điểm <span class="math-inline">$y = Ax \in Y$</span> ta có <span class="math-inline">$\lim_{n\to\infty} \|B_n(Ax) - B(Ax)\|_Z = 0$</span>.</li></ul>
+<p>Theo nguyên lý kẹp, ta thu được:</p>
+<div class="math-display">$$\lim_{n\to\infty} \|(B_n \circ A_n)(x) - (B \circ A)(x)\|_Z = 0, \quad \forall x \in X.$$</div>
+<p>Vậy dãy <span class="math-inline">$\{B_n \circ A_n\}$</span> hội tụ điểm đến <span class="math-inline">$B \circ A$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h2 id="sec-28">Đề II — Kỳ 20161 (K60) (<code>GTH_CK_20161_K60.pdf</code>)</h2>
+<h3 id="sec-29" class="q-title">Câu 1</h3>
+<h4 id="sec-30" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$X$</span> là không gian định chuẩn. Chứng minh <span class="math-inline">$X$</span> nhúng tuyến tính đẳng cự vào <span class="math-inline">$X^{**}$</span>, nghĩa là tồn tại ánh xạ tuyến tính <span class="math-inline">$F: X \to X^{**}$</span> sao cho <span class="math-inline">$\|F(x)\| = \|x\|$</span>.</p>
+<h4 id="sec-31" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian đối ngẫu <span class="math-inline">$X^*$</span> và đối ngẫu thứ hai <span class="math-inline">$X^{**}$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 127):</strong> Với không gian định chuẩn <span class="math-inline">$X$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (mặc định <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo bài giảng HUST), không gian liên hợp (đối ngẫu) là <span class="math-inline">$X^* = \mathcal{L}(X, \mathbb{K})$</span> với chuẩn <span class="math-inline">$\|f\|_{X^*} = \sup_{\|x\|_X = 1}|f(x)|$</span> (khi <span class="math-inline">$X \neq \{0\}$</span>); không gian đối ngẫu thứ hai là <span class="math-inline">$X^{**} = (X^*)^* = \mathcal{L}(X^*, \mathbb{K})$</span> với chuẩn <span class="math-inline">$\|\Phi\|_{X^{**}} = \sup_{\|f\|_{X^*} = 1}|\Phi(f)|$</span> (khi <span class="math-inline">$X^* \neq \{0\}$</span>).</li><li><strong>Phép nhúng chính tắc <span class="math-inline">$X \hookrightarrow X^{**}$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 128, trang 35):</strong> Xác định <span class="math-inline">$F: X \to X^{**}$</span> bởi <span class="math-inline">$(F(x))(f) = f(x)$</span> với mọi <span class="math-inline">$x \in X, f \in X^*$</span>.</li><li><strong>Định lý Hahn–Banach (dạng thác triển phiếm hàm tuyến tính liên tục):</strong> Nếu <span class="math-inline">$M$</span> là không gian vector con của không gian định chuẩn <span class="math-inline">$X$</span> và <span class="math-inline">$g_0 \in M^*$</span> là phiếm hàm tuyến tính liên tục trên <span class="math-inline">$M$</span>, thì tồn tại phiếm hàm tuyến tính liên tục <span class="math-inline">$g \in X^*$</span> sao cho <span class="math-inline">$g(u) = g_0(u)$</span> với mọi <span class="math-inline">$u \in M$</span> và <span class="math-inline">$\|g\|_{X^*} = \|g_0\|_{M^*}$</span>.</li></ul>
+<h4 id="sec-32" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Cấu trúc chứng minh 4 phần bắt buộc (theo slide <code>Tuan_9-11</code>, trang 35):</strong></p><ol><li>Xác định công thức của <span class="math-inline">$F$</span>: <span class="math-inline">$(F(x))(f) = f(x)$</span>.</li><li>Chứng minh với mỗi <span class="math-inline">$x \in X$</span>, <span class="math-inline">$F(x)$</span> thực sự là một phần tử thuộc <span class="math-inline">$X^{**}$</span> (tức là <span class="math-inline">$F(x): X^* \to \mathbb{K}$</span> tuyến tính và bị chặn), đồng thời thu được đánh giá <span class="math-inline">$\|F(x)\|_{X^{**}} \le \|x\|_X$</span>.</li><li>Chứng minh ánh xạ <span class="math-inline">$F: X \to X^{**}$</span> là ánh xạ tuyến tính.</li><li>Chứng minh đánh giá ngược <span class="math-inline">$\|F(x)\|_{X^{**}} \ge \|x\|_X$</span> với mọi <span class="math-inline">$x \in X$</span>. Tách riêng <span class="math-inline">$x = 0$</span>; với <span class="math-inline">$x \neq 0$</span>, xây dựng phiếm hàm <span class="math-inline">$g_0$</span> trên không gian con <span class="math-inline">$1$</span>-chiều <span class="math-inline">$M = \operatorname{span}\{x\}$</span>, chứng minh rõ <span class="math-inline">$g_0 \in M^*$</span> và <span class="math-inline">$\|g_0\|_{M^*} = 1$</span>, rồi dùng Định lý Hahn–Banach mở rộng thành <span class="math-inline">$g \in X^*$</span> có <span class="math-inline">$\|g\|_{X^*} = 1$</span> và <span class="math-inline">$g(x) = \|x\|_X$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra <span class="math-inline">$F(x) \in X^{**}$</span> trước khi xét tính tuyến tính của <span class="math-inline">$F$</span>; hoặc dùng Định lý Hahn–Banach mà không kiểm tra <span class="math-inline">$g_0$</span> tuyến tính và không tính tường minh <span class="math-inline">$\|g_0\|_{M^*} = 1$</span>.</li></ul>
+<h4 id="sec-33" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian định chuẩn <span class="math-inline">$X$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo quy ước chuẩn của bài giảng).</p>
+<p>Với mỗi <span class="math-inline">$x \in X$</span>, ta xác định hàm <span class="math-inline">$F(x): X^* \to \mathbb{K}$</span> theo công thức:</p>
+<div class="math-display">$$(F(x))(f) = f(x), \quad \forall f \in X^*.$$</div>
+<p>Ta tiến hành chứng minh theo ba bước:</p>
+<p><strong>Bước 1: Chứng minh với mọi <span class="math-inline">$x \in X$</span>, ta có <span class="math-inline">$F(x) \in X^{**}$</span> và <span class="math-inline">$\|F(x)\|_{X^{**}} \le \|x\|_X$</span>.</strong></p>
+<p>Cố định <span class="math-inline">$x \in X$</span>:</p>
+<ul><li><em>Tính tuyến tính của <span class="math-inline">$F(x)$</span>:</em> Với mọi <span class="math-inline">$\alpha, \beta \in \mathbb{K}$</span> và <span class="math-inline">$f, g \in X^*$</span>, theo định nghĩa các phép toán tuyến tính trên <span class="math-inline">$X^*$</span>:</li></ul>
+<div class="math-display">$$(F(x))(\alpha f + \beta g) = (\alpha f + \beta g)(x) = \alpha f(x) + \beta g(x) = \alpha (F(x))(f) + \beta (F(x))(g).$$</div>
+<p>Vậy <span class="math-inline">$F(x): X^* \to \mathbb{K}$</span> là phiếm hàm tuyến tính.</p>
+<ul><li><em>Tính bị chặn (liên tục) của <span class="math-inline">$F(x)$</span>:</em> Với mọi <span class="math-inline">$f \in X^*$</span>, vì <span class="math-inline">$f \in \mathcal{L}(X, \mathbb{K})$</span>, ta có:</li></ul>
+<div class="math-display">$$|(F(x))(f)| = |f(x)| \le \|f\|_{X^*} \cdot \|x\|_X.$$</div>
+<p>Do đó <span class="math-inline">$F(x)$</span> bị chặn (nên liên tục) trên <span class="math-inline">$X^*$</span>, tức là <span class="math-inline">$F(x) \in (X^*)^* = X^{**}$</span>, đồng thời theo định nghĩa chuẩn trong <span class="math-inline">$X^{**}$</span>:</p>
+<div class="math-display">$$\|F(x)\|_{X^{**}} \le \|x\|_X.$$</div>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$F: X \to X^{**}$</span> là ánh xạ tuyến tính.</strong></p>
+<p>Lấy <span class="math-inline">$\alpha, \beta \in \mathbb{K}$</span> và <span class="math-inline">$x, y \in X$</span> bất kỳ. Với mọi <span class="math-inline">$f \in X^*$</span>, vì <span class="math-inline">$f$</span> là phiếm hàm tuyến tính trên <span class="math-inline">$X$</span>, ta có:</p>
+<div class="math-display">$$(F(\alpha x + \beta y))(f) = f(\alpha x + \beta y) = \alpha f(x) + \beta f(y) = \alpha (F(x))(f) + \beta (F(y))(f) = \bigl(\alpha F(x) + \beta F(y)\bigr)(f).$$</div>
+<p>Do đẳng thức trên đúng với mọi <span class="math-inline">$f \in X^*$</span>, ta suy ra:</p>
+<div class="math-display">$$F(\alpha x + \beta y) = \alpha F(x) + \beta F(y).$$</div>
+<p>Vậy <span class="math-inline">$F: X \to X^{**}$</span> là ánh xạ tuyến tính.</p>
+<p><strong>Bước 3: Chứng minh <span class="math-inline">$\|F(x)\|_{X^{**}} \ge \|x\|_X$</span> với mọi <span class="math-inline">$x \in X$</span> (suy ra <span class="math-inline">$\|F(x)\|_{X^{**}} = \|x\|_X$</span>).</strong></p>
+<ul><li><em>Trường hợp <span class="math-inline">$x = 0$</span>:</em> Theo Bước 1, <span class="math-inline">$0 \le \|F(0)\|_{X^{**}} \le \|0\|_X = 0$</span>, nên <span class="math-inline">$\|F(0)\|_{X^{**}} = 0 = \|0\|_X$</span>.</li><li><em>Trường hợp <span class="math-inline">$x \neq 0$</span>:</em> Xét không gian vector con một chiều <span class="math-inline">$M = \operatorname{span}\{x\} = \{\alpha x : \alpha \in \mathbb{K}\} \subset X$</span>. Vì <span class="math-inline">$x \neq 0$</span>, mọi phần tử <span class="math-inline">$u \in M$</span> đều viết được một cách duy nhất dưới dạng <span class="math-inline">$u = \alpha x$</span> (<span class="math-inline">$\alpha \in \mathbb{K}$</span>).<br>
+Định nghĩa phiếm hàm <span class="math-inline">$g_0: M \to \mathbb{K}$</span> bởi:</li></ul>
+<div class="math-display">$$g_0(\alpha x) = \alpha \|x\|_X, \quad \forall \alpha \in \mathbb{K}.$$</div>
+<p>Ta kiểm tra trực tiếp các tính chất của <span class="math-inline">$g_0$</span>:</p>
+<ol><li><em>Tính tuyến tính:</em> Với mọi <span class="math-inline">$\lambda_1, \lambda_2 \in \mathbb{K}$</span> và <span class="math-inline">$u_1 = \alpha_1 x, u_2 = \alpha_2 x \in M$</span>:</li></ol>
+<div class="math-display">$$g_0(\lambda_1 u_1 + \lambda_2 u_2) = g_0\bigl((\lambda_1 \alpha_1 + \lambda_2 \alpha_2)x\bigr) = (\lambda_1 \alpha_1 + \lambda_2 \alpha_2)\|x\|_X = \lambda_1 g_0(u_1) + \lambda_2 g_0(u_2).$$</div>
+<ol><li><em>Tính bị chặn và chuẩn <span class="math-inline">$\|g_0\|_{M^*} = 1$</span>:</em> Với mọi <span class="math-inline">$u = \alpha x \in M$</span>, ta có <span class="math-inline">$|g_0(u)| = |\alpha|\|x\|_X = \|\alpha x\|_X = \|u\|_X$</span>. Từ đó <span class="math-inline">$g_0 \in M^*$</span> và <span class="math-inline">$\|g_0\|_{M^*} \le 1$</span>. Mặt khác, tại <span class="math-inline">$u_0 = x \in M$</span> (có <span class="math-inline">$\|u_0\|_X = \|x\|_X &gt; 0$</span>), ta có <span class="math-inline">$|g_0(x)| = \|x\|_X$</span>, nên <span class="math-inline">$\|g_0\|_{M^*} \ge \frac{|g_0(x)|}{\|x\|_X} = 1$</span>. Do đó <span class="math-inline">$\|g_0\|_{M^*} = 1$</span>.</li></ol>
+<p>  Áp dụng <strong>Định lý Hahn–Banach</strong> cho không gian con <span class="math-inline">$M \subset X$</span> và phiếm hàm <span class="math-inline">$g_0 \in M^*$</span>, tồn tại một phiếm hàm tuyến tính liên tục <span class="math-inline">$g \in X^*$</span> sao cho <span class="math-inline">$g|_M = g_0$</span> và <span class="math-inline">$\|g\|_{X^*} = \|g_0\|_{M^*} = 1$</span>.<br>
+  Khi đó, <span class="math-inline">$g \neq 0$</span> (do <span class="math-inline">$\|g\|_{X^*} = 1$</span>) và <span class="math-inline">$g(x) = g_0(x) = \|x\|_X$</span>, nên:</p>
+<div class="math-display">$$\|F(x)\|_{X^{**}} = \sup_{f \in X^*,\, f \neq 0} \frac{|(F(x))(f)|}{\|f\|_{X^*}} \ge \frac{|(F(x))(g)|}{\|g\|_{X^*}} = \frac{|g(x)|}{1} = \|x\|_X.$$</div>
+<p>Kết hợp với bất đẳng thức <span class="math-inline">$\|F(x)\|_{X^{**}} \le \|x\|_X$</span> ở Bước 1, ta thu được <span class="math-inline">$\|F(x)\|_{X^{**}} = \|x\|_X$</span> với mọi <span class="math-inline">$x \in X$</span>.</p>
+<p>Vì <span class="math-inline">$F: X \to X^{**}$</span> là ánh xạ tuyến tính và bảo toàn chuẩn <span class="math-inline">$\|F(x) - F(y)\|_{X^{**}} = \|F(x - y)\|_{X^{**}} = \|x - y\|_X$</span> với mọi <span class="math-inline">$x, y \in X$</span> (suy ra <span class="math-inline">$F$</span> cũng là đơn ánh), <span class="math-inline">$F$</span> là phép nhúng tuyến tính đẳng cự từ <span class="math-inline">$X$</span> vào <span class="math-inline">$X^{**}$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-34" class="q-title">Câu 2</h3>
+<h4 id="sec-35" class="sub-head sub-de">1. Đề bài</h4>
+<p>Gọi <span class="math-inline">$A^*$</span> là toán tử liên hợp của toán tử tuyến tính liên tục <span class="math-inline">$A$</span> trong không gian Hilbert <span class="math-inline">$H$</span>. Chứng minh rằng <span class="math-inline">$A^{**} = A$</span> và <span class="math-inline">$\|A^{**}\| = \|A\|$</span>.</p>
+<h4 id="sec-36" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Toán tử liên hợp và tính chất (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 169–171):</strong> Với <span class="math-inline">$A \in \mathcal{L}(H)$</span>, toán tử liên hợp <span class="math-inline">$A^*: H \to H$</span> xác định duy nhất bởi <span class="math-inline">$(Ax, y) = (x, A^*y), \forall x, y \in H$</span>. Toán tử <span class="math-inline">$A^*$</span> cũng thuộc <span class="math-inline">$\mathcal{L}(H)$</span>, do đó có thể xác định tiếp toán tử liên hợp bậc hai <span class="math-inline">$A^{**} = (A^*)^*: H \to H$</span> qua hệ thức <span class="math-inline">$(A^*y, x) = (y, A^{**}x), \forall x, y \in H$</span>.</li><li><strong>Chuẩn toán tử trên không gian Hilbert (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 118–119):</strong> Với <span class="math-inline">$T \in \mathcal{L}(H)$</span>, <span class="math-inline">$\|T\| = \inf\{K \ge 0 : \|Tx\| \le K\|x\|, \forall x \in H\}$</span> (và bằng <span class="math-inline">$\sup_{\|x\|=1}\|Tx\|$</span> khi <span class="math-inline">$H \neq \{0\}$</span>).</li></ul>
+<h4 id="sec-37" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Yêu cầu tiên quyết:</strong> Để <span class="math-inline">$A^{**} = (A^*)^*$</span> tồn tại theo định nghĩa, trước hết phải chứng minh <span class="math-inline">$A^* \in \mathcal{L}(H)$</span> (tuyến tính và liên tục). Do đây là Đề II (độc lập với Đề I), ta chứng minh đầy đủ tính chất <span class="math-inline">$A^* \in \mathcal{L}(H)$</span> trước khi định nghĩa <span class="math-inline">$A^{**}$</span>.</li><li><strong>Chứng minh <span class="math-inline">$A^{**} = A$</span>:</strong> Xuất phát từ <span class="math-inline">$(y, A^{**}x)$</span> với <span class="math-inline">$x, y \in H$</span> bất kỳ, sử dụng liên tiếp định nghĩa của <span class="math-inline">$A^{**}$</span>, tính đối xứng (hoặc đối xứng liên hợp trong <span class="math-inline">$\mathbb{C}$</span>) của tích vô hướng, và định nghĩa của <span class="math-inline">$A^*$</span> để biến đổi <span class="math-inline">$(y, A^{**}x) = (y, Ax)$</span>. Sau đó chọn <span class="math-inline">$y = A^{**}x - Ax$</span> để kết luận <span class="math-inline">$A^{**}x = Ax$</span>.</li><li><strong>Chứng minh <span class="math-inline">$\|A^{**}\| = \|A\|$</span>:</strong> Từ đồng nhất toán tử <span class="math-inline">$A^{**} = A$</span> trên <span class="math-inline">$H$</span>, chuẩn của chúng bằng nhau trực tiếp theo định nghĩa chuẩn toán tử.</li></ul>
+<h4 id="sec-38" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian Hilbert <span class="math-inline">$H$</span> trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> theo giáo trình chuẩn; nếu <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span> thì tích vô hướng thỏa mãn <span class="math-inline">$(u, v) = \overline{(v, u)}$</span>, tuyến tính theo biến thứ nhất và phản tuyến tính theo biến thứ hai).</p>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$A^* \in \mathcal{L}(H)$</span> để đảm bảo <span class="math-inline">$A^{**} = (A^*)^*$</span> xác định tốt.</strong></p>
+<p>Theo định nghĩa toán tử liên hợp của <span class="math-inline">$A \in \mathcal{L}(H)$</span>, ta có <span class="math-inline">$(Ax, y) = (x, A^*y)$</span> với mọi <span class="math-inline">$x, y \in H$</span>.</p>
+<ul><li><p><em>Tính tuyến tính của <span class="math-inline">$A^*$</span>:</em> Lấy <span class="math-inline">$\alpha, \beta \in \mathbb{K}$</span>, <span class="math-inline">$y_1, y_2 \in H$</span> và <span class="math-inline">$x \in H$</span> bất kỳ.</p><ul><li>Với <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>:</li></ul></li></ul>
+<div class="math-display">$$(x, A^*(\alpha y_1 + \beta y_2)) = (Ax, \alpha y_1 + \beta y_2) = \alpha(Ax, y_1) + \beta(Ax, y_2) = \alpha(x, A^*y_1) + \beta(x, A^*y_2) = (x, \alpha A^*y_1 + \beta A^*y_2).$$</div>
+<ul><li>(Với <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span>: <span class="math-inline">$(Ax, \alpha y_1 + \beta y_2) = \overline{\alpha}(Ax, y_1) + \overline{\beta}(Ax, y_2) = \overline{\alpha}(x, A^*y_1) + \overline{\beta}(x, A^*y_2) = (x, \alpha A^*y_1 + \beta A^*y_2)$</span>).</li></ul>
+<p>  Suy ra <span class="math-inline">$\bigl(x, A^*(\alpha y_1 + \beta y_2) - \alpha A^*y_1 - \beta A^*y_2\bigr) = 0$</span> với mọi <span class="math-inline">$x \in H$</span>. Chọn <span class="math-inline">$x = A^*(\alpha y_1 + \beta y_2) - \alpha A^*y_1 - \beta A^*y_2$</span> cho ta <span class="math-inline">$\|x\|^2 = 0$</span>, nên <span class="math-inline">$A^*(\alpha y_1 + \beta y_2) = \alpha A^*y_1 + \beta A^*y_2$</span>.</p>
+<ul><li><em>Tính liên tục (bị chặn) của <span class="math-inline">$A^*$</span>:</em> Với mọi <span class="math-inline">$y \in H$</span>, theo bất đẳng thức Cauchy–Schwarz:</li></ul>
+<div class="math-display">$$\|A^*y\|^2 = (A^*y, A^*y) = (A(A^*y), y) \le \|A(A^*y)\| \cdot \|y\| \le \|A\| \cdot \|A^*y\| \cdot \|y\|.$$</div>
+<p>Nếu <span class="math-inline">$A^*y = 0$</span> thì <span class="math-inline">$\|A^*y\| = 0 \le \|A\| \cdot \|y\|$</span>; nếu <span class="math-inline">$A^*y \neq 0$</span>, chia hai vế cho <span class="math-inline">$\|A^*y\| &gt; 0$</span> ta cũng có <span class="math-inline">$\|A^*y\| \le \|A\| \cdot \|y\|$</span>. Vậy <span class="math-inline">$A^*$</span> tuyến tính và bị chặn, tức <span class="math-inline">$A^* \in \mathcal{L}(H)$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$A^{**} = A$</span>.</strong></p>
+<p>Vì <span class="math-inline">$A^* \in \mathcal{L}(H)$</span>, tồn tại duy nhất toán tử liên hợp <span class="math-inline">$A^{**} = (A^*)^*: H \to H$</span> (cũng là toán tử tuyến tính liên tục trên <span class="math-inline">$H$</span> khi áp dụng Bước 1 cho <span class="math-inline">$A^*$</span>) thỏa mãn hệ thức:</p>
+<div class="math-display">$$(A^*y, x) = (y, A^{**}x), \quad \forall x, y \in H.$$</div>
+<p>Lấy <span class="math-inline">$x, y \in H$</span> bất kỳ:</p>
+<ul><li>Trong trường hợp <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>, nhờ tính đối xứng <span class="math-inline">$(u, v) = (v, u)$</span> của tích vô hướng thực:</li></ul>
+<div class="math-display">$$(y, A^{**}x) = (A^*y, x) = (x, A^*y) = (Ax, y) = (y, Ax).$$</div>
+<ul><li>(Trong trường hợp <span class="math-inline">$\mathbb{K} = \mathbb{C}$</span>, nhờ tính chất <span class="math-inline">$(u, v) = \overline{(v, u)}$</span> của tích vô hướng phức, ta có <span class="math-inline">$(y, A^{**}x) = (A^*y, x) = \overline{(x, A^*y)} = \overline{(Ax, y)} = (y, Ax)$</span>).</li></ul>
+<p>Từ đẳng thức <span class="math-inline">$(y, A^{**}x) = (y, Ax)$</span> suy ra:</p>
+<div class="math-display">$$(y, A^{**}x - Ax) = 0, \quad \forall y \in H.$$</div>
+<p>Với <span class="math-inline">$x \in H$</span> cố định, chọn <span class="math-inline">$y = A^{**}x - Ax \in H$</span>, ta thu được:</p>
+<div class="math-display">$$\|A^{**}x - Ax\|^2 = (A^{**}x - Ax, A^{**}x - Ax) = 0 \implies A^{**}x = Ax.$$</div>
+<p>Vì điều này đúng với mọi <span class="math-inline">$x \in H$</span> và cả hai toán tử đều có cùng miền xác định là <span class="math-inline">$H$</span>, ta kết luận:</p>
+<div class="math-display">$$A^{**} = A.$$</div>
+<p><strong>Bước 3: Chứng minh <span class="math-inline">$\|A^{**}\| = \|A\|$</span>.</strong></p>
+<p>Vì <span class="math-inline">$A^{**} = A$</span>, với mọi <span class="math-inline">$x \in H$</span> ta có <span class="math-inline">$\|A^{**}x\| = \|Ax\|$</span>. Do đó, theo định nghĩa chuẩn toán tử:</p>
+<ul><li>Nếu <span class="math-inline">$H = \{0\}$</span> thì <span class="math-inline">$\|A^{**}\| = \|A\| = 0$</span>.</li><li>Nếu <span class="math-inline">$H \neq \{0\}$</span> thì:</li></ul>
+<div class="math-display">$$\|A^{**}\| = \sup_{\|x\| = 1} \|A^{**}x\| = \sup_{\|x\| = 1} \|Ax\| = \|A\|.$$</div>
+<p>Vậy <span class="math-inline">$A^{**} = A$</span> và <span class="math-inline">$\|A^{**}\| = \|A\|$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-39" class="q-title">Câu 3</h3>
+<h4 id="sec-40" class="sub-head sub-de">1. Đề bài</h4>
+<p>Giả sử <span class="math-inline">$f_n \xrightarrow{\mu} f$</span> và <span class="math-inline">$f_n \xrightarrow{\mu} g$</span>. Chứng minh rằng <span class="math-inline">$f \sim g$</span>.</p>
+<h4 id="sec-41" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Hội tụ theo độ đo (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, Chương 2, mục 84):</strong> Trên không gian đo <span class="math-inline">$(X, \mathcal{F}, \mu)$</span>, dãy hàm đo được, hữu hạn (hoặc hữu hạn h.k.n.) <span class="math-inline">$\{f_n\}$</span> được gọi là <em>hội tụ theo độ đo</em> đến hàm đo được, hữu hạn (h.k.n.) <span class="math-inline">$f$</span>, ký hiệu <span class="math-inline">$f_n \xrightarrow{\mu} f$</span>, nếu:</li></ul>
+<div class="math-display">$$\forall \varepsilon > 0, \quad \lim_{n \to \infty} \mu\bigl(\{x \in X : |f_n(x) - f(x)| \ge \varepsilon\}\bigr) = 0.$$</div>
+<ul><li><strong>Tính bằng nhau hầu khắp nơi (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, mục 84–85; <code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 146):</strong> Ký hiệu <span class="math-inline">$f \sim g$</span> nghĩa là <span class="math-inline">$f = g$</span> hầu khắp nơi (h.k.n.) trên <span class="math-inline">$X$</span>, tức là <span class="math-inline">$\mu\bigl(\{x \in X : f(x) \neq g(x)\}\bigr) = 0$</span>.</li><li><strong>Tính chất của độ đo (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, mục 67):</strong> Tính đơn điệu (<span class="math-inline">$A \subseteq B \implies \mu(A) \le \mu(B)$</span>) và tính dưới <span class="math-inline">$\sigma$</span>-cộng tính (<span class="math-inline">$\mu\bigl(\bigcup_{k=1}^\infty E_k\bigr) \le \sum_{k=1}^\infty \mu(E_k)$</span> với <span class="math-inline">$E_k \in \mathcal{F}$</span>).</li></ul>
+<h4 id="sec-42" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Phân tích cấu trúc tập <span class="math-inline">$\{x \in X : f(x) \neq g(x)\}$</span>:</strong><br>
+Ta cần chứng minh <span class="math-inline">$\mu(\{x \in X : f(x) \neq g(x)\}) = 0$</span>. Không thể cho <span class="math-inline">$\varepsilon \to 0$</span> trực tiếp trong <span class="math-inline">$\mu(\{|f - g| \ge \varepsilon\})$</span> nếu chưa biểu diễn tập này thành hợp đếm được.</li><li><p><strong>Cách xử lý chuẩn:</strong></p><ol><li>Xét tập <span class="math-inline">$E = \{x \in X : f(x) \neq g(x)\} = \{x \in X : |f(x) - g(x)| &gt; 0\}$</span>. (Nếu <span class="math-inline">$f, g$</span> chỉ hữu hạn h.k.n. trên <span class="math-inline">$X$</span>, bỏ đi tập <span class="math-inline">$N_0 \in \mathcal{F}$</span> có <span class="math-inline">$\mu(N_0) = 0$</span> nơi <span class="math-inline">$f$</span> hoặc <span class="math-inline">$g$</span> nhận <span class="math-inline">$\pm\infty$</span>).</li><li>Biểu diễn <span class="math-inline">$E = \bigcup_{k=1}^\infty E_k$</span> với <span class="math-inline">$E_k = \left\{x \in X : |f(x) - g(x)| \ge \frac{1}{k}\right\} \in \mathcal{F}$</span>.</li><li>Dùng bất đẳng thức tam giác <span class="math-inline">$|f(x) - g(x)| \le |f(x) - f_n(x)| + |f_n(x) - g(x)|$</span> để kẹp <span class="math-inline">$E_k$</span> nằm trong hợp của hai tập <span class="math-inline">$\left\{|f_n - f| \ge \frac{1}{2k}\right\}$</span> và <span class="math-inline">$\left\{|f_n - g| \ge \frac{1}{2k}\right\}$</span>, rồi cho <span class="math-inline">$n \to \infty$</span> để suy ra <span class="math-inline">$\mu(E_k) = 0$</span> với mọi <span class="math-inline">$k \ge 1$</span>.</li><li>Dùng tính dưới <span class="math-inline">$\sigma$</span>-cộng tính của <span class="math-inline">$\mu$</span> suy ra <span class="math-inline">$\mu(E) = 0$</span>.</li></ol></li><li><strong>Ưu điểm của hướng này:</strong> Không cần giả thiết độ đo <span class="math-inline">$\mu$</span> phải đủ (khác với cách trích dãy con hội tụ h.k.n. vốn phải đảm bảo tập con của tập độ đo <span class="math-inline">$0$</span> vẫn đo được).</li></ul>
+<h4 id="sec-43" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian đo <span class="math-inline">$(X, \mathcal{F}, \mu)$</span> và các hàm <span class="math-inline">$f_n, f, g$</span> đo được, hữu hạn trên <span class="math-inline">$X$</span> (nếu <span class="math-inline">$f_n, f, g$</span> hữu hạn h.k.n., gọi <span class="math-inline">$N_0 \in \mathcal{F}$</span> là hợp của các tập nơi chúng nhận giá trị <span class="math-inline">$\pm\infty$</span>; khi đó <span class="math-inline">$\mu(N_0) = 0$</span> và ta xét trên <span class="math-inline">$X \setminus N_0 \in \mathcal{F}$</span>).</p>
+<p>Ta cần chứng minh <span class="math-inline">$f \sim g$</span>, tức là chứng minh tập <span class="math-inline">$E = \{x \in X : f(x) \neq g(x)\}$</span> thuộc <span class="math-inline">$\mathcal{F}$</span> và có độ đo <span class="math-inline">$\mu(E) = 0$</span>.</p>
+<p><strong>Bước 1: Biểu diễn tập <span class="math-inline">$E$</span> thành hợp đếm được các tập đo được.</strong></p>
+<p>Vì <span class="math-inline">$f, g$</span> đo được và hữu hạn nên hiệu <span class="math-inline">$f - g$</span> và <span class="math-inline">$|f - g|$</span> đều là các hàm đo được trên <span class="math-inline">$X$</span>. Do đó với mọi <span class="math-inline">$k \in \mathbb{N}^*$</span>, tập:</p>
+<div class="math-display">$$E_k = \left\{x \in X : |f(x) - g(x)| \ge \frac{1}{k}\right\} \in \mathcal{F}.$$</div>
+<p>Ta kiểm tra đẳng thức tập hợp:</p>
+<div class="math-display">$$E = \{x \in X : f(x) \neq g(x)\} = \{x \in X : |f(x) - g(x)| > 0\} = \bigcup_{k=1}^\infty E_k.$$</div>
+<ul><li>Nếu <span class="math-inline">$x \in E$</span>, thì <span class="math-inline">$|f(x) - g(x)| &gt; 0$</span>; theo tính chất Archimede của <span class="math-inline">$\mathbb{R}$</span>, tồn tại <span class="math-inline">$k \in \mathbb{N}^*$</span> sao cho <span class="math-inline">$|f(x) - g(x)| \ge \frac{1}{k}$</span>, suy ra <span class="math-inline">$x \in E_k \subseteq \bigcup_{k=1}^\infty E_k$</span>.</li><li>Ngược lại, nếu <span class="math-inline">$x \in \bigcup_{k=1}^\infty E_k$</span> thì tồn tại <span class="math-inline">$k \ge 1$</span> sao cho <span class="math-inline">$|f(x) - g(x)| \ge \frac{1}{k} &gt; 0$</span>, nên <span class="math-inline">$f(x) \neq g(x)$</span>, tức <span class="math-inline">$x \in E$</span>.</li></ul>
+<p>Vì <span class="math-inline">$E_k \in \mathcal{F}$</span> với mọi <span class="math-inline">$k \ge 1$</span>, suy ra <span class="math-inline">$E = \bigcup_{k=1}^\infty E_k \in \mathcal{F}$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$\mu(E_k) = 0$</span> với mọi <span class="math-inline">$k \in \mathbb{N}^*$</span>.</strong></p>
+<p>Cố định <span class="math-inline">$k \in \mathbb{N}^*$</span>. Với mọi <span class="math-inline">$n \ge 1$</span> và mọi <span class="math-inline">$x \in E_k$</span>, áp dụng bất đẳng thức tam giác ta có:</p>
+<div class="math-display">$$\frac{1}{k} \le |f(x) - g(x)| \le |f(x) - f_n(x)| + |f_n(x) - g(x)|.$$</div>
+<p>Nếu đồng thời <span class="math-inline">$|f_n(x) - f(x)| &lt; \frac{1}{2k}$</span> và <span class="math-inline">$|f_n(x) - g(x)| &lt; \frac{1}{2k}$</span> thì tổng của chúng nhỏ hơn <span class="math-inline">$\frac{1}{k}$</span>, vô lý. Do đó, với mọi <span class="math-inline">$n \ge 1$</span>:</p>
+<div class="math-display">$$E_k \subseteq \left\{x \in X : |f_n(x) - f(x)| \ge \frac{1}{2k}\right\} \cup \left\{x \in X : |f_n(x) - g(x)| \ge \frac{1}{2k}\right\}.$$</div>
+<p>Hai tập ở vế phải đều thuộc <span class="math-inline">$\mathcal{F}$</span> vì <span class="math-inline">$f_n, f, g$</span> đo được và hữu hạn. Áp dụng tính đơn điệu và tính dưới cộng tính hữu hạn của độ đo <span class="math-inline">$\mu$</span>, ta thu được với mọi <span class="math-inline">$n \ge 1$</span>:</p>
+<div class="math-display">$$0 \le \mu(E_k) \le \mu\left(\left\{x \in X : |f_n(x) - f(x)| \ge \frac{1}{2k}\right\}\right) + \mu\left(\left\{x \in X : |f_n(x) - g(x)| \ge \frac{1}{2k}\right\}\right).$$</div>
+<p>Theo giả thiết <span class="math-inline">$f_n \xrightarrow{\mu} f$</span> và <span class="math-inline">$f_n \xrightarrow{\mu} g$</span>, chọn <span class="math-inline">$\varepsilon = \frac{1}{2k} &gt; 0$</span>, ta có:</p>
+<div class="math-display">$$\lim_{n \to \infty} \mu\left(\left\{x \in X : |f_n(x) - f(x)| \ge \frac{1}{2k}\right\}\right) = 0 \quad \text{và} \quad \lim_{n \to \infty} \mu\left(\left\{x \in X : |f_n(x) - g(x)| \ge \frac{1}{2k}\right\}\right) = 0.$$</div>
+<p>Cho <span class="math-inline">$n \to \infty$</span> trong bất đẳng thức trên (vế trái <span class="math-inline">$\mu(E_k)$</span> không phụ thuộc vào <span class="math-inline">$n$</span>), theo nguyên lý kẹp ta suy ra <span class="math-inline">$\mu(E_k) = 0$</span>.</p>
+<p><strong>Bước 3: Kết luận <span class="math-inline">$\mu(E) = 0$</span>.</strong></p>
+<p>Áp dụng tính dưới <span class="math-inline">$\sigma$</span>-cộng tính của độ đo <span class="math-inline">$\mu$</span> cho hợp <span class="math-inline">$E = \bigcup_{k=1}^\infty E_k$</span>:</p>
+<div class="math-display">$$0 \le \mu(E) \le \sum_{k=1}^\infty \mu(E_k) = \sum_{k=1}^\infty 0 = 0.$$</div>
+<p>Suy ra <span class="math-inline">$\mu(E) = 0$</span> (nếu chỉ xét trên <span class="math-inline">$X \setminus N_0$</span> thì <span class="math-inline">$\{x \in X : f(x) \neq g(x)\} \subseteq E \cup N_0$</span> cũng có độ đo <span class="math-inline">$0$</span>). Vậy <span class="math-inline">$f = g$</span> hầu khắp nơi trên <span class="math-inline">$X$</span>, hay <span class="math-inline">$f \sim g$</span>. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-44" class="q-title">Câu 4</h3>
+<h4 id="sec-45" class="sub-head sub-de">1. Đề bài</h4>
+<p>Xét tính compact của toán tử <span class="math-inline">$A: C[0, 1] \to C[0, 1]$</span> xác định bởi: <span class="math-inline">$(Ax)(t) = tx(t)$</span>.</p>
+<h4 id="sec-46" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian Banach <span class="math-inline">$C[0, 1]$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 105, 108):</strong> Tập các hàm số thực liên tục trên <span class="math-inline">$[0, 1]$</span> là không gian Banach với chuẩn <span class="math-inline">$\sup$</span>: <span class="math-inline">$\|x\| = \max_{t \in [0, 1]} |x(t)|$</span>.</li><li><strong>Toán tử compact (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 174; <code>Baitap.pdf</code>, Chương 4, bài 31):</strong> Cho <span class="math-inline">$X, Y$</span> là các không gian Banach. Toán tử tuyến tính <span class="math-inline">$A: X \to Y$</span> là <em>toán tử compact</em> nếu biến mọi tập bị chặn thành tập compact tương đối, tức là tương đương: với mọi dãy bị chặn <span class="math-inline">$\{x_n\} \subset X$</span>, dãy ảnh <span class="math-inline">$\{Ax_n\} \subset Y$</span> chứa một dãy con hội tụ trong <span class="math-inline">$Y$</span>.</li><li><strong>Liên hệ hội tụ đều và hội tụ điểm (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, mục 53):</strong> Nếu <span class="math-inline">$y_k \to y$</span> trong <span class="math-inline">$C[0, 1]$</span> (theo chuẩn <span class="math-inline">$\sup$</span>, tức hội tụ đều trên <span class="math-inline">$[0, 1]$</span>), thì <span class="math-inline">$\lim_{k\to\infty} y_k(t) = y(t)$</span> với mọi <span class="math-inline">$t \in [0, 1]$</span> và hàm giới hạn <span class="math-inline">$y$</span> bắt buộc phải liên tục trên <span class="math-inline">$[0, 1]$</span>.</li></ul>
+<h4 id="sec-47" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Nhận định kết quả:</strong> Toán tử nhân <span class="math-inline">$A$</span> bởi hàm <span class="math-inline">$\varphi(t) = t$</span> trên <span class="math-inline">$C[0, 1]$</span> <strong>không</strong> phải là toán tử compact.</li><li><p><strong>Hai bước trình bày:</strong></p><ol><li>Kiểm tra <span class="math-inline">$A$</span> xác định tốt từ <span class="math-inline">$C[0, 1]$</span> vào <span class="math-inline">$C[0, 1]$</span>, là toán tử tuyến tính và bị chặn (liên tục), với <span class="math-inline">$\|A\| = 1$</span>.</li><li>Chỉ ra một dãy bị chặn cụ thể <span class="math-inline">$\{x_n\} \subset C[0, 1]$</span> — tự nhiên nhất là <span class="math-inline">$x_n(t) = t^n$</span> (<span class="math-inline">$n \ge 1$</span>) — sao cho <span class="math-inline">$\{Ax_n\}$</span> không có dãy con hội tụ trong <span class="math-inline">$C[0, 1]$</span> (chứng minh bằng phản chứng: giới hạn điểm của bất kỳ dãy con nào là hàm gián đoạn tại <span class="math-inline">$t = 1$</span>, không thuộc <span class="math-inline">$C[0, 1]$</span>).</li></ol></li><li><strong>Ghi chú thêm (kiểm tra chéo bằng Arzelà–Ascoli):</strong> Có thể thấy rõ <span class="math-inline">$A(\overline{B}(0, 1))$</span> chứa dãy <span class="math-inline">$\{t^{n+1}\}_{n=1}^\infty$</span> không đồng liên tục đều tại <span class="math-inline">$t = 1$</span>, nên theo Định lý Arzelà–Ascoli thì <span class="math-inline">$A(\overline{B}(0, 1))$</span> không compact tương đối. Cách dùng phản chứng giới hạn điểm vừa sơ cấp, trực tiếp vừa không cần kiểm tra ngược lại định lý.</li></ul>
+<h4 id="sec-48" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Trong không gian <span class="math-inline">$C[0, 1]$</span>, ta sử dụng chuẩn <span class="math-inline">$\sup$</span> chuẩn mực: <span class="math-inline">$\|x\| = \max_{t \in [0, 1]} |x(t)|$</span>, làm <span class="math-inline">$C[0, 1]$</span> trở thành không gian Banach.</p>
+<p><strong>Bước 1: Kiểm tra <span class="math-inline">$A$</span> là toán tử tuyến tính liên tục trên <span class="math-inline">$C[0, 1]$</span>.</strong></p>
+<ul><li>Với mỗi <span class="math-inline">$x \in C[0, 1]$</span>, hàm <span class="math-inline">$(Ax)(t) = tx(t)$</span> là tích của hai hàm liên tục trên <span class="math-inline">$[0, 1]$</span> nên <span class="math-inline">$Ax \in C[0, 1]$</span>.</li><li><em>Tính tuyến tính:</em> Với mọi <span class="math-inline">$\alpha, \beta \in \mathbb{R}$</span>, <span class="math-inline">$x, y \in C[0, 1]$</span> và <span class="math-inline">$t \in [0, 1]$</span>:</li></ul>
+<div class="math-display">$$\bigl(A(\alpha x + \beta y)\bigr)(t) = t\bigl(\alpha x(t) + \beta y(t)\bigr) = \alpha tx(t) + \beta ty(t) = \alpha(Ax)(t) + \beta(Ay)(t),$$</div>
+<p>nên <span class="math-inline">$A(\alpha x + \beta y) = \alpha Ax + \beta Ay$</span>.</p>
+<ul><li><em>Tính bị chặn (liên tục):</em> Với mọi <span class="math-inline">$x \in C[0, 1]$</span> và <span class="math-inline">$t \in [0, 1]$</span>, vì <span class="math-inline">$0 \le t \le 1$</span> nên <span class="math-inline">$|(Ax)(t)| = t|x(t)| \le \|x\|$</span>. Lấy <span class="math-inline">$\max_{t \in [0, 1]}$</span> hai vế, ta được <span class="math-inline">$\|Ax\| \le \|x\|$</span>. Do đó <span class="math-inline">$A \in \mathcal{L}(C[0, 1])$</span> (hơn nữa với <span class="math-inline">$x_0(t) \equiv 1$</span>, <span class="math-inline">$\|x_0\| = 1$</span> và <span class="math-inline">$\|Ax_0\| = \max_{t \in [0, 1]} t = 1$</span>, nên <span class="math-inline">$\|A\| = 1$</span>).</li></ul>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$A$</span> không phải là toán tử compact.</strong></p>
+<p>Xét dãy hàm <span class="math-inline">$\{x_n\}_{n=1}^\infty \subset C[0, 1]$</span> xác định bởi:</p>
+<div class="math-display">$$x_n(t) = t^n, \quad t \in [0, 1], \; n \ge 1.$$</div>
+<p>Với mỗi <span class="math-inline">$n \ge 1$</span>, <span class="math-inline">$x_n$</span> là hàm đa thức nên <span class="math-inline">$x_n \in C[0, 1]$</span>, đồng thời:</p>
+<div class="math-display">$$\|x_n\| = \max_{t \in [0, 1]} |t^n| = 1.$$</div>
+<p>Suy ra <span class="math-inline">$\{x_n\}_{n=1}^\infty$</span> là một dãy bị chặn trong <span class="math-inline">$C[0, 1]$</span>.</p>
+<p>Ảnh của dãy này qua toán tử <span class="math-inline">$A$</span> là:</p>
+<div class="math-display">$$(Ax_n)(t) = t \cdot t^n = t^{n+1}, \quad t \in [0, 1], \; n \ge 1.$$</div>
+<p>Giả sử phản chứng rằng <span class="math-inline">$A$</span> là toán tử compact. Khi đó từ dãy bị chặn <span class="math-inline">$\{x_n\}_{n=1}^\infty$</span>, dãy ảnh <span class="math-inline">$\{Ax_n\}_{n=1}^\infty$</span> phải trích ra được một dãy con <span class="math-inline">$\{Ax_{n_k}\}_{k=1}^\infty$</span> (với <span class="math-inline">$n_1 &lt; n_2 &lt; \dots$</span>) hội tụ trong <span class="math-inline">$C[0, 1]$</span> đến một hàm <span class="math-inline">$y \in C[0, 1]$</span>, nghĩa là:</p>
+<div class="math-display">$$\lim_{k \to \infty} \|Ax_{n_k} - y\| = \lim_{k \to \infty} \max_{t \in [0, 1]} |t^{n_k + 1} - y(t)| = 0.$$</div>
+<p>Vì <span class="math-inline">$|t^{n_k + 1} - y(t)| \le \|Ax_{n_k} - y\|$</span> với mọi <span class="math-inline">$t \in [0, 1]$</span>, nên với mọi <span class="math-inline">$t \in [0, 1]$</span> cố định ta phải có <span class="math-inline">$\lim_{k\to\infty} t^{n_k + 1} = y(t)$</span>. Tính trực tiếp giới hạn điểm này (lưu ý <span class="math-inline">$n_k + 1 \to +\infty$</span> khi <span class="math-inline">$k \to \infty$</span>):</p>
+<ul><li>Nếu <span class="math-inline">$0 \le t &lt; 1$</span>: <span class="math-inline">$\lim_{k\to\infty} t^{n_k + 1} = 0$</span>, nên <span class="math-inline">$y(t) = 0$</span>.</li><li>Nếu <span class="math-inline">$t = 1$</span>: <span class="math-inline">$1^{n_k + 1} = 1$</span> với mọi <span class="math-inline">$k \ge 1$</span>, nên <span class="math-inline">$y(1) = 1$</span>.</li></ul>
+<p>Vậy hàm giới hạn <span class="math-inline">$y$</span> xác định bởi:</p>
+<div class="math-display">$$y(t) = \begin{cases} 0 & \text{nếu } 0 \le t < 1, \\ 1 & \text{nếu } t = 1. \end{cases}$$</div>
+<p>Tuy nhiên <span class="math-inline">$\lim_{t \to 1^-} y(t) = 0 \neq 1 = y(1)$</span>, chứng tỏ <span class="math-inline">$y$</span> gián đoạn tại <span class="math-inline">$t = 1$</span>, tức là <span class="math-inline">$y \notin C[0, 1]$</span>, mâu thuẫn với giả thiết <span class="math-inline">$y \in C[0, 1]$</span>.</p>
+<p>Do đó <span class="math-inline">$\{Ax_n\}_{n=1}^\infty$</span> không có dãy con hội tụ trong <span class="math-inline">$C[0, 1]$</span>.</p>
+<p><strong>Kết luận:</strong> Toán tử <span class="math-inline">$A: C[0, 1] \to C[0, 1]$</span> xác định bởi <span class="math-inline">$(Ax)(t) = tx(t)$</span> <strong>không</strong> là toán tử compact. <span class="math-inline">$\blacksquare$</span></p>
+<hr>
+<h3 id="sec-49" class="q-title">Câu 5</h3>
+<h4 id="sec-50" class="sub-head sub-de">1. Đề bài</h4>
+<p>Giả sử <span class="math-inline">$\{x_n\}$</span> và <span class="math-inline">$\{y_n\}$</span> là <span class="math-inline">$2$</span> dãy phần tử của hình cầu đóng đơn vị trong không gian Hilbert <span class="math-inline">$H$</span> thỏa mãn điều kiện <span class="math-inline">$\lim_{n\to\infty} \langle x_n, y_n \rangle = 1$</span>. CMR:</p>
+<p>a) <span class="math-inline">$\lim_{n\to\infty} \|x_n\| = 1$</span>, <span class="math-inline">$\lim_{n\to\infty} \|y_n\| = 1$</span></p>
+<p>b) <span class="math-inline">$\lim_{n\to\infty} \|x_n - y_n\| = 0$</span>.</p>
+<h4 id="sec-51" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Hình cầu đóng đơn vị (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 7):</strong> Trong không gian định chuẩn / Hilbert <span class="math-inline">$H$</span>, hình cầu đóng đơn vị tâm <span class="math-inline">$0$</span> bán kính <span class="math-inline">$1$</span> là <span class="math-inline">$\overline{B}(0, 1) = \{x \in H : \|x\| \le 1\}$</span>.</li><li><strong>Bất đẳng thức Cauchy–Schwarz (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 153):</strong> <span class="math-inline">$|\langle x, y \rangle| \le \|x\| \cdot \|y\|$</span>, <span class="math-inline">$\forall x, y \in H$</span>.</li><li><strong>Khai triển bình phương chuẩn theo tích vô hướng (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, mục 152–153):</strong> Trong không gian Hilbert thực (<span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>), <span class="math-inline">$\|x - y\|^2 = \|x\|^2 - 2\langle x, y \rangle + \|y\|^2$</span>; trong không gian Hilbert phức (<span class="math-inline">$\mathbb{K} = \mathbb{C}$</span>), <span class="math-inline">$\|x - y\|^2 = \|x\|^2 - 2\operatorname{Re}\langle x, y \rangle + \|y\|^2$</span>.</li></ul>
+<h4 id="sec-52" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý a):</strong> Từ điều kiện <span class="math-inline">$x_n, y_n \in \overline{B}(0, 1)$</span> ta có <span class="math-inline">$\|x_n\| \le 1$</span> và <span class="math-inline">$\|y_n\| \le 1$</span>. Kết hợp với bất đẳng thức Cauchy–Schwarz <span class="math-inline">$|\langle x_n, y_n \rangle| \le \|x_n\|\|y_n\|$</span>, ta kẹp được riêng từng chuẩn: <span class="math-inline">$|\langle x_n, y_n \rangle| \le \|x_n\| \le 1$</span> và <span class="math-inline">$|\langle x_n, y_n \rangle| \le \|y_n\| \le 1$</span>. Chú ý trình bày đầy đủ cả hai đánh giá cho <span class="math-inline">$\|x_n\|$</span> và <span class="math-inline">$\|y_n\|$</span> theo nguyên lý kẹp.</li><li><strong>Ý b):</strong> Khai triển trực tiếp <span class="math-inline">$\|x_n - y_n\|^2$</span> theo <span class="math-inline">$\|x_n\|^2$</span>, <span class="math-inline">$\|y_n\|^2$</span> và <span class="math-inline">$\langle x_n, y_n \rangle$</span> (hoặc <span class="math-inline">$\operatorname{Re}\langle x_n, y_n \rangle$</span> để đúng cho cả trường <span class="math-inline">$\mathbb{R}$</span> và <span class="math-inline">$\mathbb{C}$</span>), rồi chuyển qua giới hạn bằng kết quả của ý (a) và giả thiết <span class="math-inline">$\lim_{n\to\infty}\langle x_n, y_n \rangle = 1$</span>.</li></ul>
+<h4 id="sec-53" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Theo giả thiết, <span class="math-inline">$\{x_n\}$</span> và <span class="math-inline">$\{y_n\}$</span> nằm trong hình cầu đóng đơn vị <span class="math-inline">$\overline{B}(0, 1) = \{z \in H : \|z\| \le 1\}$</span>, nên với mọi <span class="math-inline">$n \ge 1$</span> ta có:</p>
+<div class="math-display">$$0 \le \|x_n\| \le 1 \quad \text{và} \quad 0 \le \|y_n\| \le 1.$$</div>
+<p><strong>a) Chứng minh <span class="math-inline">$\lim_{n\to\infty} \|x_n\| = 1$</span> và <span class="math-inline">$\lim_{n\to\infty} \|y_n\| = 1$</span>.</strong></p>
+<p>Vì <span class="math-inline">$\lim_{n\to\infty} \langle x_n, y_n \rangle = 1$</span> và hàm trị tuyệt đối (hoặc module trên <span class="math-inline">$\mathbb{C}$</span>) liên tục, ta có:</p>
+<div class="math-display">$$\lim_{n\to\infty} |\langle x_n, y_n \rangle| = |1| = 1.$$</div>
+<p>Áp dụng bất đẳng thức Cauchy–Schwarz trong không gian Hilbert <span class="math-inline">$H$</span>:</p>
+<div class="math-display">$$|\langle x_n, y_n \rangle| \le \|x_n\| \cdot \|y_n\|, \quad \forall n \ge 1.$$</div>
+<ol><li>Do <span class="math-inline">$\|y_n\| \le 1$</span> và <span class="math-inline">$\|x_n\| \ge 0$</span>, ta suy ra:</li></ol>
+<div class="math-display">$$|\langle x_n, y_n \rangle| \le \|x_n\| \cdot \|y_n\| \le \|x_n\| \cdot 1 = \|x_n\| \le 1, \quad \forall n \ge 1.$$</div>
+<p>Cho <span class="math-inline">$n \to \infty$</span>, vì <span class="math-inline">$\lim_{n\to\infty} |\langle x_n, y_n \rangle| = 1$</span>, theo nguyên lý kẹp ta thu được:</p>
+<div class="math-display">$$\lim_{n\to\infty} \|x_n\| = 1.$$</div>
+<ol><li>Do <span class="math-inline">$\|x_n\| \le 1$</span> và <span class="math-inline">$\|y_n\| \ge 0$</span>, ta cũng suy ra:</li></ol>
+<div class="math-display">$$|\langle x_n, y_n \rangle| \le \|x_n\| \cdot \|y_n\| \le 1 \cdot \|y_n\| = \|y_n\| \le 1, \quad \forall n \ge 1.$$</div>
+<p>Cho <span class="math-inline">$n \to \infty$</span>, vì <span class="math-inline">$\lim_{n\to\infty} |\langle x_n, y_n \rangle| = 1$</span>, theo nguyên lý kẹp ta thu được:</p>
+<div class="math-display">$$\lim_{n\to\infty} \|y_n\| = 1.$$</div>
+<p><strong>b) Chứng minh <span class="math-inline">$\lim_{n\to\infty} \|x_n - y_n\| = 0$</span>.</strong></p>
+<p>Với mọi <span class="math-inline">$n \ge 1$</span>, khai triển bình phương chuẩn của hiệu <span class="math-inline">$x_n - y_n$</span>:</p>
+<ul><li>Trong trường hợp <span class="math-inline">$H$</span> là không gian Hilbert thực (<span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>):</li></ul>
+<div class="math-display">$$\|x_n - y_n\|^2 = \langle x_n - y_n, x_n - y_n \rangle = \langle x_n, x_n \rangle - \langle x_n, y_n \rangle - \langle y_n, x_n \rangle + \langle y_n, y_n \rangle = \|x_n\|^2 - 2\langle x_n, y_n \rangle + \|y_n\|^2.$$</div>
+<ul><li>(Trong trường hợp <span class="math-inline">$H$</span> là không gian Hilbert phức (<span class="math-inline">$\mathbb{K} = \mathbb{C}$</span>), vì <span class="math-inline">$\langle y_n, x_n \rangle = \overline{\langle x_n, y_n \rangle}$</span> nên <span class="math-inline">$\langle x_n, y_n \rangle + \langle y_n, x_n \rangle = 2\operatorname{Re}\langle x_n, y_n \rangle$</span>, do đó <span class="math-inline">$\|x_n - y_n\|^2 = \|x_n\|^2 - 2\operatorname{Re}\langle x_n, y_n \rangle + \|y_n\|^2$</span>; hơn nữa từ <span class="math-inline">$\lim_{n\to\infty} \langle x_n, y_n \rangle = 1$</span> suy ra <span class="math-inline">$\lim_{n\to\infty} \operatorname{Re}\langle x_n, y_n \rangle = 1$</span>).</li></ul>
+<p>Từ kết quả câu (a), ta có <span class="math-inline">$\lim_{n\to\infty} \|x_n\|^2 = 1^2 = 1$</span> và <span class="math-inline">$\lim_{n\to\infty} \|y_n\|^2 = 1^2 = 1$</span>. Kết hợp với giả thiết <span class="math-inline">$\lim_{n\to\infty} \langle x_n, y_n \rangle = 1$</span>, chuyển qua giới hạn khi <span class="math-inline">$n \to \infty$</span> ta thu được:</p>
+<div class="math-display">$$\lim_{n\to\infty} \|x_n - y_n\|^2 = \lim_{n\to\infty} \|x_n\|^2 - 2 \lim_{n\to\infty} \operatorname{Re}\langle x_n, y_n \rangle + \lim_{n\to\infty} \|y_n\|^2 = 1 - 2 \cdot 1 + 1 = 0$$</div>
+<p>(trong <span class="math-inline">$\mathbb{R}$</span>, <span class="math-inline">$\operatorname{Re}\langle x_n, y_n \rangle = \langle x_n, y_n \rangle$</span>).</p>
+<p>Vì <span class="math-inline">$\|x_n - y_n\| = \sqrt{\|x_n - y_n\|^2}$</span> và hàm căn bậc hai liên tục tại <span class="math-inline">$0$</span>, suy ra:</p>
+<div class="math-display">$$\lim_{n\to\infty} \|x_n - y_n\| = 0. \quad \blacksquare$$</div>
+    </main>
+  </div>
+</body>
+</html>

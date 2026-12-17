@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20221 (K66, Đề 1) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20221 (<code>DSDC_CK_20221_K66.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (3đ)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (1đ)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (2đ)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (2đ)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (2đ)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20221 (K66, Đề 1) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20221_K66.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20221 (<code>DSDC_CK_20221_K66.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (3đ)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Tìm phần tử nghịch đảo của <span class="math-inline">$35$</span> trên <span class="math-inline">$\mathbb{Z}_{48}$</span>. Trình bày rõ các bước thực hiện.<br>
+b) Giải hệ phương trình:</p>
+<div class="math-display">$$\begin{cases}
+x \equiv 5 \pmod{19} \\
+x \equiv 36 \pmod{43}
+\end{cases}$$</div>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Phần tử khả nghịch trong <span class="math-inline">$\mathbb{Z}_n$</span> và thuật toán Euclid mở rộng (Bài giảng <code>B13</code>, <code>B14</code>):</strong></p>
+<ul><li>Lớp <span class="math-inline">$\bar{a} \in \mathbb{Z}_n$</span> khả nghịch khi và chỉ khi <span class="math-inline">$\gcd(a, n) = 1$</span>.</li><li>Sử dụng thuật toán chia Euclid để tìm <span class="math-inline">$\gcd(a, n) = 1$</span>, rồi thế ngược từ dưới lên (thuật toán Euclid mở rộng) tìm hai số nguyên <span class="math-inline">$u, v$</span> thỏa mãn đẳng thức Bézout <span class="math-inline">$ua + vn = 1$</span>. Khi đó <span class="math-inline">$ua \equiv 1 \pmod n$</span>, nên phần tử nghịch đảo của <span class="math-inline">$\bar{a}$</span> là <span class="math-inline">$\bar{u} \in \mathbb{Z}_n$</span> (đưa <span class="math-inline">$u$</span> về đại diện chính tắc trong <span class="math-inline">$\{0, 1, \dots, n - 1\}$</span>).</li></ul></li><li><strong>Định lý Trung Hoa về phần dư (Bài giảng <code>B14</code>):</strong> Hệ <span class="math-inline">$x \equiv a_1 \pmod{m_1}$</span>, <span class="math-inline">$x \equiv a_2 \pmod{m_2}$</span> với <span class="math-inline">$\gcd(m_1, m_2) = 1$</span> có nghiệm duy nhất modulo <span class="math-inline">$M = m_1 m_2$</span> cho bởi <span class="math-inline">$x \equiv a_1 M_1 y_1 + a_2 M_2 y_2 \pmod M$</span> (hoặc giải trực tiếp bằng phép thế <span class="math-inline">$x = a_2 + 43t$</span> thay vào phương trình còn lại).</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Số học modulo cơ bản (nghịch đảo trên <span class="math-inline">$\mathbb{Z}_n$</span> và hệ đồng dư <span class="math-inline">$2$</span> ẩn).</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Đề yêu cầu <em>"Trình bày rõ các bước thực hiện"</em>, nên bắt buộc trình bày tường minh chuỗi phép chia có dư của thuật toán Euclid <span class="math-inline">$(48, 35) \to (35, 13) \to (13, 9) \to (9, 4) \to (4, 1)$</span> và bước thế ngược tìm <span class="math-inline">$1 = 11 \cdot 35 - 8 \cdot 48$</span>.</li><li>Ý (b): Kiểm tra <span class="math-inline">$\gcd(19, 43) = 1$</span>, thực hiện Euclid mở rộng tìm <span class="math-inline">$43^{-1} \bmod 19$</span> và <span class="math-inline">$19^{-1} \bmod 43$</span> (hoặc dùng phép thế <span class="math-inline">$x = 36 + 43t$</span> rồi giải phương trình đồng dư bậc nhất theo modulo <span class="math-inline">$19$</span>), sau đó thử lại nghiệm <span class="math-inline">$x \equiv 423 \pmod{817}$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ ghi đáp số <span class="math-inline">$11$</span> ở ý (a) mà không trình bày thuật toán Euclid mở rộng; ở ý (b) quên kiểm tra <span class="math-inline">$\gcd(19, 43) = 1$</span> hoặc viết thiếu dạng nghiệm tổng quát modulo <span class="math-inline">$817$</span> (<span class="math-inline">$x = 423 + 817k,\ k \in \mathbb{Z}$</span>).</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Tìm phần tử nghịch đảo của <span class="math-inline">$35$</span> trên <span class="math-inline">$\mathbb{Z}_{48}$</span>:</strong></p>
+<p><strong>Bước 1: Áp dụng thuật toán Euclid để kiểm tra điều kiện tồn tại nghịch đảo <span class="math-inline">$\gcd(35, 48) = 1$</span>:</strong></p>
+<div class="math-display">$$\begin{aligned}
+48 &amp;= 1 \cdot 35 + 13 \\
+35 &amp;= 2 \cdot 13 + 9 \\
+13 &amp;= 1 \cdot 9 + 4 \\
+9 &amp;= 2 \cdot 4 + 1 \\
+4 &amp;= 4 \cdot 1 + 0.
+\end{aligned}$$</div>
+<p>Vì số dư khác <span class="math-inline">$0$</span> cuối cùng là <span class="math-inline">$1$</span> nên <span class="math-inline">$\gcd(35, 48) = 1$</span>, suy ra <span class="math-inline">$\overline{35}$</span> có phần tử nghịch đảo duy nhất trong <span class="math-inline">$\mathbb{Z}_{48}$</span>.</p>
+<p><strong>Bước 2: Thế ngược (thuật toán Euclid mở rộng) để biểu diễn <span class="math-inline">$1 = 35u + 48v$</span>:</strong></p>
+<div class="math-display">$$\begin{aligned}
+1 &amp;= 9 - 2 \cdot 4 \\
+  &amp;= 9 - 2 \cdot (13 - 1 \cdot 9) = 3 \cdot 9 - 2 \cdot 13 \\
+  &amp;= 3 \cdot (35 - 2 \cdot 13) - 2 \cdot 13 = 3 \cdot 35 - 8 \cdot 13 \\
+  &amp;= 3 \cdot 35 - 8 \cdot (48 - 1 \cdot 35) = 11 \cdot 35 - 8 \cdot 48.
+\end{aligned}$$</div>
+<p>Lấy đồng dư hai vế theo modulo <span class="math-inline">$48$</span>, ta được:</p>
+<div class="math-display">$$11 \cdot 35 \equiv 1 \pmod{48}.$$</div>
+<p><em>(Kiểm chứng: <span class="math-inline">$11 \cdot 35 = 385 = 8 \cdot 48 + 1 \equiv 1 \pmod{48}$</span>).</em></p>
+<p><strong>Kết luận:</strong> Phần tử nghịch đảo của <span class="math-inline">$\overline{35}$</span> trên <span class="math-inline">$\mathbb{Z}_{48}$</span> là <strong><span class="math-inline">$\overline{11}$</span></strong> (hay <span class="math-inline">$11$</span>).</p>
+<p><strong>b) Giải hệ phương trình đồng dư:</strong></p>
+<div class="math-display">$$\begin{cases}
+x \equiv 5 \pmod{19} \quad (1) \\
+x \equiv 36 \pmod{43} \quad (2)
+\end{cases}$$</div>
+<p>Vì <span class="math-inline">$19$</span> và <span class="math-inline">$43$</span> là hai số nguyên tố phân biệt nên <span class="math-inline">$\gcd(19, 43) = 1$</span>. Theo Định lý Trung Hoa về phần dư, hệ có nghiệm duy nhất theo modulo <span class="math-inline">$M = 19 \cdot 43 = 817$</span>.</p>
+<p><strong>Bước 1: Tính <span class="math-inline">$M_1, M_2$</span> và nghịch đảo tương ứng:</strong></p>
+<ul><li><p><span class="math-inline">$M_1 = 43$</span>. Tìm <span class="math-inline">$y_1 \equiv 43^{-1} \pmod{19}$</span>:<br>
+Ta có <span class="math-inline">$43 = 2 \cdot 19 + 5 \equiv 5 \pmod{19}$</span>, nên cần giải <span class="math-inline">$5 y_1 \equiv 1 \pmod{19}$</span>.<br>
+Áp dụng thuật toán Euclid cho <span class="math-inline">$(19, 5)$</span>:</p>
+<div class="math-display">$$19 = 3 \cdot 5 + 4, \quad 5 = 1 \cdot 4 + 1 \implies 1 = 5 - (19 - 3 \cdot 5) = 4 \cdot 5 - 19.$$</div>
+<p>Suy ra <span class="math-inline">$4 \cdot 43 \equiv 4 \cdot 5 = 20 \equiv 1 \pmod{19}$</span>, chọn <span class="math-inline">$y_1 = 4$</span>.</p></li><li><p><span class="math-inline">$M_2 = 19$</span>. Tìm <span class="math-inline">$y_2 \equiv 19^{-1} \pmod{43}$</span>:<br>
+Từ <span class="math-inline">$4 \cdot 43 - 19 \cdot 9$</span>? Ta tính trực tiếp bằng thuật toán Euclid cho <span class="math-inline">$(43, 19)$</span>:</p>
+<div class="math-display">$$\begin{aligned}
+  43 &amp;= 2 \cdot 19 + 5 \\
+  19 &amp;= 3 \cdot 5 + 4 \\
+  5 &amp;= 1 \cdot 4 + 1.
+  \end{aligned}$$</div>
+<p>Thế ngược:</p>
+<div class="math-display">$$1 = 5 - 4 = 5 - (19 - 3 \cdot 5) = 4 \cdot 5 - 19 = 4 \cdot (43 - 2 \cdot 19) - 19 = 4 \cdot 43 - 9 \cdot 19.$$</div>
+<p>Lấy modulo <span class="math-inline">$43$</span> được <span class="math-inline">$(-9) \cdot 19 \equiv 1 \pmod{43}$</span>, hay <span class="math-inline">$34 \cdot 19 \equiv 1 \pmod{43}$</span> (vì <span class="math-inline">$-9 + 43 = 34$</span>). Chọn <span class="math-inline">$y_2 = 34$</span>.</p></li></ul>
+<p><strong>Bước 2: Ghép nghiệm theo công thức Định lý Trung Hoa:</strong></p>
+<div class="math-display">$$x \equiv a_1 M_1 y_1 + a_2 M_2 y_2 \pmod{817}$$</div>
+<div class="math-display">$$x \equiv 5 \cdot 43 \cdot 4 + 36 \cdot 19 \cdot 34 \pmod{817}.$$</div>
+<p>Tính giá trị:</p>
+<ul><li><span class="math-inline">$5 \cdot 43 \cdot 4 = 860 = 1 \cdot 817 + 43 \equiv 43 \pmod{817}$</span>;</li><li><p><span class="math-inline">$36 \cdot 19 \cdot 34 = 684 \cdot 34 = 23256$</span>. Chia <span class="math-inline">$23256$</span> cho <span class="math-inline">$817$</span>:<br>
+<span class="math-inline">$23256 = 28 \cdot 817 + 380$</span> (vì <span class="math-inline">$28 \cdot 817 = 22876$</span> và <span class="math-inline">$23256 - 22876 = 380$</span>).<br>
+Suy ra:</p>
+<div class="math-display">$$x \equiv 43 + 380 = 423 \pmod{817}.$$</div></li></ul>
+<p><strong>Kiểm chứng lại nghiệm <span class="math-inline">$x = 423$</span>:</strong></p>
+<ul><li><span class="math-inline">$423 = 19 \cdot 22 + 5 \equiv 5 \pmod{19}$</span> (đúng);</li><li><span class="math-inline">$423 = 43 \cdot 9 + 36 \equiv 36 \pmod{43}$</span> (đúng).</li></ul>
+<p><strong>Kết luận:</strong> Nghiệm của hệ phương trình là <span class="math-inline">$x \equiv 423 \pmod{817}$</span>, tức là:</p>
+<div class="math-display">$$x = 423 + 817k \quad (k \in \mathbb{Z}).$$</div>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (1đ)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$L$</span> là dàn bị chặn. Phần tử <span class="math-inline">$a \in L$</span> có <span class="math-inline">$2$</span> phần tử bù khác nhau là <span class="math-inline">$b, c \in L$</span>. Chứng minh <span class="math-inline">$L$</span> không phải là dàn phân phối.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dàn bị chặn và phần tử bù (Bài giảng <code>B17</code>, <code>B18</code>):</strong> Dàn <span class="math-inline">$(L, \wedge, \vee)$</span> có phần tử nhỏ nhất <span class="math-inline">$0$</span> và phần tử lớn nhất <span class="math-inline">$1$</span> thỏa mãn <span class="math-inline">$\forall x \in L,\ x \wedge 0 = 0,\ x \vee 0 = x,\ x \wedge 1 = x,\ x \vee 1 = 1$</span>. Phần tử <span class="math-inline">$b$</span> là phần tử bù của <span class="math-inline">$a$</span> nếu <span class="math-inline">$a \wedge b = 0$</span> và <span class="math-inline">$a \vee b = 1$</span>.</li><li><strong>Dàn phân phối (Bài giảng <code>B17</code>):</strong> Dàn <span class="math-inline">$L$</span> là dàn phân phối nếu <span class="math-inline">$\forall x, y, z \in L$</span>, <span class="math-inline">$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$</span>.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Chứng minh tính duy nhất của phần tử bù trong dàn phân phối (phát biểu dưới dạng phản đảo: có <span class="math-inline">$2$</span> phần tử bù khác nhau <span class="math-inline">$\implies$</span> không phân phối).</li><li><strong>Hướng tư duy:</strong> Dùng phép chứng minh phản chứng. Giả sử <span class="math-inline">$L$</span> là dàn phân phối, tính <span class="math-inline">$b = b \wedge 1 = b \wedge (a \vee c)$</span> và khai triển theo luật phân phối để thu được <span class="math-inline">$b = b \wedge c$</span>; tương tự tính <span class="math-inline">$c = c \wedge (a \vee b) = b \wedge c$</span>. Suy ra <span class="math-inline">$b = c$</span>, mâu thuẫn với giả thiết <span class="math-inline">$b \neq c$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ biến đổi một phía <span class="math-inline">$b = b \wedge c$</span> rồi viết <em>"tương tự <span class="math-inline">$c = b \wedge c$</span>"</em> (vi phạm quy tắc cấm rút gọn — phải viết tường minh cả hai chuỗi biến đổi cho <span class="math-inline">$b$</span> và cho <span class="math-inline">$c$</span>).</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ký hiệu <span class="math-inline">$0$</span> và <span class="math-inline">$1$</span> lần lượt là phần tử nhỏ nhất và phần tử lớn nhất của dàn bị chặn <span class="math-inline">$(L, \wedge, \vee)$</span>.<br>
+Theo giả thiết, <span class="math-inline">$b$</span> và <span class="math-inline">$c$</span> đều là phần tử bù của <span class="math-inline">$a$</span> trong <span class="math-inline">$L$</span> và <span class="math-inline">$b \neq c$</span>, nghĩa là:</p>
+<div class="math-display">$$a \wedge b = 0, \quad a \vee b = 1 \qquad \text{và} \qquad a \wedge c = 0, \quad a \vee c = 1.$$</div>
+<p>Giả sử phản chứng rằng <span class="math-inline">$L$</span> là một <strong>dàn phân phối</strong>. Khi đó với mọi <span class="math-inline">$x, y, z \in L$</span>, ta có <span class="math-inline">$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$</span>.</p>
+<ol><li><p>Biến đổi phần tử <span class="math-inline">$b$</span> nhờ tính chất phần tử lớn nhất <span class="math-inline">$1$</span>, giả thiết <span class="math-inline">$a \vee c = 1$</span>, tính giao hoán của <span class="math-inline">$\wedge$</span> và luật phân phối:</p>
+<div class="math-display">$$\begin{aligned}
+   b &amp;= b \wedge 1 \\
+     &amp;= b \wedge (a \vee c) \\
+     &amp;= (b \wedge a) \vee (b \wedge c) \quad (\text{áp dụng tính phân phối}) \\
+     &amp;= (a \wedge b) \vee (b \wedge c) \\
+     &amp;= 0 \vee (b \wedge c) \\
+     &amp;= b \wedge c.
+   \end{aligned}$$</div></li></ol>
+<ol><li><p>Biến đổi phần tử <span class="math-inline">$c$</span> nhờ tính chất phần tử lớn nhất <span class="math-inline">$1$</span>, giả thiết <span class="math-inline">$a \vee b = 1$</span>, luật phân phối và tính giao hoán của <span class="math-inline">$\wedge$</span>:</p>
+<div class="math-display">$$\begin{aligned}
+   c &amp;= c \wedge 1 \\
+     &amp;= c \wedge (a \vee b) \\
+     &amp;= (c \wedge a) \vee (c \wedge b) \quad (\text{áp dụng tính phân phối}) \\
+     &amp;= (a \wedge c) \vee (b \wedge c) \\
+     &amp;= 0 \vee (b \wedge c) \\
+     &amp;= b \wedge c.
+   \end{aligned}$$</div></li></ol>
+<p>Từ hai đẳng thức trên, ta suy ra <span class="math-inline">$b = b \wedge c = c$</span>, điều này mâu thuẫn với giả thiết <span class="math-inline">$b \neq c$</span>.</p>
+<p>Vậy điều giả sử là sai, tức là <strong><span class="math-inline">$L$</span> không phải là dàn phân phối</strong>.</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (2đ)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho biểu đồ Hasse của quan hệ thứ tự <span class="math-inline">$\le$</span> trên tập <span class="math-inline">$X$</span>:</p>
+<ul><li>Đỉnh dưới cùng là <span class="math-inline">$b$</span>, các cạnh phủ từ <span class="math-inline">$b$</span> đi lên <span class="math-inline">$a$</span>, <span class="math-inline">$c$</span>, <span class="math-inline">$d$</span>.</li><li>Từ <span class="math-inline">$a$</span> có cạnh đi lên <span class="math-inline">$f$</span>; từ <span class="math-inline">$c$</span> và <span class="math-inline">$d$</span> có cạnh đi lên <span class="math-inline">$e$</span>.</li><li>Từ <span class="math-inline">$f$</span> và <span class="math-inline">$e$</span> có cạnh đi lên đỉnh trên cùng <span class="math-inline">$g$</span>.</li></ul>
+<p>a) Cho <span class="math-inline">$A = \{a, c, e\}$</span>. Tìm các phần tử cực đại, cực tiểu của <span class="math-inline">$A$</span> và <span class="math-inline">$\min(A)$</span>, <span class="math-inline">$\max(A)$</span>, <span class="math-inline">$\inf(A)$</span>, <span class="math-inline">$\sup(A)$</span>.<br>
+b) <span class="math-inline">$(X, \le)$</span> có là <span class="math-inline">$1$</span> dàn không? Nếu có thì dàn này có những tính chất gì?</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Các phần tử đặc biệt của tập con (Bài giảng <code>B16</code>):</strong> Cực đại, cực tiểu (xét trong <span class="math-inline">$A$</span>); <span class="math-inline">$\max(A)$</span>, <span class="math-inline">$\min(A)$</span> (thuộc <span class="math-inline">$A$</span>); <span class="math-inline">$\sup(A)$</span>, <span class="math-inline">$\inf(A)$</span> (xét trong toàn tập <span class="math-inline">$X$</span>).</li><li><p><strong>Dàn và phân loại dàn (Bài giảng <code>B17</code>, <code>B18</code>):</strong></p>
+<ul><li><em>Dàn:</em> mọi cặp phần tử đều có <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span>.</li><li><em>Dàn bị chặn:</em> có <span class="math-inline">$0$</span> và <span class="math-inline">$1$</span>.</li><li><em>Dàn bù:</em> mọi phần tử đều có phần tử bù.</li><li><em>Dàn phân phối</em> và <em>dàn modular:</em> <span class="math-inline">$x \le z \implies x \vee (y \wedge z) = (x \vee y) \wedge z$</span>.</li><li><em>Đại số Boole:</em> dàn phân phối, có chặn và có bổ sung.</li></ul></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đọc biểu đồ Hasse <span class="math-inline">$7$</span> đỉnh (thực chất là mở rộng của ngũ giác <span class="math-inline">$N_5$</span> tại nhánh <span class="math-inline">$c, d$</span>), xác định phần tử đặc biệt và phân loại đầy đủ tính chất dàn.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): trong <span class="math-inline">$A = \{a, c, e\}$</span>, ta có <span class="math-inline">$c &lt; e$</span>, còn <span class="math-inline">$a$</span> không so sánh được với <span class="math-inline">$c$</span> và <span class="math-inline">$e$</span>. Từ đó suy ra ngay cực đại là <span class="math-inline">$\{a, e\}$</span>, cực tiểu là <span class="math-inline">$\{a, c\}$</span>, không có <span class="math-inline">$\min(A)$</span> hay <span class="math-inline">$\max(A)$</span>; trên <span class="math-inline">$X$</span>, tập chặn dưới của <span class="math-inline">$A$</span> là <span class="math-inline">$\{b\}$</span> nên <span class="math-inline">$\inf(A) = b$</span>, tập chặn trên của <span class="math-inline">$A$</span> là <span class="math-inline">$\{g\}$</span> nên <span class="math-inline">$\sup(A) = g$</span>.</li><li>Ý (b): kiểm tra đủ mọi cặp không so sánh được để khẳng định <span class="math-inline">$(X, \le)$</span> là dàn. Sau đó xét lần lượt <span class="math-inline">$4$</span> tính chất chuẩn trong Bài giảng <code>B17</code>–<code>B18</code>: (1) Dàn bị chặn (<span class="math-inline">$0 = b, 1 = g$</span>); (2) Dàn bù (chỉ rõ phần tử bù của từng phần tử); (3) Không phân phối (chứng minh từ Câu 2 vì <span class="math-inline">$a$</span> có <span class="math-inline">$2$</span> phần tử bù là <span class="math-inline">$c \neq d$</span>, đồng thời chỉ ra bộ ba cụ thể vi phạm luật phân phối); (4) Không modular (chỉ ra <span class="math-inline">$N_5$</span> con <span class="math-inline">$\{b, a, f, e, g\}$</span> với <span class="math-inline">$a \le f$</span> mà <span class="math-inline">$a \vee (e \wedge f) \neq (a \vee e) \wedge f$</span>); suy ra không phải đại số Boole.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ ghi "có tính chất bị chặn, không phân phối" mà bỏ sót tính chất <strong>dàn bù</strong> và <strong>không modular</strong>; hoặc chỉ ra phần tử bù thiếu cho một số đỉnh.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Từ biểu đồ Hasse đã cho trên <span class="math-inline">$X = \{a, b, c, d, e, f, g\}$</span>, các quan hệ phủ là:</p>
+<div class="math-display">$$b \prec a, \quad b \prec c, \quad b \prec d, \quad a \prec f, \quad c \prec e, \quad d \prec e, \quad f \prec g, \quad e \prec g.$$</div>
+<p><strong>a) Xét tập con <span class="math-inline">$A = \{a, c, e\}$</span>:</strong></p>
+<p>Trong nội bộ tập <span class="math-inline">$A$</span>, ta có quan hệ <span class="math-inline">$c &lt; e$</span> (do <span class="math-inline">$c \prec e$</span>), còn <span class="math-inline">$a$</span> không so sánh được với cả <span class="math-inline">$c$</span> và <span class="math-inline">$e$</span> (không có đường đi đơn điệu giữa <span class="math-inline">$a$</span> với <span class="math-inline">$c$</span> hoặc <span class="math-inline">$e$</span>). Do đó:</p>
+<ul><li><strong>Các phần tử cực đại của <span class="math-inline">$A$</span>:</strong> <span class="math-inline">$a$</span> và <span class="math-inline">$e$</span> (vì không có phần tử nào trong <span class="math-inline">$A$</span> lớn hơn hẳn <span class="math-inline">$a$</span> hoặc <span class="math-inline">$e$</span>).</li><li><strong>Các phần tử cực tiểu của <span class="math-inline">$A$</span>:</strong> <span class="math-inline">$a$</span> và <span class="math-inline">$c$</span> (vì không có phần tử nào trong <span class="math-inline">$A$</span> nhỏ hơn hẳn <span class="math-inline">$a$</span> hoặc <span class="math-inline">$c$</span>).</li><li><strong>Phần tử nhỏ nhất <span class="math-inline">$\min(A)$</span>:</strong> Không tồn tại (vì <span class="math-inline">$A$</span> có <span class="math-inline">$2$</span> phần tử cực tiểu khác nhau là <span class="math-inline">$a$</span> và <span class="math-inline">$c$</span>).</li><li><strong>Phần tử lớn nhất <span class="math-inline">$\max(A)$</span>:</strong> Không tồn tại (vì <span class="math-inline">$A$</span> có <span class="math-inline">$2$</span> phần tử cực đại khác nhau là <span class="math-inline">$a$</span> và <span class="math-inline">$e$</span>).</li><li><strong>Chặn dưới lớn nhất <span class="math-inline">$\inf(A)$</span>:</strong> Tập các chặn dưới của <span class="math-inline">$A$</span> trong <span class="math-inline">$X$</span> là <span class="math-inline">$\{x \in X \mid x \le a,\ x \le c,\ x \le e\} = \{b\}$</span>. Vậy <span class="math-inline">$\inf(A) = b$</span>.</li><li><strong>Chặn trên nhỏ nhất <span class="math-inline">$\sup(A)$</span>:</strong> Tập các chặn trên của <span class="math-inline">$A$</span> trong <span class="math-inline">$X$</span> là <span class="math-inline">$\{x \in X \mid a \le x,\ c \le x,\ e \le x\} = \{g\}$</span>. Vậy <span class="math-inline">$\sup(A) = g$</span>.</li></ul>
+<p><strong>b) <span class="math-inline">$(X, \le)$</span> có là <span class="math-inline">$1$</span> dàn không? Nếu có thì dàn này có những tính chất gì?</strong></p>
+<p><strong>1. Kiểm tra <span class="math-inline">$(X, \le)$</span> là một dàn:</strong><br>
+Nếu hai phần tử <span class="math-inline">$x, y \in X$</span> so sánh được (chẳng hạn <span class="math-inline">$x \le y$</span>), thì <span class="math-inline">$\inf\{x, y\} = x$</span> và <span class="math-inline">$\sup\{x, y\} = y$</span>.<br>
+Ta kiểm tra tất cả các cặp phần tử không so sánh được trong <span class="math-inline">$X$</span>:</p>
+<ul><li>Cặp <span class="math-inline">$\{c, d\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{c, d\} = b$</span>; tập chặn trên là <span class="math-inline">$\{e, g\}$</span> có phần tử nhỏ nhất <span class="math-inline">$e \implies \sup\{c, d\} = e$</span>.</li><li>Cặp <span class="math-inline">$\{a, c\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{a, c\} = b$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{a, c\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{a, d\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{a, d\} = b$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{a, d\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{a, e\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{a, e\} = b$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{a, e\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{f, c\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{f, c\} = b$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{f, c\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{f, d\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{f, d\} = b$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{f, d\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{f, e\}$</span>: tập chặn dưới là <span class="math-inline">$\{b\} \implies \inf\{f, e\} = b$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{f, e\} = g$</span>.</li></ul>
+<p>Vì mọi cặp phần tử của <span class="math-inline">$X$</span> đều tồn tại <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span> trong <span class="math-inline">$X$</span>, nên <strong><span class="math-inline">$(X, \le)$</span> là một dàn</strong>.</p>
+<p><strong>2. Các tính chất của dàn <span class="math-inline">$(X, \le)$</span>:</strong></p>
+<ul><li><strong>Là dàn bị chặn (có chặn):</strong> Có phần tử nhỏ nhất <span class="math-inline">$0_X = b$</span> và phần tử lớn nhất <span class="math-inline">$1_X = g$</span> (với mọi <span class="math-inline">$x \in X$</span>, <span class="math-inline">$b \le x \le g$</span>).</li><li><p><strong>Là dàn bù (dàn có bổ sung):</strong> Mọi phần tử của <span class="math-inline">$X$</span> đều có ít nhất một phần tử bù (thỏa mãn <span class="math-inline">$x \wedge x' = b$</span> và <span class="math-inline">$x \vee x' = g$</span>):</p>
+<ul><li><span class="math-inline">$b$</span> có phần tử bù là <span class="math-inline">$g$</span> (<span class="math-inline">$b \wedge g = b,\ b \vee g = g$</span>);</li><li><span class="math-inline">$g$</span> có phần tử bù là <span class="math-inline">$b$</span> (<span class="math-inline">$g \wedge b = b,\ g \vee b = g$</span>);</li><li><span class="math-inline">$a$</span> có <span class="math-inline">$3$</span> phần tử bù là <span class="math-inline">$c, d, e$</span> (vì <span class="math-inline">$a \wedge c = a \wedge d = a \wedge e = b$</span> và <span class="math-inline">$a \vee c = a \vee d = a \vee e = g$</span>);</li><li><span class="math-inline">$f$</span> có <span class="math-inline">$3$</span> phần tử bù là <span class="math-inline">$c, d, e$</span> (vì <span class="math-inline">$f \wedge c = f \wedge d = f \wedge e = b$</span> và <span class="math-inline">$f \vee c = f \vee d = f \vee e = g$</span>);</li><li><span class="math-inline">$c, d, e$</span> mỗi phần tử đều có <span class="math-inline">$2$</span> phần tử bù là <span class="math-inline">$a$</span> và <span class="math-inline">$f$</span>.</li></ul></li><li><p><strong>Không phải là dàn phân phối:</strong> Theo kết quả Câu <span class="math-inline">$2$</span>, vì phần tử <span class="math-inline">$a$</span> có nhiều hơn <span class="math-inline">$1$</span> phần tử bù (cụ thể là <span class="math-inline">$c \neq d$</span>) nên <span class="math-inline">$X$</span> không thể là dàn phân phối. Có thể kiểm chứng trực tiếp bằng bộ <span class="math-inline">$(f, a, e)$</span>:</p>
+<div class="math-display">$$f \wedge (a \vee e) = f \wedge g = f, \qquad \text{trong khi } (f \wedge a) \vee (f \wedge e) = a \vee b = a \neq f.$$</div></li><li><p><strong>Không phải là dàn modular:</strong> Xét bộ <span class="math-inline">$3$</span> phần tử <span class="math-inline">$(a, e, f)$</span> thỏa mãn <span class="math-inline">$a \le f$</span>:</p>
+<div class="math-display">$$a \vee (e \wedge f) = a \vee b = a, \qquad \text{trong khi } (a \vee e) \wedge f = g \wedge f = f \neq a.$$</div></li><li><strong>Không phải là đại số Boole:</strong> Vì dàn không phân phối (đồng thời <span class="math-inline">$|X| = 7$</span> không có dạng <span class="math-inline">$2^n$</span>).</li></ul>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (2đ)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Lập biểu đồ Karnaugh của hàm Boole sau đây. Từ đó rút gọn biểu thức của hàm Boole:</p>
+<div class="math-display">$$f(x, y, z) = \bar{x}y + xy\bar{z} + \bar{y}\bar{z}$$</div>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Biểu diễn hàm Boole về dạng chuẩn 1 (Bài giảng <code>B19</code>):</strong> Khai triển mỗi tích thiếu biến bằng <span class="math-inline">$u + \bar{u} = 1$</span>, gộp các tích cực tiểu giống nhau theo <span class="math-inline">$A + A = A$</span>.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Hàng <span class="math-inline">$x \in \{0, 1\}$</span>, cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>; tìm các nhóm chữ nhật <span class="math-inline">$2^k$</span> ô (kể cả ghép cuộn biên cột <code>00</code> với <code>10</code>) để thu được biểu thức rút gọn tối tiểu.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Cho biểu thức Boole <span class="math-inline">$3$</span> biến, yêu cầu lập biểu đồ Karnaugh để rút gọn.</li><li><strong>Hướng tư duy:</strong> Đưa <span class="math-inline">$f$</span> về dạng chuẩn <span class="math-inline">$1$</span> gồm <span class="math-inline">$5$</span> tích cực tiểu (<span class="math-inline">$m_0, m_2, m_3, m_4, m_6$</span>), hoặc đánh dấu trực tiếp các vùng <span class="math-inline">$1$</span> lên biểu đồ Karnaugh: <span class="math-inline">$\bar{x}y$</span> là hai ô <span class="math-inline">$(0, 11)$</span> và <span class="math-inline">$(0, 10)$</span>; <span class="math-inline">$xy\bar{z}$</span> là ô <span class="math-inline">$(1, 10)$</span>; <span class="math-inline">$\bar{y}\bar{z}$</span> là cột <code>00</code> gồm <span class="math-inline">$(0, 00)$</span> và <span class="math-inline">$(1, 00)$</span>. Sau đó nhìn thấy ngay <span class="math-inline">$4$</span> ô cột <code>00</code> và cột <code>10</code> cuộn biên ghép thành một khối <span class="math-inline">$4$</span> ô (chính là <span class="math-inline">$\bar{z}$</span>!), còn ô <span class="math-inline">$(0, 11)$</span> ghép với <span class="math-inline">$(0, 10)$</span> cho <span class="math-inline">$\bar{x}y$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Quên cuộn biên ghép cột <code>00</code> và cột <code>10</code> thành nhóm <span class="math-inline">$4$</span> ô <span class="math-inline">$\bar{z}$</span> (nếu chỉ ghép từng cặp <span class="math-inline">$2$</span> ô sẽ ra <span class="math-inline">$\bar{y}\bar{z} + y\bar{z} + \bar{x}y$</span> — chưa tối giản!); hoặc viết sai thứ tự cột <span class="math-inline">$yz$</span> trên bảng Karnaugh.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Bước 1: Đưa hàm về dạng tổng các tích cực tiểu (xác định các ô giá trị <span class="math-inline">$1$</span>):</strong><br>
+Ta khai triển từng hạng tử của <span class="math-inline">$f(x, y, z) = \bar{x}y + xy\bar{z} + \bar{y}\bar{z}$</span>:</p>
+<ul><li><span class="math-inline">$\bar{x}y = \bar{x}y(z + \bar{z}) = \bar{x}yz + \bar{x}y\bar{z}$</span> (ứng với các bộ <span class="math-inline">$(0, 1, 1)$</span> và <span class="math-inline">$(0, 1, 0)$</span>);</li><li><span class="math-inline">$xy\bar{z}$</span> (ứng với bộ <span class="math-inline">$(1, 1, 0)$</span>);</li><li><span class="math-inline">$\bar{y}\bar{z} = (x + \bar{x})\bar{y}\bar{z} = x\bar{y}\bar{z} + \bar{x}\bar{y}\bar{z}$</span> (ứng với các bộ <span class="math-inline">$(1, 0, 0)$</span> và <span class="math-inline">$(0, 0, 0)$</span>).</li></ul>
+<p>Vậy dạng chuẩn <span class="math-inline">$1$</span> của hàm là:</p>
+<div class="math-display">$$f(x, y, z) = \bar{x}\bar{y}\bar{z} + \bar{x}y\bar{z} + \bar{x}yz + x\bar{y}\bar{z} + xy\bar{z}.$$</div>
+<p><strong>Bước 2: Lập biểu đồ Karnaugh của <span class="math-inline">$f(x, y, z)$</span>:</strong></p>
+<p>Lập bảng <span class="math-inline">$2 \times 4$</span> với hàng là <span class="math-inline">$x \in \{0, 1\}$</span> và cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\bar{y}\bar{z}$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\bar{y}z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$yz$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y\bar{z}$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\bar{x}$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr></tbody></table></div>
+<p><strong>Bước 3: Gom nhóm và rút gọn biểu thức:</strong></p>
+<p>Trên biểu đồ Karnaugh, hai cột biên <span class="math-inline">$yz = 00$</span> và <span class="math-inline">$yz = 10$</span> kề nhau theo quy tắc cuộn vòng của mã Gray (chỉ khác nhau ở bit <span class="math-inline">$y$</span>, đều có <span class="math-inline">$z = 0$</span>). Ta khoanh được <span class="math-inline">$2$</span> nhóm tối đại phủ toàn bộ các ô <span class="math-inline">$1$</span>:</p>
+<ol><li><strong>Nhóm 1 (khối <span class="math-inline">$4$</span> ô cuộn biên):</strong> <span class="math-inline">$\{(0, 00), (0, 10), (1, 00), (1, 10)\}$</span>. Trong <span class="math-inline">$4$</span> ô này cả <span class="math-inline">$x$</span> và <span class="math-inline">$y$</span> đều nhận đủ hai giá trị <span class="math-inline">$0, 1$</span> nên bị khử, chỉ còn <span class="math-inline">$z = 0$</span> chung <span class="math-inline">$\implies \bar{z}$</span>.</li><li><strong>Nhóm 2 (khối <span class="math-inline">$2$</span> ô):</strong> <span class="math-inline">$\{(0, 11), (0, 10)\}$</span> (để phủ ô còn lại <span class="math-inline">$(0, 11)$</span>). Giữ nguyên <span class="math-inline">$x = 0, y = 1$</span>, khử <span class="math-inline">$z \implies \bar{x}y$</span>.</li></ol>
+<p><em>(Kiểm chứng bằng biến đổi đại số: <span class="math-inline">$\bar{x}y + xy\bar{z} + \bar{y}\bar{z} = \bar{x}y + (xy + \bar{y})\bar{z} = \bar{x}y + (x + \bar{y})\bar{z} = \bar{x}y + x\bar{z} + \bar{y}\bar{z}$</span>; mặt khác <span class="math-inline">$\bar{x}y + \bar{z} = \bar{x}y + (x\bar{y} + \bar{x}\bar{y} + xy + \bar{x}y)\bar{z}$</span>? Chính xác hơn: dùng bảng chân trị thấy <span class="math-inline">$f = 1$</span> đúng tại <span class="math-inline">$z = 0$</span> (<span class="math-inline">$4$</span> bộ) và thêm <span class="math-inline">$(0, 1, 1)$</span>, hợp của <span class="math-inline">$\{z = 0\}$</span> và <span class="math-inline">$\{x = 0, y = 1\}$</span> chính là <span class="math-inline">$\bar{z} + \bar{x}y$</span>).</em></p>
+<p><strong>Kết luận:</strong> Biểu thức rút gọn của hàm Boole là:</p>
+<div class="math-display">$$f(x, y, z) = \bar{z} + \bar{x}y.$$</div>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (2đ)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho mạch logic sau. Hãy thiết kế và vẽ một mạch thực hiện tương tự và đơn giản hơn.</p>
+<p><em>(Mô tả sơ đồ mạch trong đề gốc <code>DSDC_CK_20221_K66.pdf</code>:)</em></p>
+<ul><li>Ba đầu vào <span class="math-inline">$x, y, z$</span> ở bên trái, đầu ra <span class="math-inline">$t$</span> ở bên phải.</li><li>Cổng <code>AND</code> phía trên (<span class="math-inline">$2$</span> đầu vào) nhận <span class="math-inline">$x$</span> và <span class="math-inline">$y$</span>.</li><li><p>Nhánh phía dưới:</p>
+<ul><li>Dây <span class="math-inline">$y$</span> đi qua cổng <code>NOT</code> cho ra <span class="math-inline">$\bar{y}$</span>;</li><li>Cổng <code>NOR</code> (<span class="math-inline">$2$</span> đầu vào) nhận <span class="math-inline">$\bar{y}$</span> và <span class="math-inline">$x$</span>;</li><li>Cổng <code>XNOR</code> (<span class="math-inline">$2$</span> đầu vào: biểu tượng cổng <code>XOR</code> có vòng tròn phủ định ở đầu ra) nhận đầu ra của cổng <code>NOR</code> nói trên và <span class="math-inline">$z$</span>.</li></ul></li><li>Cổng <code>AND</code> cuối cùng bên phải (<span class="math-inline">$2$</span> đầu vào) nhận đầu ra của cổng <code>AND</code> phía trên và đầu ra của cổng <code>XNOR</code>, cho ra đầu ra <span class="math-inline">$t$</span>.</li></ul>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Các cổng logic mở rộng (Bài giảng <code>B19</code>):</strong></p>
+<ul><li>Cổng <code>NOR</code>: <span class="math-inline">$A \downarrow B = \overline{A + B} = \bar{A}\bar{B}$</span> (theo định luật De Morgan).</li><li>Cổng <code>XNOR</code>: <span class="math-inline">$A \odot B = \overline{A \oplus B} = AB + \bar{A}\bar{B}$</span>.</li></ul></li><li><strong>Các định luật đại số Boole (Bài giảng <code>B18</code>, <code>B19</code>):</strong> Phủ định kép <span class="math-inline">$\overline{\bar{y}} = y$</span>, De Morgan, luật phân phối, luật phần bù <span class="math-inline">$x\bar{x} = 0$</span>, <span class="math-inline">$y\bar{y} = 0$</span>, luật hấp thụ <span class="math-inline">$x \cdot x = x$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Cho mạch phức tạp gồm nhiều loại cổng (<code>AND</code>, <code>NOT</code>, <code>NOR</code>, <code>XNOR</code>), yêu cầu rút gọn biểu thức hàm <span class="math-inline">$t(x, y, z)$</span> rồi thiết kế mạch tương đương đơn giản hơn.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ol><li>Đọc từng cổng từ trái sang phải để viết biểu thức đại số chính xác của <span class="math-inline">$t(x, y, z)$</span>;</li><li>Dùng định luật De Morgan rút gọn đầu ra cổng <code>NOR</code> (<span class="math-inline">$\overline{\bar{y} + x} = \bar{x}y$</span>);</li><li>Khai triển <code>XNOR</code>(<span class="math-inline">$\bar{x}y, z$</span>) thành <span class="math-inline">$(\bar{x}y)z + (\overline{\bar{x}y})\bar{z} = \bar{x}yz + (x + \bar{y})\bar{z}$</span>;</li><li>Nhân phân phối với <span class="math-inline">$xy$</span> ở cổng <code>AND</code> cuối để triệt tiêu các hạng tử chứa <span class="math-inline">$x\bar{x} = 0$</span> và <span class="math-inline">$y\bar{y} = 0$</span>, thu về biểu thức cực kỳ gọn <span class="math-inline">$t = xy\bar{z}$</span>;</li><li>Vẽ lại mạch mới chỉ dùng <span class="math-inline">$1$</span> cổng <code>NOT</code> và <span class="math-inline">$1$</span> cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào (hoặc <span class="math-inline">$2$</span> cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào).</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm cổng <code>NOR</code> thành <code>OR</code> hoặc nhầm <code>XNOR</code> thành <code>XOR</code>/<code>OR</code> (chú ý hình vẽ có vòng tròn đảo ở đầu ra và hai vạch cong ở đầu vào cổng cuối nhánh dưới); quên chứng minh tương đương đại số trước khi vẽ mạch mới.</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Bước 1: Đọc biểu thức của đầu ra <span class="math-inline">$t(x, y, z)$</span> theo các cổng logic trong hình:</strong></p>
+<ul><li><p>Cổng <code>AND</code> phía trên nhận hai đầu vào <span class="math-inline">$x, y$</span> cho đầu ra là:</p>
+<div class="math-display">$$u_1 = xy.$$</div></li><li><p>Ở nhánh dưới:</p>
+<ul><li>Cổng <code>NOT</code> nhận đầu vào <span class="math-inline">$y$</span> cho đầu ra <span class="math-inline">$\bar{y}$</span>.</li><li><p>Cổng <code>NOR</code> nhận hai đầu vào <span class="math-inline">$\bar{y}$</span> và <span class="math-inline">$x$</span> cho đầu ra:</p>
+<div class="math-display">$$u_2 = \overline{\bar{y} + x}.$$</div></li><li><p>Cổng <code>XNOR</code> nhận hai đầu vào <span class="math-inline">$u_2$</span> và <span class="math-inline">$z$</span> cho đầu ra:</p>
+<div class="math-display">$$u_3 = \overline{u_2 \oplus z} = u_2 z + \bar{u}_2 \bar{z}.$$</div></li></ul></li><li><p>Cổng <code>AND</code> ngoài cùng bên phải nhận hai đầu vào <span class="math-inline">$u_1$</span> và <span class="math-inline">$u_3$</span>, cho đầu ra <span class="math-inline">$t$</span>:</p>
+<div class="math-display">$$t = u_1 \cdot u_3.$$</div></li></ul>
+<p><strong>Bước 2: Rút gọn biểu thức đại số Boole của <span class="math-inline">$t(x, y, z)$</span>:</strong></p>
+<p>Áp dụng định luật De Morgan và phủ định kép cho <span class="math-inline">$u_2$</span>:</p>
+<div class="math-display">$$u_2 = \overline{\bar{y} + x} = \overline{\bar{y}} \cdot \bar{x} = \bar{x}y.$$</div>
+<p>Suy ra phủ định của <span class="math-inline">$u_2$</span> là:</p>
+<div class="math-display">$$\bar{u}_2 = \bar{y} + x.$$</div>
+<p>Thay <span class="math-inline">$u_2$</span> và <span class="math-inline">$\bar{u}_2$</span> vào <span class="math-inline">$u_3$</span>:</p>
+<div class="math-display">$$u_3 = \bar{x}yz + (\bar{y} + x)\bar{z} = \bar{x}yz + x\bar{z} + \bar{y}\bar{z}.$$</div>
+<p>Thay <span class="math-inline">$u_1$</span> và <span class="math-inline">$u_3$</span> vào biểu thức của <span class="math-inline">$t$</span>:</p>
+<div class="math-display">$$\begin{aligned}
+t &amp;= xy \cdot \big(\bar{x}yz + x\bar{z} + \bar{y}\bar{z}\big) \\
+  &amp;= xy\bar{x}yz + xyx\bar{z} + xy\bar{y}\bar{z} \\
+  &amp;= (x\bar{x})yz + (xx)y\bar{z} + x(y\bar{y})\bar{z} \\
+  &amp;= 0 \cdot yz + xy\bar{z} + x \cdot 0 \cdot \bar{z} \\
+  &amp;= xy\bar{z}.
+\end{aligned}$$</div>
+<p><em>(Kiểm tra bằng trực giác mạch: để <span class="math-inline">$t = 1$</span> thì nhánh trên phải bằng <span class="math-inline">$1 \implies x = 1, y = 1$</span>; khi <span class="math-inline">$x = 1, y = 1$</span> thì cổng <code>NOR</code> nhận <span class="math-inline">$(\bar{1}, 1) = (0, 1)$</span> cho ra <span class="math-inline">$0$</span>, nên cổng <code>XNOR</code> cho <span class="math-inline">$1$</span> khi và chỉ khi <span class="math-inline">$z = 0$</span>. Vậy <span class="math-inline">$t = 1 \iff x = 1, y = 1, z = 0$</span>, tức <span class="math-inline">$t = xy\bar{z}$</span> — khớp hoàn toàn!).</em></p>
+<p><strong>Bước 3: Thiết kế và vẽ mạch logic tương đương đơn giản hơn:</strong></p>
+<p>Thay vì dùng <span class="math-inline">$5$</span> cổng phức tạp (<code>AND</code>, <code>NOT</code>, <code>NOR</code>, <code>XNOR</code>, <code>AND</code>), ta chỉ cần <span class="math-inline">$1$</span> cổng <code>NOT</code> (để tạo <span class="math-inline">$\bar{z}$</span>) và <span class="math-inline">$1$</span> cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào nhận <span class="math-inline">$(x, y, \bar{z})$</span> (hoặc <span class="math-inline">$2$</span> cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào ghép nối tiếp nếu giới hạn cổng <span class="math-inline">$2$</span> đầu vào):</p>
+<ul><li><strong>Phương án 1 (dùng cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào — tổng cộng <span class="math-inline">$2$</span> cổng):</strong></li></ul>
+<pre class="diagram"><code>x -------------------+
+                     |
+y -------------------+---[AND] ---&gt; t = x y z&#x27;
+                     |
+z ----[NOT]----------+</code></pre>
+<ul><li><strong>Phương án 2 (chỉ dùng cổng <span class="math-inline">$2$</span> đầu vào — tổng cộng <span class="math-inline">$3$</span> cổng):</strong></li></ul>
+<pre class="diagram"><code>x -------+
+         +---[AND_1]---+
+y -------+             +---[AND_2] ---&gt; t = x y z&#x27;
+                       |
+z ----[NOT]------------+</code></pre>
+    </main>
+  </div>
+</body>
+</html>

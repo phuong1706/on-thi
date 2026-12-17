@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20221 (Đề 1) — Cơ Sở Giải Tích Hàm (MI2060)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20221 (<code>GTH_CK_20221.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (1,5 điểm)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (1,5 điểm)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (1,5 điểm)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (1 điểm)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (3 điểm)</a>
+<a class="toc-h3" href="#sec-28">Câu 6 (1,5 điểm)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20221 (Đề 1) — Cơ Sở Giải Tích Hàm (MI2060)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Cơ sở giải tích hàm_Giải tích hàm (MI2060_MI2063)\Cuối kỳ\GTH_CK_20221.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\GTH\</code> và <code>Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20221 (<code>GTH_CK_20221.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (1,5 điểm)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho không gian metric <span class="math-inline">$(X, d)$</span> và <span class="math-inline">$A \subset X$</span> là tập compact, <span class="math-inline">$V \subset X$</span> là tập mở chứa <span class="math-inline">$A$</span>. Ký hiệu</p>
+<div class="math-display">$$B(A, \varepsilon) = \left\{x \in X : \inf_{y \in A} d(x, y) < \varepsilon\right\}.$$</div>
+<p>Chứng minh rằng tồn tại <span class="math-inline">$\varepsilon &gt; 0$</span> sao cho <span class="math-inline">$B(A, \varepsilon) \subset V$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Hình cầu mở và tập mở, tập đóng (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 1.3; Bản đồ kiến thức mục 7, 9, 14):</strong></p><ul><li>Hình cầu mở tâm <span class="math-inline">$x_0 \in X$</span>, bán kính <span class="math-inline">$r &gt; 0$</span> là <span class="math-inline">$B(x_0, r) = \{x \in X \mid d(x_0, x) &lt; r\}$</span>.</li><li>Tập <span class="math-inline">$V \subset X$</span> là tập mở nếu với mọi <span class="math-inline">$x \in V$</span> tồn tại <span class="math-inline">$r &gt; 0$</span> sao cho <span class="math-inline">$B(x, r) \subset V$</span>.</li><li>Tập <span class="math-inline">$F = X \setminus V$</span> là tập đóng khi và chỉ khi với mọi dãy <span class="math-inline">$\{x_n\} \subset F$</span>, nếu <span class="math-inline">$x_n \to x_0$</span> trong <span class="math-inline">$(X, d)$</span> thì <span class="math-inline">$x_0 \in F$</span>.</li></ul></li><li><strong>Tập compact (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 3.1; Bản đồ kiến thức mục 38):</strong> Tập con <span class="math-inline">$A \subset X$</span> gọi là tập compact nếu từ mọi dãy <span class="math-inline">$\{y_n\} \subset A$</span> đều trích ra được một dãy con <span class="math-inline">$\{y_{n_k}\}$</span> hội tụ về một điểm <span class="math-inline">$y_0 \in A$</span>.</li><li><strong>Tính chất cận dưới đúng (<code>Tuan_1-5_Khong_gian_metric.pdf</code>, Chương 1, mục 1.5; Bản đồ kiến thức mục 19):</strong> Nếu <span class="math-inline">$A \neq \emptyset$</span> và <span class="math-inline">$\inf_{y \in A} d(x, y) &lt; \varepsilon$</span> thì tồn tại phần tử <span class="math-inline">$y \in A$</span> sao cho <span class="math-inline">$d(x, y) &lt; \varepsilon$</span>.</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Kiểm tra trường hợp biên trước khi chứng minh:</strong> Xét riêng trường hợp <span class="math-inline">$A = \emptyset$</span> (theo quy ước <span class="math-inline">$\inf_{y \in \emptyset} d(x, y) = +\infty$</span> nên <span class="math-inline">$B(\emptyset, \varepsilon) = \emptyset \subset V$</span> với mọi <span class="math-inline">$\varepsilon &gt; 0$</span>) để tránh việc chọn phần tử trong tập rỗng.</li><li><p><strong>Hướng chứng minh (Phản chứng theo đặc trưng dãy của tập compact):</strong></p><ol><li>Giả sử <span class="math-inline">$A \neq \emptyset$</span> và phản chứng không tồn tại <span class="math-inline">$\varepsilon &gt; 0$</span> nào để <span class="math-inline">$B(A, \varepsilon) \subset V$</span>.</li><li>Với mỗi <span class="math-inline">$\varepsilon_n = \frac{1}{n}$</span> (<span class="math-inline">$n \in \mathbb{N}^*$</span>), chọn <span class="math-inline">$x_n \in B\left(A, \frac{1}{n}\right) \setminus V$</span>, rồi từ <span class="math-inline">$\inf_{y \in A} d(x_n, y) &lt; \frac{1}{n}$</span> suy ra tồn tại <span class="math-inline">$y_n \in A$</span> sao cho <span class="math-inline">$d(x_n, y_n) &lt; \frac{1}{n}$</span>.</li><li>Dùng tính compact của <span class="math-inline">$A$</span> để trích dãy con <span class="math-inline">$y_{n_k} \to y_0 \in A$</span>, kết hợp bất đẳng thức tam giác suy ra <span class="math-inline">$x_{n_k} \to y_0$</span>.</li><li>Dùng tính đóng của phần bù <span class="math-inline">$X \setminus V$</span> suy ra <span class="math-inline">$y_0 \in X \setminus V$</span>, mâu thuẫn với <span class="math-inline">$y_0 \in A \subset V$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên xét trường hợp <span class="math-inline">$A = \emptyset$</span>; dùng trực tiếp <span class="math-inline">$d(x_n, y_n) = \inf_{y \in A} d(x_n, y)$</span> mà không chỉ ra <span class="math-inline">$y_n$</span> tồn tại theo định nghĩa <span class="math-inline">$\inf$</span>; hoặc không giải thích vì sao <span class="math-inline">$y_0 \notin V$</span> từ <span class="math-inline">$x_{n_k} \notin V$</span> và <span class="math-inline">$x_{n_k} \to y_0$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét hai trường hợp của tập compact <span class="math-inline">$A \subset X$</span>:</p>
+<p><strong>Trường hợp 1: <span class="math-inline">$A = \emptyset$</span>.</strong></p>
+<p>Theo quy ước <span class="math-inline">$\inf_{y \in \emptyset} d(x, y) = +\infty$</span> với mọi <span class="math-inline">$x \in X$</span>, với <span class="math-inline">$\varepsilon = 1 &gt; 0$</span> ta có</p>
+<div class="math-display">$$B(\emptyset, 1) = \{x \in X : +\infty < 1\} = \emptyset \subset V.$$</div>
+<p>Do đó khẳng định của bài toán đúng.</p>
+<p><strong>Trường hợp 2: <span class="math-inline">$A \neq \emptyset$</span>.</strong></p>
+<p>Ta chứng minh bằng phương pháp phản chứng. Giả sử không tồn tại <span class="math-inline">$\varepsilon &gt; 0$</span> nào sao cho <span class="math-inline">$B(A, \varepsilon) \subset V$</span>. Khi đó, với mọi <span class="math-inline">$n \in \mathbb{N}^*$</span>, lấy <span class="math-inline">$\varepsilon_n = \frac{1}{n} &gt; 0$</span>, tập <span class="math-inline">$B\left(A, \frac{1}{n}\right)$</span> không được chứa trong <span class="math-inline">$V$</span>, tức là tồn tại phần tử <span class="math-inline">$x_n \in X$</span> sao cho</p>
+<div class="math-display">$$x_n \in B\left(A, \frac{1}{n}\right) \quad \text{và} \quad x_n \notin V.$$</div>
+<p>Vì <span class="math-inline">$x_n \in B\left(A, \frac{1}{n}\right)$</span> và <span class="math-inline">$A \neq \emptyset$</span>, ta có <span class="math-inline">$\inf_{y \in A} d(x_n, y) &lt; \frac{1}{n}$</span>. Theo định nghĩa cận dưới đúng (<span class="math-inline">$\inf$</span>), với mỗi <span class="math-inline">$n \in \mathbb{N}^*$</span> tồn tại một phần tử <span class="math-inline">$y_n \in A$</span> sao cho</p>
+<div class="math-display">$$d(x_n, y_n) < \frac{1}{n}.$$</div>
+<p>Dãy <span class="math-inline">$\{y_n\}_{n=1}^\infty$</span> nằm trong tập compact <span class="math-inline">$A$</span>, nên theo định nghĩa tập compact, tồn tại một dãy con <span class="math-inline">$\{y_{n_k}\}_{k=1}^\infty$</span> hội tụ về một điểm <span class="math-inline">$y_0 \in A$</span>, nghĩa là</p>
+<div class="math-display">$$\lim_{k \to \infty} d(y_{n_k}, y_0) = 0.$$</div>
+<p>Áp dụng bất đẳng thức tam giác cho ba điểm <span class="math-inline">$x_{n_k}, y_{n_k}, y_0 \in X$</span>, với mọi <span class="math-inline">$k \ge 1$</span> ta có</p>
+<div class="math-display">$$0 \le d(x_{n_k}, y_0) \le d(x_{n_k}, y_{n_k}) + d(y_{n_k}, y_0) < \frac{1}{n_k} + d(y_{n_k}, y_0).$$</div>
+<p>Khi <span class="math-inline">$k \to \infty$</span>, vì <span class="math-inline">$n_k \ge k \to \infty$</span> nên <span class="math-inline">$\frac{1}{n_k} \to 0$</span>, đồng thời <span class="math-inline">$d(y_{n_k}, y_0) \to 0$</span>. Theo nguyên lý kẹp, ta thu được <span class="math-inline">$\lim_{k \to \infty} d(x_{n_k}, y_0) = 0$</span>, tức là</p>
+<div class="math-display">$$x_{n_k} \to y_0 \quad \text{trong } (X, d).$$</div>
+<p>Mặt khác, vì <span class="math-inline">$V \subset X$</span> là tập mở nên phần bù <span class="math-inline">$X \setminus V$</span> là một tập đóng trong <span class="math-inline">$(X, d)$</span>. Do <span class="math-inline">$x_{n_k} \in X \setminus V$</span> với mọi <span class="math-inline">$k \ge 1$</span> và <span class="math-inline">$x_{n_k} \to y_0$</span>, theo đặc trưng dãy của tập đóng ta suy ra</p>
+<div class="math-display">$$y_0 \in X \setminus V, \quad \text{tức là } y_0 \notin V.$$</div>
+<p>Điều này mâu thuẫn với giả thiết <span class="math-inline">$y_0 \in A \subset V$</span>.</p>
+<p>Vậy điều giả sử phản chứng là sai. Suy ra tồn tại <span class="math-inline">$\varepsilon &gt; 0$</span> sao cho <span class="math-inline">$B(A, \varepsilon) \subset V$</span>.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (1,5 điểm)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$X$</span> là một không gian định chuẩn. Tìm tất cả các không gian con của <span class="math-inline">$X$</span> chứa một hình cầu.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Không gian vector và không gian vector con (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 1.1; Bản đồ kiến thức mục 102):</strong> Cho <span class="math-inline">$X$</span> là không gian vector trên trường vô hướng <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (theo giáo trình chuẩn HUST mặc định <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>). Tập con khác rỗng <span class="math-inline">$Y \subset X$</span> là một không gian vector con của <span class="math-inline">$X$</span> nếu <span class="math-inline">$Y$</span> đóng kín đối với hai phép toán: <span class="math-inline">$u + v \in Y$</span> và <span class="math-inline">$\alpha u \in Y$</span> với mọi <span class="math-inline">$u, v \in Y$</span> và <span class="math-inline">$\alpha \in \mathbb{K}$</span>.</li><li><p><strong>Chuẩn và hình cầu trong không gian định chuẩn (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, mục 1.1; <code>Tuan_1-5_Khong_gian_metric.pdf</code>, mục 1.3; Bản đồ kiến thức mục 7, 103, 104):</strong> Không gian định chuẩn <span class="math-inline">$(X, \|\cdot\|)$</span> là không gian metric với metric sinh bởi chuẩn <span class="math-inline">$d(x, y) = \|x - y\|$</span>. Hình cầu mở và hình cầu đóng tâm <span class="math-inline">$x_0 \in X$</span>, bán kính <span class="math-inline">$r &gt; 0$</span> lần lượt là:</p><div class="math-display">$$B(x_0, r) = \{x \in X \mid \|x - x_0\| < r\}, \qquad \overline{B}(x_0, r) = \{x \in X \mid \|x - x_0\| \le r\}.$$</div></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Làm rõ thuật ngữ "một hình cầu":</strong> Trong không gian metric/định chuẩn, một hình cầu (mở <span class="math-inline">$B(x_0, r)$</span> hoặc đóng <span class="math-inline">$\overline{B}(x_0, r)$</span>) đều có bán kính <span class="math-inline">$r &gt; 0$</span> và đều chứa hình cầu mở <span class="math-inline">$B(x_0, r)$</span> với <span class="math-inline">$r &gt; 0$</span>. Do đó, lập luận dựa trên việc <span class="math-inline">$Y$</span> chứa <span class="math-inline">$B(x_0, r)$</span> (<span class="math-inline">$r &gt; 0$</span>) giải quyết trọn vẹn cả hai trường hợp hình cầu mở và hình cầu đóng.</li><li><p><strong>Chiến lược tịnh tiến và co giãn:</strong></p><ol><li>Từ <span class="math-inline">$B(x_0, r) \subset Y$</span>, suy ra <span class="math-inline">$x_0 \in Y$</span> và tịnh tiến về tâm <span class="math-inline">$0$</span>: với mọi <span class="math-inline">$u \in B(0, r)$</span> thì <span class="math-inline">$x_0 + u \in B(x_0, r) \subset Y$</span>, do <span class="math-inline">$Y$</span> là không gian con nên <span class="math-inline">$u = (x_0 + u) - x_0 \in Y$</span>, suy ra <span class="math-inline">$B(0, r) \subset Y$</span>.</li><li>Lấy phần tử <span class="math-inline">$x \in X \setminus \{0\}$</span> bất kỳ, nhân với vô hướng dương <span class="math-inline">$\lambda = \frac{r}{2\|x\|}$</span> để đưa <span class="math-inline">$\lambda x$</span> vào trong <span class="math-inline">$B(0, r) \subset Y$</span>, rồi nhân lại với <span class="math-inline">$\frac{1}{\lambda}$</span> để kết luận <span class="math-inline">$x \in Y$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên chỉ ra bước chuyển từ hình cầu tâm <span class="math-inline">$x_0$</span> bất kỳ về hình cầu tâm <span class="math-inline">$0$</span>; hoặc quên xét riêng trường hợp <span class="math-inline">$x = 0$</span> trước khi chia cho <span class="math-inline">$\|x\|$</span>.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Gọi <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> là trường vô hướng của không gian định chuẩn <span class="math-inline">$(X, \|\cdot\|)$</span> (với giáo trình chuẩn <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>). Giả sử <span class="math-inline">$Y$</span> là một không gian vector con của <span class="math-inline">$X$</span> có chứa một hình cầu (mở hoặc đóng) tâm <span class="math-inline">$x_0 \in X$</span>, bán kính <span class="math-inline">$r &gt; 0$</span>.</p>
+<p>Vì <span class="math-inline">$B(x_0, r) \subset \overline{B}(x_0, r)$</span>, trong cả hai trường hợp hình cầu mở hay hình cầu đóng ta đều có:</p>
+<div class="math-display">$$B(x_0, r) = \{x \in X \mid \|x - x_0\| < r\} \subset Y.$$</div>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$B(0, r) \subset Y$</span>.</strong></p>
+<p>Trước hết, vì <span class="math-inline">$\|x_0 - x_0\| = 0 &lt; r$</span> nên <span class="math-inline">$x_0 \in B(x_0, r) \subset Y$</span>.</p>
+<p>Xét bất kỳ phần tử <span class="math-inline">$u \in B(0, r)$</span>, tức là <span class="math-inline">$\|u\| &lt; r$</span>. Khi đó,</p>
+<div class="math-display">$$\|(x_0 + u) - x_0\| = \|u\| < r,$$</div>
+<p>suy ra <span class="math-inline">$x_0 + u \in B(x_0, r) \subset Y$</span>. Vì <span class="math-inline">$Y$</span> là không gian vector con của <span class="math-inline">$X$</span> và cả <span class="math-inline">$x_0 + u$</span>, <span class="math-inline">$x_0$</span> đều thuộc <span class="math-inline">$Y$</span>, nên</p>
+<div class="math-display">$$u = (x_0 + u) + (-1)\cdot x_0 \in Y.$$</div>
+<p>Vậy <span class="math-inline">$B(0, r) \subset Y$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$Y = X$</span>.</strong></p>
+<p>Lấy bất kỳ phần tử <span class="math-inline">$x \in X$</span>. Ta xét hai khả năng:</p>
+<ul><li>Nếu <span class="math-inline">$x = 0$</span>, thì <span class="math-inline">$0 \in Y$</span> (do <span class="math-inline">$Y$</span> là không gian con của <span class="math-inline">$X$</span>, hoặc vì <span class="math-inline">$\|0\| = 0 &lt; r \implies 0 \in B(0, r) \subset Y$</span>).</li><li>Nếu <span class="math-inline">$x \neq 0$</span>, thì theo tiên đề chuẩn ta có <span class="math-inline">$\|x\| &gt; 0$</span>. Đặt vô hướng thực dương</li></ul>
+<div class="math-display">$$\lambda = \frac{r}{2\|x\|} > 0.$$</div>
+<p>(Hiển nhiên <span class="math-inline">$\lambda \in \mathbb{R} \subset \mathbb{K}$</span> và <span class="math-inline">$\lambda \neq 0$</span>.) Khi đó, theo tính thuần nhất dương của chuẩn:</p>
+<div class="math-display">$$\|\lambda x\| = |\lambda| \cdot \|x\| = \frac{r}{2\|x\|} \cdot \|x\| = \frac{r}{2} < r,$$</div>
+<p>suy ra <span class="math-inline">$\lambda x \in B(0, r) \subset Y$</span>. Vì <span class="math-inline">$Y$</span> là không gian vector con của <span class="math-inline">$X$</span> và <span class="math-inline">$\frac{1}{\lambda} \in \mathbb{K}$</span>, ta có</p>
+<div class="math-display">$$x = \frac{1}{\lambda}(\lambda x) \in Y.$$</div>
+<p>Từ hai khả năng trên, ta suy ra <span class="math-inline">$X \subset Y$</span>. Kết hợp với <span class="math-inline">$Y \subset X$</span>, ta thu được <span class="math-inline">$Y = X$</span>.</p>
+<p><strong>Bước 3: Kiểm tra chiều đảo và kết luận.</strong></p>
+<p>Ngược lại, bản thân <span class="math-inline">$X$</span> là một không gian con của <span class="math-inline">$X$</span> và hiển nhiên chứa mọi hình cầu trong <span class="math-inline">$X$</span> (chẳng hạn chứa <span class="math-inline">$B(0, 1) \subset X$</span>).</p>
+<p><strong>Kết luận:</strong> Không gian con duy nhất của <span class="math-inline">$X$</span> chứa một hình cầu là <strong>chính toàn bộ không gian <span class="math-inline">$X$</span></strong>.</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (1,5 điểm)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Trên <span class="math-inline">$C_{[-1, 1]}$</span> với chuẩn hội tụ đều xét phiếm hàm:</p>
+<div class="math-display">$$f(x) = \int_0^1 x(t) \, dt - \int_{-1}^0 x(t) \, dt \quad \forall x \in C_{[-1, 1]}.$$</div>
+<p>Chứng minh rằng <span class="math-inline">$f$</span> tuyến tính, liên tục và tính <span class="math-inline">$\|f\|$</span>.</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Không gian định chuẩn <span class="math-inline">$C_{[a, b]}$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 1.1, Ví dụ 1; Bản đồ kiến thức mục 105):</strong> <span class="math-inline">$C_{[-1, 1]}$</span> (cũng ký hiệu <span class="math-inline">$C[-1, 1]$</span>) là không gian vector các hàm số thực liên tục trên đoạn <span class="math-inline">$[-1, 1]$</span> (trên trường <span class="math-inline">$\mathbb{R}$</span> theo giáo trình chuẩn HUST), trang bị chuẩn hội tụ đều:</p><div class="math-display">$$\|x\| = \max_{t \in [-1, 1]} |x(t)|.$$</div></li><li><p><strong>Phiếm hàm tuyến tính liên tục và chuẩn của phiếm hàm (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 2.1, 2.2, 2.4; Bản đồ kiến thức mục 114, 117, 118, 119, 127, 130):</strong></p><ul><li>Ánh xạ <span class="math-inline">$f : X \to \mathbb{R}$</span> là phiếm hàm tuyến tính nếu <span class="math-inline">$f(\alpha x + \beta y) = \alpha f(x) + \beta f(y)$</span> với mọi <span class="math-inline">$x, y \in X$</span> và <span class="math-inline">$\alpha, \beta \in \mathbb{R}$</span>.</li><li>Phiếm hàm tuyến tính <span class="math-inline">$f$</span> liên tục trên <span class="math-inline">$X$</span> khi và chỉ khi nó bị chặn, tức là tồn tại <span class="math-inline">$K \ge 0$</span> sao cho <span class="math-inline">$|f(x)| \le K\|x\|$</span> với mọi <span class="math-inline">$x \in X$</span>.</li><li><p>Chuẩn của <span class="math-inline">$f \in X^*$</span> được cho bởi:</p><div class="math-display">$$\|f\| = \inf\{K \ge 0 : |f(x)| \le K\|x\|, \, \forall x \in X\} = \sup_{x \neq 0} \frac{|f(x)|}{\|x\|} = \sup_{\|x\| = 1} |f(x)|.$$</div></li></ul></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Chứng minh tuyến tính và bị chặn (liên tục):</strong> Dùng tính tuyến tính của tích phân Riemann xác định để chứng minh <span class="math-inline">$f(\alpha x + \beta y) = \alpha f(x) + \beta f(y)$</span>, sau đó dùng bất đẳng thức <span class="math-inline">$|x(t)| \le \|x\|$</span> trên <span class="math-inline">$[-1, 1]$</span> để thu được <span class="math-inline">$|f(x)| \le 2\|x\| \implies f$</span> liên tục và <span class="math-inline">$\|f\| \le 2$</span>.</li><li><p><strong>Tìm cận dưới <span class="math-inline">$\|f\| \ge 2$</span>:</strong></p><ul><li>Chú ý hàm <span class="math-inline">$\varphi(t) = \operatorname{sgn}(t)$</span> (bằng <span class="math-inline">$1$</span> với <span class="math-inline">$t &gt; 0$</span> và <span class="math-inline">$-1$</span> với <span class="math-inline">$t &lt; 0$</span>) đạt giá trị tích phân bằng <span class="math-inline">$2$</span>, nhưng <strong>gián đoạn tại <span class="math-inline">$t = 0$</span> nên không thuộc <span class="math-inline">$C_{[-1, 1]}$</span></strong>.</li><li>Vì vậy phải xấp xỉ <span class="math-inline">$\varphi(t)$</span> bằng một dãy hàm <strong>liên tục</strong> <span class="math-inline">$x_n \in C_{[-1, 1]}$</span> có <span class="math-inline">$\|x_n\| = 1$</span> (nối đoạn thẳng trên <span class="math-inline">$\left[-\frac{1}{n}, \frac{1}{n}\right]$</span>), kiểm tra đầy đủ tính liên tục tại hai điểm nối <span class="math-inline">$\pm \frac{1}{n}$</span>, tính <span class="math-inline">$f(x_n) = 2 - \frac{1}{n}$</span> rồi cho <span class="math-inline">$n \to \infty$</span> để suy ra <span class="math-inline">$\|f\| \ge 2$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Lấy luôn hàm gián đoạn <span class="math-inline">$x_0(t) = \begin{cases} 1, &amp; t \ge 0 \\ -1, &amp; t &lt; 0 \end{cases}$</span> để tính <span class="math-inline">$\|f\|$</span> (sai miền xác định <span class="math-inline">$C_{[-1, 1]}$</span>); hoặc quên kiểm tra tính liên tục tại <span class="math-inline">$t = \pm \frac{1}{n}$</span> của dãy <span class="math-inline">$x_n$</span>.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét không gian định chuẩn thực <span class="math-inline">$C_{[-1, 1]}$</span> với chuẩn hội tụ đều <span class="math-inline">$\|x\| = \max_{t \in [-1, 1]} |x(t)|$</span>. (Lập luận dưới đây vẫn giữ nguyên hiệu lực nếu xét các hàm liên tục giá trị phức trên trường <span class="math-inline">$\mathbb{C}$</span>.)</p>
+<p>Với mỗi <span class="math-inline">$x \in C_{[-1, 1]}$</span>, vì <span class="math-inline">$x$</span> liên tục trên <span class="math-inline">$[-1, 1]$</span> nên <span class="math-inline">$x$</span> khả tích trên <span class="math-inline">$[-1, 0]$</span> và <span class="math-inline">$[0, 1]$</span>, do đó giá trị <span class="math-inline">$f(x) \in \mathbb{R}$</span> xác định tốt.</p>
+<p><strong>1. Chứng minh <span class="math-inline">$f$</span> tuyến tính:</strong></p>
+<p>Lấy bất kỳ <span class="math-inline">$x, y \in C_{[-1, 1]}$</span> và <span class="math-inline">$\alpha, \beta \in \mathbb{R}$</span>. Theo tính chất tuyến tính của tích phân xác định, ta có:</p>
+<div class="math-display">$$\begin{aligned}
+f(\alpha x + \beta y) &= \int_0^1 (\alpha x(t) + \beta y(t)) \, dt - \int_{-1}^0 (\alpha x(t) + \beta y(t)) \, dt \\
+&= \alpha \int_0^1 x(t) \, dt + \beta \int_0^1 y(t) \, dt - \alpha \int_{-1}^0 x(t) \, dt - \beta \int_{-1}^0 y(t) \, dt \\
+&= \alpha \left(\int_0^1 x(t) \, dt - \int_{-1}^0 x(t) \, dt\right) + \beta \left(\int_0^1 y(t) \, dt - \int_{-1}^0 y(t) \, dt\right) \\
+&= \alpha f(x) + \beta f(y).
+\end{aligned}$$</div>
+<p>Vậy <span class="math-inline">$f$</span> là một phiếm hàm tuyến tính trên <span class="math-inline">$C_{[-1, 1]}$</span>.</p>
+<p><strong>2. Chứng minh <span class="math-inline">$f$</span> liên tục và đánh giá <span class="math-inline">$\|f\| \le 2$</span>:</strong></p>
+<p>Với mọi <span class="math-inline">$x \in C_{[-1, 1]}$</span> và mọi <span class="math-inline">$t \in [-1, 1]$</span>, ta có <span class="math-inline">$|x(t)| \le \max_{s \in [-1, 1]} |x(s)| = \|x\|$</span>. Áp dụng bất đẳng thức tam giác và bất đẳng thức trị tuyệt đối của tích phân:</p>
+<div class="math-display">$$\begin{aligned}
+|f(x)| &= \left|\int_0^1 x(t) \, dt - \int_{-1}^0 x(t) \, dt\right| \\
+&\le \left|\int_0^1 x(t) \, dt\right| + \left|\int_{-1}^0 x(t) \, dt\right| \\
+&\le \int_0^1 |x(t)| \, dt + \int_{-1}^0 |x(t)| \, dt \\
+&\le \int_0^1 \|x\| \, dt + \int_{-1}^0 \|x\| \, dt = \|x\| \cdot (1 - 0) + \|x\| \cdot (0 - (-1)) = 2\|x\|.
+\end{aligned}$$</div>
+<p>Như vậy <span class="math-inline">$f$</span> là phiếm hàm tuyến tính bị chặn trên <span class="math-inline">$C_{[-1, 1]}$</span> với hằng số chặn <span class="math-inline">$K = 2$</span>. Theo Định lý <span class="math-inline">$2$</span> (phiếm hàm tuyến tính liên tục khi và chỉ khi bị chặn), <span class="math-inline">$f$</span> liên tục trên <span class="math-inline">$C_{[-1, 1]}$</span> và chuẩn của <span class="math-inline">$f$</span> thỏa mãn</p>
+<div class="math-display">$$\|f\| \le 2.$$</div>
+<p><strong>3. Đánh giá <span class="math-inline">$\|f\| \ge 2$</span> và kết luận <span class="math-inline">$\|f\| = 2$</span>:</strong></p>
+<p>Với mỗi số nguyên dương <span class="math-inline">$n \in \mathbb{N}^*$</span>, xét hàm số <span class="math-inline">$x_n : [-1, 1] \to \mathbb{R}$</span> xác định bởi:</p>
+<div class="math-display">$$x_n(t) = \begin{cases} -1 & \text{nếu } -1 \le t \le -\dfrac{1}{n}, \\ nt & \text{nếu } -\dfrac{1}{n} < t < \dfrac{1}{n}, \\ 1 & \text{nếu } \dfrac{1}{n} \le t \le 1. \end{cases}$$</div>
+<p>Ta kiểm tra <span class="math-inline">$x_n \in C_{[-1, 1]}$</span>:</p>
+<ul><li>Trên mỗi khoảng <span class="math-inline">$\left(-1, -\frac{1}{n}\right)$</span>, <span class="math-inline">$\left(-\frac{1}{n}, \frac{1}{n}\right)$</span> và <span class="math-inline">$\left(\frac{1}{n}, 1\right)$</span>, <span class="math-inline">$x_n$</span> là hàm hằng hoặc hàm bậc nhất nên liên tục; đồng thời tại hai đầu mút <span class="math-inline">$\pm 1$</span>, <span class="math-inline">$x_n$</span> liên tục một phía (hàm hằng).</li><li>Tại <span class="math-inline">$t = -\frac{1}{n}$</span>, ta có <span class="math-inline">$\lim_{t \to (-1/n)^-} x_n(t) = -1 = x_n\left(-\frac{1}{n}\right)$</span> và <span class="math-inline">$\lim_{t \to (-1/n)^+} x_n(t) = \lim_{t \to (-1/n)^+} (nt) = -1$</span>.</li><li>Tại <span class="math-inline">$t = \frac{1}{n}$</span>, ta có <span class="math-inline">$\lim_{t \to (1/n)^-} x_n(t) = \lim_{t \to (1/n)^-} (nt) = 1$</span> và <span class="math-inline">$\lim_{t \to (1/n)^+} x_n(t) = 1 = x_n\left(\frac{1}{n}\right)$</span>.</li></ul>
+<p>Do đó <span class="math-inline">$x_n \in C_{[-1, 1]}$</span> với mọi <span class="math-inline">$n \in \mathbb{N}^*$</span>. Hơn nữa, vì <span class="math-inline">$-1 \le nt \le 1$</span> trên <span class="math-inline">$\left(-\frac{1}{n}, \frac{1}{n}\right)$</span> nên <span class="math-inline">$|x_n(t)| \le 1$</span> với mọi <span class="math-inline">$t \in [-1, 1]$</span>, và tại <span class="math-inline">$t = 1$</span> ta có <span class="math-inline">$|x_n(1)| = 1$</span>. Suy ra</p>
+<div class="math-display">$$\|x_n\| = \max_{t \in [-1, 1]} |x_n(t)| = 1 \quad \forall n \in \mathbb{N}^*.$$</div>
+<p>Tính giá trị <span class="math-inline">$f(x_n)$</span>:</p>
+<div class="math-display">$$\int_0^1 x_n(t) \, dt = \int_0^{1/n} nt \, dt + \int_{1/n}^1 1 \, dt = \left.\frac{nt^2}{2}\right|_0^{1/n} + \left(1 - \frac{1}{n}\right) = \frac{1}{2n} + 1 - \frac{1}{n} = 1 - \frac{1}{2n},$$</div>
+<div class="math-display">$$\int_{-1}^0 x_n(t) \, dt = \int_{-1}^{-1/n} (-1) \, dt + \int_{-1/n}^0 nt \, dt = -\left(-\frac{1}{n} + 1\right) + \left.\frac{nt^2}{2}\right|_{-1/n}^0 = -1 + \frac{1}{n} - \frac{1}{2n} = -1 + \frac{1}{2n}.$$</div>
+<p>Suy ra</p>
+<div class="math-display">$$f(x_n) = \left(1 - \frac{1}{2n}\right) - \left(-1 + \frac{1}{2n}\right) = 2 - \frac{1}{n} > 0.$$</div>
+<p>Theo công thức chuẩn của phiếm hàm tuyến tính liên tục:</p>
+<div class="math-display">$$\|f\| = \sup_{\|x\| = 1} |f(x)| \ge |f(x_n)| = 2 - \frac{1}{n} \quad \forall n \in \mathbb{N}^*.$$</div>
+<p>Cho <span class="math-inline">$n \to \infty$</span>, từ bất đẳng thức trên ta thu được</p>
+<div class="math-display">$$\|f\| \ge \lim_{n \to \infty} \left(2 - \frac{1}{n}\right) = 2.$$</div>
+<p>Kết hợp hai bất đẳng thức <span class="math-inline">$\|f\| \le 2$</span> và <span class="math-inline">$\|f\| \ge 2$</span>, ta kết luận:</p>
+<div class="math-display">$$\|f\| = 2.$$</div>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (1 điểm)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Phát biểu và chứng minh đẳng thức Parseval.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Không gian Hilbert, hệ trực chuẩn và chuỗi Fourier (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 1.1, 1.3, trang 5–7, 14–18):</strong></p><ul><li>Không gian Hilbert <span class="math-inline">$\mathcal{H}$</span> là không gian tiền Hilbert đầy đủ đối với chuẩn cảm sinh bởi tích vô hướng <span class="math-inline">$\|x\| = \sqrt{\langle x, x \rangle}$</span> (giáo trình chuẩn HUST xét trên trường thực <span class="math-inline">$\mathbb{R}$</span>, ký hiệu <span class="math-inline">$(x, y)$</span>; dưới đây phát biểu tổng quát cho <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> và chỉ rõ trường hợp <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>).</li><li>Hệ <span class="math-inline">$\{e_n\}_{n \ge 1}$</span> trong <span class="math-inline">$\mathcal{H}$</span> là hệ trực chuẩn nếu <span class="math-inline">$\langle e_i, e_j \rangle = \delta_{ij}$</span> với mọi <span class="math-inline">$i, j \ge 1$</span>.</li><li>Hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n \ge 1}$</span> gọi là <strong>đầy đủ</strong> (cơ sở trực chuẩn) nếu chỉ có duy nhất vector <span class="math-inline">$0$</span> trực giao với tất cả các vector của hệ, tức là <span class="math-inline">$\langle z, e_n \rangle = 0$</span> với mọi <span class="math-inline">$n \ge 1 \implies z = 0$</span>.</li></ul></li><li><strong>Bất đẳng thức Bessel và sự hội tụ của chuỗi Fourier (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, trang 16–18):</strong> Với mọi hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> và mọi <span class="math-inline">$x \in \mathcal{H}$</span>, ta có <span class="math-inline">$\sum_{n=1}^\infty |\langle x, e_n \rangle|^2 \le \|x\|^2$</span>, chuỗi <span class="math-inline">$\sum_{n=1}^\infty \langle x, e_n \rangle e_n$</span> hội tụ trong <span class="math-inline">$\mathcal{H}$</span> và hiệu <span class="math-inline">$x - \sum_{n=1}^\infty \langle x, e_n \rangle e_n$</span> trực giao với mọi <span class="math-inline">$e_m$</span>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Phát biểu chuẩn xác:</strong> Nêu rõ giả thiết <span class="math-inline">$\mathcal{H}$</span> là không gian Hilbert, <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> là hệ trực chuẩn <strong>đầy đủ</strong> (lưu ý: nếu chỉ trực chuẩn mà không đầy đủ thì chỉ có bất đẳng thức Bessel, chưa có đẳng thức Parseval), định nghĩa hệ số Fourier <span class="math-inline">$x_n = \langle x, e_n \rangle$</span>, rồi phát biểu cả dạng chuẩn <span class="math-inline">$\|x\|^2 = \sum_{n=1}^\infty |x_n|^2$</span> và dạng tích vô hướng <span class="math-inline">$\langle x, y \rangle = \sum_{n=1}^\infty x_n \overline{y_n}$</span> (trên <span class="math-inline">$\mathbb{R}$</span> là <span class="math-inline">$\|x\|^2 = \sum_{n=1}^\infty x_n^2$</span> và <span class="math-inline">$\langle x, y \rangle = \sum_{n=1}^\infty x_n y_n$</span>). <em>(Cũng lưu ý nếu hệ trực chuẩn đầy đủ hữu hạn <span class="math-inline">$\{e_1, \dots, e_m\}$</span> thì tổng chạy từ <span class="math-inline">$1$</span> đến <span class="math-inline">$m$</span>.)</em></li><li><p><strong>Chứng minh tự khép kín (không nhảy bước):</strong></p><ol><li>Đặt tổng riêng <span class="math-inline">$s_n = \sum_{k=1}^n x_k e_k$</span> và phần dư <span class="math-inline">$r_n = x - s_n$</span>, kiểm tra trực giao <span class="math-inline">$r_n \perp e_m$</span> (<span class="math-inline">$1 \le m \le n$</span>) suy ra <span class="math-inline">$r_n \perp s_n$</span>.</li><li>Áp dụng định lý Pythagore <span class="math-inline">$\|x\|^2 = \|r_n\|^2 + \sum_{k=1}^n |x_k|^2$</span> để suy ra bất đẳng thức Bessel và chứng minh <span class="math-inline">$\{s_n\}$</span> là dãy Cauchy trong không gian đầy đủ <span class="math-inline">$\mathcal{H}$</span>, từ đó tồn tại <span class="math-inline">$s = \sum_{k=1}^\infty x_k e_k \in \mathcal{H}$</span>.</li><li>Dùng tính liên tục của tích vô hướng chuyển qua giới hạn <span class="math-inline">$\langle x - s, e_m \rangle = 0$</span> (<span class="math-inline">$\forall m$</span>), kết hợp tính đầy đủ của <span class="math-inline">$\{e_n\}$</span> để suy ra <span class="math-inline">$s = x$</span>, tức là <span class="math-inline">$\lim_{n \to \infty} \|x - s_n\| = 0$</span>.</li><li>Cho <span class="math-inline">$n \to \infty$</span> trong đẳng thức Pythagore để thu được đẳng thức Parseval <span class="math-inline">$\|x\|^2 = \sum_{k=1}^\infty |x_k|^2$</span>, đồng thời suy ra dạng cho hai vector <span class="math-inline">$\langle x, y \rangle$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên điều kiện "hệ trực chuẩn <strong>đầy đủ</strong>"; hoặc thừa nhận luôn chuỗi <span class="math-inline">$\sum x_k e_k$</span> hội tụ về <span class="math-inline">$x$</span> mà không chứng minh từ bất đẳng thức Bessel và tính đầy đủ của <span class="math-inline">$\mathcal{H}$</span>.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>1. Phát biểu Đẳng thức Parseval:</strong></p>
+<p>Cho <span class="math-inline">$\mathcal{H}$</span> là một không gian Hilbert trên trường <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> (với giáo trình chuẩn xét <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>) và <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> là một <strong>hệ trực chuẩn đầy đủ</strong> trong <span class="math-inline">$\mathcal{H}$</span> (nếu <span class="math-inline">$\dim \mathcal{H} = m &lt; \infty$</span> thì hệ gồm <span class="math-inline">$m$</span> vector <span class="math-inline">$e_1, \dots, e_m$</span> và các tổng vô hạn dưới đây trở thành tổng hữu hạn từ <span class="math-inline">$1$</span> đến <span class="math-inline">$m$</span>). Với mỗi <span class="math-inline">$x \in \mathcal{H}$</span>, đặt <span class="math-inline">$x_n = \langle x, e_n \rangle$</span> là hệ số Fourier của <span class="math-inline">$x$</span> đối với <span class="math-inline">$e_n$</span>. Khi đó, với mọi <span class="math-inline">$x, y \in \mathcal{H}$</span> (với <span class="math-inline">$y_n = \langle y, e_n \rangle$</span>), ta có <strong>đẳng thức Parseval</strong>:</p>
+<div class="math-display">$$\|x\|^2 = \sum_{n=1}^\infty |\langle x, e_n \rangle|^2 = \sum_{n=1}^\infty |x_n|^2,$$</div>
+<p>và dạng tổng quát cho tích vô hướng của hai phần tử:</p>
+<div class="math-display">$$\langle x, y \rangle = \sum_{n=1}^\infty \langle x, e_n \rangle \overline{\langle y, e_n \rangle} = \sum_{n=1}^\infty x_n \overline{y_n}.$$</div>
+<p><em>(Trong không gian Hilbert thực <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span>, các đẳng thức này viết gọn là <span class="math-inline">$\|x\|^2 = \sum_{n=1}^\infty x_n^2$</span> và <span class="math-inline">$(x, y) = \sum_{n=1}^\infty x_n y_n$</span>.)</em></p>
+<p><strong>2. Chứng minh:</strong></p>
+<p>Xét trường hợp hệ trực chuẩn đầy đủ là đếm được vô hạn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> (trường hợp hữu hạn <span class="math-inline">$\{e_1, \dots, e_m\}$</span> suy ra trực tiếp bằng cách xét trực tiếp tổng riêng <span class="math-inline">$s_m$</span> ở Bước 1 và Bước 2 với chỉ số dừng tại <span class="math-inline">$m$</span>).</p>
+<p>Lấy bất kỳ <span class="math-inline">$x \in \mathcal{H}$</span>, đặt <span class="math-inline">$x_k = \langle x, e_k \rangle$</span> (<span class="math-inline">$k \ge 1$</span>). Với mỗi <span class="math-inline">$n \in \mathbb{N}^*$</span>, đặt</p>
+<div class="math-display">$$s_n = \sum_{k=1}^n x_k e_k, \qquad r_n = x - s_n = x - \sum_{k=1}^n x_k e_k.$$</div>
+<p><strong>Bước 1: Chứng minh bất đẳng thức Bessel và sự hội tụ của chuỗi Fourier <span class="math-inline">$\sum_{k=1}^\infty x_k e_k$</span>.</strong></p>
+<p>Với mọi chỉ số <span class="math-inline">$j \in \{1, 2, \dots, n\}$</span>, sử dụng tính trực chuẩn <span class="math-inline">$\langle e_k, e_j \rangle = \delta_{kj}$</span>:</p>
+<div class="math-display">$$\langle r_n, e_j \rangle = \left\langle x - \sum_{k=1}^n x_k e_k, e_j \right\rangle = \langle x, e_j \rangle - \sum_{k=1}^n x_k \langle e_k, e_j \rangle = x_j - \sum_{k=1}^n x_k \delta_{kj} = x_j - x_j = 0.$$</div>
+<p>Do đó, tích vô hướng của <span class="math-inline">$r_n$</span> và <span class="math-inline">$s_n$</span> bằng</p>
+<div class="math-display">$$\langle r_n, s_n \rangle = \left\langle r_n, \sum_{j=1}^n x_j e_j \right\rangle = \sum_{j=1}^n \overline{x_j} \langle r_n, e_j \rangle = 0,$$</div>
+<p>tức là <span class="math-inline">$r_n \perp s_n$</span>. Mặt khác, với mọi <span class="math-inline">$1 \le i \neq j \le n$</span>, ta có <span class="math-inline">$\langle x_i e_i, x_j e_j \rangle = x_i \overline{x_j} \langle e_i, e_j \rangle = 0$</span>, nên các vector <span class="math-inline">$x_k e_k$</span> (<span class="math-inline">$1 \le k \le n$</span>) trực giao từng đôi một và <span class="math-inline">$\|x_k e_k\|^2 = |x_k|^2 \|e_k\|^2 = |x_k|^2$</span>. Theo định lý Pythagore, với mọi <span class="math-inline">$n \ge 1$</span>:</p>
+<div class="math-display">$$\|x\|^2 = \|r_n + s_n\|^2 = \|r_n\|^2 + \|s_n\|^2 = \|x - s_n\|^2 + \sum_{k=1}^n |x_k|^2. \qquad (*)$$</div>
+<p>Vì <span class="math-inline">$\|x - s_n\|^2 \ge 0$</span>, từ <span class="math-inline">$(*)$</span> suy ra <span class="math-inline">$\sum_{k=1}^n |x_k|^2 \le \|x\|^2$</span> với mọi <span class="math-inline">$n \ge 1$</span>. Cho <span class="math-inline">$n \to \infty$</span>, ta thu được bất đẳng thức Bessel:</p>
+<div class="math-display">$$\sum_{k=1}^\infty |x_k|^2 \le \|x\|^2 < +\infty.$$</div>
+<p>Nhờ chuỗi số dương <span class="math-inline">$\sum_{k=1}^\infty |x_k|^2$</span> hội tụ, với mọi <span class="math-inline">$m &gt; n \ge 1$</span>, sử dụng tính trực chuẩn của <span class="math-inline">$\{e_k\}$</span> ta có</p>
+<div class="math-display">$$\|s_m - s_n\|^2 = \left\|\sum_{k=n+1}^m x_k e_k\right\|^2 = \sum_{k=n+1}^m |x_k|^2 \xrightarrow{m, n \to \infty} 0.$$</div>
+<p>Vậy <span class="math-inline">$\{s_n\}_{n=1}^\infty$</span> là một dãy Cauchy trong không gian Hilbert <span class="math-inline">$\mathcal{H}$</span>. Vì <span class="math-inline">$\mathcal{H}$</span> đầy đủ nên tồn tại phần tử <span class="math-inline">$s = \lim_{n \to \infty} s_n = \sum_{k=1}^\infty x_k e_k \in \mathcal{H}$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$x = s$</span> nhờ tính đầy đủ của hệ <span class="math-inline">$\{e_n\}$</span>.</strong></p>
+<p>Cố định một chỉ số <span class="math-inline">$m \ge 1$</span> bất kỳ. Với mọi <span class="math-inline">$n \ge m$</span>, ta đã chứng minh ở Bước 1 rằng <span class="math-inline">$\langle x - s_n, e_m \rangle = 0$</span>.</p>
+<p>Vì <span class="math-inline">$s_n \to s$</span> trong <span class="math-inline">$\mathcal{H}$</span> khi <span class="math-inline">$n \to \infty$</span> và tích vô hướng là liên tục theo từng biến (do <span class="math-inline">$|\langle u_n - u, v \rangle| \le \|u_n - u\|\|v\| \to 0$</span> theo bất đẳng thức Cauchy–Schwarz), cho <span class="math-inline">$n \to \infty$</span> ta thu được:</p>
+<div class="math-display">$$\langle x - s, e_m \rangle = \lim_{n \to \infty} \langle x - s_n, e_m \rangle = 0 \quad \forall m \ge 1.$$</div>
+<p>Do hệ <span class="math-inline">$\{e_m\}_{m=1}^\infty$</span> là hệ trực chuẩn <strong>đầy đủ</strong> trong <span class="math-inline">$\mathcal{H}$</span>, chỉ có duy nhất vector <span class="math-inline">$0$</span> trực giao với mọi <span class="math-inline">$e_m$</span>. Suy ra <span class="math-inline">$x - s = 0$</span>, tức là</p>
+<div class="math-display">$$x = s = \lim_{n \to \infty} s_n = \sum_{k=1}^\infty x_k e_k.$$</div>
+<p><strong>Bước 3: Suy ra đẳng thức Parseval.</strong></p>
+<p>Vì <span class="math-inline">$s_n \to x$</span> trong <span class="math-inline">$\mathcal{H}$</span> nên <span class="math-inline">$\lim_{n \to \infty} \|x - s_n\|^2 = 0$</span>. Cho <span class="math-inline">$n \to \infty$</span> ở hai vế của đẳng thức <span class="math-inline">$(*)$</span>, ta nhận được:</p>
+<div class="math-display">$$\|x\|^2 = \lim_{n \to \infty} \|x - s_n\|^2 + \lim_{n \to \infty} \sum_{k=1}^n |x_k|^2 = 0 + \sum_{k=1}^\infty |x_k|^2 = \sum_{k=1}^\infty |\langle x, e_k \rangle|^2.$$</div>
+<p>Với hai phần tử <span class="math-inline">$x, y \in \mathcal{H}$</span> bất kỳ, gọi <span class="math-inline">$x_k = \langle x, e_k \rangle$</span>, <span class="math-inline">$y_j = \langle y, e_j \rangle$</span>, theo Bước 2 ta có <span class="math-inline">$x = \lim_{n \to \infty} \sum_{k=1}^n x_k e_k$</span> và <span class="math-inline">$y = \lim_{n \to \infty} \sum_{j=1}^n y_j e_j$</span>. Nhờ tính liên tục của tích vô hướng theo hai biến và tính trực chuẩn <span class="math-inline">$\langle e_k, e_j \rangle = \delta_{kj}$</span>, ta có:</p>
+<div class="math-display">$$\langle x, y \rangle = \lim_{n \to \infty} \left\langle \sum_{k=1}^n x_k e_k, \sum_{j=1}^n y_j e_j \right\rangle = \lim_{n \to \infty} \sum_{k=1}^n \sum_{j=1}^n x_k \overline{y_j} \langle e_k, e_j \rangle = \lim_{n \to \infty} \sum_{k=1}^n x_k \overline{y_k} = \sum_{k=1}^\infty x_k \overline{y_k}.$$</div>
+<p>Đẳng thức Parseval được chứng minh hoàn toàn.</p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (3 điểm)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n \in \mathbb{N}}$</span> trong không gian Hilbert <span class="math-inline">$X$</span>. Xét dãy ánh xạ:</p>
+<div class="math-display">$$P_n : X \to X, \quad P_n(x) = \sum_{k=1}^n \langle x, e_k \rangle e_k, \quad \forall x \in X, \, n \in \mathbb{N}^*.$$</div>
+<p>a) Chứng minh rằng <span class="math-inline">$P_n(x)$</span> là hình chiếu trực giao của <span class="math-inline">$x$</span> lên không gian vector sinh bởi hệ <span class="math-inline">$\{e_1, e_2, \dots, e_n\}$</span>: <span class="math-inline">$X_n := \operatorname{span}\{e_1, \dots, e_n\}$</span>.</p>
+<p>b) Giả sử hệ <span class="math-inline">$\{e_n\}_{n \in \mathbb{N}}$</span> đầy đủ, <span class="math-inline">$I : X \to X$</span> là ánh xạ đồng nhất. Chứng minh rằng:</p>
+<div class="math-display">$$\lim_{n \to \infty} \|P_n(x) - I(x)\| = 0 \quad \forall x \in X,$$</div>
+<p>nhưng <span class="math-inline">$\|P_n - I\| \not\to 0$</span>.</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định lý hình chiếu trực giao lên không gian con đóng (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 1.2, trang 10–12; Bản đồ kiến thức mục 156, 157):</strong> Cho <span class="math-inline">$M$</span> là không gian con đóng của không gian Hilbert <span class="math-inline">$X$</span>. Khi đó mọi <span class="math-inline">$x \in X$</span> được biểu diễn một cách duy nhất dưới dạng <span class="math-inline">$x = y + z$</span> với <span class="math-inline">$y \in M$</span> và <span class="math-inline">$z \in M^\perp$</span>, trong đó <span class="math-inline">$y$</span> là phần tử của <span class="math-inline">$M$</span> gần <span class="math-inline">$x$</span> nhất (<span class="math-inline">$\|x - y\| \le \|x - u\|, \, \forall u \in M$</span>) và được gọi là <em>hình chiếu trực giao</em> của <span class="math-inline">$x$</span> lên <span class="math-inline">$M$</span>.</li><li><strong>Hệ trực chuẩn đầy đủ và đẳng thức Parseval (<code>Tuan_12-15_Khong_gian_Hilbert.pdf</code>, Chương 4, mục 1.3, trang 17–18; Bản đồ kiến thức mục 160, 161):</strong> Nếu <span class="math-inline">$\{e_n\}$</span> là hệ trực chuẩn đầy đủ trong không gian Hilbert <span class="math-inline">$X$</span>, thì mọi <span class="math-inline">$x \in X$</span> có khai triển Fourier hội tụ theo chuẩn <span class="math-inline">$x = \sum_{k=1}^\infty \langle x, e_k \rangle e_k$</span> và thỏa mãn <span class="math-inline">$\|x\|^2 = \sum_{k=1}^\infty |\langle x, e_k \rangle|^2$</span>.</li><li><strong>Hội tụ điểm và hội tụ theo chuẩn trong <span class="math-inline">$\mathcal{L}(X, X)$</span> (<code>Tuan_9-11.Kgian_dinh_chuan.pdf</code>, Chương 3, mục 2.3, trang 30; Bản đồ kiến thức mục 118, 124):</strong> Chuẩn của toán tử tuyến tính liên tục <span class="math-inline">$T : X \to X$</span> là <span class="math-inline">$\|T\| = \sup_{\|x\| = 1} \|Tx\|$</span>. Dãy <span class="math-inline">$\{T_n\} \subset \mathcal{L}(X, X)$</span> hội tụ điểm về <span class="math-inline">$T$</span> nếu <span class="math-inline">$\lim_{n \to \infty} \|T_n x - Tx\| = 0$</span> với mọi <span class="math-inline">$x \in X$</span>; hội tụ theo chuẩn về <span class="math-inline">$T$</span> nếu <span class="math-inline">$\lim_{n \to \infty} \|T_n - T\| = 0$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Làm rõ ký hiệu chỉ số của đề bài:</strong> Đề bài viết <span class="math-inline">$\{e_n\}_{n \in \mathbb{N}}$</span> nhưng định nghĩa <span class="math-inline">$P_n(x) = \sum_{k=1}^n \langle x, e_k \rangle e_k$</span> với <span class="math-inline">$n \in \mathbb{N}^*$</span>, nên theo quy ước chỉ số trong bài toán này <span class="math-inline">$\mathbb{N} = \{1, 2, 3, \dots\}$</span> (tức hệ trực chuẩn là <span class="math-inline">$\{e_1, e_2, \dots\}$</span> đếm được vô hạn).</li><li><p><strong>Ý (a):</strong> Để khẳng định <span class="math-inline">$P_n(x)$</span> là hình chiếu trực giao của <span class="math-inline">$x$</span> lên <span class="math-inline">$X_n = \operatorname{span}\{e_1, \dots, e_n\}$</span>, cần kiểm tra đủ <span class="math-inline">$3$</span> yếu tố:</p><ol><li><span class="math-inline">$P_n(x) \in X_n$</span>;</li><li><span class="math-inline">$x - P_n(x) \in X_n^\perp$</span> (bằng cách kiểm tra <span class="math-inline">$\langle x - P_n(x), e_j \rangle = 0$</span> với mọi <span class="math-inline">$1 \le j \le n$</span>, suy ra trực giao với mọi tổ hợp tuyến tính trong <span class="math-inline">$X_n$</span>);</li><li>Tính duy nhất của phân tích <span class="math-inline">$x = y + z$</span> (<span class="math-inline">$y \in X_n, z \in X_n^\perp$</span>) và tính chất cực tiểu <span class="math-inline">$\|x - P_n(x)\| \le \|x - u\|$</span> với mọi <span class="math-inline">$u \in X_n$</span> (cũng giải thích <span class="math-inline">$X_n$</span> hữu hạn chiều nên là không gian con đóng của <span class="math-inline">$X$</span>).</li></ol></li><li><p><strong>Ý (b):</strong></p><ul><li>Vế thứ nhất (<span class="math-inline">$\lim_{n \to \infty} \|P_n(x) - I(x)\| = 0$</span>): Suy trực tiếp từ tính đầy đủ của <span class="math-inline">$\{e_n\}_{n \ge 1}$</span> (hoặc áp dụng đẳng thức Parseval vừa chứng minh ở Câu 4 vào <span class="math-inline">$\|x - P_n(x)\|^2 = \|x\|^2 - \sum_{k=1}^n |\langle x, e_k \rangle|^2 \to 0$</span>).</li><li>Vế thứ hai (<span class="math-inline">$\|P_n - I\| \not\to 0$</span>): Chứng minh <span class="math-inline">$P_n - I \in \mathcal{L}(X, X)$</span>, rồi chọn phần tử thử <span class="math-inline">$x = e_{n+1}$</span> có <span class="math-inline">$\|e_{n+1}\| = 1$</span> để tính <span class="math-inline">$(P_n - I)(e_{n+1}) = -e_{n+1}$</span>, suy ra <span class="math-inline">$\|P_n - I\| \ge 1$</span> với mọi <span class="math-inline">$n \in \mathbb{N}^*$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (a), chỉ chứng minh <span class="math-inline">$x - P_n(x) \perp e_j$</span> mà quên suy ra trực giao với mọi <span class="math-inline">$u \in X_n$</span> hoặc quên nêu tính duy nhất / tính đóng của <span class="math-inline">$X_n$</span>; ở ý (b), quên kiểm tra <span class="math-inline">$P_n - I$</span> là toán tử tuyến tính bị chặn trước khi lấy chuẩn <span class="math-inline">$\|P_n - I\|$</span>, hoặc chọn <span class="math-inline">$e_n$</span> thay vì <span class="math-inline">$e_{n+1}$</span> (vì <span class="math-inline">$P_n(e_n) = e_n$</span> nên <span class="math-inline">$(P_n - I)(e_n) = 0$</span>!).</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><em>(Quy ước ký hiệu: Vì công thức <span class="math-inline">$P_n(x) = \sum_{k=1}^n \langle x, e_k \rangle e_k$</span> lấy tổng từ <span class="math-inline">$k = 1$</span>, tập chỉ số <span class="math-inline">$\mathbb{N}$</span> của hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n \in \mathbb{N}}$</span> được hiểu là <span class="math-inline">$\mathbb{N}^* = \{1, 2, 3, \dots\}$</span>, tức hệ trực chuẩn đếm được <span class="math-inline">$\{e_1, e_2, \dots\}$</span> trong <span class="math-inline">$X$</span>.)</em></p>
+<p><strong>a) Chứng minh <span class="math-inline">$P_n(x)$</span> là hình chiếu trực giao của <span class="math-inline">$x$</span> lên <span class="math-inline">$X_n = \operatorname{span}\{e_1, \dots, e_n\}$</span>:</strong></p>
+<p>Cố định <span class="math-inline">$n \in \mathbb{N}^*$</span> và lấy bất kỳ <span class="math-inline">$x \in X$</span>. Gọi <span class="math-inline">$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$</span> là trường vô hướng của không gian Hilbert <span class="math-inline">$X$</span>.</p>
+<ol><li><p><strong>Kiểm tra <span class="math-inline">$P_n(x) \in X_n$</span>:</strong><br>
+Vì <span class="math-inline">$P_n(x) = \sum_{k=1}^n \langle x, e_k \rangle e_k$</span> là một tổ hợp tuyến tính của các vector <span class="math-inline">$e_1, e_2, \dots, e_n$</span> với các hệ số vô hướng <span class="math-inline">$\langle x, e_k \rangle \in \mathbb{K}$</span>, nên hiển nhiên</p><div class="math-display">$$P_n(x) \in \operatorname{span}\{e_1, \dots, e_n\} = X_n.$$</div></li><li><p><strong>Kiểm tra <span class="math-inline">$x - P_n(x) \in X_n^\perp$</span>:</strong><br>
+Với mỗi <span class="math-inline">$j \in \{1, 2, \dots, n\}$</span>, sử dụng tính tuyến tính ở biến thứ nhất của tích vô hướng và tính trực chuẩn <span class="math-inline">$\langle e_k, e_j \rangle = \delta_{kj}$</span>:</p><p>Với mọi phần tử <span class="math-inline">$u \in X_n$</span>, tồn tại các vô hướng <span class="math-inline">$\alpha_1, \dots, \alpha_n \in \mathbb{K}$</span> sao cho <span class="math-inline">$u = \sum_{j=1}^n \alpha_j e_j$</span>. Khi đó:</p><p>(Nếu <span class="math-inline">$\mathbb{K} = \mathbb{R}$</span> thì <span class="math-inline">$\overline{\alpha_j} = \alpha_j$</span>.) Suy ra <span class="math-inline">$x - P_n(x) \perp u$</span> với mọi <span class="math-inline">$u \in X_n$</span>, hay</p><div class="math-display">$$\langle x - P_n(x), e_j \rangle = \left\langle x - \sum_{k=1}^n \langle x, e_k \rangle e_k, \, e_j \right\rangle = \langle x, e_j \rangle - \sum_{k=1}^n \langle x, e_k \rangle \langle e_k, e_j \rangle = \langle x, e_j \rangle - \sum_{k=1}^n \langle x, e_k \rangle \delta_{kj} = \langle x, e_j \rangle - \langle x, e_j \rangle = 0.$$</div><div class="math-display">$$\langle x - P_n(x), u \rangle = \left\langle x - P_n(x), \sum_{j=1}^n \alpha_j e_j \right\rangle = \sum_{j=1}^n \overline{\alpha_j} \langle x - P_n(x), e_j \rangle = 0.$$</div><div class="math-display">$$x - P_n(x) \in X_n^\perp.$$</div></li><li><p><strong>Tính chất cực tiểu khoảng cách và tính duy nhất (đồng thời <span class="math-inline">$X_n$</span> đóng):</strong></p><p>Đẳng thức xảy ra khi và chỉ khi <span class="math-inline">$\|P_n(x) - u\| = 0 \iff u = P_n(x)$</span>.</p><p>nên <span class="math-inline">$\|P_n(x) - y\|^2 = \langle P_n(x) - y, P_n(x) - y \rangle = 0 \implies y = P_n(x)$</span> và <span class="math-inline">$z = x - P_n(x)$</span>.</p><ul><li>Trước hết, <span class="math-inline">$X_n = \operatorname{span}\{e_1, \dots, e_n\}$</span> là không gian vector con hữu hạn chiều (<span class="math-inline">$\dim X_n = n$</span>, vì hệ trực chuẩn <span class="math-inline">$\{e_1, \dots, e_n\}$</span> độc lập tuyến tính) trong không gian Hilbert <span class="math-inline">$X$</span>, nên <span class="math-inline">$X_n$</span> đầy đủ (đẳng cấu tuyến tính đồng phôi với <span class="math-inline">$\mathbb{K}^n$</span>) và do đó <span class="math-inline">$X_n$</span> là một không gian con đóng của <span class="math-inline">$X$</span>.</li><li>Với mọi <span class="math-inline">$u \in X_n$</span>, ta có <span class="math-inline">$P_n(x) - u \in X_n$</span>. Vì <span class="math-inline">$x - P_n(x) \in X_n^\perp$</span> nên <span class="math-inline">$(x - P_n(x)) \perp (P_n(x) - u)$</span>. Áp dụng định lý Pythagore:</li></ul><div class="math-display">$$\|x - u\|^2 = \|(x - P_n(x)) + (P_n(x) - u)\|^2 = \|x - P_n(x)\|^2 + \|P_n(x) - u\|^2 \ge \|x - P_n(x)\|^2.$$</div><ul><li>Hơn nữa, nếu <span class="math-inline">$x = y + z$</span> với <span class="math-inline">$y \in X_n$</span> và <span class="math-inline">$z \in X_n^\perp$</span>, thì từ <span class="math-inline">$P_n(x) + (x - P_n(x)) = y + z$</span> suy ra</li></ul><div class="math-display">$$P_n(x) - y = z - (x - P_n(x)) \in X_n \cap X_n^\perp,$$</div></li></ol>
+<p>Vậy theo Định lý hình chiếu trực giao lên không gian con đóng, <span class="math-inline">$P_n(x)$</span> là hình chiếu trực giao duy nhất của <span class="math-inline">$x$</span> lên <span class="math-inline">$X_n = \operatorname{span}\{e_1, \dots, e_n\}$</span>.</p>
+<p><strong>b) Chứng minh <span class="math-inline">$\lim_{n \to \infty} \|P_n(x) - I(x)\| = 0$</span> với mọi <span class="math-inline">$x \in X$</span>, nhưng <span class="math-inline">$\|P_n - I\| \not\to 0$</span>:</strong></p>
+<ol><li><p><strong>Chứng minh <span class="math-inline">$\lim_{n \to \infty} \|P_n(x) - I(x)\| = 0$</span> với mọi <span class="math-inline">$x \in X$</span>:</strong><br>
+Lấy bất kỳ <span class="math-inline">$x \in X$</span>. Từ ý (a), <span class="math-inline">$x - P_n(x) \in X_n^\perp$</span> và <span class="math-inline">$P_n(x) \in X_n$</span>, nên <span class="math-inline">$(x - P_n(x)) \perp P_n(x)$</span>. Theo định lý Pythagore:</p><p>Mặt khác, vì <span class="math-inline">$\{e_1, \dots, e_n\}$</span> trực chuẩn nên</p><p>Do <span class="math-inline">$I(x) = x$</span>, ta thu được</p><p>Vì hệ trực chuẩn <span class="math-inline">$\{e_n\}_{n=1}^\infty$</span> là hệ đầy đủ trong không gian Hilbert <span class="math-inline">$X$</span>, theo đẳng thức Parseval (đã chứng minh ở Câu <span class="math-inline">$4$</span>), ta có <span class="math-inline">$\|x\|^2 = \sum_{k=1}^\infty |\langle x, e_k \rangle|^2$</span>. Do đó, khi <span class="math-inline">$n \to \infty$</span>:</p><p>Suy ra</p><div class="math-display">$$\|x\|^2 = \|x - P_n(x)\|^2 + \|P_n(x)\|^2.$$</div><div class="math-display">$$\|P_n(x)\|^2 = \left\|\sum_{k=1}^n \langle x, e_k \rangle e_k\right\|^2 = \sum_{k=1}^n |\langle x, e_k \rangle|^2.$$</div><div class="math-display">$$\|P_n(x) - I(x)\|^2 = \|x - P_n(x)\|^2 = \|x\|^2 - \sum_{k=1}^n |\langle x, e_k \rangle|^2.$$</div><div class="math-display">$$\lim_{n \to \infty} \|P_n(x) - I(x)\|^2 = \|x\|^2 - \lim_{n \to \infty} \sum_{k=1}^n |\langle x, e_k \rangle|^2 = \|x\|^2 - \sum_{k=1}^\infty |\langle x, e_k \rangle|^2 = 0.$$</div><div class="math-display">$$\lim_{n \to \infty} \|P_n(x) - I(x)\| = 0 \quad \forall x \in X.$$</div></li><li><p><strong>Chứng minh <span class="math-inline">$\|P_n - I\| \not\to 0$</span>:</strong><br>
+Trước hết, kiểm tra <span class="math-inline">$P_n - I$</span> là toán tử tuyến tính liên tục trên <span class="math-inline">$X$</span> (để chuẩn toán tử <span class="math-inline">$\|P_n - I\|$</span> xác định):</p><p>Do <span class="math-inline">$P_n$</span> và <span class="math-inline">$I$</span> đều tuyến tính, hiệu <span class="math-inline">$P_n - I$</span> là toán tử tuyến tính trên <span class="math-inline">$X$</span>.</p><p>Vậy <span class="math-inline">$P_n - I$</span> là toán tử tuyến tính bị chặn (liên tục) trên <span class="math-inline">$X$</span> và <span class="math-inline">$\|P_n - I\| \le 1$</span>.</p><p>Bây giờ, với mỗi <span class="math-inline">$n \in \mathbb{N}^*$</span> cố định, xét phần tử <span class="math-inline">$e_{n+1}$</span> của hệ trực chuẩn <span class="math-inline">$\{e_k\}_{k=1}^\infty$</span>. Ta có <span class="math-inline">$\|e_{n+1}\| = 1$</span> (nói riêng <span class="math-inline">$e_{n+1} \neq 0$</span>), và với mọi <span class="math-inline">$k \in \{1, 2, \dots, n\}$</span> thì <span class="math-inline">$k \neq n + 1$</span>, nên <span class="math-inline">$\langle e_{n+1}, e_k \rangle = 0$</span>. Từ đó:</p><p>Suy ra</p><p>do đó</p><p>Theo công thức chuẩn của toán tử tuyến tính liên tục, với mọi <span class="math-inline">$n \in \mathbb{N}^*$</span>:</p><p>(Kết hợp với <span class="math-inline">$\|P_n - I\| \le 1$</span>, thực chất ta có <span class="math-inline">$\|P_n - I\| = 1$</span> với mọi <span class="math-inline">$n \in \mathbb{N}^*$</span>.)</p><p>Vì <span class="math-inline">$\|P_n - I\| \ge 1$</span> với mọi <span class="math-inline">$n \in \mathbb{N}^*$</span>, dãy <span class="math-inline">$\{\|P_n - I\|\}$</span> không thể hội tụ về <span class="math-inline">$0$</span>, tức là</p><ul><li>Với mọi <span class="math-inline">$x, y \in X$</span> và <span class="math-inline">$\alpha, \beta \in \mathbb{K}$</span>, theo tính tuyến tính ở biến thứ nhất của tích vô hướng:</li></ul><div class="math-display">$$P_n(\alpha x + \beta y) = \sum_{k=1}^n \langle \alpha x + \beta y, e_k \rangle e_k = \alpha \sum_{k=1}^n \langle x, e_k \rangle e_k + \beta \sum_{k=1}^n \langle y, e_k \rangle e_k = \alpha P_n(x) + \beta P_n(y).$$</div><ul><li>Với mọi <span class="math-inline">$x \in X$</span>, từ đẳng thức <span class="math-inline">$\|x\|^2 = \|P_n(x) - I(x)\|^2 + \|P_n(x)\|^2$</span> ở trên suy ra</li></ul><div class="math-display">$$\|(P_n - I)(x)\| \le \|x\| \quad \forall x \in X.$$</div><div class="math-display">$$P_n(e_{n+1}) = \sum_{k=1}^n \langle e_{n+1}, e_k \rangle e_k = 0.$$</div><div class="math-display">$$(P_n - I)(e_{n+1}) = P_n(e_{n+1}) - I(e_{n+1}) = 0 - e_{n+1} = -e_{n+1},$$</div><div class="math-display">$$\|(P_n - I)(e_{n+1})\| = \|-e_{n+1}\| = \|e_{n+1}\| = 1.$$</div><div class="math-display">$$\|P_n - I\| = \sup_{\|x\| = 1} \|(P_n - I)(x)\| \ge \|(P_n - I)(e_{n+1})\| = 1.$$</div><div class="math-display">$$\|P_n - I\| \not\to 0.$$</div></li></ol>
+<hr>
+<h3 id="sec-28" class="q-title">Câu 6 (1,5 điểm)</h3>
+<h4 id="sec-29" class="sub-head sub-de">1. Đề bài</h4>
+<p>Phát biểu và chứng minh cách làm đầy đủ một không gian độ đo.</p>
+<h4 id="sec-30" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong><span class="math-inline">$\sigma$</span>-đại số và không gian đo (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, Chương 2, mục 1.2, trang 8–10; Bản đồ kiến thức mục 65, 66):</strong></p><ul><li><span class="math-inline">$(X, \mathcal{F}, \mu)$</span> là một không gian đo nếu <span class="math-inline">$\mathcal{F}$</span> là một <span class="math-inline">$\sigma$</span>-đại số trên <span class="math-inline">$X$</span> (thỏa mãn <span class="math-inline">$X \in \mathcal{F}$</span>, đóng kín với phép lấy phần bù và đóng kín với phép hợp đếm được) và <span class="math-inline">$\mu : \mathcal{F} \to [0, +\infty]$</span> là một độ đo (<span class="math-inline">$\mu(\emptyset) = 0$</span> và <span class="math-inline">$\mu$</span> có tính <span class="math-inline">$\sigma$</span>-cộng tính).</li><li>Các tính chất cơ bản của độ đo (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, trang 12; Bản đồ kiến thức mục 67): tính đơn điệu (<span class="math-inline">$A \subset B \implies \mu(A) \le \mu(B)$</span>) và tính dưới <span class="math-inline">$\sigma$</span>-cộng tính (<span class="math-inline">$\mu(\bigcup_{n=1}^\infty A_n) \le \sum_{n=1}^\infty \mu(A_n)$</span>).</li></ul></li><li><p><strong>Độ đo đủ (<code>Tuan_6-8_Do_do_tich_phan.pdf</code>, Chương 2, mục 1.3, trang 22; Bản đồ kiến thức mục 73):</strong> Độ đo <span class="math-inline">$\mu$</span> trên <span class="math-inline">$\sigma$</span>-đại số <span class="math-inline">$\mathcal{F}$</span> được gọi là <em>độ đo đủ</em> nếu mọi tập con của tập có độ đo <span class="math-inline">$0$</span> đều đo được và có độ đo <span class="math-inline">$0$</span>:</p><p>Khi đó <span class="math-inline">$(X, \mathcal{F}, \mu)$</span> gọi là <em>không gian độ đo đủ</em>.</p><div class="math-display">$$N \subset E, \; E \in \mathcal{F}, \; \mu(E) = 0 \implies N \in \mathcal{F} \text{ và } \mu(N) = 0.$$</div></li></ul>
+<h4 id="sec-31" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Cấu trúc xây dựng chuẩn theo giáo trình &amp; bài tập HUST (<code>Baitap.pdf</code>, Chương 2, Bài 6):</strong></p><ol><li><p>Từ không gian đo <span class="math-inline">$(X, \mathcal{F}, \mu)$</span>, định nghĩa họ tập mở rộng</p><p>và gán <span class="math-inline">$\mu^*(E) := \mu(A)$</span>. (Cũng nêu cách viết tương đương <span class="math-inline">$\mathcal{F}^* = \{A \cup N : A \in \mathcal{F}, \exists M \in \mathcal{F}, N \subset M, \mu(M) = 0\}$</span>.)</p><div class="math-display">$$\mathcal{F}^* = \{E \subset X : \exists A, B \in \mathcal{F} \text{ sao cho } A \subset E \subset B \text{ và } \mu(B \setminus A) = 0\},$$</div></li><li><p>Chứng minh lần lượt <span class="math-inline">$4$</span> bước đầy đủ:</p><ul><li><strong>Bước 1:</strong> <span class="math-inline">$\mu^*$</span> xác định tốt (độc lập với cách chọn <span class="math-inline">$A, B \in \mathcal{F}$</span>). Dùng phân tích <span class="math-inline">$A_1 = (A_1 \cap A_2) \cup (A_1 \setminus A_2)$</span> để tránh phép trừ <span class="math-inline">$\infty - \infty$</span> khi <span class="math-inline">$\mu(A_1) = +\infty$</span>.</li><li><strong>Bước 2:</strong> <span class="math-inline">$\mathcal{F} \subset \mathcal{F}^*$</span>, <span class="math-inline">$\mu^*|_{\mathcal{F}} = \mu$</span>, và <span class="math-inline">$\mathcal{F}^*$</span> là một <span class="math-inline">$\sigma$</span>-đại số trên <span class="math-inline">$X$</span>.</li><li><strong>Bước 3:</strong> <span class="math-inline">$\mu^*$</span> là một độ đo trên <span class="math-inline">$\mathcal{F}^*$</span> và <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> là không gian độ đo đủ.</li><li><strong>Bước 4:</strong> Tính tối tiểu (duy nhất nhỏ nhất): mọi mở rộng đủ <span class="math-inline">$(X, \mathcal{G}, \nu)$</span> của <span class="math-inline">$(X, \mathcal{F}, \mu)$</span> đều thỏa mãn <span class="math-inline">$\mathcal{F}^* \subset \mathcal{G}$</span> và <span class="math-inline">$\nu|_{\mathcal{F}^*} = \mu^*$</span>.</li></ul></li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên chứng minh <span class="math-inline">$\mu^*$</span> <em>xác định tốt</em> (không phụ thuộc cách chọn <span class="math-inline">$A, B$</span>); hoặc dùng phép trừ <span class="math-inline">$\mu(B_1) - \mu(A_1)$</span> khi <span class="math-inline">$\mu(A_1)$</span> có thể bằng <span class="math-inline">$+\infty$</span>; hoặc quên chứng minh <span class="math-inline">$\mu^*$</span> thực sự là độ đo đủ trên <span class="math-inline">$\mathcal{F}^*$</span>.</li></ul>
+<h4 id="sec-32" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>1. Phát biểu (Cách làm đầy đủ một không gian độ đo):</strong></p>
+<p>Cho một không gian đo <span class="math-inline">$(X, \mathcal{F}, \mu)$</span> bất kỳ (trong đó <span class="math-inline">$\mathcal{F}$</span> là một <span class="math-inline">$\sigma$</span>-đại số trên <span class="math-inline">$X$</span> và <span class="math-inline">$\mu : \mathcal{F} \to [0, +\infty]$</span> là một độ đo). Đặt</p>
+<div class="math-display">$$\mathcal{F}^* = \{E \subset X : \exists A, B \in \mathcal{F} \text{ sao cho } A \subset E \subset B \text{ và } \mu(B \setminus A) = 0\}.$$</div>
+<p><em>(Nhận xét tương đương: <span class="math-inline">$\mathcal{F}^*$</span> cũng có thể viết dưới dạng <span class="math-inline">$\mathcal{F}^* = \{A \cup N : A \in \mathcal{F}, \; \exists M \in \mathcal{F} \text{ sao cho } N \subset M \text{ và } \mu(M) = 0\}$</span>, vì với <span class="math-inline">$A \subset E \subset B$</span> ta viết <span class="math-inline">$E = A \cup (E \setminus A)$</span> với <span class="math-inline">$E \setminus A \subset B \setminus A$</span>, và ngược lại với <span class="math-inline">$E = A \cup N$</span>, <span class="math-inline">$N \subset M$</span> ta chọn <span class="math-inline">$B = A \cup M$</span>.)</em></p>
+<p>Với mỗi <span class="math-inline">$E \in \mathcal{F}^*$</span>, chọn <span class="math-inline">$A, B \in \mathcal{F}$</span> sao cho <span class="math-inline">$A \subset E \subset B$</span> và <span class="math-inline">$\mu(B \setminus A) = 0$</span>, rồi định nghĩa</p>
+<div class="math-display">$$\mu^*(E) := \mu(A).$$</div>
+<p>Khi đó:</p>
+<ol><li>Hàm tập <span class="math-inline">$\mu^*$</span> xác định tốt (giá trị <span class="math-inline">$\mu^*(E)$</span> không phụ thuộc vào cách chọn cặp <span class="math-inline">$A, B \in \mathcal{F}$</span>).</li><li><span class="math-inline">$\mathcal{F}^*$</span> là một <span class="math-inline">$\sigma$</span>-đại số trên <span class="math-inline">$X$</span> chứa <span class="math-inline">$\mathcal{F}$</span>, và hạn chế <span class="math-inline">$\mu^*|_{\mathcal{F}} = \mu$</span>.</li><li><span class="math-inline">$\mu^*$</span> là một độ đo trên <span class="math-inline">$\mathcal{F}^*$</span> và <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> là một <strong>không gian độ đo đủ</strong>.</li><li><span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> là mở rộng đủ nhỏ nhất của <span class="math-inline">$(X, \mathcal{F}, \mu)$</span>: nếu <span class="math-inline">$(X, \mathcal{G}, \nu)$</span> là một không gian độ đo đủ với <span class="math-inline">$\mathcal{F} \subset \mathcal{G}$</span> và <span class="math-inline">$\nu|_{\mathcal{F}} = \mu$</span>, thì <span class="math-inline">$\mathcal{F}^* \subset \mathcal{G}$</span> và <span class="math-inline">$\nu|_{\mathcal{F}^*} = \mu^*$</span>.</li></ol>
+<p>Không gian <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> được gọi là <strong>sự làm đầy đủ</strong> (hay <em>bao đầy đủ</em>) của không gian độ đo <span class="math-inline">$(X, \mathcal{F}, \mu)$</span>.</p>
+<p><strong>2. Chứng minh:</strong></p>
+<p><strong>Bước 1: Chứng minh <span class="math-inline">$\mu^*$</span> xác định tốt.</strong></p>
+<p>Giả sử <span class="math-inline">$E \in \mathcal{F}^*$</span> và tồn tại hai cặp tập <span class="math-inline">$(A_1, B_1)$</span> và <span class="math-inline">$(A_2, B_2)$</span> trong <span class="math-inline">$\mathcal{F}$</span> sao cho</p>
+<div class="math-display">$$A_1 \subset E \subset B_1, \quad \mu(B_1 \setminus A_1) = 0 \qquad \text{và} \qquad A_2 \subset E \subset B_2, \quad \mu(B_2 \setminus A_2) = 0.$$</div>
+<p>Vì <span class="math-inline">$A_1 \subset E \subset B_2$</span>, ta có <span class="math-inline">$A_1 \setminus A_2 \subset B_2 \setminus A_2$</span>. Vì <span class="math-inline">$A_1 \setminus A_2 \in \mathcal{F}$</span> và <span class="math-inline">$B_2 \setminus A_2 \in \mathcal{F}$</span>, theo tính đơn điệu của độ đo <span class="math-inline">$\mu$</span>:</p>
+<div class="math-display">$$0 \le \mu(A_1 \setminus A_2) \le \mu(B_2 \setminus A_2) = 0 \implies \mu(A_1 \setminus A_2) = 0.$$</div>
+<p>Phân tích <span class="math-inline">$A_1 = (A_1 \cap A_2) \cup (A_1 \setminus A_2)$</span> thành hợp rời nhau của hai tập thuộc <span class="math-inline">$\mathcal{F}$</span>, theo tính cộng tính của <span class="math-inline">$\mu$</span> ta được:</p>
+<div class="math-display">$$\mu(A_1) = \mu(A_1 \cap A_2) + \mu(A_1 \setminus A_2) = \mu(A_1 \cap A_2) + 0 = \mu(A_1 \cap A_2).$$</div>
+<p>Lập luận đối xứng từ <span class="math-inline">$A_2 \subset E \subset B_1$</span>, ta có <span class="math-inline">$A_2 \setminus A_1 \subset B_1 \setminus A_1$</span>, suy ra</p>
+<div class="math-display">$$0 \le \mu(A_2 \setminus A_1) \le \mu(B_1 \setminus A_1) = 0 \implies \mu(A_2 \setminus A_1) = 0.$$</div>
+<p>Phân tích <span class="math-inline">$A_2 = (A_1 \cap A_2) \cup (A_2 \setminus A_1)$</span> thành hợp rời nhau của hai tập thuộc <span class="math-inline">$\mathcal{F}$</span>, ta thu được:</p>
+<div class="math-display">$$\mu(A_2) = \mu(A_1 \cap A_2) + \mu(A_2 \setminus A_1) = \mu(A_1 \cap A_2) + 0 = \mu(A_1 \cap A_2).$$</div>
+<p>Vậy <span class="math-inline">$\mu(A_1) = \mu(A_2)$</span>, chứng tỏ <span class="math-inline">$\mu^*(E)$</span> không phụ thuộc vào cách chọn cặp <span class="math-inline">$A, B \in \mathcal{F}$</span>.</p>
+<p><strong>Bước 2: Chứng minh <span class="math-inline">$\mathcal{F} \subset \mathcal{F}^*$</span>, <span class="math-inline">$\mu^*|_{\mathcal{F}} = \mu$</span> và <span class="math-inline">$\mathcal{F}^*$</span> là <span class="math-inline">$\sigma$</span>-đại số trên <span class="math-inline">$X$</span>.</strong></p>
+<ul><li>Với mọi <span class="math-inline">$E \in \mathcal{F}$</span>, chọn <span class="math-inline">$A = B = E \in \mathcal{F}$</span>, ta có <span class="math-inline">$E \subset E \subset E$</span> và <span class="math-inline">$\mu(E \setminus E) = \mu(\emptyset) = 0$</span>. Do đó <span class="math-inline">$E \in \mathcal{F}^*$</span> và <span class="math-inline">$\mu^*(E) = \mu(E)$</span>. Suy ra <span class="math-inline">$\mathcal{F} \subset \mathcal{F}^*$</span> và <span class="math-inline">$\mu^*|_{\mathcal{F}} = \mu$</span>.</li><li><p>Kiểm tra <span class="math-inline">$3$</span> tiên đề của <span class="math-inline">$\sigma$</span>-đại số cho <span class="math-inline">$\mathcal{F}^*$</span>:</p><ol><li><em>Chứa <span class="math-inline">$X$</span>:</em> Vì <span class="math-inline">$X \in \mathcal{F}$</span> và <span class="math-inline">$\mathcal{F} \subset \mathcal{F}^*$</span>, ta có <span class="math-inline">$X \in \mathcal{F}^*$</span>.</li><li><p><em>Đóng kín đối với phần bù:</em> Lấy <span class="math-inline">$E \in \mathcal{F}^*$</span>. Khi đó tồn tại <span class="math-inline">$A, B \in \mathcal{F}$</span> sao cho <span class="math-inline">$A \subset E \subset B$</span> và <span class="math-inline">$\mu(B \setminus A) = 0$</span>. Lấy phần bù trong <span class="math-inline">$X$</span>, ta được:</p><p>Vì <span class="math-inline">$\mathcal{F}$</span> là <span class="math-inline">$\sigma$</span>-đại số nên <span class="math-inline">$X \setminus B \in \mathcal{F}$</span> và <span class="math-inline">$X \setminus A \in \mathcal{F}$</span>. Hơn nữa,</p><p>nên <span class="math-inline">$\mu((X \setminus A) \setminus (X \setminus B)) = \mu(B \setminus A) = 0$</span>. Vậy <span class="math-inline">$X \setminus E \in \mathcal{F}^*$</span>.</p><div class="math-display">$$X \setminus B \subset X \setminus E \subset X \setminus A.$$</div><div class="math-display">$$(X \setminus A) \setminus (X \setminus B) = (X \setminus A) \cap B = B \setminus A,$$</div></li><li><p><em>Đóng kín đối với hợp đếm được:</em> Cho dãy tập hợp <span class="math-inline">$\{E_n\}_{n=1}^\infty \subset \mathcal{F}^*$</span>. Với mỗi <span class="math-inline">$n \ge 1$</span>, tồn tại <span class="math-inline">$A_n, B_n \in \mathcal{F}$</span> sao cho <span class="math-inline">$A_n \subset E_n \subset B_n$</span> và <span class="math-inline">$\mu(B_n \setminus A_n) = 0$</span>. Đặt</p><p>Vì <span class="math-inline">$\mathcal{F}$</span> là <span class="math-inline">$\sigma$</span>-đại số nên <span class="math-inline">$A \in \mathcal{F}$</span>, <span class="math-inline">$B \in \mathcal{F}$</span>, và rõ ràng <span class="math-inline">$A \subset E \subset B$</span>. Mặt khác, với mọi <span class="math-inline">$x \in B \setminus A$</span>, tồn tại <span class="math-inline">$n \ge 1$</span> sao cho <span class="math-inline">$x \in B_n$</span> và <span class="math-inline">$x \notin \bigcup_{k=1}^\infty A_k$</span>, suy ra <span class="math-inline">$x \notin A_n$</span>, tức là <span class="math-inline">$x \in B_n \setminus A_n$</span>. Do đó:</p><p>Theo tính đơn điệu và tính dưới <span class="math-inline">$\sigma$</span>-cộng tính của độ đo <span class="math-inline">$\mu$</span> trên <span class="math-inline">$\mathcal{F}$</span>:</p><p>Suy ra <span class="math-inline">$\mu(B \setminus A) = 0$</span>, chứng tỏ <span class="math-inline">$E = \bigcup_{n=1}^\infty E_n \in \mathcal{F}^*$</span>.</p><div class="math-display">$$A = \bigcup_{n=1}^\infty A_n, \qquad E = \bigcup_{n=1}^\infty E_n, \qquad B = \bigcup_{n=1}^\infty B_n.$$</div><div class="math-display">$$B \setminus A \subset \bigcup_{n=1}^\infty (B_n \setminus A_n).$$</div><div class="math-display">$$0 \le \mu(B \setminus A) \le \mu\left(\bigcup_{n=1}^\infty (B_n \setminus A_n)\right) \le \sum_{n=1}^\infty \mu(B_n \setminus A_n) = \sum_{n=1}^\infty 0 = 0.$$</div></li></ol></li></ul>
+<p>Vậy <span class="math-inline">$\mathcal{F}^*$</span> là một <span class="math-inline">$\sigma$</span>-đại số trên <span class="math-inline">$X$</span>.</p>
+<p><strong>Bước 3: Chứng minh <span class="math-inline">$\mu^*$</span> là độ đo trên <span class="math-inline">$\mathcal{F}^*$</span> và <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> là không gian độ đo đủ.</strong></p>
+<ul><li><em>Tính không âm và giá trị tại tập rỗng:</em> Với mọi <span class="math-inline">$E \in \mathcal{F}^*$</span>, <span class="math-inline">$\mu^*(E) = \mu(A) \in [0, +\infty]$</span>. Vì <span class="math-inline">$\emptyset \in \mathcal{F}$</span>, ta có <span class="math-inline">$\mu^*(\emptyset) = \mu(\emptyset) = 0$</span>.</li><li><p><em>Tính <span class="math-inline">$\sigma$</span>-cộng tính:</em> Cho dãy <span class="math-inline">$\{E_n\}_{n=1}^\infty \subset \mathcal{F}^*$</span> đôi một rời nhau (<span class="math-inline">$E_i \cap E_j = \emptyset$</span> với <span class="math-inline">$i \neq j$</span>). Với mỗi <span class="math-inline">$n \ge 1$</span>, tồn tại <span class="math-inline">$A_n, B_n \in \mathcal{F}$</span> sao cho <span class="math-inline">$A_n \subset E_n \subset B_n$</span> và <span class="math-inline">$\mu(B_n \setminus A_n) = 0$</span>.<br>
+Vì <span class="math-inline">$A_n \subset E_n$</span> và các <span class="math-inline">$E_n$</span> đôi một rời nhau, các tập <span class="math-inline">$A_n \in \mathcal{F}$</span> cũng đôi một rời nhau. Đặt <span class="math-inline">$A = \bigcup_{n=1}^\infty A_n \in \mathcal{F}$</span> và <span class="math-inline">$B = \bigcup_{n=1}^\infty B_n \in \mathcal{F}$</span>. Như đã chứng minh ở Bước 2, ta có <span class="math-inline">$A \subset \bigcup_{n=1}^\infty E_n \subset B$</span> và <span class="math-inline">$\mu(B \setminus A) = 0$</span>.<br>
+Theo định nghĩa của <span class="math-inline">$\mu^*$</span> và tính <span class="math-inline">$\sigma$</span>-cộng tính của <span class="math-inline">$\mu$</span> trên <span class="math-inline">$\mathcal{F}$</span>:</p><p>Vậy <span class="math-inline">$\mu^*$</span> là một độ đo trên <span class="math-inline">$\mathcal{F}^*$</span>, nên <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> là một không gian đo.</p><div class="math-display">$$\mu^*\left(\bigcup_{n=1}^\infty E_n\right) = \mu(A) = \mu\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mu(A_n) = \sum_{n=1}^\infty \mu^*(E_n).$$</div></li><li><p><em>Tính đủ của <span class="math-inline">$\mu^*$</span>:</em> Giả sử <span class="math-inline">$N \subset E$</span> với <span class="math-inline">$E \in \mathcal{F}^*$</span> và <span class="math-inline">$\mu^*(E) = 0$</span>.<br>
+Vì <span class="math-inline">$E \in \mathcal{F}^*$</span>, tồn tại <span class="math-inline">$A, B \in \mathcal{F}$</span> sao cho <span class="math-inline">$A \subset E \subset B$</span> và <span class="math-inline">$\mu(B \setminus A) = 0$</span>. Theo định nghĩa <span class="math-inline">$\mu^*(E) = \mu(A)$</span>, nên <span class="math-inline">$\mu(A) = 0$</span>.<br>
+Xét cặp tập <span class="math-inline">$\emptyset, B \in \mathcal{F}$</span>. Ta có <span class="math-inline">$\emptyset \subset N \subset E \subset B$</span>, và vì <span class="math-inline">$B = A \cup (B \setminus A)$</span> là hợp rời nhau của hai tập thuộc <span class="math-inline">$\mathcal{F}$</span>, ta có</p><p>Theo định nghĩa của <span class="math-inline">$\mathcal{F}^*$</span> và <span class="math-inline">$\mu^*$</span>, suy ra <span class="math-inline">$N \in \mathcal{F}^*$</span> và <span class="math-inline">$\mu^*(N) = \mu(\emptyset) = 0$</span>.<br>
+Vậy <span class="math-inline">$\mu^*$</span> là độ đo đủ trên <span class="math-inline">$\mathcal{F}^*$</span>, tức là <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span> là một không gian độ đo đủ.</p><div class="math-display">$$\mu(B \setminus \emptyset) = \mu(B) = \mu(A) + \mu(B \setminus A) = 0 + 0 = 0.$$</div></li></ul>
+<p><strong>Bước 4: Chứng minh tính nhỏ nhất của bao đầy đủ <span class="math-inline">$(X, \mathcal{F}^*, \mu^*)$</span>.</strong></p>
+<p>Giả sử <span class="math-inline">$(X, \mathcal{G}, \nu)$</span> là một không gian độ đo đủ bất kỳ sao cho <span class="math-inline">$\mathcal{F} \subset \mathcal{G}$</span> và <span class="math-inline">$\nu|_{\mathcal{F}} = \mu$</span>. Lấy bất kỳ <span class="math-inline">$E \in \mathcal{F}^*$</span>, tồn tại <span class="math-inline">$A, B \in \mathcal{F} \subset \mathcal{G}$</span> sao cho <span class="math-inline">$A \subset E \subset B$</span> và <span class="math-inline">$\mu(B \setminus A) = 0$</span>.</p>
+<p>Khi đó <span class="math-inline">$B \setminus A \in \mathcal{F} \subset \mathcal{G}$</span> và <span class="math-inline">$\nu(B \setminus A) = \mu(B \setminus A) = 0$</span>. Vì <span class="math-inline">$E \setminus A \subset B \setminus A$</span> và <span class="math-inline">$\nu$</span> là độ đo đủ trên <span class="math-inline">$\mathcal{G}$</span>, ta suy ra <span class="math-inline">$E \setminus A \in \mathcal{G}$</span> và <span class="math-inline">$\nu(E \setminus A) = 0$</span>.</p>
+<p>Do <span class="math-inline">$E = A \cup (E \setminus A)$</span> là hợp rời nhau của hai tập thuộc <span class="math-inline">$\mathcal{G}$</span>, ta có <span class="math-inline">$E \in \mathcal{G}$</span> và</p>
+<div class="math-display">$$\nu(E) = \nu(A) + \nu(E \setminus A) = \mu(A) + 0 = \mu^*(E).$$</div>
+<p>Vậy <span class="math-inline">$\mathcal{F}^* \subset \mathcal{G}$</span> và <span class="math-inline">$\nu|_{\mathcal{F}^*} = \mu^*$</span>. Quá trình chứng minh hoàn tất.</p>
+    </main>
+  </div>
+</body>
+</html>

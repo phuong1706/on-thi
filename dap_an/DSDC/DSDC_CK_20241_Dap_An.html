@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20241 (Đề 1 &amp; Đề 2) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20241 (<code>DSDC_CK_20241.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (2đ)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (2đ)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (2đ)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (3đ)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (1đ)</a>
+<a class="toc-h2" href="#sec-28">Đề 2 — Kỳ 20241 (<code>DSDC_CK_20241.pdf</code>)</a>
+<a class="toc-h3" href="#sec-29">Câu 1 (2đ)</a>
+<a class="toc-h3" href="#sec-34">Câu 2 (2đ)</a>
+<a class="toc-h3" href="#sec-39">Câu 3 (2đ)</a>
+<a class="toc-h3" href="#sec-44">Câu 4 (3đ)</a>
+<a class="toc-h3" href="#sec-49">Bài 5 (1đ)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20241 (Đề 1 &amp; Đề 2) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20241.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20241 (<code>DSDC_CK_20241.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (2đ)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Nhóm <span class="math-inline">$G$</span> có bảng phép toán như hình bên:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$+$</span></th><th style="text-align:center"><span class="math-inline">$e$</span></th><th style="text-align:center"><span class="math-inline">$a$</span></th><th style="text-align:center"><span class="math-inline">$b$</span></th><th style="text-align:center"><span class="math-inline">$c$</span></th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$e$</span></strong></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$a$</span></strong></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$b$</span></strong></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$c$</span></strong></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td></tr></tbody></table></div>
+<p>a) Tìm tất cả các phần tử bậc <span class="math-inline">$3$</span> của <span class="math-inline">$G$</span>.<br>
+b) Chỉ ra mọi nhóm con của <span class="math-inline">$G$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Bậc của phần tử trong nhóm cộng (Bài giảng <code>B7</code>, <code>B11</code>):</strong> Cho <span class="math-inline">$(G, +)$</span> với phần tử đơn vị (trung hòa) là <span class="math-inline">$e$</span>. Bậc của phần tử <span class="math-inline">$x \in G$</span>, ký hiệu <span class="math-inline">$\operatorname{ord}(x)$</span> hoặc <span class="math-inline">$|x|$</span>, là số nguyên dương <span class="math-inline">$k$</span> nhỏ nhất sao cho <span class="math-inline">$\underbrace{x + x + \dots + x}_{k \text{ lần}} = kx = e$</span>.</li><li><p><strong>Tiêu chuẩn kiểm tra nhóm con và Định lý Lagrange (Bài giảng <code>B7</code>, <code>B11</code>):</strong></p>
+<ul><li>Tập con khác rỗng <span class="math-inline">$H \subseteq G$</span> là nhóm con của <span class="math-inline">$(G, +)$</span> nếu đóng dưới phép cộng và phép lấy phần tử đối (<span class="math-inline">$\forall x, y \in H,\ x - y \in H$</span>). Với <span class="math-inline">$H$</span> hữu hạn, chỉ cần kiểm tra <span class="math-inline">$H \neq \emptyset$</span> và <span class="math-inline">$H$</span> đóng dưới phép cộng (<span class="math-inline">$\forall x, y \in H,\ x + y \in H$</span>).</li><li>Theo Định lý Lagrange, cấp <span class="math-inline">$|H|$</span> của mọi nhóm con <span class="math-inline">$H \le G$</span> và bậc <span class="math-inline">$\operatorname{ord}(x)$</span> của mọi phần tử <span class="math-inline">$x \in G$</span> đều phải là ước của <span class="math-inline">$|G|$</span>.</li></ul></li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Cho bảng Cayley của nhóm cấp <span class="math-inline">$4$</span> (cụ thể là nhóm Klein <span class="math-inline">$V_4 \cong \mathbb{Z}_2 \times \mathbb{Z}_2$</span>), yêu cầu tính bậc phần tử và liệt kê tất cả nhóm con.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ở ý (a), đọc trực tiếp từ bảng phép toán: <span class="math-inline">$e$</span> là phần tử đơn vị; đường chéo chính toàn là <span class="math-inline">$e$</span> nên mọi phần tử khác <span class="math-inline">$e$</span> đều có bậc <span class="math-inline">$2$</span>. Tính cụ thể <span class="math-inline">$kx$</span> cho từng phần tử và đối chiếu thêm với Định lý Lagrange (<span class="math-inline">$|G| = 4$</span>, mà <span class="math-inline">$3 \nmid 4$</span>).</li><li>Ở ý (b), theo Định lý Lagrange, mọi nhóm con <span class="math-inline">$H$</span> của <span class="math-inline">$G$</span> chỉ có thể có cấp là ước của <span class="math-inline">$4$</span>, tức <span class="math-inline">$|H| \in \{1, 2, 4\}$</span>. Liệt kê và kiểm tra từng trường hợp cấp để bảo đảm không sót nhóm con nào.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ nói "<span class="math-inline">$3 \nmid 4$</span> nên không có" mà không chỉ rõ bậc của từng phần tử trong <span class="math-inline">$G$</span>; quên kể nhóm con tầm thường <span class="math-inline">$\{e\}$</span> hoặc chính <span class="math-inline">$G$</span>; không kiểm chứng tính đóng phép cộng của các nhóm con cấp <span class="math-inline">$2$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Tìm tất cả các phần tử bậc <span class="math-inline">$3$</span> của <span class="math-inline">$G$</span>:</strong></p>
+<p>Từ hàng và cột ứng với <span class="math-inline">$e$</span> trong bảng phép toán, ta có <span class="math-inline">$e + x = x + e = x$</span> với mọi <span class="math-inline">$x \in G = \{e, a, b, c\}$</span>, nên <span class="math-inline">$e$</span> là phần tử trung hòa (đơn vị cộng) của nhóm <span class="math-inline">$(G, +)$</span>.</p>
+<p>Ta tính bậc của từng phần tử trong <span class="math-inline">$G$</span> trực tiếp từ bảng phép toán:</p>
+<ul><li>Với <span class="math-inline">$x = e$</span>: <span class="math-inline">$1 \cdot e = e \implies \operatorname{ord}(e) = 1$</span>.</li><li>Với <span class="math-inline">$x = a$</span>: <span class="math-inline">$1 \cdot a = a \neq e$</span>; <span class="math-inline">$2 \cdot a = a + a = e \implies \operatorname{ord}(a) = 2$</span>.</li><li>Với <span class="math-inline">$x = b$</span>: <span class="math-inline">$1 \cdot b = b \neq e$</span>; <span class="math-inline">$2 \cdot b = b + b = e \implies \operatorname{ord}(b) = 2$</span>.</li><li>Với <span class="math-inline">$x = c$</span>: <span class="math-inline">$1 \cdot c = c \neq e$</span>; <span class="math-inline">$2 \cdot c = c + c = e \implies \operatorname{ord}(c) = 2$</span>.</li></ul>
+<p><em>(Kiểm chứng thêm bằng Định lý Lagrange: <span class="math-inline">$|G| = 4$</span>, bậc của mọi phần tử phải chia hết <span class="math-inline">$4$</span>, mà <span class="math-inline">$3 \nmid 4$</span> nên không thể có phần tử bậc <span class="math-inline">$3$</span>).</em></p>
+<p><strong>Kết luận:</strong> Tập hợp các phần tử bậc <span class="math-inline">$3$</span> của <span class="math-inline">$G$</span> là tập rỗng <span class="math-inline">$\emptyset$</span> (tức <strong>không có phần tử nào</strong> của <span class="math-inline">$G$</span> có bậc <span class="math-inline">$3$</span>).</p>
+<p><strong>b) Chỉ ra mọi nhóm con của <span class="math-inline">$G$</span>:</strong></p>
+<p>Theo Định lý Lagrange, cấp <span class="math-inline">$|H|$</span> của mọi nhóm con <span class="math-inline">$H \le G$</span> phải là ước dương của <span class="math-inline">$|G| = 4$</span>, do đó <span class="math-inline">$|H| \in \{1, 2, 4\}$</span>. Mọi nhóm con đều phải chứa phần tử đơn vị <span class="math-inline">$e$</span>. Ta xét đầy đủ từng trường hợp:</p>
+<ol><li><strong>Trường hợp <span class="math-inline">$|H| = 1$</span>:</strong> Chỉ có duy nhất nhóm con tầm thường <span class="math-inline">$H_1 = \{e\}$</span>.<br>
+<em>Kiểm tra:</em> <span class="math-inline">$e + e = e \in H_1$</span> và <span class="math-inline">$-e = e \in H_1$</span>. Vậy <span class="math-inline">$H_1 = \{e\}$</span> là nhóm con của <span class="math-inline">$G$</span>.</li><li><p><strong>Trường hợp <span class="math-inline">$|H| = 2$</span>:</strong> Nhóm con có dạng <span class="math-inline">$H = \{e, x\}$</span> với <span class="math-inline">$x \in \{a, b, c\}$</span>. Vì <span class="math-inline">$x + x = e$</span> với mọi <span class="math-inline">$x \in \{a, b, c\}$</span> nên:</p>
+<ul><li><span class="math-inline">$H_2 = \{e, a\}$</span>: <span class="math-inline">$e+e=e, e+a=a, a+e=a, a+a=e \in H_2$</span> (đóng phép cộng và phép lấy đối). Vậy <span class="math-inline">$H_2 = \{e, a\}$</span> là nhóm con cấp <span class="math-inline">$2$</span>.</li><li><span class="math-inline">$H_3 = \{e, b\}$</span>: <span class="math-inline">$e+e=e, e+b=b, b+e=b, b+b=e \in H_3$</span>. Vậy <span class="math-inline">$H_3 = \{e, b\}$</span> là nhóm con cấp <span class="math-inline">$2$</span>.</li><li><span class="math-inline">$H_4 = \{e, c\}$</span>: <span class="math-inline">$e+e=e, e+c=c, c+e=c, c+c=e \in H_4$</span>. Vậy <span class="math-inline">$H_4 = \{e, c\}$</span> là nhóm con cấp <span class="math-inline">$2$</span>.</li></ul></li><li><strong>Trường hợp <span class="math-inline">$|H| = 4$</span>:</strong> Chỉ có duy nhất <span class="math-inline">$H_5 = G = \{e, a, b, c\}$</span> (chính nhóm <span class="math-inline">$G$</span>).</li></ol>
+<p><strong>Kết luận:</strong> Nhóm <span class="math-inline">$G$</span> có tất cả <strong><span class="math-inline">$5$</span> nhóm con</strong>:</p>
+<div class="math-display">$$\{e\},\quad \{e, a\},\quad \{e, b\},\quad \{e, c\},\quad G = \{e, a, b, c\}.$$</div>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (2đ)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho vành đa thức <span class="math-inline">$V = \mathbb{Z}_2[x]$</span>, đa thức <span class="math-inline">$p = x^2 + x + 1$</span> và ideal <span class="math-inline">$I = \langle p \rangle$</span>.<br>
+a) Chứng minh rằng <span class="math-inline">$(x^3 + x) + I = I + (x + 1)$</span>.<br>
+b) Xác định các phần tử phân biệt của vành thương <span class="math-inline">$V/I$</span>.<br>
+c) Tìm phần tử đối, phần tử nghịch đảo của <span class="math-inline">$(x^3 + x) + I$</span> trên <span class="math-inline">$V/I$</span>.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Ideal chính và vành thương <span class="math-inline">$R/I$</span> (Bài giảng <code>B12</code>, <code>B14</code>):</strong> Với vành giao hoán <span class="math-inline">$V = \mathbb{Z}_2[x]$</span> và ideal <span class="math-inline">$I = \langle p \rangle = \{p(x)q(x) \mid q(x) \in \mathbb{Z}_2[x]\}$</span>:</p>
+<ul><li>Hai lớp ghép bằng nhau: <span class="math-inline">$f + I = g + I \iff f - g \in I \iff p \mid (f - g)$</span> trong <span class="math-inline">$\mathbb{Z}_2[x]$</span>.</li><li>Vì <span class="math-inline">$(V, +)$</span> giao hoán nên <span class="math-inline">$I + g = g + I$</span>.</li><li>Phép toán trên <span class="math-inline">$V/I$</span>: <span class="math-inline">$(f + I) + (g + I) = (f + g) + I$</span> và <span class="math-inline">$(f + I)(g + I) = (fg) + I$</span>.</li></ul></li><li><strong>Phép chia có dư trong <span class="math-inline">$F[x]$</span> (Bài giảng <code>B13</code>):</strong> Với trường <span class="math-inline">$F = \mathbb{Z}_2$</span> và <span class="math-inline">$p \in \mathbb{Z}_2[x]$</span> có <span class="math-inline">$\deg(p) = 2$</span>, mọi <span class="math-inline">$f \in \mathbb{Z}_2[x]$</span> đều viết duy nhất dưới dạng <span class="math-inline">$f = q p + r$</span> với <span class="math-inline">$r = 0$</span> hoặc <span class="math-inline">$\deg(r) &lt; 2$</span>.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Vành thương của vành đa thức trên trường hữu hạn <span class="math-inline">$\mathbb{Z}_2$</span> theo ideal sinh bởi đa thức bậc <span class="math-inline">$2$</span>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ở ý (a), thực hiện phép trừ <span class="math-inline">$(x^3 + x) - (x + 1)$</span> trên <span class="math-inline">$\mathbb{Z}_2[x]$</span> (chú ý trong <span class="math-inline">$\mathbb{Z}_2$</span>, <span class="math-inline">$-1 = 1$</span> và <span class="math-inline">$x + x = 0$</span>), phân tích thành nhân tử chứa <span class="math-inline">$p = x^2 + x + 1$</span>.</li><li>Ở ý (b), dùng phép chia đa thức có dư cho <span class="math-inline">$p$</span> bậc <span class="math-inline">$2$</span> để chứng minh mọi phần tử của <span class="math-inline">$V/I$</span> đều có dạng <span class="math-inline">$(ax + b) + I$</span> (<span class="math-inline">$a, b \in \mathbb{Z}_2$</span>), rồi chứng minh <span class="math-inline">$4$</span> lớp này đôi một phân biệt bằng so sánh bậc của hiệu.</li><li>Ở ý (c), thay lớp <span class="math-inline">$(x^3 + x) + I$</span> bằng đại diện rút gọn <span class="math-inline">$(x + 1) + I$</span> từ ý (a) để tính nhanh phần tử đối và thử tìm phần tử nghịch đảo (ở đây <span class="math-inline">$x^2 + x + 1$</span> bất khả quy trên <span class="math-inline">$\mathbb{Z}_2$</span> nên <span class="math-inline">$V/I$</span> là trường <span class="math-inline">$4$</span> phần tử <span class="math-inline">$\mathbb{F}_4$</span>, mọi phần tử khác <span class="math-inline">$0$</span> đều khả nghịch).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên hệ số lấy modulo <span class="math-inline">$2$</span> (<span class="math-inline">$1 + 1 = 0$</span>, <span class="math-inline">$-1 = 1$</span>); không chứng minh <span class="math-inline">$4$</span> phần tử ở ý (b) là <em>phân biệt</em>; hoặc nhầm lẫn giữa phần tử đối (cộng bằng <span class="math-inline">$0+I$</span>) và phần tử nghịch đảo (nhân bằng <span class="math-inline">$1+I$</span>).</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Chứng minh rằng <span class="math-inline">$(x^3 + x) + I = I + (x + 1)$</span>:</strong></p>
+<p>Vì <span class="math-inline">$V = \mathbb{Z}_2[x]$</span> là vành giao hoán nên phép cộng trên <span class="math-inline">$V$</span> giao hoán, suy ra <span class="math-inline">$I + (x + 1) = (x + 1) + I$</span>.<br>
+Xét hiệu của hai đại diện trên <span class="math-inline">$\mathbb{Z}_2[x]$</span> (lưu ý trong <span class="math-inline">$\mathbb{Z}_2$</span>, <span class="math-inline">$-1 = 1$</span> và <span class="math-inline">$1 + 1 = 0$</span>):</p>
+<div class="math-display">$$(x^3 + x) - (x + 1) = x^3 + x + x + 1 = x^3 + 1 = x^3 - 1.$$</div>
+<p>Phân tích <span class="math-inline">$x^3 + 1$</span> trên <span class="math-inline">$\mathbb{Z}_2[x]$</span>:</p>
+<div class="math-display">$$(x + 1)(x^2 + x + 1) = x^3 + x^2 + x + x^2 + x + 1 = x^3 + (1+1)x^2 + (1+1)x + 1 = x^3 + 1.$$</div>
+<p>Suy ra:</p>
+<div class="math-display">$$(x^3 + x) - (x + 1) = (x + 1) \cdot (x^2 + x + 1) = (x + 1) p \in \langle p \rangle = I.$$</div>
+<p>Theo tính chất của lớp ghép theo ideal, ta có:</p>
+<div class="math-display">$$(x^3 + x) + I = (x + 1) + I = I + (x + 1).$$</div>
+<p><strong>b) Xác định các phần tử phân biệt của vành thương <span class="math-inline">$V/I$</span>:</strong></p>
+<p>Xét một phần tử bất kỳ <span class="math-inline">$f(x) + I \in V/I$</span> với <span class="math-inline">$f(x) \in \mathbb{Z}_2[x]$</span>.<br>
+Vì <span class="math-inline">$\mathbb{Z}_2$</span> là một trường và đa thức <span class="math-inline">$p(x) = x^2 + x + 1 \neq 0$</span> có bậc <span class="math-inline">$\deg(p) = 2$</span>, theo định lý phép chia có dư trong <span class="math-inline">$\mathbb{Z}_2[x]$</span>, tồn tại duy nhất hai đa thức <span class="math-inline">$q(x), r(x) \in \mathbb{Z}_2[x]$</span> sao cho:</p>
+<div class="math-display">$$f(x) = q(x) p(x) + r(x), \quad \text{với } r(x) = 0 \text{ hoặc } \deg(r) &lt; 2.$$</div>
+<p>Do <span class="math-inline">$f(x) - r(x) = q(x) p(x) \in I$</span>, ta có <span class="math-inline">$f(x) + I = r(x) + I$</span>.<br>
+Mọi đa thức <span class="math-inline">$r(x) \in \mathbb{Z}_2[x]$</span> thỏa mãn <span class="math-inline">$r = 0$</span> hoặc <span class="math-inline">$\deg(r) \le 1$</span> đều viết dưới dạng <span class="math-inline">$r(x) = ax + b$</span> với <span class="math-inline">$a, b \in \mathbb{Z}_2 = \{0, 1\}$</span>. Có đúng <span class="math-inline">$2 \times 2 = 4$</span> đa thức như vậy là: <span class="math-inline">$0$</span>, <span class="math-inline">$1$</span>, <span class="math-inline">$x$</span>, <span class="math-inline">$x + 1$</span>.</p>
+<p>Ta chứng minh <span class="math-inline">$4$</span> lớp tương ứng <span class="math-inline">$0 + I$</span>, <span class="math-inline">$1 + I$</span>, <span class="math-inline">$x + I$</span>, <span class="math-inline">$(x + 1) + I$</span> là <strong>đôi một phân biệt</strong>:<br>
+Giả sử <span class="math-inline">$r_1 + I = r_2 + I$</span> với <span class="math-inline">$r_1, r_2 \in \{0, 1, x, x + 1\}$</span>. Khi đó <span class="math-inline">$r_1 - r_2 \in I = \langle p \rangle$</span>, tức tồn tại <span class="math-inline">$h(x) \in \mathbb{Z}_2[x]$</span> sao cho <span class="math-inline">$r_1 - r_2 = h(x) p(x)$</span>.<br>
+Nếu <span class="math-inline">$r_1 \neq r_2$</span> thì <span class="math-inline">$r_1 - r_2 \neq 0$</span> và <span class="math-inline">$h(x) \neq 0$</span>, suy ra:</p>
+<div class="math-display">$$1 \ge \deg(r_1 - r_2) = \deg(h) + \deg(p) \ge 0 + 2 = 2 \quad (\text{vô lý}).$$</div>
+<p>Do đó bắt buộc <span class="math-inline">$r_1 = r_2$</span>.</p>
+<p>Vậy vành thương <span class="math-inline">$V/I$</span> có đúng <strong><span class="math-inline">$4$</span> phần tử phân biệt</strong> là:</p>
+<div class="math-display">$$V/I = \big\{0 + I,\; 1 + I,\; x + I,\; (x + 1) + I\big\}.$$</div>
+<p><strong>c) Tìm phần tử đối, phần tử nghịch đảo của <span class="math-inline">$(x^3 + x) + I$</span> trên <span class="math-inline">$V/I$</span>:</strong></p>
+<p>Theo câu (a), trên <span class="math-inline">$V/I$</span> ta có <span class="math-inline">$(x^3 + x) + I = (x + 1) + I$</span>.</p>
+<ul><li><p><strong>Tìm phần tử đối:</strong><br>
+Phần tử trung hòa cộng của <span class="math-inline">$V/I$</span> là <span class="math-inline">$0 + I$</span>. Ta tính trong <span class="math-inline">$\mathbb{Z}_2[x]$</span>:</p>
+<div class="math-display">$$\big((x + 1) + I\big) + \big((x + 1) + I\big) = (2x + 2) + I = 0 + I.$$</div>
+<p>Vậy phần tử đối của <span class="math-inline">$(x^3 + x) + I$</span> trên <span class="math-inline">$V/I$</span> là chính nó: <strong><span class="math-inline">$(x + 1) + I$</span></strong> (cũng bằng <span class="math-inline">$(x^3 + x) + I$</span>).</p></li></ul>
+<ul><li><p><strong>Tìm phần tử nghịch đảo:</strong><br>
+Phần tử đơn vị nhân của <span class="math-inline">$V/I$</span> là <span class="math-inline">$1 + I$</span>. Ta tính tích của <span class="math-inline">$(x + 1) + I$</span> với từng phần tử trong <span class="math-inline">$V/I$</span>:</p>
+<ul><li><span class="math-inline">$\big((x + 1) + I\big)(0 + I) = 0 + I \neq 1 + I$</span>;</li><li><span class="math-inline">$\big((x + 1) + I\big)(1 + I) = (x + 1) + I \neq 1 + I$</span>;</li><li><span class="math-inline">$\big((x + 1) + I\big)(x + I) = (x^2 + x) + I = \big((x^2 + x + 1) + 1\big) + I = (p + 1) + I = 1 + I$</span> (vì <span class="math-inline">$p \in I$</span>);</li><li><span class="math-inline">$\big((x + 1) + I\big)\big((x + 1) + I\big) = (x^2 + 1) + I = (p + x) + I = x + I \neq 1 + I$</span>.</li></ul>
+<p>Vậy phần tử nghịch đảo của <span class="math-inline">$(x^3 + x) + I$</span> trên <span class="math-inline">$V/I$</span> là <strong><span class="math-inline">$x + I$</span></strong>.</p></li></ul>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (2đ)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Biểu đồ nào trong <span class="math-inline">$2$</span> biểu đồ Hasse cho bởi Hình <span class="math-inline">$1$</span> dưới đây biểu diễn một dàn? Dàn đó có là dàn bù, dàn phân phối không?</p>
+<p><em>(Mô tả Hình 1 theo đề thi gốc: Hình a gồm <span class="math-inline">$5$</span> đỉnh sắp dạng chữ X; Hình b gồm <span class="math-inline">$7$</span> đỉnh tạo thành hai hình thoi ghép chung một đỉnh ở chính giữa theo chiều dọc).</em></p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa dàn (Bài giảng <code>B17</code>):</strong> Tập sắp thứ tự <span class="math-inline">$(L, \le)$</span> là một dàn nếu mọi cặp <span class="math-inline">$x, y \in L$</span> đều tồn tại <span class="math-inline">$\inf\{x, y\} = x \wedge y$</span> và <span class="math-inline">$\sup\{x, y\} = x \vee y$</span> trong <span class="math-inline">$L$</span>.</li><li><strong>Dàn bù (dàn có bổ sung — Bài giảng <code>B17</code>):</strong> Dàn có chặn <span class="math-inline">$(L, \wedge, \vee, 0, 1)$</span> là dàn bù nếu mỗi phần tử <span class="math-inline">$x \in L$</span> đều có ít nhất một phần tử bù <span class="math-inline">$x' \in L$</span> thỏa mãn <span class="math-inline">$x \wedge x' = 0$</span> và <span class="math-inline">$x \vee x' = 1$</span>.</li><li><p><strong>Dàn phân phối (Bài giảng <code>B17</code>):</strong> Dàn <span class="math-inline">$(L, \wedge, \vee)$</span> là dàn phân phối nếu với mọi <span class="math-inline">$x, y, z \in L$</span>:</p>
+<div class="math-display">$$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$$</div>
+<p>(tương đương với <span class="math-inline">$x \vee (y \wedge z) = (x \vee y) \wedge (x \vee z)$</span>).</p></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Nhận dạng dàn trực tiếp từ biểu đồ Hasse và kiểm tra hai tính chất đặc biệt (bù, phân phối).</li><li><p><strong>Hướng tư duy:</strong> Gắn nhãn rõ ràng từng đỉnh trên cả Hình a và Hình b để lập luận chặt chẽ:</p>
+<ul><li>Hình a: cặp <span class="math-inline">$2$</span> phần tử tối tiểu không có chặn dưới chung (và cặp <span class="math-inline">$2$</span> phần tử tối đại không có chặn trên chung) <span class="math-inline">$\implies$</span> không phải dàn.</li><li>Hình b: đặt tên <span class="math-inline">$7$</span> đỉnh từ dưới lên <span class="math-inline">$0$</span>, <span class="math-inline">$\{a, b\}$</span>, <span class="math-inline">$c$</span>, <span class="math-inline">$\{d, e\}$</span>, <span class="math-inline">$1$</span>. Mọi cặp đều có <span class="math-inline">$\inf, \sup$</span> duy nhất <span class="math-inline">$\implies$</span> là dàn. Kiểm tra đỉnh thắt cổ chai <span class="math-inline">$c$</span> (<span class="math-inline">$0 &lt; c &lt; 1$</span>, mọi phần tử đều so sánh được với <span class="math-inline">$c$</span>) để kết luận ngay <span class="math-inline">$c$</span> không có phần tử bù <span class="math-inline">$\implies$</span> không phải dàn bù. Cuối cùng kiểm tra tính phân phối bằng định lý con cấm (<span class="math-inline">$M_3, N_5$</span>) hoặc chứng minh trực tiếp cho mọi bộ ba <span class="math-inline">$(x, y, z)$</span> trên Hình b (vì chỉ cần một phần tử vừa là xích vừa là <span class="math-inline">$2$</span> hình thoi nối tiếp, kiểm tra trực tiếp rất an toàn và chuẩn tự luận).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Không đặt tên đỉnh cho biểu đồ Hasse khi giải thích; khẳng định Hình b phân phối mà không chứng minh (hoặc chỉ nói "không chứa <span class="math-inline">$M_3, N_5$</span>" trong khi cần chứng minh trực tiếp theo định nghĩa hoặc trích dẫn đầy đủ tiêu chuẩn); nhầm Hình b là dàn bù vì thấy có <span class="math-inline">$2$</span> hình thoi.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ta gắn nhãn các đỉnh của hai biểu đồ Hasse trong Hình <span class="math-inline">$1$</span> như sau:</p>
+<pre class="diagram"><code>Hình a:                  Hình b:
+    d     e                  1
+     \   /                  / \
+      \ /                  d   e
+       c                    \ /
+      / \                    c
+     /   \                  / \
+    a     b                a   b
+                            \ /
+                             0</code></pre>
+<p><strong>1. Xét Hình a:</strong><br>
+Trên tập <span class="math-inline">$5$</span> đỉnh <span class="math-inline">$\{a, b, c, d, e\}$</span> với các quan hệ phủ <span class="math-inline">$a \prec c$</span>, <span class="math-inline">$b \prec c$</span>, <span class="math-inline">$c \prec d$</span>, <span class="math-inline">$c \prec e$</span>:</p>
+<ul><li>Xét cặp phần tử <span class="math-inline">$\{a, b\}$</span>: tập các chặn dưới của <span class="math-inline">$\{a, b\}$</span> là <span class="math-inline">$\emptyset$</span>, nên <strong>không tồn tại <span class="math-inline">$\inf\{a, b\}$</span></strong> trong Hình a (tương tự, cặp <span class="math-inline">$\{d, e\}$</span> không có chặn trên chung nên không tồn tại <span class="math-inline">$\sup\{d, e\}$</span>).</li><li><strong>Kết luận:</strong> Biểu đồ <strong>Hình a không biểu diễn một dàn</strong>.</li></ul>
+<p><strong>2. Xét Hình b:</strong><br>
+Trên tập <span class="math-inline">$L = \{0, a, b, c, d, e, 1\}$</span> với các quan hệ phủ <span class="math-inline">$0 \prec a, b$</span>; <span class="math-inline">$a, b \prec c$</span>; <span class="math-inline">$c \prec d, e$</span>; <span class="math-inline">$d, e \prec 1$</span>.</p>
+<ul><li><p><strong>Kiểm tra tính chất dàn:</strong></p>
+<ul><li>Nếu hai phần tử <span class="math-inline">$x, y \in L$</span> so sánh được với nhau (chẳng hạn <span class="math-inline">$x \le y$</span>), thì luôn tồn tại <span class="math-inline">$\inf\{x, y\} = x$</span> và <span class="math-inline">$\sup\{x, y\} = y$</span>.</li><li><p>Trong <span class="math-inline">$L$</span> chỉ có đúng <span class="math-inline">$2$</span> cặp phần tử không so sánh được với nhau:</p>
+<ul><li>Cặp <span class="math-inline">$\{a, b\}$</span>: tập chặn dưới là <span class="math-inline">$\{0\}$</span> nên <span class="math-inline">$\inf\{a, b\} = 0$</span>; tập chặn trên là <span class="math-inline">$\{c, d, e, 1\}$</span> có phần tử nhỏ nhất là <span class="math-inline">$c$</span> nên <span class="math-inline">$\sup\{a, b\} = c$</span>.</li><li>Cặp <span class="math-inline">$\{d, e\}$</span>: tập chặn dưới là <span class="math-inline">$\{0, a, b, c\}$</span> có phần tử lớn nhất là <span class="math-inline">$c$</span> nên <span class="math-inline">$\inf\{d, e\} = c$</span>; tập chặn trên là <span class="math-inline">$\{1\}$</span> nên <span class="math-inline">$\sup\{d, e\} = 1$</span>.</li></ul></li><li>Vậy mọi cặp phần tử trong <span class="math-inline">$L$</span> đều có <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span> duy nhất, suy ra <strong>Hình b biểu diễn một dàn</strong> (dàn bị chặn với phần tử nhỏ nhất <span class="math-inline">$0$</span> và phần tử lớn nhất <span class="math-inline">$1$</span>).</li></ul></li></ul>
+<ul><li><p><strong>Xét tính chất dàn bù:</strong><br>
+Xét phần tử <span class="math-inline">$c \in L$</span>. Để <span class="math-inline">$L$</span> là dàn bù, phải tồn tại phần tử bù <span class="math-inline">$c' \in L$</span> thỏa mãn <span class="math-inline">$c \wedge c' = 0$</span> và <span class="math-inline">$c \vee c' = 1$</span>.<br>
+Tuy nhiên, mọi phần tử <span class="math-inline">$x \in L$</span> đều so sánh được với <span class="math-inline">$c$</span>:</p>
+<ul><li>Nếu <span class="math-inline">$x \in \{0, a, b, c\}$</span> thì <span class="math-inline">$x \le c \implies c \vee x = c \neq 1$</span>.</li><li>Nếu <span class="math-inline">$x \in \{d, e, 1\}$</span> thì <span class="math-inline">$c \le x \implies c \wedge x = c \neq 0$</span>.<br>
+Do đó <span class="math-inline">$c$</span> không có phần tử bù trong <span class="math-inline">$L$</span>. Vậy <strong>dàn ở Hình b không phải là dàn bù</strong>.</li></ul></li></ul>
+<ul><li><p><strong>Xét tính chất dàn phân phối:</strong><br>
+Ta chứng minh đẳng thức phân phối <span class="math-inline">$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$</span> đúng với mọi <span class="math-inline">$x, y, z \in L$</span>.<br>
+Đặt <span class="math-inline">$L_1 = \{0, a, b, c\}$</span> và <span class="math-inline">$L_2 = \{c, d, e, 1\}$</span>. Nhận xét rằng mọi phần tử thuộc <span class="math-inline">$L_1$</span> đều nhỏ hơn hoặc bằng mọi phần tử thuộc <span class="math-inline">$L_2$</span>.</p>
+<ul><li><p><strong>Trường hợp 1:</strong> <span class="math-inline">$x = 0$</span> hoặc <span class="math-inline">$x = 1$</span>.</p>
+<ul><li>Nếu <span class="math-inline">$x = 0$</span>: <span class="math-inline">$0 \wedge (y \vee z) = 0 = 0 \vee 0 = (0 \wedge y) \vee (0 \wedge z)$</span>.</li><li>Nếu <span class="math-inline">$x = 1$</span>: <span class="math-inline">$1 \wedge (y \vee z) = y \vee z = (1 \wedge y) \vee (1 \wedge z)$</span>.</li></ul></li><li><p><strong>Trường hợp 2:</strong> <span class="math-inline">$x = c$</span>.<br>
+Vì mọi phần tử <span class="math-inline">$u \in L$</span> đều so sánh được với <span class="math-inline">$c$</span>:</p>
+<ul><li>Nếu <span class="math-inline">$y, z \in L_1$</span> (tức <span class="math-inline">$y \le c$</span> và <span class="math-inline">$z \le c$</span>), thì <span class="math-inline">$y \vee z \le c$</span>, nên <span class="math-inline">$c \wedge (y \vee z) = y \vee z = (c \wedge y) \vee (c \wedge z)$</span>.</li><li>Nếu ít nhất một trong hai phần tử <span class="math-inline">$y, z$</span> thuộc <span class="math-inline">$L_2$</span> (chẳng hạn <span class="math-inline">$y \ge c$</span>), thì <span class="math-inline">$y \vee z \ge c$</span> và <span class="math-inline">$c \wedge y = c \ge c \wedge z$</span>, suy ra <span class="math-inline">$c \wedge (y \vee z) = c = c \vee (c \wedge z) = (c \wedge y) \vee (c \wedge z)$</span>.</li></ul></li><li><p><strong>Trường hợp 3:</strong> <span class="math-inline">$x \in \{a, b\}$</span>. Không mất tổng quát xét <span class="math-inline">$x = a$</span> (trường hợp <span class="math-inline">$x = b$</span> đổi vai trò <span class="math-inline">$a, b$</span> hoàn toàn tương tự).</p>
+<ul><li>Nếu trong <span class="math-inline">$y, z$</span> có ít nhất một phần tử thuộc <span class="math-inline">$L_2$</span> (tức <span class="math-inline">$\ge c &gt; a$</span>): giả sử <span class="math-inline">$y \ge c$</span>, khi đó <span class="math-inline">$y \vee z \ge c &gt; a \implies a \wedge (y \vee z) = a$</span>, đồng thời <span class="math-inline">$a \wedge y = a \implies (a \wedge y) \vee (a \wedge z) = a \vee (a \wedge z) = a$</span>. Hai vế bằng nhau.</li><li><p>Nếu cả <span class="math-inline">$y, z \in L_1 = \{0, a, b, c\}$</span>: khi đó kiểm tra riêng trên hình thoi <span class="math-inline">$L_1$</span>:</p>
+<ul><li>Nếu một trong <span class="math-inline">$y, z$</span> bằng <span class="math-inline">$0$</span> (chẳng hạn <span class="math-inline">$z = 0$</span>): <span class="math-inline">$a \wedge (y \vee 0) = a \wedge y = (a \wedge y) \vee 0 = (a \wedge y) \vee (a \wedge 0)$</span>.</li><li>Nếu một trong <span class="math-inline">$y, z$</span> bằng <span class="math-inline">$c$</span> (chẳng hạn <span class="math-inline">$y = c$</span>): <span class="math-inline">$a \wedge (c \vee z) = a \wedge c = a$</span> và <span class="math-inline">$(a \wedge c) \vee (a \wedge z) = a \vee (a \wedge z) = a$</span>.</li><li>Nếu <span class="math-inline">$y, z \in \{a, b\}$</span>: khi <span class="math-inline">$y = z = a$</span> hai vế đều bằng <span class="math-inline">$a$</span>; khi <span class="math-inline">$y = z = b$</span> hai vế đều bằng <span class="math-inline">$0$</span>; khi <span class="math-inline">$\{y, z\} = \{a, b\}$</span> thì <span class="math-inline">$a \wedge (a \vee b) = a \wedge c = a$</span> và <span class="math-inline">$(a \wedge a) \vee (a \wedge b) = a \vee 0 = a$</span>.</li></ul></li></ul></li><li><p><strong>Trường hợp 4:</strong> <span class="math-inline">$x \in \{d, e\}$</span>. Không mất tổng quát xét <span class="math-inline">$x = d$</span> (với <span class="math-inline">$x = e$</span> đổi vai trò <span class="math-inline">$d, e$</span> tương tự).</p>
+<ul><li>Nếu <span class="math-inline">$y = 1$</span> hoặc <span class="math-inline">$z = 1$</span> (chẳng hạn <span class="math-inline">$y = 1$</span>): <span class="math-inline">$d \wedge (1 \vee z) = d \wedge 1 = d$</span>, và <span class="math-inline">$(d \wedge 1) \vee (d \wedge z) = d \vee (d \wedge z) = d$</span>.</li><li>Nếu <span class="math-inline">$y, z \in L_1$</span> (tức <span class="math-inline">$y \le c &lt; d$</span> và <span class="math-inline">$z \le c &lt; d$</span>): thì <span class="math-inline">$y \vee z \le c &lt; d$</span>, nên <span class="math-inline">$d \wedge (y \vee z) = y \vee z = (d \wedge y) \vee (d \wedge z)$</span>.</li><li>Nếu có một phần tử <span class="math-inline">$\in \{d, e\}$</span> và một phần tử <span class="math-inline">$\in L_1$</span> (chẳng hạn <span class="math-inline">$y \in \{d, e\}, z \in L_1$</span>): khi đó <span class="math-inline">$y \vee z = y$</span> (vì <span class="math-inline">$z \le c \le y$</span>), nên <span class="math-inline">$d \wedge (y \vee z) = d \wedge y$</span>. Mặt khác <span class="math-inline">$d \wedge z = z \le c \le d \wedge y$</span>, nên <span class="math-inline">$(d \wedge y) \vee (d \wedge z) = (d \wedge y) \vee z = d \wedge y$</span>. Hai vế bằng nhau.</li><li>Nếu <span class="math-inline">$y, z \in \{d, e\}$</span>: khi <span class="math-inline">$y = z = d$</span> hai vế đều bằng <span class="math-inline">$d$</span>; khi <span class="math-inline">$y = z = e$</span> hai vế đều bằng <span class="math-inline">$c$</span>; khi <span class="math-inline">$\{y, z\} = \{d, e\}$</span> thì <span class="math-inline">$d \wedge (d \vee e) = d \wedge 1 = d$</span> và <span class="math-inline">$(d \wedge d) \vee (d \wedge e) = d \vee c = d$</span>.</li></ul></li></ul>
+<p>Vì đẳng thức phân phối thỏa mãn trong mọi trường hợp, <strong>dàn ở Hình b là một dàn phân phối</strong>.</p></li></ul>
+<p><strong>Kết luận:</strong> Chỉ có <strong>Hình b</strong> biểu diễn một dàn; dàn này là <strong>dàn phân phối</strong> nhưng <strong>không phải dàn bù</strong>.</p>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (3đ)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Một mạch logic cho bởi Hình <span class="math-inline">$2$</span> bên dưới:</p>
+<ul><li>Đầu vào <span class="math-inline">$x, y, z$</span>.</li><li>Cổng <code>AND</code> trên cùng (2 đầu vào) nhận <span class="math-inline">$\bar{x}$</span> (qua cổng <code>NOT</code>) và <span class="math-inline">$\bar{y}$</span> (qua cổng <code>NOT</code>).</li><li>Cổng <code>AND</code> ở giữa (2 đầu vào) nhận <span class="math-inline">$y$</span> và <span class="math-inline">$z$</span>.</li><li>Cổng <code>AND</code> dưới cùng (3 đầu vào) nhận <span class="math-inline">$\bar{y}$</span> (từ sau cổng <code>NOT</code> của <span class="math-inline">$y$</span>), <span class="math-inline">$\bar{z}$</span> (qua cổng <code>NOT</code> của <span class="math-inline">$z$</span>) và <span class="math-inline">$x$</span>.</li><li>Đầu ra của cả <span class="math-inline">$3$</span> cổng <code>AND</code> đưa vào cổng đầu ra có nhãn <code>OR</code> cho ra <span class="math-inline">$f(x, y, z)$</span>. <em>(Lưu ý: theo nhãn chữ ghi rõ "OR" trên cổng cuối của đề thi gốc Hình 2, phép toán đầu ra là cổng <code>OR</code>).</em></li></ul>
+<p>a) Viết biểu thức của hàm <span class="math-inline">$f(x, y, z)$</span>, sau đó đưa <span class="math-inline">$f(x, y, z)$</span> về dạng chuẩn <span class="math-inline">$1$</span>.<br>
+b) Lập biểu đồ Karnaugh của <span class="math-inline">$f(x, y, z)$</span>, từ đó rút gọn biểu thức của hàm.<br>
+c) Vẽ mạch logic thực hiện <span class="math-inline">$f(x, y, z)$</span> tương ứng với kết quả ở câu b.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Đọc sơ đồ mạch logic và đại số Boole (Bài giảng <code>B19</code>):</strong> Đọc theo luồng tín hiệu từ trái sang phải qua các cổng <code>NOT</code>, <code>AND</code>, <code>OR</code>.</li><li><strong>Dạng chuẩn 1 (tổng các tích cực tiểu — Bài giảng <code>B19</code>):</strong> Dùng luật phân phối và luật phần bù <span class="math-inline">$u + \bar{u} = 1$</span> để khai triển mọi tích thiếu biến thành tổng các tích cực tiểu <span class="math-inline">$3$</span> biến.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Bảng <span class="math-inline">$2 \times 4$</span> hàng <span class="math-inline">$x \in \{0, 1\}$</span>, cột <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span> theo mã Gray.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đọc mạch logic <span class="math-inline">$\to$</span> đưa về dạng chuẩn <span class="math-inline">$1$</span> <span class="math-inline">$\to$</span> lập bảng Karnaugh rút gọn <span class="math-inline">$\to$</span> vẽ lại mạch tối giản.</li><li><p><strong>Hướng tư duy:</strong> Kiểm tra cẩn thận các chấm nối dây trên Hình <span class="math-inline">$2$</span>:</p>
+<ul><li>Dây <span class="math-inline">$x$</span> tách nhánh đi qua <code>NOT</code> vào chân <span class="math-inline">$1$</span> của <code>AND</code> trên, và đi thẳng xuống chân <span class="math-inline">$3$</span> của <code>AND</code> dưới.</li><li>Dây <span class="math-inline">$y$</span> tách nhánh vào chân <span class="math-inline">$1$</span> của <code>AND</code> giữa, và đi qua <code>NOT</code>; sau <code>NOT</code> của <span class="math-inline">$y$</span> tách nhánh vào chân <span class="math-inline">$2$</span> của <code>AND</code> trên và chân <span class="math-inline">$1$</span> của <code>AND</code> dưới.</li><li>Dây <span class="math-inline">$z$</span> tách nhánh vào chân <span class="math-inline">$2$</span> của <code>AND</code> giữa, và đi qua <code>NOT</code> vào chân <span class="math-inline">$2$</span> của <code>AND</code> dưới.<br>
+Từ đó đọc đúng hàm <span class="math-inline">$f(x, y, z) = \bar{x}\bar{y} + yz + x\bar{y}\bar{z}$</span>. Khai triển ra <span class="math-inline">$5$</span> tích cực tiểu, gom trên Karnaugh thấy có <span class="math-inline">$2$</span> cách phủ tối tiểu tương đương nhau (cùng <span class="math-inline">$3$</span> tích cực đại gồm <span class="math-inline">$2$</span> biến).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Nhìn nhầm dây nối ở các điểm giao nhau không có chấm đen; quên loại bỏ các tích cực tiểu trùng lặp khi đưa về dạng chuẩn <span class="math-inline">$1$</span>; hoặc bỏ sót một trong hai nhóm tối tiểu hợp lệ khi giải thích.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Viết biểu thức của <span class="math-inline">$f(x, y, z)$</span> và đưa về dạng chuẩn <span class="math-inline">$1$</span>:</strong></p>
+<p>Theo sơ đồ Hình <span class="math-inline">$2$</span>:</p>
+<ul><li>Cổng <code>AND</code> trên cùng nhận <span class="math-inline">$\bar{x}$</span> và <span class="math-inline">$\bar{y}$</span>, cho đầu ra là <span class="math-inline">$\bar{x}\bar{y}$</span>.</li><li>Cổng <code>AND</code> ở giữa nhận <span class="math-inline">$y$</span> và <span class="math-inline">$z$</span>, cho đầu ra là <span class="math-inline">$yz$</span>.</li><li>Cổng <code>AND</code> dưới cùng nhận <span class="math-inline">$\bar{y}$</span>, <span class="math-inline">$\bar{z}$</span> và <span class="math-inline">$x$</span>, cho đầu ra là <span class="math-inline">$x\bar{y}\bar{z}$</span>.</li><li><p>Cổng <code>OR</code> cuối hợp <span class="math-inline">$3$</span> nhánh trên, do đó biểu thức của hàm là:</p>
+<div class="math-display">$$f(x, y, z) = \bar{x}\bar{y} + yz + x\bar{y}\bar{z}.$$</div></li></ul>
+<p>Đưa <span class="math-inline">$f(x, y, z)$</span> về <strong>dạng chuẩn <span class="math-inline">$1$</span></strong> (tổng các tích cực tiểu <span class="math-inline">$3$</span> biến) bằng phép nhân với <span class="math-inline">$1 = u + \bar{u}$</span> cho các biến còn thiếu trong từng hạng tử:</p>
+<ul><li><span class="math-inline">$\bar{x}\bar{y} = \bar{x}\bar{y}(z + \bar{z}) = \bar{x}\bar{y}z + \bar{x}\bar{y}\bar{z}$</span>;</li><li><span class="math-inline">$yz = (x + \bar{x})yz = xyz + \bar{x}yz$</span>;</li><li><span class="math-inline">$x\bar{y}\bar{z}$</span> đã đủ <span class="math-inline">$3$</span> biến.</li></ul>
+<p>Cộng lại và loại bỏ nếu có số hạng trùng (ở đây <span class="math-inline">$5$</span> tích đều phân biệt):</p>
+<div class="math-display">$$f(x, y, z) = \bar{x}\bar{y}\bar{z} + \bar{x}\bar{y}z + \bar{x}yz + x\bar{y}\bar{z} + xyz.$$</div>
+<p><strong>b) Lập biểu đồ Karnaugh và rút gọn biểu thức:</strong></p>
+<p>Các tích cực tiểu của <span class="math-inline">$f$</span> tương ứng với <span class="math-inline">$5$</span> bộ <span class="math-inline">$(x, y, z)$</span>: <span class="math-inline">$(0,0,0), (0,0,1), (0,1,1), (1,0,0), (1,1,1)$</span>. Ta điền biểu đồ Karnaugh với hàng <span class="math-inline">$x \in \{0, 1\}$</span> và cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\bar{y}\bar{z}$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\bar{y}z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$yz$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y\bar{z}$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\bar{x}$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr></tbody></table></div>
+<p>Nhận xét trên biểu đồ Karnaugh (không có nhóm <span class="math-inline">$4$</span> ô <span class="math-inline">$1$</span> nào):</p>
+<ul><li>Ô <span class="math-inline">$(1, 00)$</span> chỉ có thể ghép với ô <span class="math-inline">$(0, 00)$</span> <span class="math-inline">$\implies$</span> nhóm cốt yếu <span class="math-inline">$1$</span>: <span class="math-inline">$\{(0,00), (1,00)\}$</span>, khử <span class="math-inline">$x$</span>, thu được <span class="math-inline">$\bar{y}\bar{z}$</span>.</li><li>Ô <span class="math-inline">$(1, 11)$</span> chỉ có thể ghép với ô <span class="math-inline">$(0, 11)$</span> <span class="math-inline">$\implies$</span> nhóm cốt yếu <span class="math-inline">$2$</span>: <span class="math-inline">$\{(0,11), (1,11)\}$</span>, khử <span class="math-inline">$x$</span>, thu được <span class="math-inline">$yz$</span>.</li><li><p>Ô <span class="math-inline">$(0, 01)$</span> còn lại có đúng <span class="math-inline">$2$</span> cách ghép thành cặp <span class="math-inline">$2$</span> ô:</p>
+<ul><li><em>Cách 1:</em> Ghép với ô <span class="math-inline">$(0, 00)$</span> <span class="math-inline">$\implies$</span> nhóm <span class="math-inline">$\{(0,00), (0,01)\}$</span>, khử <span class="math-inline">$z$</span>, thu được <span class="math-inline">$\bar{x}\bar{y}$</span>.</li><li><em>Cách 2:</em> Ghép với ô <span class="math-inline">$(0, 11)$</span> <span class="math-inline">$\implies$</span> nhóm <span class="math-inline">$\{(0,01), (0,11)\}$</span>, khử <span class="math-inline">$y$</span>, thu được <span class="math-inline">$\bar{x}z$</span>.</li></ul></li></ul>
+<p>Vậy biểu thức rút gọn tối tiểu của <span class="math-inline">$f(x, y, z)$</span> có <strong><span class="math-inline">$2$</span> dạng tương đương</strong>:</p>
+<div class="math-display">$$f(x, y, z) = \bar{y}\bar{z} + yz + \bar{x}\bar{y} \qquad \text{hoặc} \qquad f(x, y, z) = \bar{y}\bar{z} + yz + \bar{x}z.$$</div>
+<p><em>(So với mạch ban đầu có <span class="math-inline">$1$</span> cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào, kết quả rút gọn chỉ còn toàn bộ cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào với ít biến hơn: từ <span class="math-inline">$7$</span> ký tự biến giảm xuống <span class="math-inline">$6$</span> ký tự biến).</em></p>
+<p><strong>c) Vẽ mạch logic thực hiện <span class="math-inline">$f(x, y, z)$</span> theo kết quả câu b:</strong></p>
+<p>Chọn biểu thức rút gọn <span class="math-inline">$f(x, y, z) = \bar{y}\bar{z} + yz + \bar{x}\bar{y}$</span>. Mạch gồm <span class="math-inline">$3$</span> cổng <code>NOT</code> (<span class="math-inline">$\bar{x}, \bar{y}, \bar{z}$</span>), <span class="math-inline">$3$</span> cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào (<span class="math-inline">$\bar{x}\bar{y}$</span>, <span class="math-inline">$yz$</span>, <span class="math-inline">$\bar{y}\bar{z}$</span>) và <span class="math-inline">$1$</span> cổng <code>OR</code> <span class="math-inline">$3$</span> đầu vào:</p>
+<pre class="diagram"><code>x ----[NOT]---------[AND_1]--+
+                      ^      |
+y --+-[NOT]-----------+      |
+    |   |                    +--&gt; [OR] ---&gt; f(x,y,z)
+    |   +-----------[AND_3]--+     ^
+    |                 ^      |     |
+    +----[AND_2]------+------+-----+
+           ^          |
+z --+------+          |
+    +----[NOT]--------+</code></pre>
+<p>Chi tiết đấu nối các cổng:</p>
+<ul><li><code>NOT_1</code><span class="math-inline">$(x) = \bar{x}$</span>; <code>NOT_2</code><span class="math-inline">$(y) = \bar{y}$</span>; <code>NOT_3</code><span class="math-inline">$(z) = \bar{z}$</span>.</li><li><code>AND_1</code> nhận <span class="math-inline">$(\bar{x}, \bar{y}) \to \bar{x}\bar{y}$</span>.</li><li><code>AND_2</code> nhận <span class="math-inline">$(y, z) \to yz$</span>.</li><li><code>AND_3</code> nhận <span class="math-inline">$(\bar{y}, \bar{z}) \to \bar{y}\bar{z}$</span>.</li><li><code>OR</code> nhận <span class="math-inline">$3$</span> đầu ra trên <span class="math-inline">$\to \bar{x}\bar{y} + yz + \bar{y}\bar{z} = f(x, y, z)$</span>.</li></ul>
+<p><em>(Nếu chọn biểu thức <span class="math-inline">$f = \bar{y}\bar{z} + yz + \bar{x}z$</span>, chỉ cần thay cổng <code>AND_1</code> nhận <span class="math-inline">$(\bar{x}, z)$</span> thay vì <span class="math-inline">$(\bar{x}, \bar{y})$</span>, mạch vẫn giữ nguyên số lượng cổng là <span class="math-inline">$3$</span> <code>NOT</code>, <span class="math-inline">$3$</span> <code>AND</code> <span class="math-inline">$2$</span> đầu vào và <span class="math-inline">$1$</span> <code>OR</code> <span class="math-inline">$3$</span> đầu vào).</em></p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (1đ)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Vành <span class="math-inline">$\mathbb{Z}_4 \times \mathbb{Z}_5$</span> với hai phép toán được định nghĩa như sau:</p>
+<ul><li></li><li></li></ul>
+<p>Vành này có đẳng cấu với vành <span class="math-inline">$\mathbb{Z}_{20}$</span> không?</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa đẳng cấu vành (Bài giảng <code>B12</code>):</strong> Ánh xạ <span class="math-inline">$\varphi: R \to S$</span> là một <em>đẳng cấu vành</em> nếu <span class="math-inline">$\varphi$</span> là song ánh và bảo toàn cả hai phép toán vành (cộng, nhân) cùng phần tử đơn vị:</p>
+<div class="math-display">$$\varphi(a + b) = \varphi(a) + \varphi(b), \quad \varphi(ab) = \varphi(a)\varphi(b), \quad \varphi(1_R) = 1_S.$$</div></li><li><strong>Định lý Trung Hoa về phần dư dạng vành (Bài giảng <code>B14</code>):</strong> Nếu <span class="math-inline">$\gcd(m, n) = 1$</span> thì <span class="math-inline">$\mathbb{Z}_{mn} \cong \mathbb{Z}_m \times \mathbb{Z}_n$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đẳng cấu giữa tích trực tiếp hai vành <span class="math-inline">$\mathbb{Z}_m \times \mathbb{Z}_n$</span> và vành <span class="math-inline">$\mathbb{Z}_{mn}$</span>.</li><li><p><strong>Hướng tư duy:</strong> Vì <span class="math-inline">$\gcd(4, 5) = 1$</span> nên câu trả lời là <strong>CÓ</strong>. Để đạt điểm tối đa trong bài tự luận (không chỉ trích dẫn tên định lý), cần tự xây dựng tường minh ánh xạ <span class="math-inline">$\varphi: \mathbb{Z}_{20} \to \mathbb{Z}_4 \times \mathbb{Z}_5$</span> bởi <span class="math-inline">$\varphi(\bar{x}_{20}) = (\bar{x}_4, \bar{x}_5)$</span> và chứng minh đủ <span class="math-inline">$4$</span> ý:</p>
+<ol><li>Tính <strong>xác định tốt</strong> của <span class="math-inline">$\varphi$</span>;</li><li><span class="math-inline">$\varphi$</span> là <strong>đồng cấu vành</strong> (bảo toàn cộng, nhân, đơn vị);</li><li><span class="math-inline">$\varphi$</span> là <strong>đơn ánh</strong> (thông qua <span class="math-inline">$\ker(\varphi) = \{\bar{0}_{20}\}$</span>);</li><li><span class="math-inline">$\varphi$</span> là <strong>toàn ánh</strong> (vì <span class="math-inline">$|\mathbb{Z}_{20}| = |\mathbb{Z}_4 \times \mathbb{Z}_5| = 20$</span> hữu hạn).</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ ghi "theo Định lý Trung Hoa vì <span class="math-inline">$\gcd(4, 5) = 1$</span> nên đẳng cấu" (quá ngắn, mất điểm chứng minh); quên kiểm tra tính xác định tốt của <span class="math-inline">$\varphi(\bar{x}_{20}) = (\bar{x}_4, \bar{x}_5)$</span>; hoặc viết ánh xạ ngược từ <span class="math-inline">$\mathbb{Z}_4 \times \mathbb{Z}_5 \to \mathbb{Z}_{20}$</span> rồi gặp khó khi viết công thức tường minh.</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Trả lời:</strong> <strong>Có.</strong> Vành <span class="math-inline">$\mathbb{Z}_4 \times \mathbb{Z}_5$</span> <strong>đẳng cấu</strong> với vành <span class="math-inline">$\mathbb{Z}_{20}$</span>.</p>
+<p><em>Chứng minh:</em></p>
+<p>Để tránh nhầm lẫn lớp đồng dư theo các mô-đun khác nhau, ký hiệu <span class="math-inline">$[x]_{n}$</span> là lớp đồng dư của số nguyên <span class="math-inline">$x$</span> trong <span class="math-inline">$\mathbb{Z}_n$</span>.<br>
+Xét ánh xạ <span class="math-inline">$\varphi: \mathbb{Z}_{20} \to \mathbb{Z}_4 \times \mathbb{Z}_5$</span> xác định bởi:</p>
+<div class="math-display">$$\varphi([x]_{20}) = \big([x]_4,\; [x]_5\big), \quad \forall [x]_{20} \in \mathbb{Z}_{20}.$$</div>
+<p>Ta kiểm tra lần lượt các điều kiện để <span class="math-inline">$\varphi$</span> là một đẳng cấu vành:</p>
+<ol><li><p><strong>Tính xác định tốt (không phụ thuộc chọn đại diện):</strong><br>
+Giả sử <span class="math-inline">$[x]_{20} = [y]_{20}$</span> trong <span class="math-inline">$\mathbb{Z}_{20}$</span>. Khi đó <span class="math-inline">$20 \mid (x - y)$</span>.<br>
+Vì <span class="math-inline">$4 \mid 20$</span> và <span class="math-inline">$5 \mid 20$</span>, theo tính bắc cầu của quan hệ chia hết, ta suy ra <span class="math-inline">$4 \mid (x - y)$</span> và <span class="math-inline">$5 \mid (x - y)$</span>.<br>
+Do đó <span class="math-inline">$[x]_4 = [y]_4$</span> trong <span class="math-inline">$\mathbb{Z}_4$</span> và <span class="math-inline">$[x]_5 = [y]_5$</span> trong <span class="math-inline">$\mathbb{Z}_5$</span>, tức là:</p>
+<div class="math-display">$$\varphi([x]_{20}) = \big([x]_4, [x]_5\big) = \big([y]_4, [y]_5\big) = \varphi([y]_{20}).$$</div>
+<p>Vậy <span class="math-inline">$\varphi$</span> xác định tốt.</p></li></ol>
+<ol><li><p><strong>Tính đồng cấu vành:</strong> Với mọi <span class="math-inline">$[x]_{20}, [y]_{20} \in \mathbb{Z}_{20}$</span>:</p>
+<ul><li><p><em>Bảo toàn phép cộng:</em></p>
+<div class="math-display">$$\varphi\big([x]_{20} + [y]_{20}\big) = \varphi\big([x + y]_{20}\big) = \big([x + y]_4,\; [x + y]_5\big)$$</div>
+<div class="math-display">$$= \big(([x]_4 + [y]_4),\; ([x]_5 + [y]_5)\big) = \big([x]_4, [x]_5\big) + \big([y]_4, [y]_5\big) = \varphi([x]_{20}) + \varphi([y]_{20}).$$</div></li><li><p><em>Bảo toàn phép nhân:</em></p>
+<div class="math-display">$$\varphi\big([x]_{20} \cdot [y]_{20}\big) = \varphi\big([xy]_{20}\big) = \big([xy]_4,\; [xy]_5\big)$$</div>
+<div class="math-display">$$= \big([x]_4 [y]_4,\; [x]_5 [y]_5\big) = \big([x]_4, [x]_5\big)\big([y]_4, [y]_5\big) = \varphi([x]_{20}) \varphi([y]_{20}).$$</div></li><li><p><em>Bảo toàn phần tử đơn vị:</em></p>
+<div class="math-display">$$\varphi([1]_{20}) = ([1]_4, [1]_5) = 1_{\mathbb{Z}_4 \times \mathbb{Z}_5}.$$</div>
+<p>Vậy <span class="math-inline">$\varphi$</span> là một đồng cấu vành.</p></li></ul></li></ol>
+<ol><li><p><strong>Tính đơn ánh:</strong><br>
+Xét hạt nhân <span class="math-inline">$\ker(\varphi) = \big\{[x]_{20} \in \mathbb{Z}_{20} \mid \varphi([x]_{20}) = ([0]_4, [0]_5)\big\}$</span>.<br>
+Ta có:</p>
+<div class="math-display">$$[x]_{20} \in \ker(\varphi) \iff \begin{cases} [x]_4 = [0]_4 \\ [x]_5 = [0]_5 \end{cases} \iff \begin{cases} 4 \mid x \\ 5 \mid x \end{cases}.$$</div>
+<p>Vì <span class="math-inline">$\gcd(4, 5) = 1$</span>, từ <span class="math-inline">$4 \mid x$</span> và <span class="math-inline">$5 \mid x$</span> suy ra <span class="math-inline">$\operatorname{BCNN}(4, 5) = 20 \mid x$</span>, tức là <span class="math-inline">$[x]_{20} = [0]_{20}$</span>.<br>
+Do đó <span class="math-inline">$\ker(\varphi) = \{[0]_{20}\}$</span>, suy ra <span class="math-inline">$\varphi$</span> là <strong>đơn ánh</strong>.</p></li></ol>
+<ol><li><p><strong>Tính toàn ánh (và kết luận đẳng cấu):</strong><br>
+Hai tập hợp <span class="math-inline">$\mathbb{Z}_{20}$</span> và <span class="math-inline">$\mathbb{Z}_4 \times \mathbb{Z}_5$</span> đều hữu hạn và có cùng số phần tử:</p>
+<div class="math-display">$$|\mathbb{Z}_{20}| = 20 = 4 \times 5 = |\mathbb{Z}_4 \times \mathbb{Z}_5|.$$</div>
+<p>Một đơn ánh giữa hai tập hữu hạn có cùng lực lượng là một <strong>song ánh</strong>.<br>
+Vậy <span class="math-inline">$\varphi$</span> là một đẳng cấu vành, hay <span class="math-inline">$\mathbb{Z}_4 \times \mathbb{Z}_5 \cong \mathbb{Z}_{20}$</span>.</p></li></ol>
+<hr>
+<h2 id="sec-28">Đề 2 — Kỳ 20241 (<code>DSDC_CK_20241.pdf</code>)</h2>
+<h3 id="sec-29" class="q-title">Câu 1 (2đ)</h3>
+<h4 id="sec-30" class="sub-head sub-de">1. Đề bài</h4>
+<p>Nhóm <span class="math-inline">$G$</span> có bảng phép toán như hình bên:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$+$</span></th><th style="text-align:center"><span class="math-inline">$e$</span></th><th style="text-align:center"><span class="math-inline">$a$</span></th><th style="text-align:center"><span class="math-inline">$b$</span></th><th style="text-align:center"><span class="math-inline">$c$</span></th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$e$</span></strong></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$a$</span></strong></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$b$</span></strong></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$c$</span></strong></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td></tr></tbody></table></div>
+<p>a) Tìm tất cả các phần tử bậc <span class="math-inline">$3$</span> của <span class="math-inline">$G$</span>.<br>
+b) Chỉ ra mọi nhóm con của <span class="math-inline">$G$</span>.</p>
+<h4 id="sec-31" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa nhóm và bảng Cayley (Bài giảng <code>B7</code>):</strong> <span class="math-inline">$(G, +)$</span> là một nhóm nếu phép toán <span class="math-inline">$+$</span> thỏa mãn tính kết hợp, tồn tại phần tử đơn vị (trung hòa) hai phía <span class="math-inline">$e$</span> sao cho <span class="math-inline">$e + x = x + e = x\ (\forall x \in G)$</span>, và mỗi phần tử có phần tử đối.</li><li><p><strong>Bậc của phần tử và Định lý Lagrange (Bài giảng <code>B7</code>, <code>B11</code>):</strong></p>
+<ul><li>Bậc của <span class="math-inline">$x \in G$</span> là số nguyên dương <span class="math-inline">$k$</span> nhỏ nhất sao cho <span class="math-inline">$kx = e$</span>.</li><li>Cấp của mọi nhóm con <span class="math-inline">$H \le G$</span> và bậc của mọi phần tử <span class="math-inline">$x \in G$</span> đều là ước của <span class="math-inline">$|G|$</span>.</li></ul></li></ul>
+<h4 id="sec-32" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Phát hiện lỗi in ấn trong PDF đề thi gốc:</strong><br>
+Kiểm tra trực tiếp bảng phép toán in trong tệp <code>DSDC_CK_20241.pdf</code> (trang <span class="math-inline">$2$</span>): với phép gán <span class="math-inline">$(e, a, b, c) \leftrightarrow (0, 1, 2, 3)$</span>, bảng đã in thực chất cho kết quả <span class="math-inline">$i + j \equiv (i - j) \pmod 4$</span>. Bảng này <strong>vi phạm tiên đề nhóm</strong> (không có phần tử đơn vị hai phía vì <span class="math-inline">$e + a = c \neq a$</span>, và không kết hợp vì <span class="math-inline">$(e + e) + a = c \neq a = e + (e + a)$</span>).<br>
+Tuy nhiên, kết luận của đề thi về mặt lý thuyết nhóm cấp <span class="math-inline">$4$</span> vẫn không thay đổi ở câu (a) và ý đồ đề thi là nhóm cyclic cấp <span class="math-inline">$4$</span> (<span class="math-inline">$G \cong \mathbb{Z}_4$</span>).</li><li><p><strong>Hướng tư duy:</strong></p>
+<ol><li>Chỉ rõ lỗi in ấn của bảng trong đề gốc một cách minh bạch (không bỏ qua);</li><li>Áp dụng Định lý Lagrange cho mọi nhóm cấp <span class="math-inline">$4$</span> để trả lời câu (a) một cách bất biến;</li><li>Khôi phục bảng phép toán đúng của nhóm cyclic cấp <span class="math-inline">$4$</span> (<span class="math-inline">$\mathbb{Z}_4$</span>: <span class="math-inline">$(i + j) \bmod 4$</span>, tương phản với nhóm Klein <span class="math-inline">$V_4$</span> ở Đề <span class="math-inline">$1$</span>) rồi giải trọn vẹn cả câu (a) và câu (b).</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Bỏ qua không kiểm tra tiên đề đơn vị/kết hợp trên bảng in sai; hoặc nhầm <span class="math-inline">$G \cong \mathbb{Z}_4$</span> với <span class="math-inline">$V_4$</span> (nhóm <span class="math-inline">$\mathbb{Z}_4$</span> chỉ có <span class="math-inline">$3$</span> nhóm con, không phải <span class="math-inline">$5$</span> nhóm con như Đề <span class="math-inline">$1$</span>).</li></ul>
+<h4 id="sec-33" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Lưu ý quan trọng về bảng phép toán trong đề gốc:</strong><br>
+Kiểm tra bảng in trong đề thi, ta thấy cột <span class="math-inline">$e$</span> cho <span class="math-inline">$x + e = x$</span> nhưng hàng <span class="math-inline">$e$</span> lại cho <span class="math-inline">$e + a = c \neq a$</span>, <span class="math-inline">$e + c = a \neq c$</span> (ứng với phép trừ <span class="math-inline">$(i - j) \bmod 4$</span> khi gán <span class="math-inline">$e=0, a=1, b=2, c=3$</span>). Phép toán như bảng in không có phần tử đơn vị hai phía và không có tính kết hợp (chẳng hạn <span class="math-inline">$(e + e) + a = e + a = c$</span>, trong khi <span class="math-inline">$e + (e + a) = e + c = a \neq c$</span>), nên không lập thành một nhóm.<br>
+Đây là lỗi chế bản khi đảo thứ tự các phần tử trong bảng phép cộng của nhóm cyclic cấp <span class="math-inline">$4$</span> (<span class="math-inline">$G \cong \mathbb{Z}_4$</span>, tức <span class="math-inline">$x + y \leftrightarrow (i + j) \bmod 4$</span>):</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$+$</span></th><th style="text-align:center"><span class="math-inline">$e$</span></th><th style="text-align:center"><span class="math-inline">$a$</span></th><th style="text-align:center"><span class="math-inline">$b$</span></th><th style="text-align:center"><span class="math-inline">$c$</span></th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$e$</span></strong></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$a$</span></strong></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$b$</span></strong></td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$c$</span></strong></td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:center"><span class="math-inline">$b$</span></td></tr></tbody></table></div>
+<p>Dưới đây trình bày lời giải đầy đủ trên nhóm <span class="math-inline">$G$</span> cấp <span class="math-inline">$4$</span> theo đúng bảng phép toán chuẩn của <span class="math-inline">$\mathbb{Z}_4$</span> ở trên (đồng thời lưu ý kết quả câu a đúng cho <strong>mọi</strong> nhóm cấp <span class="math-inline">$4$</span>).</p>
+<p><strong>a) Tìm tất cả các phần tử bậc <span class="math-inline">$3$</span> của <span class="math-inline">$G$</span>:</strong></p>
+<ul><li><strong>Cách 1 (dùng Định lý Lagrange — đúng với mọi nhóm cấp <span class="math-inline">$4$</span>):</strong><br>
+Vì <span class="math-inline">$|G| = 4$</span>, theo Định lý Lagrange, bậc <span class="math-inline">$\operatorname{ord}(x)$</span> của bất kỳ phần tử <span class="math-inline">$x \in G$</span> nào cũng phải là ước của <span class="math-inline">$|G| = 4$</span>, tức là <span class="math-inline">$\operatorname{ord}(x) \in \{1, 2, 4\}$</span>. Do <span class="math-inline">$3 \nmid 4$</span> nên không thể có phần tử nào bậc <span class="math-inline">$3$</span>.</li><li><p><strong>Cách 2 (tính trực tiếp theo bảng chuẩn của nhóm cyclic cấp <span class="math-inline">$4$</span>):</strong><br>
+Từ bảng phép toán, <span class="math-inline">$e$</span> là phần tử đơn vị cộng (<span class="math-inline">$e + x = x + e = x$</span>). Tính bậc từng phần tử:</p>
+<ul><li><span class="math-inline">$1 \cdot e = e \implies \operatorname{ord}(e) = 1$</span>;</li><li><span class="math-inline">$1 \cdot a = a \neq e$</span>, <span class="math-inline">$2a = b \neq e$</span>, <span class="math-inline">$3a = b + a = c \neq e$</span>, <span class="math-inline">$4a = c + a = e \implies \operatorname{ord}(a) = 4$</span>;</li><li><span class="math-inline">$1 \cdot b = b \neq e$</span>, <span class="math-inline">$2b = b + b = e \implies \operatorname{ord}(b) = 2$</span>;</li><li><span class="math-inline">$1 \cdot c = c \neq e$</span>, <span class="math-inline">$2c = b \neq e$</span>, <span class="math-inline">$3c = b + c = a \neq e$</span>, <span class="math-inline">$4c = a + c = e \implies \operatorname{ord}(c) = 4$</span>.</li></ul></li></ul>
+<p><strong>Kết luận:</strong> Tập hợp các phần tử bậc <span class="math-inline">$3$</span> của <span class="math-inline">$G$</span> là tập rỗng <span class="math-inline">$\emptyset$</span> (<strong>không có phần tử nào</strong> có bậc <span class="math-inline">$3$</span>).</p>
+<p><strong>b) Chỉ ra mọi nhóm con của <span class="math-inline">$G$</span>:</strong></p>
+<p>Theo Định lý Lagrange, cấp <span class="math-inline">$|H|$</span> của mọi nhóm con <span class="math-inline">$H \le G$</span> phải là ước dương của <span class="math-inline">$|G| = 4$</span>, nên <span class="math-inline">$|H| \in \{1, 2, 4\}$</span>. Mọi nhóm con đều phải chứa phần tử đơn vị <span class="math-inline">$e$</span>. Ta xét hết các trường hợp:</p>
+<ol><li><strong>Trường hợp <span class="math-inline">$|H| = 1$</span>:</strong> Nhóm con tầm thường <span class="math-inline">$H_1 = \{e\}$</span>.<br>
+<em>Kiểm tra:</em> <span class="math-inline">$e + e = e \in H_1$</span> và <span class="math-inline">$-e = e \in H_1$</span>. Vậy <span class="math-inline">$H_1 = \{e\}$</span> là nhóm con của <span class="math-inline">$G$</span>.</li><li><p><strong>Trường hợp <span class="math-inline">$|H| = 2$</span>:</strong> Nhóm con có dạng <span class="math-inline">$\{e, x\}$</span> với <span class="math-inline">$x \neq e$</span> thỏa mãn <span class="math-inline">$x + x = e$</span> (tức <span class="math-inline">$\operatorname{ord}(x) = 2$</span>).</p>
+<ul><li>Nếu chọn <span class="math-inline">$x = a$</span>: <span class="math-inline">$a + a = b \notin \{e, a\}$</span> (loại);</li><li>Nếu chọn <span class="math-inline">$x = c$</span>: <span class="math-inline">$c + c = b \notin \{e, c\}$</span> (loại);</li><li>Nếu chọn <span class="math-inline">$x = b$</span>: <span class="math-inline">$H_2 = \{e, b\}$</span> có <span class="math-inline">$e + e = e$</span>, <span class="math-inline">$e + b = b + e = b$</span>, <span class="math-inline">$b + b = e \in H_2$</span> (đóng phép cộng và phép lấy đối). Vậy <span class="math-inline">$H_2 = \{e, b\}$</span> là nhóm con cấp <span class="math-inline">$2$</span> duy nhất của <span class="math-inline">$G$</span>.</li></ul></li><li><strong>Trường hợp <span class="math-inline">$|H| = 4$</span>:</strong> Chính là toàn bộ nhóm <span class="math-inline">$H_3 = G = \{e, a, b, c\}$</span>.</li></ol>
+<p><strong>Kết luận:</strong> Nhóm <span class="math-inline">$G$</span> (theo bảng chuẩn cyclic cấp <span class="math-inline">$4$</span>) có đúng <strong><span class="math-inline">$3$</span> nhóm con</strong>:</p>
+<div class="math-display">$$\{e\},\quad \{e, b\},\quad G = \{e, a, b, c\}.$$</div>
+<hr>
+<h3 id="sec-34" class="q-title">Câu 2 (2đ)</h3>
+<h4 id="sec-35" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho vành đa thức <span class="math-inline">$V = \mathbb{Z}_2[x]$</span>, <span class="math-inline">$p = x^2 + 1$</span> và ideal <span class="math-inline">$I = \langle p \rangle$</span>.<br>
+a) Chứng minh rằng <span class="math-inline">$I + (x^3 + x^2) = (x + 1) + I$</span>.<br>
+b) Xác định các phần tử phân biệt của vành thương <span class="math-inline">$V/I$</span>.<br>
+c) Tìm phần tử đối, phần tử nghịch đảo của <span class="math-inline">$I + (x^3 + x^2)$</span> trên <span class="math-inline">$V/I$</span>.</p>
+<h4 id="sec-36" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Ideal và vành thương <span class="math-inline">$R/I$</span> (Bài giảng <code>B12</code>, <code>B14</code>):</strong> Với vành giao hoán <span class="math-inline">$V = \mathbb{Z}_2[x]$</span> và ideal <span class="math-inline">$I = \langle p \rangle$</span>:</p>
+<ul><li><span class="math-inline">$f + I = g + I \iff f - g \in I \iff p \mid (f - g)$</span> trên <span class="math-inline">$\mathbb{Z}_2[x]$</span>, và <span class="math-inline">$I + f = f + I$</span>.</li><li>Phần tử đối của <span class="math-inline">$f + I$</span> là <span class="math-inline">$(-f) + I$</span>. Phần tử <span class="math-inline">$f + I$</span> có nghịch đảo trên <span class="math-inline">$V/I$</span> nếu tồn tại <span class="math-inline">$g + I \in V/I$</span> sao cho <span class="math-inline">$(f + I)(g + I) = 1 + I$</span>.</li></ul></li><li><strong>Phép chia có dư trên <span class="math-inline">$\mathbb{Z}_2[x]$</span> (Bài giảng <code>B13</code>):</strong> Mọi <span class="math-inline">$f \in \mathbb{Z}_2[x]$</span> đều biểu diễn duy nhất dưới dạng <span class="math-inline">$f = qp + r$</span> với <span class="math-inline">$r = 0$</span> hoặc <span class="math-inline">$\deg(r) &lt; \deg(p) = 2$</span>.</li></ul>
+<h4 id="sec-37" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Vành thương <span class="math-inline">$\mathbb{Z}_2[x]/\langle x^2 + 1 \rangle$</span>. Chú ý sự khác biệt then chốt so với Đề <span class="math-inline">$1$</span>: đa thức <span class="math-inline">$p = x^2 + 1 = (x + 1)^2$</span> trên <span class="math-inline">$\mathbb{Z}_2[x]$</span> <strong>khả quy</strong>, nên vành thương này <strong>không phải là trường</strong> và <strong>có ước của <span class="math-inline">$0$</span></strong>!</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): tính <span class="math-inline">$(x^3 + x^2) - (x + 1)$</span> trên <span class="math-inline">$\mathbb{Z}_2[x]$</span>, phân tích thành <span class="math-inline">$(x + 1)(x^2 + 1) \in I$</span>.</li><li>Ý (b): dùng phép chia có dư cho <span class="math-inline">$p$</span> bậc <span class="math-inline">$2$</span> và so sánh bậc để chỉ ra đủ <span class="math-inline">$4$</span> lớp phân biệt.</li><li>Ý (c): thay <span class="math-inline">$I + (x^3 + x^2)$</span> bởi <span class="math-inline">$(x + 1) + I$</span>. Phần tử đối là chính nó; phần tử nghịch đảo <strong>không tồn tại</strong> vì <span class="math-inline">$((x + 1) + I)^2 = (x^2 + 1) + I = 0 + I$</span> (là ước của <span class="math-inline">$0$</span>), hoặc kiểm chứng nhân trực tiếp với toàn bộ <span class="math-inline">$4$</span> phần tử của <span class="math-inline">$V/I$</span>.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên chứng minh <span class="math-inline">$4$</span> phần tử ở ý (b) phân biệt; hoặc đoán nhầm <span class="math-inline">$V/I$</span> là trường như Đề <span class="math-inline">$1$</span> rồi đi tìm nghịch đảo một cách sai lầm.</li></ul>
+<h4 id="sec-38" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Chứng minh rằng <span class="math-inline">$I + (x^3 + x^2) = (x + 1) + I$</span>:</strong></p>
+<p>Vì <span class="math-inline">$V = \mathbb{Z}_2[x]$</span> là vành giao hoán theo phép cộng nên <span class="math-inline">$I + (x^3 + x^2) = (x^3 + x^2) + I$</span>.<br>
+Xét hiệu trên <span class="math-inline">$\mathbb{Z}_2[x]$</span> (với <span class="math-inline">$-1 = 1$</span> trong <span class="math-inline">$\mathbb{Z}_2$</span>):</p>
+<div class="math-display">$$(x^3 + x^2) - (x + 1) = x^3 + x^2 + x + 1.$$</div>
+<p>Phân tích nhân tử đa thức này:</p>
+<div class="math-display">$$x^3 + x^2 + x + 1 = x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1) = (x + 1) p \in \langle p \rangle = I.$$</div>
+<p>Vì <span class="math-inline">$(x^3 + x^2) - (x + 1) \in I$</span> nên hai lớp ghép trùng nhau:</p>
+<div class="math-display">$$I + (x^3 + x^2) = (x^3 + x^2) + I = (x + 1) + I.$$</div>
+<p><strong>b) Xác định các phần tử phân biệt của vành thương <span class="math-inline">$V/I$</span>:</strong></p>
+<p>Xét một phần tử bất kỳ <span class="math-inline">$f(x) + I \in V/I$</span> với <span class="math-inline">$f(x) \in \mathbb{Z}_2[x]$</span>.<br>
+Vì <span class="math-inline">$\mathbb{Z}_2$</span> là một trường và <span class="math-inline">$p(x) = x^2 + 1$</span> có bậc <span class="math-inline">$\deg(p) = 2$</span>, theo định lý phép chia có dư trong <span class="math-inline">$\mathbb{Z}_2[x]$</span>, tồn tại duy nhất <span class="math-inline">$q(x), r(x) \in \mathbb{Z}_2[x]$</span> sao cho:</p>
+<div class="math-display">$$f(x) = q(x)p(x) + r(x), \quad \text{với } r(x) = 0 \text{ hoặc } \deg(r) &lt; 2.$$</div>
+<p>Khi đó <span class="math-inline">$f(x) - r(x) = q(x)p(x) \in I$</span>, nên <span class="math-inline">$f(x) + I = r(x) + I$</span>.<br>
+Mọi đa thức <span class="math-inline">$r(x) \in \mathbb{Z}_2[x]$</span> có <span class="math-inline">$r = 0$</span> hoặc <span class="math-inline">$\deg(r) \le 1$</span> đều viết dưới dạng <span class="math-inline">$r(x) = ax + b$</span> với <span class="math-inline">$a, b \in \mathbb{Z}_2 = \{0, 1\}$</span>, tạo thành đúng <span class="math-inline">$4$</span> đa thức: <span class="math-inline">$0$</span>, <span class="math-inline">$1$</span>, <span class="math-inline">$x$</span>, <span class="math-inline">$x + 1$</span>.</p>
+<p>Ta chứng minh <span class="math-inline">$4$</span> lớp <span class="math-inline">$0 + I$</span>, <span class="math-inline">$1 + I$</span>, <span class="math-inline">$x + I$</span>, <span class="math-inline">$(x + 1) + I$</span> là <strong>đôi một phân biệt</strong>:<br>
+Giả sử <span class="math-inline">$r_1 + I = r_2 + I$</span> với <span class="math-inline">$r_1, r_2 \in \{0, 1, x, x + 1\}$</span>. Khi đó <span class="math-inline">$r_1 - r_2 \in I = \langle p \rangle$</span>, tức tồn tại <span class="math-inline">$h(x) \in \mathbb{Z}_2[x]$</span> sao cho <span class="math-inline">$r_1 - r_2 = h(x) p(x)$</span>.<br>
+Nếu <span class="math-inline">$r_1 \neq r_2$</span> thì <span class="math-inline">$r_1 - r_2 \neq 0$</span> và <span class="math-inline">$h(x) \neq 0$</span>, suy ra:</p>
+<div class="math-display">$$1 \ge \deg(r_1 - r_2) = \deg(h) + \deg(p) \ge 0 + 2 = 2 \quad (\text{mâu thuẫn}).$$</div>
+<p>Do đó <span class="math-inline">$r_1 = r_2$</span>.</p>
+<p>Vậy vành thương <span class="math-inline">$V/I$</span> gồm đúng <strong><span class="math-inline">$4$</span> phần tử phân biệt</strong> là:</p>
+<div class="math-display">$$V/I = \big\{0 + I,\; 1 + I,\; x + I,\; (x + 1) + I\big\}.$$</div>
+<p><strong>c) Tìm phần tử đối, phần tử nghịch đảo của <span class="math-inline">$I + (x^3 + x^2)$</span> trên <span class="math-inline">$V/I$</span>:</strong></p>
+<p>Theo câu (a), <span class="math-inline">$I + (x^3 + x^2) = (x + 1) + I$</span>.</p>
+<ul><li><p><strong>Tìm phần tử đối:</strong><br>
+Phần tử không (trung hòa cộng) của <span class="math-inline">$V/I$</span> là <span class="math-inline">$0 + I$</span>. Trong <span class="math-inline">$\mathbb{Z}_2[x]$</span> ta có:</p>
+<div class="math-display">$$\big((x + 1) + I\big) + \big((x + 1) + I\big) = (2x + 2) + I = 0 + I.$$</div>
+<p>Vậy phần tử đối của <span class="math-inline">$I + (x^3 + x^2)$</span> trên <span class="math-inline">$V/I$</span> là <strong><span class="math-inline">$(x + 1) + I$</span></strong> (cũng chính là <span class="math-inline">$I + (x^3 + x^2)$</span>).</p></li></ul>
+<ul><li><p><strong>Tìm phần tử nghịch đảo:</strong><br>
+Phần tử đơn vị nhân của <span class="math-inline">$V/I$</span> là <span class="math-inline">$1 + I$</span>.<br>
+Ta kiểm tra tích của <span class="math-inline">$(x + 1) + I$</span> với tất cả <span class="math-inline">$4$</span> phần tử của <span class="math-inline">$V/I$</span>:</p>
+<ul><li><span class="math-inline">$\big((x + 1) + I\big)(0 + I) = 0 + I \neq 1 + I$</span>;</li><li><span class="math-inline">$\big((x + 1) + I\big)(1 + I) = (x + 1) + I \neq 1 + I$</span>;</li><li><span class="math-inline">$\big((x + 1) + I\big)(x + I) = (x^2 + x) + I = \big((x^2 + 1) + (x + 1)\big) + I = (x + 1) + I \neq 1 + I$</span>;</li><li><span class="math-inline">$\big((x + 1) + I\big)\big((x + 1) + I\big) = (x^2 + 2x + 1) + I = (x^2 + 1) + I = p + I = 0 + I \neq 1 + I$</span>.</li></ul>
+<p><em>(Cách giải thích bản chất: vì <span class="math-inline">$((x + 1) + I)^2 = 0 + I$</span> trong khi <span class="math-inline">$(x + 1) + I \neq 0 + I$</span>, nên <span class="math-inline">$(x + 1) + I$</span> là một ước của <span class="math-inline">$0$</span> khác <span class="math-inline">$0$</span>, do đó không thể khả nghịch trong vành <span class="math-inline">$V/I$</span>).</em></p>
+<p><strong>Kết luận:</strong> Phần tử <span class="math-inline">$I + (x^3 + x^2)$</span> <strong>không có phần tử nghịch đảo</strong> trên <span class="math-inline">$V/I$</span>.</p></li></ul>
+<hr>
+<h3 id="sec-39" class="q-title">Câu 3 (2đ)</h3>
+<h4 id="sec-40" class="sub-head sub-de">1. Đề bài</h4>
+<p>Biểu đồ nào trong <span class="math-inline">$2$</span> biểu đồ Hasse cho bởi Hình <span class="math-inline">$1$</span> dưới đây biểu diễn một dàn? Dàn đó có là dàn bù, dàn phân phối không?</p>
+<p><em>(Mô tả Hình 1 theo đề thi gốc: Hình a là một hình thoi <span class="math-inline">$4$</span> đỉnh; Hình b là một hình thoi <span class="math-inline">$4$</span> đỉnh ở dưới và từ đỉnh trên cùng của hình thoi đó mọc thêm <span class="math-inline">$2$</span> nhánh rẽ lên <span class="math-inline">$2$</span> đỉnh tối đại tách rời).</em></p>
+<h4 id="sec-41" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa dàn (Bài giảng <code>B17</code>):</strong> Tập sắp thứ tự <span class="math-inline">$(L, \le)$</span> là một dàn nếu với mọi <span class="math-inline">$x, y \in L$</span>, tồn tại <span class="math-inline">$\inf\{x, y\} = x \wedge y$</span> và <span class="math-inline">$\sup\{x, y\} = x \vee y$</span> trong <span class="math-inline">$L$</span>.</li><li><strong>Dàn bù (Bài giảng <code>B17</code>):</strong> Dàn có chặn <span class="math-inline">$(L, \wedge, \vee, 0, 1)$</span> là dàn bù nếu mọi <span class="math-inline">$x \in L$</span> đều có ít nhất một phần tử bù <span class="math-inline">$x' \in L$</span> thỏa mãn <span class="math-inline">$x \wedge x' = 0$</span> và <span class="math-inline">$x \vee x' = 1$</span>.</li><li><strong>Dàn phân phối (Bài giảng <code>B17</code>):</strong> Dàn <span class="math-inline">$(L, \wedge, \vee)$</span> là dàn phân phối nếu với mọi <span class="math-inline">$x, y, z \in L$</span>, <span class="math-inline">$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$</span>.</li></ul>
+<h4 id="sec-42" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Nhận dạng dàn từ biểu đồ Hasse <span class="math-inline">$4$</span> đỉnh (hình thoi <span class="math-inline">$M_2$</span>) và <span class="math-inline">$6$</span> đỉnh.</li><li><p><strong>Hướng tư duy:</strong> Đặt tên các đỉnh cho cả hai hình:</p>
+<ul><li>Hình a là hình thoi <span class="math-inline">$0 \prec a, b \prec 1$</span>: mọi cặp đều có <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span> <span class="math-inline">$\implies$</span> là dàn. Kiểm tra từng phần tử (<span class="math-inline">$0, 1, a, b$</span>) đều có phần tử bù <span class="math-inline">$\implies$</span> là dàn bù. Kiểm tra đẳng thức phân phối theo các trường hợp của <span class="math-inline">$x$</span> <span class="math-inline">$\implies$</span> là dàn phân phối (thực chất là đại số Boole <span class="math-inline">$\mathbb{B}_2 \cong \mathcal{P}(\{1, 2\})$</span>).</li><li>Hình b có <span class="math-inline">$2$</span> phần tử tối đại tách rời <span class="math-inline">$d, e$</span> ở trên đỉnh <span class="math-inline">$c$</span>: cặp <span class="math-inline">$\{d, e\}$</span> không có chặn trên chung nên không tồn tại <span class="math-inline">$\sup\{d, e\}$</span> <span class="math-inline">$\implies$</span> không phải dàn.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Không đặt tên đỉnh cho biểu đồ Hasse; khẳng định Hình a là dàn phân phối mà không chứng minh theo định nghĩa; hoặc chỉ giải thích Hình b sai bằng "có <span class="math-inline">$2$</span> phần tử tối đại" (lưu ý: <span class="math-inline">$2$</span> phần tử tối đại thì chắc chắn không có phần tử lớn nhất, từ đó trực tiếp suy ra cặp <span class="math-inline">$2$</span> phần tử tối đại không có <span class="math-inline">$\sup$</span>, nhưng cần nêu rõ cặp <span class="math-inline">$\{d, e\}$</span> nào không có chặn trên chung).</li></ul>
+<h4 id="sec-43" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ta gắn nhãn các đỉnh của hai biểu đồ Hasse trong Hình <span class="math-inline">$1$</span> như sau:</p>
+<pre class="diagram"><code>Hình a:                   Hình b:
+      1                     d     e
+     / \                     \   /
+    a   b                     \ /
+     \ /                       c
+      0                       / \
+                             a   b
+                              \ /
+                               0</code></pre>
+<p><strong>1. Xét Hình a:</strong><br>
+Tập hợp <span class="math-inline">$L = \{0, a, b, 1\}$</span> với các quan hệ phủ <span class="math-inline">$0 \prec a$</span>, <span class="math-inline">$0 \prec b$</span>, <span class="math-inline">$a \prec 1$</span>, <span class="math-inline">$b \prec 1$</span>.</p>
+<ul><li><p><strong>Kiểm tra tính chất dàn:</strong></p>
+<ul><li>Nếu <span class="math-inline">$x, y \in L$</span> so sánh được (chẳng hạn <span class="math-inline">$x \le y$</span>), thì <span class="math-inline">$\inf\{x, y\} = x \in L$</span> và <span class="math-inline">$\sup\{x, y\} = y \in L$</span>.</li><li>Trong <span class="math-inline">$L$</span> chỉ có duy nhất <span class="math-inline">$1$</span> cặp không so sánh được là <span class="math-inline">$\{a, b\}$</span>: tập chặn dưới là <span class="math-inline">$\{0\}$</span> nên <span class="math-inline">$\inf\{a, b\} = 0$</span>; tập chặn trên là <span class="math-inline">$\{1\}$</span> nên <span class="math-inline">$\sup\{a, b\} = 1$</span>.</li><li>Do đó mọi cặp phần tử đều có <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span> trong <span class="math-inline">$L$</span>, nên <strong>Hình a biểu diễn một dàn</strong> (có phần tử nhỏ nhất <span class="math-inline">$0$</span> và phần tử lớn nhất <span class="math-inline">$1$</span>).</li></ul></li></ul>
+<ul><li><p><strong>Kiểm tra tính chất dàn bù:</strong><br>
+Ta tìm phần tử bù cho từng phần tử của <span class="math-inline">$L$</span>:</p>
+<ul><li>Phần tử <span class="math-inline">$0$</span> có phần tử bù là <span class="math-inline">$1$</span> vì <span class="math-inline">$0 \wedge 1 = 0$</span> và <span class="math-inline">$0 \vee 1 = 1$</span>.</li><li>Phần tử <span class="math-inline">$1$</span> có phần tử bù là <span class="math-inline">$0$</span> vì <span class="math-inline">$1 \wedge 0 = 0$</span> và <span class="math-inline">$1 \vee 0 = 1$</span>.</li><li>Phần tử <span class="math-inline">$a$</span> có phần tử bù là <span class="math-inline">$b$</span> vì <span class="math-inline">$a \wedge b = 0$</span> và <span class="math-inline">$a \vee b = 1$</span>.</li><li>Phần tử <span class="math-inline">$b$</span> có phần tử bù là <span class="math-inline">$a$</span> vì <span class="math-inline">$b \wedge a = 0$</span> và <span class="math-inline">$b \vee a = 1$</span>.<br>
+Mọi phần tử đều có phần tử bù, suy ra <strong>dàn ở Hình a là dàn bù</strong>.</li></ul></li></ul>
+<ul><li><p><strong>Kiểm tra tính chất dàn phân phối:</strong><br>
+Ta chứng minh <span class="math-inline">$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$</span> với mọi <span class="math-inline">$x, y, z \in L$</span>:</p>
+<ul><li><em>Nếu <span class="math-inline">$x = 0$</span>:</em> <span class="math-inline">$0 \wedge (y \vee z) = 0 = 0 \vee 0 = (0 \wedge y) \vee (0 \wedge z)$</span>.</li><li><em>Nếu <span class="math-inline">$x = 1$</span>:</em> <span class="math-inline">$1 \wedge (y \vee z) = y \vee z = (1 \wedge y) \vee (1 \wedge z)$</span>.</li><li><p><em>Nếu <span class="math-inline">$x = a$</span>:</em> Xét tất cả các khả năng của <span class="math-inline">$\{y, z\}$</span>:</p>
+<ul><li>Nếu ít nhất một trong <span class="math-inline">$y, z$</span> bằng <span class="math-inline">$0$</span> (giả sử <span class="math-inline">$z = 0$</span>): <span class="math-inline">$a \wedge (y \vee 0) = a \wedge y = (a \wedge y) \vee 0 = (a \wedge y) \vee (a \wedge 0)$</span>.</li><li>Nếu ít nhất một trong <span class="math-inline">$y, z$</span> bằng <span class="math-inline">$1$</span> (giả sử <span class="math-inline">$y = 1$</span>): <span class="math-inline">$a \wedge (1 \vee z) = a \wedge 1 = a$</span> và <span class="math-inline">$(a \wedge 1) \vee (a \wedge z) = a \vee (a \wedge z) = a$</span>.</li><li><p>Nếu <span class="math-inline">$y, z \in \{a, b\}$</span>:</p>
+<ul><li><span class="math-inline">$y = z = a$</span>: <span class="math-inline">$a \wedge (a \vee a) = a$</span> và <span class="math-inline">$(a \wedge a) \vee (a \wedge a) = a$</span>.</li><li><span class="math-inline">$y = z = b$</span>: <span class="math-inline">$a \wedge (b \vee b) = a \wedge b = 0$</span> và <span class="math-inline">$(a \wedge b) \vee (a \wedge b) = 0 \vee 0 = 0$</span>.</li><li><span class="math-inline">$\{y, z\} = \{a, b\}$</span>: <span class="math-inline">$a \wedge (a \vee b) = a \wedge 1 = a$</span> và <span class="math-inline">$(a \wedge a) \vee (a \wedge b) = a \vee 0 = a$</span>.</li></ul></li></ul></li><li><p><em>Nếu <span class="math-inline">$x = b$</span>:</em> Hoàn toàn tương tự trường hợp <span class="math-inline">$x = a$</span> khi thay vai trò của <span class="math-inline">$a$</span> bởi <span class="math-inline">$b$</span>:</p>
+<ul><li>Nếu <span class="math-inline">$z = 0$</span>: <span class="math-inline">$b \wedge (y \vee 0) = b \wedge y = (b \wedge y) \vee (b \wedge 0)$</span>.</li><li>Nếu <span class="math-inline">$y = 1$</span>: <span class="math-inline">$b \wedge (1 \vee z) = b = b \vee (b \wedge z) = (b \wedge 1) \vee (b \wedge z)$</span>.</li><li>Nếu <span class="math-inline">$y = z = b$</span>: cả hai vế đều bằng <span class="math-inline">$b$</span>; nếu <span class="math-inline">$y = z = a$</span>: cả hai vế đều bằng <span class="math-inline">$0$</span>; nếu <span class="math-inline">$\{y, z\} = \{a, b\}$</span>: <span class="math-inline">$b \wedge (a \vee b) = b \wedge 1 = b = 0 \vee b = (b \wedge a) \vee (b \wedge b)$</span>.</li></ul></li></ul>
+<p>Do đó <strong>dàn ở Hình a là dàn phân phối</strong>.</p></li></ul>
+<p><strong>2. Xét Hình b:</strong><br>
+Trên tập <span class="math-inline">$6$</span> đỉnh <span class="math-inline">$\{0, a, b, c, d, e\}$</span> với các quan hệ phủ <span class="math-inline">$0 \prec a, b$</span>; <span class="math-inline">$a, b \prec c$</span>; <span class="math-inline">$c \prec d, e$</span>:</p>
+<ul><li>Xét cặp phần tử <span class="math-inline">$\{d, e\}$</span>: vì cả <span class="math-inline">$d$</span> và <span class="math-inline">$e$</span> đều là phần tử tối đại phân biệt (<span class="math-inline">$d \not\le e$</span> và <span class="math-inline">$e \not\le d$</span>) và không có phần tử nào nằm phía trên cả <span class="math-inline">$d$</span> và <span class="math-inline">$e$</span>, nên tập các chặn trên của <span class="math-inline">$\{d, e\}$</span> là <span class="math-inline">$\emptyset$</span>.</li><li>Suy ra <strong>không tồn tại <span class="math-inline">$\sup\{d, e\}$</span></strong> trong Hình b.</li><li>Vậy <strong>Hình b không biểu diễn một dàn</strong>.</li></ul>
+<p><strong>Kết luận:</strong> Chỉ có <strong>Hình a</strong> biểu diễn một dàn; dàn này vừa là <strong>dàn bù</strong>, vừa là <strong>dàn phân phối</strong>.</p>
+<hr>
+<h3 id="sec-44" class="q-title">Câu 4 (3đ)</h3>
+<h4 id="sec-45" class="sub-head sub-de">1. Đề bài</h4>
+<p>Một mạch logic cho bởi Hình <span class="math-inline">$2$</span> bên dưới:</p>
+<ul><li>Đầu vào <span class="math-inline">$x, y, z$</span>.</li><li>Cổng <code>AND</code> trên cùng (3 đầu vào) nhận <span class="math-inline">$\bar{x}$</span> (qua cổng <code>NOT</code>), <span class="math-inline">$y$</span> và <span class="math-inline">$z$</span>.</li><li>Cổng <code>AND</code> ở giữa (2 đầu vào) nhận <span class="math-inline">$\bar{y}$</span> (qua cổng <code>NOT</code>) và <span class="math-inline">$z$</span>.</li><li>Cổng <code>AND</code> dưới cùng (2 đầu vào) nhận <span class="math-inline">$y$</span> và <span class="math-inline">$\bar{z}$</span> (qua cổng <code>NOT</code>).</li><li>Đầu ra của cả <span class="math-inline">$3$</span> cổng <code>AND</code> đưa vào cổng đầu ra có nhãn <code>OR</code> cho ra <span class="math-inline">$f(x, y, z)$</span>.</li></ul>
+<p><em>(Lưu ý khi đọc Hình 2 trên bản vẽ PDF: dây đứng nối vào cổng <code>NOT</code> dưới cùng và đầu vào thứ <span class="math-inline">$3$</span> của cổng <code>AND</code> trên cùng xuất phát từ nhánh <span class="math-inline">$z$</span> — tại vị trí nó cắt ngang đường <span class="math-inline">$y$</span> bị vẽ chấm đen đè giao điểm trong file PDF gốc; đường <span class="math-inline">$y$</span> đã nối trực tiếp vào đầu vào thứ <span class="math-inline">$2$</span> của <code>AND</code> trên và đầu vào thứ <span class="math-inline">$1$</span> của <code>AND</code> dưới, nên dây đứng thứ hai phải là <span class="math-inline">$z$</span> mới đúng cấu trúc mạch <span class="math-inline">$3$</span> biến không suy biến).</em></p>
+<p>a) Viết biểu thức của hàm <span class="math-inline">$f(x, y, z)$</span>, sau đó đưa <span class="math-inline">$f(x, y, z)$</span> về dạng chuẩn <span class="math-inline">$1$</span>.<br>
+b) Lập biểu đồ Karnaugh của <span class="math-inline">$f(x, y, z)$</span>, từ đó rút gọn biểu thức của hàm.<br>
+c) Vẽ mạch logic thực hiện <span class="math-inline">$f(x, y, z)$</span> tương ứng với kết quả ở câu b.</p>
+<h4 id="sec-46" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Biểu thức Boole từ mạch logic (Bài giảng <code>B19</code>):</strong> Đọc hàm Boole theo cổng <code>NOT</code>, <code>AND</code>, <code>OR</code>.</li><li><strong>Dạng chuẩn 1 (tổng các tích cực tiểu — Bài giảng <code>B19</code>):</strong> Dùng <span class="math-inline">$u + \bar{u} = 1$</span> để bổ sung biến thiếu vào từng tích và gộp các tích trùng nhau theo luật lũy đẳng <span class="math-inline">$A + A = A$</span>.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Bảng <span class="math-inline">$2 \times 4$</span> hàng <span class="math-inline">$x \in \{0, 1\}$</span>, cột <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span> theo mã Gray.</li></ul>
+<h4 id="sec-47" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đọc mạch logic <span class="math-inline">$\to$</span> khai triển dạng chuẩn <span class="math-inline">$1$</span> <span class="math-inline">$\to$</span> lập Karnaugh rút gọn <span class="math-inline">$\to$</span> vẽ mạch tối giản.</li><li><strong>Hướng tư duy:</strong> Đọc <span class="math-inline">$3$</span> nhánh vào cổng <code>OR</code>: nhánh <span class="math-inline">$1$</span> là <span class="math-inline">$\bar{x}yz$</span>, nhánh <span class="math-inline">$2$</span> là <span class="math-inline">$\bar{y}z$</span>, nhánh <span class="math-inline">$3$</span> là <span class="math-inline">$y\bar{z}$</span>. Khai triển thành <span class="math-inline">$5$</span> tích cực tiểu (<span class="math-inline">$m_1, m_2, m_3, m_5, m_6$</span>). Trên biểu đồ Karnaugh có đúng <span class="math-inline">$2$</span> nhóm cốt yếu <span class="math-inline">$2$</span> ô (<span class="math-inline">$\bar{y}z$</span> và <span class="math-inline">$y\bar{z}$</span>) cùng ô <span class="math-inline">$(0, 11)$</span> có <span class="math-inline">$2$</span> cách ghép tương đương.</li><li><strong>Lỗi dễ mất điểm:</strong> Quên loại bỏ tích cực tiểu <span class="math-inline">$\bar{x}yz$</span> bị xuất hiện lặp <span class="math-inline">$2$</span> lần khi khai triển; xếp sai mã Gray trên bảng Karnaugh; hoặc vẽ thiếu cổng <code>NOT</code> cho biến dùng ở dạng phủ định.</li></ul>
+<h4 id="sec-48" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Viết biểu thức của <span class="math-inline">$f(x, y, z)$</span> và đưa về dạng chuẩn <span class="math-inline">$1$</span>:</strong></p>
+<p>Theo sơ đồ Hình <span class="math-inline">$2$</span>:</p>
+<ul><li>Cổng <code>AND</code> trên cùng nhận <span class="math-inline">$\bar{x}, y, z$</span>, cho đầu ra là <span class="math-inline">$\bar{x}yz$</span>.</li><li>Cổng <code>AND</code> ở giữa nhận <span class="math-inline">$\bar{y}, z$</span>, cho đầu ra là <span class="math-inline">$\bar{y}z$</span>.</li><li>Cổng <code>AND</code> dưới cùng nhận <span class="math-inline">$y, \bar{z}$</span>, cho đầu ra là <span class="math-inline">$y\bar{z}$</span>.</li><li><p>Cổng <code>OR</code> đầu ra hợp cả <span class="math-inline">$3$</span> tích trên:</p>
+<div class="math-display">$$f(x, y, z) = \bar{x}yz + \bar{y}z + y\bar{z}.$$</div></li></ul>
+<p>Đưa <span class="math-inline">$f(x, y, z)$</span> về <strong>dạng chuẩn <span class="math-inline">$1$</span></strong> (tổng các tích cực tiểu):</p>
+<ul><li><span class="math-inline">$\bar{x}yz$</span> đã có đủ <span class="math-inline">$3$</span> biến;</li><li><span class="math-inline">$\bar{y}z = (x + \bar{x})\bar{y}z = x\bar{y}z + \bar{x}\bar{y}z$</span>;</li><li><span class="math-inline">$y\bar{z} = (x + \bar{x})y\bar{z} = xy\bar{z} + \bar{x}y\bar{z}$</span>.</li></ul>
+<p>Thay vào biểu thức của <span class="math-inline">$f$</span>:</p>
+<div class="math-display">$$f(x, y, z) = \bar{x}\bar{y}z + \bar{x}y\bar{z} + \bar{x}yz + x\bar{y}z + xy\bar{z}.$$</div>
+<p><strong>b) Lập biểu đồ Karnaugh và rút gọn biểu thức:</strong></p>
+<p>Hàm <span class="math-inline">$f$</span> nhận giá trị <span class="math-inline">$1$</span> tại <span class="math-inline">$5$</span> tổ hợp <span class="math-inline">$(x, y, z)$</span>: <span class="math-inline">$(0,0,1), (0,1,0), (0,1,1), (1,0,1), (1,1,0)$</span>. Lập biểu đồ Karnaugh với hàng <span class="math-inline">$x \in \{0, 1\}$</span> và cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\bar{y}\bar{z}$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\bar{y}z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$yz$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y\bar{z}$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\bar{x}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr></tbody></table></div>
+<p>Khoanh các tế bào lớn nhất phủ các ô <span class="math-inline">$1$</span> (không có ô <span class="math-inline">$4$</span> nào chứa toàn <span class="math-inline">$1$</span>):</p>
+<ol><li>Ô <span class="math-inline">$(1, 01)$</span> chỉ ghép được với <span class="math-inline">$(0, 01)$</span> <span class="math-inline">$\implies$</span> nhóm cốt yếu <span class="math-inline">$1$</span>: <span class="math-inline">$\{(0,01), (1,01)\}$</span>, khử <span class="math-inline">$x$</span>, thu được <span class="math-inline">$\bar{y}z$</span>.</li><li>Ô <span class="math-inline">$(1, 10)$</span> chỉ ghép được với <span class="math-inline">$(0, 10)$</span> <span class="math-inline">$\implies$</span> nhóm cốt yếu <span class="math-inline">$2$</span>: <span class="math-inline">$\{(0,10), (1,10)\}$</span>, khử <span class="math-inline">$x$</span>, thu được <span class="math-inline">$y\bar{z}$</span>.</li><li><p>Ô <span class="math-inline">$(0, 11)$</span> còn lại ghép thành cặp <span class="math-inline">$2$</span> ô theo đúng <span class="math-inline">$2$</span> cách tương đương:</p>
+<ul><li><em>Cách 1:</em> Ghép với <span class="math-inline">$(0, 01)$</span> <span class="math-inline">$\implies$</span> nhóm <span class="math-inline">$\{(0,01), (0,11)\}$</span>, khử <span class="math-inline">$y$</span>, thu được <span class="math-inline">$\bar{x}z$</span>.</li><li><em>Cách 2:</em> Ghép với <span class="math-inline">$(0, 10)$</span> <span class="math-inline">$\implies$</span> nhóm <span class="math-inline">$\{(0,11), (0,10)\}$</span>, khử <span class="math-inline">$z$</span>, thu được <span class="math-inline">$\bar{x}y$</span>.</li></ul></li></ol>
+<p>Vậy biểu thức rút gọn tối tiểu của <span class="math-inline">$f(x, y, z)$</span> có <strong><span class="math-inline">$2$</span> dạng tương đương</strong>:</p>
+<div class="math-display">$$f(x, y, z) = \bar{y}z + y\bar{z} + \bar{x}z \qquad \text{hoặc} \qquad f(x, y, z) = \bar{y}z + y\bar{z} + \bar{x}y.$$</div>
+<p><em>(Kết quả rút gọn đã khử bỏ hoàn toàn cổng <code>AND</code> <span class="math-inline">$3$</span> đầu vào <span class="math-inline">$\bar{x}yz$</span> ban đầu, giảm xuống còn toàn bộ cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào).</em></p>
+<p><strong>c) Vẽ mạch logic thực hiện <span class="math-inline">$f(x, y, z)$</span> theo kết quả câu b:</strong></p>
+<p>Chọn dạng rút gọn <span class="math-inline">$f(x, y, z) = \bar{x}z + \bar{y}z + y\bar{z}$</span>. Mạch sử dụng <span class="math-inline">$3$</span> cổng <code>NOT</code> (<span class="math-inline">$\bar{x}, \bar{y}, \bar{z}$</span>), <span class="math-inline">$3$</span> cổng <code>AND</code> <span class="math-inline">$2$</span> đầu vào (<span class="math-inline">$\bar{x}z$</span>, <span class="math-inline">$\bar{y}z$</span>, <span class="math-inline">$y\bar{z}$</span>) và <span class="math-inline">$1$</span> cổng <code>OR</code> <span class="math-inline">$3$</span> đầu vào:</p>
+<pre class="diagram"><code>x ----[NOT]---------[AND_1]--+
+                      ^      |
+y --+-[NOT]---[AND_2]-+------+--&gt; [OR] ---&gt; f(x,y,z)
+    |           ^     |      |     ^
+    |           |     |      |     |
+    +-----------+-----+------+--[AND_3]
+                |     |            ^
+z --+-----------+-----+            |
+    |                 |            |
+    +---[NOT]---------+------------+
+      (AND_1 nhận x&#x27;, z; AND_2 nhận y&#x27;, z; AND_3 nhận y, z&#x27;)</code></pre>
+<p>Cụ thể kết nối từng cổng:</p>
+<ul><li><code>NOT_1</code><span class="math-inline">$(x) = \bar{x}$</span>; <code>NOT_2</code><span class="math-inline">$(y) = \bar{y}$</span>; <code>NOT_3</code><span class="math-inline">$(z) = \bar{z}$</span>.</li><li><code>AND_1</code> nhận <span class="math-inline">$(\bar{x}, z) \to \bar{x}z$</span>.</li><li><code>AND_2</code> nhận <span class="math-inline">$(\bar{y}, z) \to \bar{y}z$</span>.</li><li><code>AND_3</code> nhận <span class="math-inline">$(y, \bar{z}) \to y\bar{z}$</span>.</li><li><code>OR</code> nhận đầu ra của <code>AND_1</code>, <code>AND_2</code>, <code>AND_3</code> <span class="math-inline">$\to \bar{x}z + \bar{y}z + y\bar{z} = f(x, y, z)$</span>.</li></ul>
+<hr>
+<h3 id="sec-49" class="q-title">Bài 5 (1đ)</h3>
+<h4 id="sec-50" class="sub-head sub-de">1. Đề bài</h4>
+<p>Vành <span class="math-inline">$\mathbb{Z}_5 \times \mathbb{Z}_3$</span> với hai phép toán được định nghĩa như sau:</p>
+<ul><li></li><li></li></ul>
+<p>Vành này có đẳng cấu với vành <span class="math-inline">$\mathbb{Z}_{15}$</span> không?</p>
+<h4 id="sec-51" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Định nghĩa đẳng cấu vành (Bài giảng <code>B12</code>):</strong> Ánh xạ <span class="math-inline">$\psi: R \to S$</span> là đẳng cấu vành nếu <span class="math-inline">$\psi$</span> là song ánh và bảo toàn phép cộng, phép nhân và phần tử đơn vị.</li><li><strong>Định lý Trung Hoa về phần dư (Bài giảng <code>B14</code>):</strong> Do <span class="math-inline">$\gcd(5, 3) = 1$</span>, ta có <span class="math-inline">$\mathbb{Z}_{15} \cong \mathbb{Z}_5 \times \mathbb{Z}_3$</span>.</li></ul>
+<h4 id="sec-52" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Kiểm tra đẳng cấu giữa <span class="math-inline">$\mathbb{Z}_5 \times \mathbb{Z}_3$</span> và <span class="math-inline">$\mathbb{Z}_{15}$</span>.</li><li><strong>Hướng tư duy:</strong> Xây dựng tường minh ánh xạ <span class="math-inline">$\psi: \mathbb{Z}_{15} \to \mathbb{Z}_5 \times \mathbb{Z}_3$</span> theo quy tắc <span class="math-inline">$\psi([x]_{15}) = ([x]_5, [x]_3)$</span>, rồi chứng minh trọn vẹn từng bước: xác định tốt, đồng cấu vành (cộng, nhân, đơn vị), đơn ánh qua <span class="math-inline">$\ker(\psi) = \{[0]_{15}\}$</span> và toàn ánh nhờ đếm lực lượng <span class="math-inline">$15 = 5 \times 3$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra tính xác định tốt của ánh xạ <span class="math-inline">$\psi$</span> trên lớp đồng dư; thiếu kiểm tra bảo toàn đơn vị <span class="math-inline">$\psi([1]_{15}) = ([1]_5, [1]_3)$</span>; hoặc bỏ chứng minh chỉ ghi tên định lý.</li></ul>
+<h4 id="sec-53" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Trả lời:</strong> <strong>Có.</strong> Vành <span class="math-inline">$\mathbb{Z}_5 \times \mathbb{Z}_3$</span> <strong>đẳng cấu</strong> với vành <span class="math-inline">$\mathbb{Z}_{15}$</span>.</p>
+<p><em>Chứng minh:</em></p>
+<p>Ký hiệu <span class="math-inline">$[x]_n$</span> là lớp đồng dư của số nguyên <span class="math-inline">$x$</span> trong vành <span class="math-inline">$\mathbb{Z}_n$</span>.<br>
+Xét ánh xạ <span class="math-inline">$\psi: \mathbb{Z}_{15} \to \mathbb{Z}_5 \times \mathbb{Z}_3$</span> được định nghĩa bởi:</p>
+<div class="math-display">$$\psi([x]_{15}) = \big([x]_5,\; [x]_3\big), \quad \forall [x]_{15} \in \mathbb{Z}_{15}.$$</div>
+<p>Ta kiểm tra đầy đủ các điều kiện của một đẳng cấu vành:</p>
+<ol><li><strong>Tính xác định tốt:</strong><br>
+Giả sử <span class="math-inline">$[x]_{15} = [y]_{15}$</span> trong <span class="math-inline">$\mathbb{Z}_{15}$</span>, nghĩa là <span class="math-inline">$15 \mid (x - y)$</span>.<br>
+Vì <span class="math-inline">$5 \mid 15$</span> và <span class="math-inline">$3 \mid 15$</span>, ta suy ra <span class="math-inline">$5 \mid (x - y)$</span> và <span class="math-inline">$3 \mid (x - y)$</span>, tức là <span class="math-inline">$[x]_5 = [y]_5$</span> trong <span class="math-inline">$\mathbb{Z}_5$</span> và <span class="math-inline">$[x]_3 = [y]_3$</span> trong <span class="math-inline">$\mathbb{Z}_3$</span>.<br>
+Do đó <span class="math-inline">$\psi([x]_{15}) = ([x]_5, [x]_3) = ([y]_5, [y]_3) = \psi([y]_{15})$</span>. Ánh xạ <span class="math-inline">$\psi$</span> xác định tốt.</li></ol>
+<ol><li><p><strong>Tính đồng cấu vành:</strong> Với mọi <span class="math-inline">$[x]_{15}, [y]_{15} \in \mathbb{Z}_{15}$</span>:</p>
+<ul><li><p><em>Bảo toàn phép cộng:</em></p>
+<div class="math-display">$$\psi\big([x]_{15} + [y]_{15}\big) = \psi\big([x + y]_{15}\big) = \big([x + y]_5,\; [x + y]_3\big)$$</div>
+<div class="math-display">$$= \big([x]_5 + [y]_5,\; [x]_3 + [y]_3\big) = \big([x]_5, [x]_3\big) + \big([y]_5, [y]_3\big) = \psi([x]_{15}) + \psi([y]_{15}).$$</div></li><li><p><em>Bảo toàn phép nhân:</em></p>
+<div class="math-display">$$\psi\big([x]_{15} \cdot [y]_{15}\big) = \psi\big([xy]_{15}\big) = \big([xy]_5,\; [xy]_3\big)$$</div>
+<div class="math-display">$$= \big([x]_5 [y]_5,\; [x]_3 [y]_3\big) = \big([x]_5, [x]_3\big)\big([y]_5, [y]_3\big) = \psi([x]_{15}) \psi([y]_{15}).$$</div></li><li><p><em>Bảo toàn phần tử đơn vị:</em></p>
+<div class="math-display">$$\psi([1]_{15}) = ([1]_5, [1]_3) = 1_{\mathbb{Z}_5 \times \mathbb{Z}_3}.$$</div>
+<p>Vậy <span class="math-inline">$\psi$</span> là một đồng cấu vành.</p></li></ul></li></ol>
+<ol><li><p><strong>Tính đơn ánh:</strong><br>
+Xét hạt nhân <span class="math-inline">$\ker(\psi) = \big\{[x]_{15} \in \mathbb{Z}_{15} \mid \psi([x]_{15}) = ([0]_5, [0]_3)\big\}$</span>.<br>
+Ta có:</p>
+<div class="math-display">$$[x]_{15} \in \ker(\psi) \iff \begin{cases} [x]_5 = [0]_5 \\ [x]_3 = [0]_3 \end{cases} \iff \begin{cases} 5 \mid x \\ 3 \mid x \end{cases}.$$</div>
+<p>Vì <span class="math-inline">$\gcd(5, 3) = 1$</span>, từ <span class="math-inline">$5 \mid x$</span> và <span class="math-inline">$3 \mid x$</span> suy ra <span class="math-inline">$15 \mid x$</span>, nghĩa là <span class="math-inline">$[x]_{15} = [0]_{15}$</span>.<br>
+Vậy <span class="math-inline">$\ker(\psi) = \{[0]_{15}\}$</span>, suy ra <span class="math-inline">$\psi$</span> là <strong>đơn ánh</strong>.</p></li></ol>
+<ol><li><p><strong>Tính toàn ánh (và kết luận đẳng cấu):</strong><br>
+Cả hai vành <span class="math-inline">$\mathbb{Z}_{15}$</span> và <span class="math-inline">$\mathbb{Z}_5 \times \mathbb{Z}_3$</span> đều hữu hạn và có cùng lực lượng:</p>
+<div class="math-display">$$|\mathbb{Z}_{15}| = 15 = 5 \times 3 = |\mathbb{Z}_5 \times \mathbb{Z}_3|.$$</div>
+<p>Một đơn ánh giữa hai tập hợp hữu hạn cùng lực lượng tất yếu là một <strong>song ánh</strong>.<br>
+Vậy <span class="math-inline">$\psi$</span> là một đẳng cấu vành, nên <span class="math-inline">$\mathbb{Z}_5 \times \mathbb{Z}_3 \cong \mathbb{Z}_{15}$</span>.</p></li></ol>
+    </main>
+  </div>
+</body>
+</html>

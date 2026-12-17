@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20231 (K67, Đề 1) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20231 (<code>DSDC_CK_20231_K67.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (1đ)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (3đ)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (3đ)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (3đ)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20231 (K67, Đề 1) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20231_K67.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20231 (<code>DSDC_CK_20231_K67.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (1đ)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho phần tử <span class="math-inline">$a$</span> thuộc nhóm <span class="math-inline">$(G, +)$</span>. Biết <span class="math-inline">$-a$</span> có bậc là <span class="math-inline">$4$</span>, xác định bậc của <span class="math-inline">$a + a$</span> và bậc của <span class="math-inline">$a + a + a$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Bậc của phần tử và tính chất bậc của bội (Bài giảng <code>B7</code>, <code>B11</code>):</strong> Trong nhóm cộng <span class="math-inline">$(G, +)$</span> với phần tử trung hòa <span class="math-inline">$0_G$</span> (ký hiệu <span class="math-inline">$0$</span>):</p>
+<ul><li>Bậc của <span class="math-inline">$x \in G$</span>, ký hiệu <span class="math-inline">$\operatorname{ord}(x)$</span>, là số nguyên dương <span class="math-inline">$m$</span> nhỏ nhất sao cho <span class="math-inline">$mx = 0$</span> (nếu không tồn tại thì <span class="math-inline">$x$</span> có bậc vô hạn).</li><li>Bậc của phần tử đối: <span class="math-inline">$\operatorname{ord}(-x) = \operatorname{ord}(x)$</span>.</li><li><p>Công thức bậc của <span class="math-inline">$kx$</span> khi <span class="math-inline">$\operatorname{ord}(x) = n$</span>:</p>
+<div class="math-display">$$\operatorname{ord}(kx) = \frac{n}{\gcd(k, n)}.$$</div></li></ul></li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Tìm bậc của <span class="math-inline">$2a$</span> và <span class="math-inline">$3a$</span> khi biết bậc của <span class="math-inline">$-a$</span> bằng <span class="math-inline">$4$</span>.</li><li><strong>Hướng tư duy:</strong> Không được nhảy cóc từ <span class="math-inline">$\operatorname{ord}(-a) = 4$</span> ra ngay công thức nếu chưa giải thích <span class="math-inline">$\operatorname{ord}(a) = 4$</span>. Ta chứng minh ngắn gọn <span class="math-inline">$\operatorname{ord}(a) = \operatorname{ord}(-a) = 4$</span> từ <span class="math-inline">$n(-a) = -(na)$</span>, sau đó tính trực tiếp từng bội <span class="math-inline">$k(2a)$</span> và <span class="math-inline">$k(3a)$</span> cho đến khi bằng <span class="math-inline">$0_G$</span> (hoặc dùng công thức <span class="math-inline">$\frac{n}{\gcd(k, n)}$</span> kèm kiểm chứng từng bước nhỏ nhất).</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ viết công thức <span class="math-inline">$\operatorname{ord}(ka) = \frac{4}{\gcd(k, 4)}$</span> mà không chứng minh tại sao <span class="math-inline">$\operatorname{ord}(a) = \operatorname{ord}(-a) = 4$</span>; hoặc không kiểm tra tính <em>nhỏ nhất</em> của số nguyên dương <span class="math-inline">$m$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ký hiệu phần tử trung hòa (đơn vị cộng) của nhóm <span class="math-inline">$(G, +)$</span> là <span class="math-inline">$0_G$</span>. Với mọi số nguyên dương <span class="math-inline">$n$</span>, ta có <span class="math-inline">$n(-a) = \underbrace{(-a) + \dots + (-a)}_{n \text{ lần}} = -(\underbrace{a + \dots + a}_{n \text{ lần}}) = -(na)$</span>.</p>
+<p><strong>Bước 1: Xác định bậc của <span class="math-inline">$a$</span>:</strong><br>
+Vì <span class="math-inline">$-a$</span> có bậc là <span class="math-inline">$4$</span>, ta có <span class="math-inline">$4(-a) = 0_G$</span> và <span class="math-inline">$m(-a) \neq 0_G$</span> với mọi <span class="math-inline">$m \in \{1, 2, 3\}$</span>.<br>
+Suy ra:</p>
+<ul><li><span class="math-inline">$4a = -\big(4(-a)\big) = -0_G = 0_G$</span>.</li><li>Với mọi <span class="math-inline">$m \in \{1, 2, 3\}$</span>, nếu <span class="math-inline">$ma = 0_G$</span> thì <span class="math-inline">$m(-a) = -(ma) = 0_G$</span> (vô lý), nên <span class="math-inline">$ma \neq 0_G$</span>.<br>
+Vậy <span class="math-inline">$a$</span> có bậc <span class="math-inline">$\operatorname{ord}(a) = 4$</span>.</li></ul>
+<p><strong>Bước 2: Xác định bậc của <span class="math-inline">$a + a = 2a$</span>:</strong><br>
+Ta thử các bội nguyên dương lần lượt của <span class="math-inline">$2a$</span>:</p>
+<ul><li><span class="math-inline">$1 \cdot (2a) = 2a \neq 0_G$</span> (vì <span class="math-inline">$\operatorname{ord}(a) = 4 &gt; 2$</span>);</li><li><span class="math-inline">$2 \cdot (2a) = 4a = 0_G$</span>.<br>
+Vì <span class="math-inline">$2$</span> là số nguyên dương nhỏ nhất làm cho <span class="math-inline">$m(2a) = 0_G$</span>, nên bậc của <span class="math-inline">$a + a$</span> là <strong><span class="math-inline">$2$</span></strong>.</li></ul>
+<p><strong>Bước 3: Xác định bậc của <span class="math-inline">$a + a + a = 3a$</span>:</strong><br>
+Ta thử các bội nguyên dương lần lượt của <span class="math-inline">$3a$</span>:</p>
+<ul><li><span class="math-inline">$1 \cdot (3a) = 3a \neq 0_G$</span> (vì <span class="math-inline">$\operatorname{ord}(a) = 4$</span>);</li><li><span class="math-inline">$2 \cdot (3a) = 6a = 4a + 2a = 0_G + 2a = 2a \neq 0_G$</span>;</li><li><span class="math-inline">$3 \cdot (3a) = 9a = 2 \cdot (4a) + a = 0_G + a = a \neq 0_G$</span>;</li><li><span class="math-inline">$4 \cdot (3a) = 12a = 3 \cdot (4a) = 3 \cdot 0_G = 0_G$</span>.<br>
+Vì <span class="math-inline">$4$</span> là số nguyên dương nhỏ nhất làm cho <span class="math-inline">$m(3a) = 0_G$</span>, nên bậc của <span class="math-inline">$a + a + a$</span> là <strong><span class="math-inline">$4$</span></strong>.</li></ul>
+<p><em>(Kiểm chứng lại bằng công thức: <span class="math-inline">$\operatorname{ord}(2a) = \dfrac{4}{\gcd(2, 4)} = \dfrac{4}{2} = 2$</span> và <span class="math-inline">$\operatorname{ord}(3a) = \dfrac{4}{\gcd(3, 4)} = \dfrac{4}{1} = 4$</span>).</em></p>
+<p><strong>Kết luận:</strong> Bậc của <span class="math-inline">$a + a$</span> là <strong><span class="math-inline">$2$</span></strong>, bậc của <span class="math-inline">$a + a + a$</span> là <strong><span class="math-inline">$4$</span></strong>.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (3đ)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho vành <span class="math-inline">$\mathbb{Z}_3 = \{0, 1, 2\}$</span> với phép cộng modulo <span class="math-inline">$3$</span> và nhân modulo <span class="math-inline">$3$</span>. Trên vành <span class="math-inline">$\mathbb{Z}_3[x]$</span> cho đa thức <span class="math-inline">$p = 2x^2 + 1$</span>.<br>
+a) Vành thương <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span> có bao nhiêu phần tử? Chỉ ra phần tử trung hòa và phần tử đơn vị của vành.<br>
+b) Tính tích <span class="math-inline">$(2x + 2 + \langle p \rangle)(2x + \langle p \rangle)$</span>.<br>
+c) <span class="math-inline">$\mathbb{Z}_3[x]$</span> có phải là miền nguyên không, vì sao?<br>
+d) Xác định phần tử nghịch đảo của <span class="math-inline">$2x + 1 + \langle p \rangle$</span> trên <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span> (nếu có).</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Vành thương đa thức <span class="math-inline">$F[x]/\langle p \rangle$</span> (Bài giảng <code>B12</code>, <code>B13</code>, <code>B14</code>):</strong> Với <span class="math-inline">$F$</span> là trường (như <span class="math-inline">$\mathbb{Z}_3$</span>) và <span class="math-inline">$p \in F[x]$</span> có bậc <span class="math-inline">$n \ge 1$</span>, mỗi lớp ghép trong <span class="math-inline">$F[x]/\langle p \rangle$</span> đều có duy nhất một đại diện là đa thức dư bậc <span class="math-inline">$&lt; n$</span> (hoặc đa thức <span class="math-inline">$0$</span>).</li><li><strong>Định nghĩa miền nguyên và tính chất vành đa thức (Bài giảng <code>B12</code>, <code>B13</code>):</strong> Vành <span class="math-inline">$R$</span> là miền nguyên nếu <span class="math-inline">$R$</span> giao hoán, có đơn vị <span class="math-inline">$1 \neq 0$</span> và không có ước của <span class="math-inline">$0$</span> (<span class="math-inline">$ab = 0 \implies a = 0$</span> hoặc <span class="math-inline">$b = 0$</span>). Nếu <span class="math-inline">$D$</span> là miền nguyên thì vành đa thức <span class="math-inline">$D[x]$</span> cũng là miền nguyên.</li><li><strong>Phần tử khả nghịch trong <span class="math-inline">$F[x]/\langle p \rangle$</span> (Bài giảng <code>B13</code>):</strong> Lớp <span class="math-inline">$f + \langle p \rangle$</span> khả nghịch trên <span class="math-inline">$F[x]/\langle p \rangle$</span> khi và chỉ khi <span class="math-inline">$\gcd(f, p) = 1$</span> trong <span class="math-inline">$F[x]$</span>.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Làm việc với vành thương <span class="math-inline">$\mathbb{Z}_3[x]/\langle 2x^2 + 1 \rangle$</span>. Lưu ý quan trọng: trên <span class="math-inline">$\mathbb{Z}_3$</span>, <span class="math-inline">$p(1) = 2(1)^2 + 1 = 3 \equiv 0 \pmod 3$</span>, nên <span class="math-inline">$p$</span> <strong>khả quy</strong> (<span class="math-inline">$2x^2 + 1 = (2x + 1)(x + 1)$</span>).</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): dùng phép chia có dư cho <span class="math-inline">$p$</span> bậc <span class="math-inline">$2$</span> để đưa mọi phần tử về dạng <span class="math-inline">$ax + b + \langle p \rangle$</span> (<span class="math-inline">$a, b \in \mathbb{Z}_3$</span>), chứng minh <span class="math-inline">$3^2 = 9$</span> lớp đó phân biệt; chỉ rõ <span class="math-inline">$0 + \langle p \rangle$</span> và <span class="math-inline">$1 + \langle p \rangle$</span>.</li><li>Ý (b): nhân trực tiếp hai đa thức rồi chia có dư cho <span class="math-inline">$2x^2 + 1$</span> trên <span class="math-inline">$\mathbb{Z}_3[x]$</span> để rút về dạng đại diện bậc <span class="math-inline">$\le 1$</span>.</li><li>Ý (c): chứng minh đầy đủ <span class="math-inline">$\mathbb{Z}_3[x]$</span> là miền nguyên (giao hoán, có đơn vị <span class="math-inline">$1 \neq 0$</span>, và tích hai đa thức khác <span class="math-inline">$0$</span> luôn khác <span class="math-inline">$0$</span> do xét hệ số bậc cao nhất trong <span class="math-inline">$\mathbb{Z}_3$</span>).</li><li>Ý (d): phân tích <span class="math-inline">$2x^2 + 1 = (2x + 1)(x + 1)$</span> trong <span class="math-inline">$\mathbb{Z}_3[x]$</span> để thấy <span class="math-inline">$2x + 1 + \langle p \rangle$</span> là một <strong>ước của <span class="math-inline">$0$</span></strong> nên <strong>không có nghịch đảo</strong> (hoặc kiểm chứng thêm bằng cách đặt nghịch đảo <span class="math-inline">$ax + b + \langle p \rangle$</span> và giải hệ phương trình trên <span class="math-inline">$\mathbb{Z}_3$</span> thấy vô nghiệm).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm phép toán hệ số (quên lấy modulo <span class="math-inline">$3$</span>, ví dụ <span class="math-inline">$4 = 1$</span>, <span class="math-inline">$-1 = 2$</span>); không chứng minh <span class="math-inline">$9$</span> lớp ở ý (a) phân biệt; ở ý (c) chỉ nói "vì <span class="math-inline">$\mathbb{Z}_3$</span> là trường" mà không giải thích ngắn gọn tính chất không có ước của <span class="math-inline">$0$</span> trên đa thức; ở ý (d) giải nhầm hệ phương trình trên <span class="math-inline">$\mathbb{R}$</span> thay vì trên <span class="math-inline">$\mathbb{Z}_3$</span>.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Số phần tử, phần tử trung hòa và phần tử đơn vị của <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span>:</strong></p>
+<p>Xét một lớp ghép bất kỳ <span class="math-inline">$f(x) + \langle p \rangle \in \mathbb{Z}_3[x]/\langle p \rangle$</span>.<br>
+Vì <span class="math-inline">$\mathbb{Z}_3$</span> là một trường (do <span class="math-inline">$3$</span> là số nguyên tố) và <span class="math-inline">$p(x) = 2x^2 + 1$</span> có bậc <span class="math-inline">$\deg(p) = 2$</span>, theo định lý phép chia có dư trên <span class="math-inline">$\mathbb{Z}_3[x]$</span>, tồn tại duy nhất <span class="math-inline">$q(x), r(x) \in \mathbb{Z}_3[x]$</span> sao cho:</p>
+<div class="math-display">$$f(x) = q(x)p(x) + r(x), \quad \text{với } r(x) = 0 \text{ hoặc } \deg(r) &lt; 2.$$</div>
+<p>Khi đó <span class="math-inline">$f(x) - r(x) = q(x)p(x) \in \langle p \rangle$</span>, suy ra <span class="math-inline">$f(x) + \langle p \rangle = r(x) + \langle p \rangle$</span>.<br>
+Mỗi đa thức <span class="math-inline">$r(x) \in \mathbb{Z}_3[x]$</span> có <span class="math-inline">$r = 0$</span> hoặc <span class="math-inline">$\deg(r) \le 1$</span> viết được duy nhất dưới dạng <span class="math-inline">$r(x) = ax + b$</span> với <span class="math-inline">$a, b \in \mathbb{Z}_3 = \{0, 1, 2\}$</span>. Có <span class="math-inline">$3 \times 3 = 9$</span> cặp <span class="math-inline">$(a, b)$</span> như vậy.</p>
+<p>Ta chứng minh <span class="math-inline">$9$</span> lớp <span class="math-inline">$(ax + b) + \langle p \rangle$</span> đôi một phân biệt:<br>
+Giả sử <span class="math-inline">$(a_1 x + b_1) + \langle p \rangle = (a_2 x + b_2) + \langle p \rangle$</span>. Khi đó <span class="math-inline">$(a_1 - a_2)x + (b_1 - b_2) \in \langle p \rangle$</span>, nên tồn tại <span class="math-inline">$h(x) \in \mathbb{Z}_3[x]$</span> sao cho <span class="math-inline">$(a_1 - a_2)x + (b_1 - b_2) = h(x)p(x)$</span>. Nếu <span class="math-inline">$h(x) \neq 0$</span> thì vế phải có bậc <span class="math-inline">$\deg(h) + \deg(p) \ge 2$</span>, trong khi vế trái bằng <span class="math-inline">$0$</span> hoặc có bậc <span class="math-inline">$\le 1$</span> (mâu thuẫn). Vậy <span class="math-inline">$h(x) = 0$</span>, suy ra <span class="math-inline">$a_1 = a_2$</span> và <span class="math-inline">$b_1 = b_2$</span>.</p>
+<ul><li><strong>Số phần tử:</strong> Vành thương <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span> có đúng <strong><span class="math-inline">$9$</span> phần tử</strong>.</li><li><strong>Phần tử trung hòa (phần tử không của phép cộng):</strong> <strong><span class="math-inline">$0 + \langle p \rangle$</span></strong> (vì <span class="math-inline">$(f + \langle p \rangle) + (0 + \langle p \rangle) = (f + 0) + \langle p \rangle = f + \langle p \rangle$</span>).</li><li><strong>Phần tử đơn vị (của phép nhân):</strong> <strong><span class="math-inline">$1 + \langle p \rangle$</span></strong> (vì <span class="math-inline">$(f + \langle p \rangle)(1 + \langle p \rangle) = (f \cdot 1) + \langle p \rangle = f + \langle p \rangle$</span>, và <span class="math-inline">$1 + \langle p \rangle \neq 0 + \langle p \rangle$</span>).</li></ul>
+<p><strong>b) Tính tích <span class="math-inline">$(2x + 2 + \langle p \rangle)(2x + \langle p \rangle)$</span>:</strong></p>
+<p>Thực hiện phép nhân trong vành thương <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span> với các hệ số tính modulo <span class="math-inline">$3$</span>:</p>
+<div class="math-display">$$(2x + 2 + \langle p \rangle)(2x + \langle p \rangle) = (2x + 2)(2x) + \langle p \rangle = (4x^2 + 4x) + \langle p \rangle = (x^2 + x) + \langle p \rangle.$$</div>
+<p>Thực hiện phép chia có dư đa thức <span class="math-inline">$x^2 + x$</span> cho <span class="math-inline">$p(x) = 2x^2 + 1$</span> trên <span class="math-inline">$\mathbb{Z}_3[x]$</span>:<br>
+Vì <span class="math-inline">$2^{-1} = 2$</span> trong <span class="math-inline">$\mathbb{Z}_3$</span>, ta có:</p>
+<div class="math-display">$$x^2 + x = 2(2x^2 + 1) + (x^2 + x - 4x^2 - 2) = 2(2x^2 + 1) + (-3x^2 + x - 2) = 2(2x^2 + 1) + (x + 1).$$</div>
+<p><em>(Kiểm tra lại: <span class="math-inline">$2(2x^2 + 1) + (x + 1) = 4x^2 + x + 3 \equiv x^2 + x \pmod 3$</span>)</em>.<br>
+Do <span class="math-inline">$2(2x^2 + 1) \in \langle p \rangle$</span>, ta thu được:</p>
+<div class="math-display">$$(2x + 2 + \langle p \rangle)(2x + \langle p \rangle) = (x + 1) + \langle p \rangle.$$</div>
+<p><strong>c) <span class="math-inline">$\mathbb{Z}_3[x]$</span> có phải là miền nguyên không, vì sao?</strong></p>
+<p><strong>Trả lời:</strong> <strong>Có</strong>, <span class="math-inline">$\mathbb{Z}_3[x]$</span> là một miền nguyên.</p>
+<p><em>Chứng minh:</em></p>
+<ol><li>Trước hết <span class="math-inline">$\mathbb{Z}_3$</span> là một trường (vì <span class="math-inline">$3$</span> là số nguyên tố) nên <span class="math-inline">$\mathbb{Z}_3$</span> là miền nguyên: <span class="math-inline">$\mathbb{Z}_3$</span> giao hoán, có đơn vị <span class="math-inline">$1 \neq 0$</span> và không có ước của <span class="math-inline">$0$</span> (với mọi <span class="math-inline">$a, b \in \mathbb{Z}_3$</span>, <span class="math-inline">$ab = 0 \implies a = 0$</span> hoặc <span class="math-inline">$b = 0$</span>).</li><li>Do đó vành đa thức <span class="math-inline">$\mathbb{Z}_3[x]$</span> kế thừa tính chất là vành giao hoán (tích hai đa thức giao hoán theo hệ số trong <span class="math-inline">$\mathbb{Z}_3$</span>) và có đơn vị là đa thức hằng <span class="math-inline">$1 \neq 0$</span>.</li><li><p>Kiểm tra không có ước của <span class="math-inline">$0$</span>: Giả sử <span class="math-inline">$f(x), g(x) \in \mathbb{Z}_3[x]$</span> là hai đa thức khác <span class="math-inline">$0$</span>, lần lượt có bậc <span class="math-inline">$m \ge 0$</span> và <span class="math-inline">$n \ge 0$</span>:</p>
+<div class="math-display">$$f(x) = a_m x^m + \dots + a_0 \quad (a_m \neq 0), \qquad g(x) = b_n x^n + \dots + b_0 \quad (b_n \neq 0).$$</div>
+<p>Khi đó hệ số của <span class="math-inline">$x^{m+n}$</span> trong tích <span class="math-inline">$f(x)g(x)$</span> là <span class="math-inline">$a_m b_n$</span>. Vì <span class="math-inline">$a_m, b_n \in \mathbb{Z}_3 \setminus \{0\}$</span> và <span class="math-inline">$\mathbb{Z}_3$</span> không có ước của <span class="math-inline">$0$</span> nên <span class="math-inline">$a_m b_n \neq 0$</span>, suy ra <span class="math-inline">$f(x)g(x) \neq 0$</span>.<br>
+Vậy <span class="math-inline">$\mathbb{Z}_3[x]$</span> không có ước của <span class="math-inline">$0$</span>, do đó <span class="math-inline">$\mathbb{Z}_3[x]$</span> là một miền nguyên.</p></li></ol>
+<p><strong>d) Xác định phần tử nghịch đảo của <span class="math-inline">$2x + 1 + \langle p \rangle$</span> trên <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span>:</strong></p>
+<p>Xét tích của <span class="math-inline">$(2x + 1)$</span> và <span class="math-inline">$(x + 1)$</span> trên <span class="math-inline">$\mathbb{Z}_3[x]$</span>:</p>
+<div class="math-display">$$(2x + 1)(x + 1) = 2x^2 + 3x + 1 = 2x^2 + 1 = p(x) \in \langle p \rangle.$$</div>
+<p>Suy ra trong vành thương <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span>:</p>
+<div class="math-display">$$(2x + 1 + \langle p \rangle)(x + 1 + \langle p \rangle) = p(x) + \langle p \rangle = 0 + \langle p \rangle.$$</div>
+<p>Trong khi đó, cả <span class="math-inline">$2x + 1 + \langle p \rangle$</span> và <span class="math-inline">$x + 1 + \langle p \rangle$</span> đều khác <span class="math-inline">$0 + \langle p \rangle$</span> (theo câu a, hai đa thức <span class="math-inline">$2x + 1$</span> và <span class="math-inline">$x + 1$</span> đều có bậc <span class="math-inline">$1 &lt; 2$</span>).<br>
+Như vậy, <span class="math-inline">$2x + 1 + \langle p \rangle$</span> là một <strong>ước của <span class="math-inline">$0$</span></strong> khác <span class="math-inline">$0$</span> trong <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span>.</p>
+<p><em>Kiểm chứng phản chứng:</em> Nếu giả sử tồn tại <span class="math-inline">$g + \langle p \rangle$</span> sao cho <span class="math-inline">$(2x + 1 + \langle p \rangle)(g + \langle p \rangle) = 1 + \langle p \rangle$</span>, thì nhân hai vế với <span class="math-inline">$x + 1 + \langle p \rangle$</span> ta được:</p>
+<div class="math-display">$$x + 1 + \langle p \rangle = (x + 1 + \langle p \rangle)(1 + \langle p \rangle) = \big[(x + 1 + \langle p \rangle)(2x + 1 + \langle p \rangle)\big](g + \langle p \rangle) = (0 + \langle p \rangle)(g + \langle p \rangle) = 0 + \langle p \rangle,$$</div>
+<p>mâu thuẫn vì <span class="math-inline">$x + 1 + \langle p \rangle \neq 0 + \langle p \rangle$</span>.</p>
+<p><strong>Kết luận:</strong> Phần tử <span class="math-inline">$2x + 1 + \langle p \rangle$</span> <strong>không có phần tử nghịch đảo</strong> trên <span class="math-inline">$\mathbb{Z}_3[x]/\langle p \rangle$</span>.</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (3đ)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho tập được sắp <span class="math-inline">$X = \{a, b, c, d, e, f, g\}$</span> với quan hệ thứ tự <span class="math-inline">$\le$</span>.<br>
+Biết rằng <span class="math-inline">$a \prec b, c$</span>; <span class="math-inline">$b \prec e$</span>; <span class="math-inline">$c \prec e$</span>; <span class="math-inline">$d \prec g$</span>; <span class="math-inline">$e \prec g$</span>; <span class="math-inline">$f \prec a, d$</span>.<br>
+a) Vẽ biểu đồ Hasse của <span class="math-inline">$X$</span>.<br>
+b) Cho tập <span class="math-inline">$A = \{b, c, d\}$</span>. Xác định các phần tử cực đại, cực tiểu của <span class="math-inline">$A$</span> và <span class="math-inline">$\min(A)$</span>, <span class="math-inline">$\max(A)$</span>, <span class="math-inline">$\inf(A)$</span>, <span class="math-inline">$\sup(A)$</span>.<br>
+c) <span class="math-inline">$X$</span> có là dàn không?<br>
+d) Hãy vẽ thêm các cạnh cần thiết vào biểu đồ để thu được biểu đồ Hasse của <span class="math-inline">$1$</span> tập được sắp toàn phần. Nếu không thực hiện được thì hãy giải thích tại sao.</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Biểu đồ Hasse và quan hệ phủ (Bài giảng <code>B16</code>):</strong> Ký hiệu <span class="math-inline">$x \prec y$</span> nghĩa là <span class="math-inline">$y$</span> phủ <span class="math-inline">$x$</span> (vẽ một cạnh hướng từ <span class="math-inline">$x$</span> lên <span class="math-inline">$y$</span>, không vẽ các cạnh bắc cầu).</li><li><p><strong>Các phần tử đặc biệt của tập con <span class="math-inline">$A \subseteq X$</span> (Bài giảng <code>B16</code>):</strong></p>
+<ul><li><em>Cực đại / cực tiểu của <span class="math-inline">$A$</span>:</em> xét quan hệ thứ tự cảm sinh trên nội bộ <span class="math-inline">$A$</span>.</li><li><em><span class="math-inline">$\max(A)$</span> / <span class="math-inline">$\min(A)$</span>:</em> phải thuộc <span class="math-inline">$A$</span> và so sánh được với mọi phần tử của <span class="math-inline">$A$</span>.</li><li><em><span class="math-inline">$\sup(A)$</span> / <span class="math-inline">$\inf(A)$</span>:</em> chặn trên nhỏ nhất / chặn dưới lớn nhất của <span class="math-inline">$A$</span> xét trên toàn tập <span class="math-inline">$X$</span> (có thể không thuộc <span class="math-inline">$A$</span>).</li></ul></li><li><strong>Dàn (Bài giảng <code>B17</code>):</strong> Mọi cặp phần tử của <span class="math-inline">$X$</span> đều có <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span> trong <span class="math-inline">$X$</span>.</li><li><strong>Biểu đồ Hasse của tập sắp toàn phần (xích — Bài giảng <code>B16</code>):</strong> Tập sắp toàn phần <span class="math-inline">$n$</span> phần tử là một xích <span class="math-inline">$x_1 \prec x_2 \prec \dots \prec x_n$</span>, nên biểu đồ Hasse của nó là một đường thẳng có đúng <span class="math-inline">$n - 1$</span> cạnh.</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Bài toán tổng hợp về tập sắp thứ tự hữu hạn <span class="math-inline">$7$</span> phần tử từ danh sách quan hệ phủ.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): xếp các đỉnh theo tầng chiều cao từ dưới lên: <span class="math-inline">$f$</span> ở đáy, kế tiếp <span class="math-inline">$a, d$</span>, rồi <span class="math-inline">$b, c$</span>, rồi <span class="math-inline">$e$</span>, đỉnh trên cùng là <span class="math-inline">$g$</span>.</li><li>Ý (b): vì <span class="math-inline">$b, c, d$</span> đôi một không so sánh được với nhau (chú ý <span class="math-inline">$b \not\le d$</span>, <span class="math-inline">$c \not\le d$</span>, <span class="math-inline">$b \not\le c$</span>), nên cả <span class="math-inline">$3$</span> phần tử đều vừa là cực đại vừa là cực tiểu của <span class="math-inline">$A$</span>; không có <span class="math-inline">$\min(A)$</span> và <span class="math-inline">$\max(A)$</span>; kiểm tra tập chặn dưới chung (<span class="math-inline">$f$</span>) và tập chặn trên chung (<span class="math-inline">$g$</span>) để tìm <span class="math-inline">$\inf(A)$</span> và <span class="math-inline">$\sup(A)$</span>.</li><li>Ý (c): liệt kê hết mọi cặp không so sánh được (<span class="math-inline">$\{b, c\}$</span>, <span class="math-inline">$\{d, a\}$</span>, <span class="math-inline">$\{d, b\}$</span>, <span class="math-inline">$\{d, c\}$</span>, <span class="math-inline">$\{d, e\}$</span>) và chỉ rõ <span class="math-inline">$\inf, \sup$</span> cho từng cặp để khẳng định <span class="math-inline">$X$</span> là dàn.</li><li>Ý (d): <strong>bẫy kinh điển!</strong> Đề hỏi <em>"vẽ thêm các cạnh cần thiết"</em> — không thể làm được vì: (1) một xích <span class="math-inline">$7$</span> đỉnh chỉ có đúng <span class="math-inline">$6$</span> cạnh trong khi biểu đồ hiện tại đã có <span class="math-inline">$8$</span> cạnh (không thể "vẽ thêm" mà ra <span class="math-inline">$6$</span> cạnh); (2) mặt khác, muốn thành tập sắp toàn phần thì <span class="math-inline">$b$</span> và <span class="math-inline">$c$</span> (cùng <span class="math-inline">$d$</span> và <span class="math-inline">$a, b, c, e$</span>) phải so sánh được, chẳng hạn nếu thêm quan hệ <span class="math-inline">$b &lt; c$</span> thì cạnh <span class="math-inline">$a \prec c$</span> trở thành quan hệ bắc cầu qua <span class="math-inline">$b$</span> (<span class="math-inline">$a &lt; b &lt; c$</span>) và <span class="math-inline">$b \prec e$</span> trở thành bắc cầu qua <span class="math-inline">$c$</span> (<span class="math-inline">$b &lt; c &lt; e$</span>), vi phạm quy tắc biểu đồ Hasse không được chứa cạnh bắc cầu!</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra hết các cặp không so sánh được ở ý (c); hoặc ở ý (d) cố gắng vẽ thêm cạnh nối <span class="math-inline">$b-c, c-d$</span> mà không nhận ra biểu đồ đó không còn là biểu đồ Hasse (chứa cạnh bắc cầu dư thừa).</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Vẽ biểu đồ Hasse của <span class="math-inline">$X$</span>:</strong></p>
+<p>Từ các quan hệ phủ đã cho:</p>
+<ul><li><span class="math-inline">$f \prec a$</span> và <span class="math-inline">$f \prec d$</span>;</li><li><span class="math-inline">$a \prec b$</span> và <span class="math-inline">$a \prec c$</span>;</li><li><span class="math-inline">$b \prec e$</span> và <span class="math-inline">$c \prec e$</span>;</li><li><span class="math-inline">$e \prec g$</span> và <span class="math-inline">$d \prec g$</span>.</li></ul>
+<p>Biểu đồ Hasse của <span class="math-inline">$(X, \le)$</span> gồm <span class="math-inline">$5$</span> tầng từ dưới lên như sau:</p>
+<pre class="diagram"><code>          g
+         / \
+        e   \
+       / \   \
+      b   c   d
+       \ /   /
+        a   /
+         \ /
+          f</code></pre>
+<p><strong>b) Xác định các phần tử đặc biệt của <span class="math-inline">$A = \{b, c, d\}$</span>:</strong></p>
+<p>Từ biểu đồ Hasse, quan hệ giữa các phần tử trong <span class="math-inline">$A = \{b, c, d\}$</span>: không có đường đi đơn điệu đi lên hoặc đi xuống nào nối bất kỳ hai phần tử nào trong <span class="math-inline">$\{b, c, d\}$</span>. Do đó <span class="math-inline">$b, c, d$</span> <strong>đôi một không so sánh được với nhau</strong>.</p>
+<ul><li><strong>Phần tử cực đại của <span class="math-inline">$A$</span>:</strong> <span class="math-inline">$b, c, d$</span> (vì không có phần tử nào trong <span class="math-inline">$A$</span> lớn hơn hẳn bất kỳ phần tử nào trong chúng).</li><li><strong>Phần tử cực tiểu của <span class="math-inline">$A$</span>:</strong> <span class="math-inline">$b, c, d$</span> (vì không có phần tử nào trong <span class="math-inline">$A$</span> nhỏ hơn hẳn bất kỳ phần tử nào trong chúng).</li><li><strong>Phần tử nhỏ nhất <span class="math-inline">$\min(A)$</span>:</strong> Không tồn tại (vì <span class="math-inline">$A$</span> có nhiều hơn <span class="math-inline">$1$</span> phần tử cực tiểu, hoặc vì không có phần tử nào của <span class="math-inline">$A$</span> nhỏ hơn hoặc bằng cả <span class="math-inline">$b, c, d$</span>).</li><li><strong>Phần tử lớn nhất <span class="math-inline">$\max(A)$</span>:</strong> Không tồn tại (vì <span class="math-inline">$A$</span> có nhiều hơn <span class="math-inline">$1$</span> phần tử cực đại).</li><li><strong>Chặn dưới lớn nhất <span class="math-inline">$\inf(A)$</span>:</strong><br>
+Tập các chặn dưới của <span class="math-inline">$A$</span> trong <span class="math-inline">$X$</span> là <span class="math-inline">$\{x \in X \mid x \le b,\ x \le c,\ x \le d\} = \{f\}$</span>.<br>
+Do đó <span class="math-inline">$\inf(A) = f$</span>.</li><li><strong>Chặn trên nhỏ nhất <span class="math-inline">$\sup(A)$</span>:</strong><br>
+Tập các chặn trên của <span class="math-inline">$A$</span> trong <span class="math-inline">$X$</span> là <span class="math-inline">$\{x \in X \mid b \le x,\ c \le x,\ d \le x\} = \{g\}$</span>.<br>
+Do đó <span class="math-inline">$\sup(A) = g$</span>.</li></ul>
+<p><strong>c) <span class="math-inline">$X$</span> có là dàn không?</strong></p>
+<p><strong>Trả lời:</strong> <strong>Có</strong>, <span class="math-inline">$(X, \le)$</span> là một dàn.</p>
+<p><em>Chứng minh:</em> Nếu <span class="math-inline">$x, y \in X$</span> so sánh được (chẳng hạn <span class="math-inline">$x \le y$</span>), thì <span class="math-inline">$\inf\{x, y\} = x \in X$</span> và <span class="math-inline">$\sup\{x, y\} = y \in X$</span>.<br>
+Ta kiểm tra tất cả các cặp phần tử không so sánh được trong <span class="math-inline">$X$</span>:</p>
+<ol><li>Cặp <span class="math-inline">$\{b, c\}$</span>: tập chặn dưới là <span class="math-inline">$\{a, f\}$</span> có phần tử lớn nhất là <span class="math-inline">$a \implies \inf\{b, c\} = a$</span>; tập chặn trên là <span class="math-inline">$\{e, g\}$</span> có phần tử nhỏ nhất là <span class="math-inline">$e \implies \sup\{b, c\} = e$</span>.</li><li>Cặp <span class="math-inline">$\{d, a\}$</span>: tập chặn dưới là <span class="math-inline">$\{f\} \implies \inf\{d, a\} = f$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{d, a\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{d, b\}$</span>: tập chặn dưới là <span class="math-inline">$\{f\} \implies \inf\{d, b\} = f$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{d, b\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{d, c\}$</span>: tập chặn dưới là <span class="math-inline">$\{f\} \implies \inf\{d, c\} = f$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{d, c\} = g$</span>.</li><li>Cặp <span class="math-inline">$\{d, e\}$</span>: tập chặn dưới là <span class="math-inline">$\{f\} \implies \inf\{d, e\} = f$</span>; tập chặn trên là <span class="math-inline">$\{g\} \implies \sup\{d, e\} = g$</span>.</li></ol>
+<p>Vì mọi cặp phần tử của <span class="math-inline">$X$</span> đều tồn tại <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span> trong <span class="math-inline">$X$</span>, nên <span class="math-inline">$(X, \le)$</span> là một <strong>dàn</strong>.</p>
+<p><strong>d) Có thể vẽ thêm các cạnh cần thiết để thu được biểu đồ Hasse của một tập sắp toàn phần không?</strong></p>
+<p><strong>Trả lời:</strong> <strong>Không thực hiện được.</strong></p>
+<p><em>Giải thích:</em></p>
+<ol><li><strong>Lý do về số cạnh của biểu đồ Hasse:</strong> Một tập sắp thứ tự toàn phần (một xích) có <span class="math-inline">$|X| = 7$</span> phần tử có thứ tự duy nhất <span class="math-inline">$x_1 \prec x_2 \prec x_3 \prec x_4 \prec x_5 \prec x_6 \prec x_7$</span>, nên biểu đồ Hasse của nó có đúng <span class="math-inline">$7 - 1 = 6$</span> cạnh (chỉ nối các cặp phần tử liên tiếp). Trong khi đó, biểu đồ Hasse hiện tại của <span class="math-inline">$X$</span> đã có <span class="math-inline">$8$</span> cạnh (<span class="math-inline">$f-a, f-d, a-b, a-c, b-e, c-e, e-g, d-g$</span>). Vì <span class="math-inline">$8 &gt; 6$</span>, ta không thể chỉ <em>vẽ thêm cạnh</em> (mà không xóa cạnh cũ) để biến một đồ thị <span class="math-inline">$8$</span> cạnh thành biểu đồ Hasse <span class="math-inline">$6$</span> cạnh.</li><li><p><strong>Lý do về quy tắc quan hệ phủ:</strong> Theo định nghĩa biểu đồ Hasse, giữa <span class="math-inline">$x$</span> và <span class="math-inline">$y$</span> chỉ được vẽ cạnh khi <span class="math-inline">$y$</span> <em>phủ</em> <span class="math-inline">$x$</span> (không tồn tại <span class="math-inline">$z$</span> sao cho <span class="math-inline">$x &lt; z &lt; y$</span>). Nếu ta mở rộng thứ tự <span class="math-inline">$\le$</span> thành một thứ tự toàn phần bất kỳ trên <span class="math-inline">$X$</span>, thì hai phần tử <span class="math-inline">$b$</span> và <span class="math-inline">$c$</span> phải so sánh được với nhau:</p>
+<ul><li>Nếu <span class="math-inline">$b &lt; c$</span>: khi đó <span class="math-inline">$a &lt; b &lt; c$</span>, nên cạnh <span class="math-inline">$a - c$</span> đã vẽ sẵn trở thành cạnh bắc cầu dư thừa (không còn là quan hệ phủ), và <span class="math-inline">$b &lt; c &lt; e$</span> làm cạnh <span class="math-inline">$b - e$</span> trở thành cạnh bắc cầu dư thừa.</li><li>Nếu <span class="math-inline">$c &lt; b$</span>: tương tự <span class="math-inline">$a &lt; c &lt; b$</span> và <span class="math-inline">$c &lt; b &lt; e$</span> làm các cạnh <span class="math-inline">$a - b$</span> và <span class="math-inline">$c - e$</span> trở thành cạnh bắc cầu dư thừa.<br>
+Do đó, bất kỳ đồ thị nào thu được bằng cách chỉ vẽ thêm cạnh vào biểu đồ ban đầu đều vi phạm quy tắc biểu đồ Hasse (bắt buộc phải <em>xóa</em> các cạnh cũ mới thu được biểu đồ Hasse của thứ tự toàn phần).</li></ul></li></ol>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (3đ)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho bảng giá trị của hàm Boolean <span class="math-inline">$f(x, y, z)$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x$</span></th><th style="text-align:center"><span class="math-inline">$y$</span></th><th style="text-align:center"><span class="math-inline">$z$</span></th><th style="text-align:center"><span class="math-inline">$f(x, y, z)$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr></tbody></table></div>
+<p>a) Viết biểu thức của <span class="math-inline">$f(x, y, z)$</span> dưới dạng chuẩn <span class="math-inline">$1$</span>.<br>
+b) Lập biểu đồ Karnaugh của <span class="math-inline">$f(x, y, z)$</span>.<br>
+c) Vẽ mạch logic thực hiện <span class="math-inline">$f(x, y, z)$</span> sao cho số cổng logic cần sử dụng là ít nhất.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dạng chuẩn 1 (Bài giảng <code>B19</code>):</strong> Tổng các tích cực tiểu tương ứng với các hàng có <span class="math-inline">$f(x, y, z) = 1$</span>.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Hàng <span class="math-inline">$x \in \{0, 1\}$</span>, cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>.</li><li><strong>Tối thiểu hóa số cổng logic (Bài giảng <code>B19</code>):</strong> Sau khi rút gọn tổng các tích (SOP) bằng Karnaugh, áp dụng tiếp luật phân phối <span class="math-inline">$xy + xz = x(y + z)$</span> để gộp nhân tử chung, giảm tổng số cổng <code>NOT</code>, <code>AND</code>, <code>OR</code>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Rút gọn hàm Boole và tối ưu <strong>số lượng cổng logic ít nhất</strong> (câu c).</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): đọc <span class="math-inline">$3$</span> dòng có <span class="math-inline">$f = 1$</span> là <span class="math-inline">$(1,0,0), (1,0,1), (1,1,1)$</span> để viết dạng chuẩn <span class="math-inline">$1$</span>.</li><li>Ý (b): điền Karnaugh và gom <span class="math-inline">$2$</span> cặp <span class="math-inline">$\{m_4, m_5\} = x\bar{y}$</span> và <span class="math-inline">$\{m_5, m_7\} = xz \implies f = x\bar{y} + xz$</span>.</li><li>Ý (c): chú ý yêu cầu <em>"số cổng logic cần sử dụng là ít nhất"</em>! Nếu vẽ trực tiếp <span class="math-inline">$x\bar{y} + xz$</span> thì cần <span class="math-inline">$4$</span> cổng (<span class="math-inline">$1$</span> <code>NOT</code>, <span class="math-inline">$2$</span> <code>AND</code>, <span class="math-inline">$1$</span> <code>OR</code>). Nếu đặt nhân tử chung <span class="math-inline">$f(x, y, z) = x(\bar{y} + z)$</span> thì chỉ cần đúng <strong><span class="math-inline">$3$</span> cổng</strong> (<span class="math-inline">$1$</span> <code>NOT</code>, <span class="math-inline">$1$</span> <code>OR</code>, <span class="math-inline">$1$</span> <code>AND</code>) — đây là điểm phân biệt học sinh làm đạt điểm tối đa ở câu c.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Dừng ở mạch <span class="math-inline">$4$</span> cổng <span class="math-inline">$x\bar{y} + xz$</span> mà không đặt nhân tử chung để giảm xuống <span class="math-inline">$3$</span> cổng; hoặc xếp nhầm vị trí <span class="math-inline">$m_7(111)$</span> và <span class="math-inline">$m_6(110)$</span> trong biểu đồ Karnaugh.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Viết biểu thức của <span class="math-inline">$f(x, y, z)$</span> dưới dạng chuẩn <span class="math-inline">$1$</span>:</strong></p>
+<p>Quan sát bảng giá trị, <span class="math-inline">$f(x, y, z) = 1$</span> tại đúng <span class="math-inline">$3$</span> bộ <span class="math-inline">$(x, y, z)$</span>:</p>
+<ul><li><span class="math-inline">$(1, 0, 0) \to x\bar{y}\bar{z}$</span> (<span class="math-inline">$m_4$</span>)</li><li><span class="math-inline">$(1, 0, 1) \to x\bar{y}z$</span> (<span class="math-inline">$m_5$</span>)</li><li><span class="math-inline">$(1, 1, 1) \to xyz$</span> (<span class="math-inline">$m_7$</span>)</li></ul>
+<p>Vậy biểu thức của <span class="math-inline">$f(x, y, z)$</span> dưới dạng chuẩn <span class="math-inline">$1$</span> là:</p>
+<div class="math-display">$$f(x, y, z) = x\bar{y}\bar{z} + x\bar{y}z + xyz.$$</div>
+<p><strong>b) Lập biểu đồ Karnaugh của <span class="math-inline">$f(x, y, z)$</span>:</strong></p>
+<p>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến với hàng <span class="math-inline">$x \in \{0, 1\}$</span> và cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\bar{y}\bar{z}$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\bar{y}z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$yz$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y\bar{z}$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\bar{x}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr></tbody></table></div>
+<p>Từ biểu đồ Karnaugh, gom <span class="math-inline">$3$</span> ô <span class="math-inline">$1$</span> ở hàng <span class="math-inline">$x = 1$</span> thành <span class="math-inline">$2$</span> nhóm <span class="math-inline">$2$</span> ô phủ hết các ô <span class="math-inline">$1$</span>:</p>
+<ul><li>Nhóm 1: <span class="math-inline">$\{(1, 00), (1, 01)\}$</span>, giữ nguyên <span class="math-inline">$x = 1, y = 0$</span>, khử <span class="math-inline">$z \implies x\bar{y}$</span>.</li><li>Nhóm 2: <span class="math-inline">$\{(1, 01), (1, 11)\}$</span>, giữ nguyên <span class="math-inline">$x = 1, z = 1$</span>, khử <span class="math-inline">$y \implies xz$</span>.</li></ul>
+<p>Biểu thức rút gọn dạng tổng các tích là:</p>
+<div class="math-display">$$f(x, y, z) = x\bar{y} + xz.$$</div>
+<p><strong>c) Vẽ mạch logic thực hiện <span class="math-inline">$f(x, y, z)$</span> sao cho số cổng logic cần sử dụng là ít nhất:</strong></p>
+<p>Áp dụng tính chất phân phối của đại số Boole lên biểu thức rút gọn ở câu (b):</p>
+<div class="math-display">$$f(x, y, z) = x\bar{y} + xz = x(\bar{y} + z).$$</div>
+<p><em>(Kiểm tra xem có thể ít hơn <span class="math-inline">$3$</span> cổng <code>NOT</code>/<code>AND</code>/<code>OR</code> không: vì <span class="math-inline">$f$</span> phụ thuộc thực sự vào cả <span class="math-inline">$3$</span> biến <span class="math-inline">$x, y, z$</span> và âm theo <span class="math-inline">$y$</span>, nên nếu dùng các cổng cơ bản <code>NOT</code>, <code>AND</code>, <code>OR</code> thì bắt buộc phải có ít nhất <span class="math-inline">$1$</span> cổng <code>NOT</code> cho <span class="math-inline">$y$</span>, và ít nhất <span class="math-inline">$2$</span> cổng <span class="math-inline">$2$</span>-ngôi khác loại để kết hợp <span class="math-inline">$3$</span> biến <span class="math-inline">$x, \bar{y}, z$</span>, tức tối thiểu <span class="math-inline">$3$</span> cổng).</em></p>
+<p>Với biểu thức <span class="math-inline">$f(x, y, z) = x(\bar{y} + z)$</span>, mạch chỉ sử dụng đúng <strong><span class="math-inline">$3$</span> cổng logic</strong> (<span class="math-inline">$1$</span> <code>NOT</code>, <span class="math-inline">$1$</span> <code>OR</code>, <span class="math-inline">$1$</span> <code>AND</code>):</p>
+<ol><li>Cổng <code>NOT</code>: nhận <span class="math-inline">$y \to$</span> đầu ra <span class="math-inline">$\bar{y}$</span>.</li><li>Cổng <code>OR</code>: nhận <span class="math-inline">$\bar{y}$</span> và <span class="math-inline">$z \to$</span> đầu ra <span class="math-inline">$\bar{y} + z$</span>.</li><li>Cổng <code>AND</code>: nhận <span class="math-inline">$x$</span> và <span class="math-inline">$(\bar{y} + z) \to$</span> đầu ra <span class="math-inline">$x(\bar{y} + z) = f(x, y, z)$</span>.</li></ol>
+<pre class="diagram"><code>x ----------------------------+
+                              |
+y ----[NOT]----+              +---[AND] ---&gt; f(x,y,z)
+               +---[OR]-------+
+z -------------+</code></pre>
+    </main>
+  </div>
+</body>
+</html>

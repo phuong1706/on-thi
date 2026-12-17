@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20171 (K61 — Đề 1) — Hệ Điều Hành (MI3370)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20171 (K61 — <code>HDH_CK_20171_K61.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (3 điểm)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (4 điểm)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (3 điểm)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20171 (K61 — Đề 1) — Hệ Điều Hành (MI3370)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Hệ điều hành (MI3370)\Cuối kỳ\HDH_CK_20171_K61.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\HĐH\Giao_Trinh_He_Dieu_Hanh_Toan_Tap_C1_C5.docx</code> và <code>He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20171 (K61 — <code>HDH_CK_20171_K61.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (3 điểm)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Một hệ thống có 5 tiến trình (<span class="math-inline">$P_0, P_1, P_2, P_3, P_4$</span>) và 4 kiểu tài nguyên (<span class="math-inline">$R_0, R_1, R_2, R_3$</span>) với số lượng ban đầu tương ứng là <span class="math-inline">$(12, 13, 6, 8)$</span>.</p>
+<p>Cấu trúc dữ liệu <strong>Max</strong>, <strong>Allocation</strong> tại một thời điểm có giá trị cho trong bảng sau:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Tiến trình</th><th style="text-align:center">Max (<span class="math-inline">$R_0$</span>)</th><th style="text-align:center">Max (<span class="math-inline">$R_1$</span>)</th><th style="text-align:center">Max (<span class="math-inline">$R_2$</span>)</th><th style="text-align:center">Max (<span class="math-inline">$R_3$</span>)</th><th style="text-align:center">Allocation (<span class="math-inline">$R_0$</span>)</th><th style="text-align:center">Allocation (<span class="math-inline">$R_1$</span>)</th><th style="text-align:center">Allocation (<span class="math-inline">$R_2$</span>)</th><th style="text-align:center">Allocation (<span class="math-inline">$R_3$</span>)</th></tr></thead><tbody><tr><td style="text-align:left"><span class="math-inline">$P_0$</span></td><td style="text-align:center">5</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td style="text-align:center">7</td><td style="text-align:center">3</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td style="text-align:center">4</td></tr><tr><td style="text-align:left"><span class="math-inline">$P_1$</span></td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">0</td></tr><tr><td style="text-align:left"><span class="math-inline">$P_2$</span></td><td style="text-align:center">3</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td style="text-align:center">1</td></tr><tr><td style="text-align:left"><span class="math-inline">$P_3$</span></td><td style="text-align:center">4</td><td style="text-align:center">6</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td style="text-align:center">0</td><td style="text-align:center">5</td><td style="text-align:center">1</td><td style="text-align:center">0</td></tr><tr><td style="text-align:left"><span class="math-inline">$P_4$</span></td><td style="text-align:center">6</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">2</td></tr></tbody></table></div>
+<ol><li>Xác định giá trị của cấu trúc dữ liệu <strong>Available</strong>, <strong>Need</strong>.</li><li>Hệ thống có an toàn? Chỉ rõ giá trị <strong>Finish</strong>, <strong>Work</strong> tại các bước chạy của thuật toán và chuỗi an toàn (nếu có).</li></ol>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Chương 2, mục 5.3 (<code>Giao_Trinh_He_Dieu_Hanh_Toan_Tap_C1_C5.docx</code>) — Phòng tránh bế tắc (Deadlock Avoidance) &amp; Thuật toán Nhà băng (Banker's Algorithm):</strong></p><ul><li>Mục <strong>45. Trạng thái an toàn (Safe State) &amp; Chuỗi an toàn</strong> và mục <strong>46. Thuật toán Nhà băng (Banker's Algorithm — Dijkstra)</strong> trong <code>He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html</code>.</li></ul></li><li><p><strong>Các cấu trúc dữ liệu của thuật toán Banker</strong> (với <span class="math-inline">$n$</span> tiến trình, <span class="math-inline">$m$</span> kiểu tài nguyên):</p><ul><li><span class="math-inline">$\text{Total}[j]$</span>: tổng số đơn vị tài nguyên ban đầu của kiểu <span class="math-inline">$R_j$</span>.</li><li><span class="math-inline">$\text{Allocation}[i][j]$</span>: số đơn vị tài nguyên <span class="math-inline">$R_j$</span> mà tiến trình <span class="math-inline">$P_i$</span> đang nắm giữ.</li><li><span class="math-inline">$\text{Available}[j] = \text{Total}[j] - \sum_{i=0}^{n-1} \text{Allocation}[i][j]$</span>: số đơn vị tài nguyên <span class="math-inline">$R_j$</span> hiện đang rỗi trong hệ thống.</li><li><span class="math-inline">$\text{Max}[i][j]$</span>: nhu cầu tối đa của <span class="math-inline">$P_i$</span> đối với tài nguyên <span class="math-inline">$R_j$</span>.</li><li><span class="math-inline">$\text{Need}[i][j] = \text{Max}[i][j] - \text{Allocation}[i][j]$</span>: số đơn vị tài nguyên <span class="math-inline">$R_j$</span> mà <span class="math-inline">$P_i$</span> còn cần xin thêm để hoàn thành.</li></ul></li><li><p><strong>Thuật toán kiểm tra trạng thái an toàn <code>Safe()</code>:</strong></p><ul><li><em>Bước 1:</em> Khởi tạo <span class="math-inline">$\text{Work}[0..m-1] = \text{Available}[0..m-1]$</span> và <span class="math-inline">$\text{Finish}[i] = \text{FALSE}$</span> với mọi <span class="math-inline">$i = 0, \dots, n - 1$</span>.</li><li><em>Bước 2:</em> Tìm chỉ số <span class="math-inline">$i$</span> thỏa mãn đồng thời <span class="math-inline">$\text{Finish}[i] == \text{FALSE}$</span> và <span class="math-inline">$\text{Need}[i] \le \text{Work}$</span> (so sánh theo từng thành phần: <span class="math-inline">$\text{Need}[i][j] \le \text{Work}[j]$</span> với mọi <span class="math-inline">$j = 0, \dots, m - 1$</span>). Nếu không tồn tại <span class="math-inline">$i$</span> như vậy thì chuyển sang Bước 4.</li><li><em>Bước 3:</em> Cập nhật <span class="math-inline">$\text{Work} = \text{Work} + \text{Allocation}[i]$</span>, gán <span class="math-inline">$\text{Finish}[i] = \text{TRUE}$</span>, rồi quay lại Bước 2.</li><li><em>Bước 4:</em> Nếu <span class="math-inline">$\text{Finish}[i] == \text{TRUE}$</span> với mọi <span class="math-inline">$i$</span> thì hệ thống ở <strong>trạng thái an toàn (Safe State)</strong>; ngược lại nếu còn ít nhất một <span class="math-inline">$i$</span> có <span class="math-inline">$\text{Finish}[i] == \text{FALSE}$</span> thì hệ thống ở <strong>trạng thái không an toàn (Unsafe State)</strong> và không có chuỗi an toàn.</li></ul></li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Phân biệt dữ liệu đầu vào:</strong> Đề bài cho vector tài nguyên <strong>ban đầu</strong> <span class="math-inline">$\text{Total} = (12, 13, 6, 8)$</span>, không cho sẵn <span class="math-inline">$\text{Available}$</span>. Do đó bước đầu tiên bắt buộc phải cộng từng cột của ma trận <code>Allocation</code> rồi lấy <code>Total</code> trừ đi tổng đó để tìm <code>Available</code>.</li><li><strong>Tính ma trận <code>Need</code>:</strong> Thực hiện phép trừ <span class="math-inline">$\text{Max}[i] - \text{Allocation}[i]$</span> theo từng hàng và từng cột, kiểm tra lại không có giá trị âm.</li><li><strong>Chạy thuật toán kiểm tra an toàn:</strong> Ở mỗi vòng lặp, phải đối chiếu điều kiện <span class="math-inline">$\text{Need}[i] \le \text{Work}$</span> với <strong>tất cả</strong> các tiến trình còn <span class="math-inline">$\text{Finish}[i] = \text{FALSE}$</span> (chỉ cần một thành phần <span class="math-inline">$\text{Need}[i][j] &gt; \text{Work}[j]$</span> là không chọn được). Ghi đầy đủ giá trị <code>Work</code>, <code>Finish</code> sau mỗi lần cấp phát giả lập; nếu thuật toán dừng mà vẫn còn tiến trình có <span class="math-inline">$\text{Finish}[i] = \text{FALSE}$</span>, phải chỉ rõ lý do tắc ở thành phần tài nguyên nào.</li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm vector <span class="math-inline">$(12, 13, 6, 8)$</span> là <code>Available</code>; hoặc kiểm tra thiếu một kiểu tài nguyên dẫn đến chọn nhầm tiến trình thỏa mãn điều kiện <span class="math-inline">$\text{Need}[i] \le \text{Work}$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>1. Xác định giá trị của cấu trúc dữ liệu <code>Available</code> và <code>Need</code>:</strong></p>
+<ul><li><p><strong>Tính tổng tài nguyên đang được cấp phát (<span class="math-inline">$\sum \text{Allocation}$</span>):</strong></p><p>Suy ra tổng tài nguyên đang bị các tiến trình nắm giữ là <span class="math-inline">$\sum_{i=0}^{4} \text{Allocation}[i] = (12, 10, 6, 7)$</span>.</p><ul><li>Với <span class="math-inline">$R_0$</span>: <span class="math-inline">$3 + 2 + 3 + 0 + 4 = 12$</span>.</li><li>Với <span class="math-inline">$R_1$</span>: <span class="math-inline">$0 + 2 + 1 + 5 + 2 = 10$</span>.</li><li>Với <span class="math-inline">$R_2$</span>: <span class="math-inline">$1 + 1 + 2 + 1 + 1 = 6$</span>.</li><li>Với <span class="math-inline">$R_3$</span>: <span class="math-inline">$4 + 0 + 1 + 0 + 2 = 7$</span>.</li></ul></li><li><strong>Xác định <code>Available</code>:</strong></li></ul>
+<div class="math-display">$$\text{Available} = \text{Total} - \sum_{i=0}^{4} \text{Allocation}[i] = (12 - 12,\; 13 - 10,\; 6 - 6,\; 8 - 7) = (0, 3, 0, 1)$$</div>
+<ul><li><p><strong>Xác định ma trận <code>Need = Max - Allocation</code>:</strong></p><ul><li><span class="math-inline">$\text{Need}[0] = (5, 1, 1, 7) - (3, 0, 1, 4) = (2, 1, 0, 3)$</span></li><li><span class="math-inline">$\text{Need}[1] = (3, 2, 1, 1) - (2, 2, 1, 0) = (1, 0, 0, 1)$</span></li><li><span class="math-inline">$\text{Need}[2] = (3, 3, 2, 1) - (3, 1, 2, 1) = (0, 2, 0, 0)$</span></li><li><span class="math-inline">$\text{Need}[3] = (4, 6, 1, 2) - (0, 5, 1, 0) = (4, 1, 0, 2)$</span></li><li><span class="math-inline">$\text{Need}[4] = (6, 3, 2, 5) - (4, 2, 1, 2) = (2, 1, 1, 3)$</span></li></ul></li></ul>
+<p>Bảng tổng hợp giá trị <code>Need</code> và <code>Available</code>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Tiến trình</th><th style="text-align:center"><span class="math-inline">$\text{Need}[R_0]$</span></th><th style="text-align:center"><span class="math-inline">$\text{Need}[R_1]$</span></th><th style="text-align:center"><span class="math-inline">$\text{Need}[R_2]$</span></th><th style="text-align:center"><span class="math-inline">$\text{Need}[R_3]$</span></th><th style="text-align:center"><span class="math-inline">$\text{Available}$</span> ban đầu</th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$P_0$</span></td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">0</td><td style="text-align:center">3</td><td style="text-align:center"><span class="math-inline">$(0, 3, 0, 1)$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_1$</span></td><td style="text-align:center">1</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td style="text-align:center"></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_2$</span></td><td style="text-align:center">0</td><td style="text-align:center">2</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center"></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_3$</span></td><td style="text-align:center">4</td><td style="text-align:center">1</td><td style="text-align:center">0</td><td style="text-align:center">2</td><td style="text-align:center"></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_4$</span></td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td style="text-align:center"></td></tr></tbody></table></div>
+<p><strong>2. Kiểm tra tính an toàn của hệ thống:</strong></p>
+<p>Thực hiện từng bước thuật toán kiểm tra trạng thái an toàn <code>Safe()</code>:</p>
+<ul><li><p><strong>Khởi tạo (Bước 0):</strong></p><ul><li><span class="math-inline">$\text{Work} = \text{Available} = (0, 3, 0, 1)$</span></li><li><span class="math-inline">$\text{Finish} = [\text{FALSE}, \text{FALSE}, \text{FALSE}, \text{FALSE}, \text{FALSE}]$</span></li></ul></li><li><p><strong>Vòng lặp 1:</strong> Duyệt các tiến trình có <span class="math-inline">$\text{Finish}[i] == \text{FALSE}$</span>:</p><ul><li><span class="math-inline">$P_0$</span>: <span class="math-inline">$\text{Need}[0] = (2, 1, 0, 3) \not\le (0, 3, 0, 1)$</span> (thiếu <span class="math-inline">$R_0$</span>: <span class="math-inline">$2 &gt; 0$</span>, thiếu <span class="math-inline">$R_3$</span>: <span class="math-inline">$3 &gt; 1$</span>).</li><li><span class="math-inline">$P_1$</span>: <span class="math-inline">$\text{Need}[1] = (1, 0, 0, 1) \not\le (0, 3, 0, 1)$</span> (thiếu <span class="math-inline">$R_0$</span>: <span class="math-inline">$1 &gt; 0$</span>).</li><li><span class="math-inline">$P_2$</span>: <span class="math-inline">$\text{Need}[2] = (0, 2, 0, 0) \le (0, 3, 0, 1)$</span> (<strong>thỏa mãn</strong> vì <span class="math-inline">$0 \le 0, 2 \le 3, 0 \le 0, 0 \le 1$</span>).</li><li><p>Chọn <strong><span class="math-inline">$P_2$</span></strong> thực hiện và giải phóng tài nguyên:</p><div class="math-display">$$\text{Work} = (0, 3, 0, 1) + (3, 1, 2, 1) = (3, 4, 2, 2)$$</div><div class="math-display">$$\text{Finish} = [\text{FALSE}, \text{FALSE}, \text{TRUE}, \text{FALSE}, \text{FALSE}]$$</div></li></ul></li><li><p><strong>Vòng lặp 2:</strong> Duyệt các tiến trình còn <span class="math-inline">$\text{Finish}[i] == \text{FALSE}$</span> (<span class="math-inline">$P_0, P_1, P_3, P_4$</span>):</p><ul><li><span class="math-inline">$P_0$</span>: <span class="math-inline">$\text{Need}[0] = (2, 1, 0, 3) \not\le (3, 4, 2, 2)$</span> (thiếu <span class="math-inline">$R_3$</span>: <span class="math-inline">$3 &gt; 2$</span>).</li><li><span class="math-inline">$P_1$</span>: <span class="math-inline">$\text{Need}[1] = (1, 0, 0, 1) \le (3, 4, 2, 2)$</span> (<strong>thỏa mãn</strong> vì <span class="math-inline">$1 \le 3, 0 \le 4, 0 \le 2, 1 \le 2$</span>).</li><li><p>Chọn <strong><span class="math-inline">$P_1$</span></strong> thực hiện và giải phóng tài nguyên:</p><div class="math-display">$$\text{Work} = (3, 4, 2, 2) + (2, 2, 1, 0) = (5, 6, 3, 2)$$</div><div class="math-display">$$\text{Finish} = [\text{FALSE}, \text{TRUE}, \text{TRUE}, \text{FALSE}, \text{FALSE}]$$</div></li></ul></li><li><p><strong>Vòng lặp 3:</strong> Duyệt các tiến trình còn <span class="math-inline">$\text{Finish}[i] == \text{FALSE}$</span> (<span class="math-inline">$P_0, P_3, P_4$</span>):</p><ul><li><span class="math-inline">$P_0$</span>: <span class="math-inline">$\text{Need}[0] = (2, 1, 0, 3) \not\le (5, 6, 3, 2)$</span> (thiếu <span class="math-inline">$R_3$</span>: <span class="math-inline">$3 &gt; 2$</span>).</li><li><span class="math-inline">$P_3$</span>: <span class="math-inline">$\text{Need}[3] = (4, 1, 0, 2) \le (5, 6, 3, 2)$</span> (<strong>thỏa mãn</strong> vì <span class="math-inline">$4 \le 5, 1 \le 6, 0 \le 3, 2 \le 2$</span>).</li><li><p>Chọn <strong><span class="math-inline">$P_3$</span></strong> thực hiện và giải phóng tài nguyên:</p><div class="math-display">$$\text{Work} = (5, 6, 3, 2) + (0, 5, 1, 0) = (5, 11, 4, 2)$$</div><div class="math-display">$$\text{Finish} = [\text{FALSE}, \text{TRUE}, \text{TRUE}, \text{TRUE}, \text{FALSE}]$$</div></li></ul></li><li><p><strong>Vòng lặp 4:</strong> Duyệt các tiến trình còn lại có <span class="math-inline">$\text{Finish}[i] == \text{FALSE}$</span> (<span class="math-inline">$P_0, P_4$</span>):</p><ul><li><span class="math-inline">$P_0$</span>: <span class="math-inline">$\text{Need}[0] = (2, 1, 0, 3) \not\le (5, 11, 4, 2)$</span> (không đủ <span class="math-inline">$R_3$</span>: <span class="math-inline">$3 &gt; 2$</span>).</li><li><span class="math-inline">$P_4$</span>: <span class="math-inline">$\text{Need}[4] = (2, 1, 1, 3) \not\le (5, 11, 4, 2)$</span> (không đủ <span class="math-inline">$R_3$</span>: <span class="math-inline">$3 &gt; 2$</span>).</li><li>Không còn tiến trình nào thỏa mãn điều kiện <span class="math-inline">$\text{Need}[i] \le \text{Work}$</span>.</li></ul></li></ul>
+<p>Bảng tóm tắt vết chạy của thuật toán:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Bước</th><th style="text-align:center">Tiến trình xét / chọn</th><th style="text-align:left">Điều kiện <span class="math-inline">$\text{Need}[i] \le \text{Work}$</span></th><th style="text-align:center"><span class="math-inline">$\text{Work}$</span> sau bước</th><th style="text-align:center"><span class="math-inline">$\text{Finish}$</span> (<span class="math-inline">$P_0, P_1, P_2, P_3, P_4$</span>)</th></tr></thead><tbody><tr><td style="text-align:center">0 (Khởi tạo)</td><td style="text-align:center">—</td><td style="text-align:left">—</td><td style="text-align:center"><span class="math-inline">$(0, 3, 0, 1)$</span></td><td style="text-align:center"><span class="math-inline">$[\text{F}, \text{F}, \text{F}, \text{F}, \text{F}]$</span></td></tr><tr><td style="text-align:center">1</td><td style="text-align:center">Chọn <span class="math-inline">$P_2$</span></td><td style="text-align:left"><span class="math-inline">$(0, 2, 0, 0) \le (0, 3, 0, 1)$</span> (Đúng)</td><td style="text-align:center"><span class="math-inline">$(3, 4, 2, 2)$</span></td><td style="text-align:center"><span class="math-inline">$[\text{F}, \text{F}, \text{T}, \text{F}, \text{F}]$</span></td></tr><tr><td style="text-align:center">2</td><td style="text-align:center">Chọn <span class="math-inline">$P_1$</span></td><td style="text-align:left"><span class="math-inline">$(1, 0, 0, 1) \le (3, 4, 2, 2)$</span> (Đúng)</td><td style="text-align:center"><span class="math-inline">$(5, 6, 3, 2)$</span></td><td style="text-align:center"><span class="math-inline">$[\text{F}, \text{T}, \text{T}, \text{F}, \text{F}]$</span></td></tr><tr><td style="text-align:center">3</td><td style="text-align:center">Chọn <span class="math-inline">$P_3$</span></td><td style="text-align:left"><span class="math-inline">$(4, 1, 0, 2) \le (5, 6, 3, 2)$</span> (Đúng)</td><td style="text-align:center"><span class="math-inline">$(5, 11, 4, 2)$</span></td><td style="text-align:center"><span class="math-inline">$[\text{F}, \text{T}, \text{T}, \text{T}, \text{F}]$</span></td></tr><tr><td style="text-align:center">4 (Dừng)</td><td style="text-align:center">Kiểm tra <span class="math-inline">$P_0, P_4$</span></td><td style="text-align:left"><span class="math-inline">$P_0: R_3\,(3 &gt; 2)$</span>; <span class="math-inline">$P_4: R_3\,(3 &gt; 2)$</span> (Đều sai)</td><td style="text-align:center"><span class="math-inline">$(5, 11, 4, 2)$</span></td><td style="text-align:center"><span class="math-inline">$[\text{F}, \text{T}, \text{T}, \text{T}, \text{F}]$</span></td></tr></tbody></table></div>
+<p><em>(Nhận xét thứ tự lựa chọn khác nếu có: Tại bước 1 chỉ có duy nhất <span class="math-inline">$P_2$</span> thỏa mãn; tại bước 2 chỉ có duy nhất <span class="math-inline">$P_1$</span> thỏa mãn; tại bước 3 chỉ có duy nhất <span class="math-inline">$P_3$</span> thỏa mãn; nên mọi nhánh tìm kiếm đều dừng tại trạng thái <span class="math-inline">$\text{Work} = (5, 11, 4, 2)$</span> với <span class="math-inline">$P_0$</span> và <span class="math-inline">$P_4$</span> chưa hoàn thành do cùng thiếu tài nguyên <span class="math-inline">$R_3$</span>).</em></p>
+<p><strong>Kết luận:</strong> Do khi kết thúc thuật toán vẫn còn <span class="math-inline">$\text{Finish}[0] = \text{FALSE}$</span> và <span class="math-inline">$\text{Finish}[4] = \text{FALSE}$</span>, nên <strong>hệ thống KHÔNG ở trạng thái an toàn</strong> và <strong>không tồn tại chuỗi an toàn</strong>.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (4 điểm)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<ol><li>Phân biệt 2 chiến lược quản lý bộ nhớ: phân đoạn và phân trang. Một hệ thống có bảng quản lý đoạn như sau:</li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Segment</th><th style="text-align:center">Base</th><th style="text-align:center">Length</th></tr></thead><tbody><tr><td style="text-align:center">0</td><td style="text-align:center">1219</td><td style="text-align:center">600</td></tr><tr><td style="text-align:center">1</td><td style="text-align:center">3300</td><td style="text-align:center">14</td></tr><tr><td style="text-align:center">2</td><td style="text-align:center">90</td><td style="text-align:center">100</td></tr><tr><td style="text-align:center">3</td><td style="text-align:center">2327</td><td style="text-align:center">580</td></tr><tr><td style="text-align:center">4</td><td style="text-align:center">1952</td><td style="text-align:center">96</td></tr></tbody></table></div>
+<p>Xác định địa chỉ vật lý tương ứng với các địa chỉ logic: <span class="math-inline">$(3, 400)$</span>, <span class="math-inline">$(4, 112)$</span>.</p>
+<ol><li>Một hệ thống có <span class="math-inline">$16\text{ KB}$</span> bộ nhớ. Các tiến trình nạp và giải phóng khỏi bộ nhớ theo thứ tự sau:</li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Thời điểm</th><th style="text-align:center">Tiến trình</th><th style="text-align:center">Kích thước</th><th style="text-align:left">Yêu cầu</th></tr></thead><tbody><tr><td style="text-align:center">T0</td><td style="text-align:center">P1</td><td style="text-align:center">7K</td><td style="text-align:left">Nạp</td></tr><tr><td style="text-align:center">T1</td><td style="text-align:center">P2</td><td style="text-align:center">4K</td><td style="text-align:left">Nạp</td></tr><tr><td style="text-align:center">T2</td><td style="text-align:center">P1</td><td style="text-align:center"></td><td style="text-align:left">Giải phóng</td></tr><tr><td style="text-align:center">T3</td><td style="text-align:center">P3</td><td style="text-align:center">3K</td><td style="text-align:left">Nạp</td></tr><tr><td style="text-align:center">T4</td><td style="text-align:center">P4</td><td style="text-align:center">6K</td><td style="text-align:left">Nạp</td></tr></tbody></table></div>
+<p>Giả sử hệ thống sử dụng chiến lược phân chương động, lựa chọn vùng trống kiểu <strong>First Fit</strong>, <strong>Buddy Allocation</strong>. Mô tả trạng thái bộ nhớ tương ứng với 2 trường hợp trên khi kết thúc chuỗi yêu cầu trên, trong đó nêu rõ vị trí/lượng bộ nhớ được cấp phát cho các tiến trình, vị trí/lượng bộ nhớ tự do và các tiến trình phải chờ.</p>
+<p>Xác định dung lượng bộ nhớ bị phân đoạn trong và phân đoạn ngoài (nếu có).</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Chương 3, mục 2.2 (<code>Giao_Trinh_He_Dieu_Hanh_Toan_Tap_C1_C5.docx</code>) — Chiến lược phân chương động (Dynamic Partitioning) &amp; Thuật toán Buddy:</strong></p><ul><li>Mục <strong>54. Chiến lược 2: Phân chương động, First/Best/Worst Fit &amp; Dồn bộ nhớ</strong> và mục <strong>55. Thuật toán cấp phát và hợp nhất Buddy System</strong> trong <code>He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html</code>.</li><li><strong>First Fit:</strong> Duyệt danh sách các vùng nhớ từ đầu bộ nhớ (địa chỉ thấp đến cao) và chọn <strong>vùng trống đầu tiên</strong> có kích thước lớn hơn hoặc bằng kích thước yêu cầu; phần dư (nếu có) tách thành một vùng trống nhỏ hơn. Khi giải phóng, vùng nhớ trả lại sẽ được hợp nhất với các vùng trống kề cận.</li><li><strong>Buddy Allocation:</strong> Tổng bộ nhớ và mọi khối cấp phát đều có kích thước là lũy thừa của 2 (<span class="math-inline">$2^k$</span>). Với yêu cầu kích thước <span class="math-inline">$s$</span> (<span class="math-inline">$2^{k-1} &lt; s \le 2^k$</span>), hệ thống cấp một khối kích thước <span class="math-inline">$2^k$</span>: nếu đã có sẵn khối <span class="math-inline">$2^k$</span> rỗi thì cấp ngay; nếu chưa có thì chia đôi liên tiếp khối lớn hơn nhỏ nhất hiện có thành 2 khối anh em (buddies) bằng nhau cho tới khi đạt kích thước <span class="math-inline">$2^k$</span>. Khi giải phóng, nếu khối buddy anh em của nó cũng đang rỗi thì lập tức hợp nhất (coalesce) thành khối gấp đôi.</li><li><p><strong>Phân mảnh trong (Internal Fragmentation) &amp; Phân mảnh ngoài (External Fragmentation):</strong></p><ul><li><em>Phân mảnh trong:</em> Phần bộ nhớ nằm bên trong khối đã cấp phát cho tiến trình nhưng tiến trình không sử dụng hết.</li><li><em>Phân mảnh ngoài:</em> Tổng dung lượng các vùng trống tự do đủ lớn để đáp ứng yêu cầu của tiến trình đang chờ, nhưng bị chia nhỏ thành các mảnh rời rạc không liên tục nên không cấp phát được (hoặc tổng các vùng trống rời rạc bị phân mảnh bên ngoài các vùng đã cấp phát).</li></ul></li></ul></li><li><p><strong>Chương 3, mục 2.3 &amp; 2.4 (<code>Giao_Trinh_He_Dieu_Hanh_Toan_Tap_C1_C5.docx</code>) — Chiến lược phân đoạn (Segmentation) &amp; Chiến lược phân trang (Paging):</strong></p><ul><li>Mục <strong>56. Chiến lược 3: Phân đoạn (Segmentation) &amp; Bảng quản lý đoạn</strong>, mục <strong>57. Quy trình kiểm tra &amp; chuyển đổi địa chỉ phân đoạn <code>&lt;s, d&gt;</code></strong>, và mục <strong>58. Chiến lược 4: Phân trang (Paging) và ánh xạ <code>&lt;p, d&gt;</code></strong> trong <code>He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html</code>.</li><li>Quy trình chuyển đổi địa chỉ phân đoạn <span class="math-inline">$\langle s, d\rangle$</span>: Kiểm tra <span class="math-inline">$s &lt; \text{STLR}$</span> (số lượng đoạn) <span class="math-inline">$\rightarrow$</span> tra bảng đoạn lấy <span class="math-inline">$(\text{Base}, \text{Length})$</span> tại mục <span class="math-inline">$s$</span> <span class="math-inline">$\rightarrow$</span> kiểm tra <span class="math-inline">$0 \le d &lt; \text{Length}$</span> (nếu <span class="math-inline">$d \ge \text{Length}$</span> phát sinh ngắt lỗi truy nhập ngoài phạm vi đoạn — <em>Trap: addressing error</em>) <span class="math-inline">$\rightarrow$</span> <span class="math-inline">$\text{Địa chỉ vật lý} = \text{Base} + d$</span>.</li></ul></li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Ý 1 (Phân biệt Phân đoạn vs Phân trang &amp; Tính địa chỉ vật lý):</strong></p><ul><li>Kẻ bảng so sánh hệ thống theo các tiêu chí cốt lõi: quan điểm chia bộ nhớ, kích thước đơn vị chia, cấu trúc địa chỉ logic, bảng quản lý và phép chuyển đổi địa chỉ, phân mảnh trong/ngoài, khả năng chia sẻ và bảo vệ.</li><li>Với bài tập chuyển đổi địa chỉ: <strong>bắt buộc kiểm tra điều kiện biên <span class="math-inline">$0 \le d &lt; \text{Length}$</span> trước khi cộng</strong> <span class="math-inline">$\text{Base} + d$</span>; tuyệt đối không cộng mù dẫn tới sai ở địa chỉ <span class="math-inline">$(4, 112)$</span>.</li></ul></li><li><p><strong>Ý 2 (Mô phỏng First Fit &amp; Buddy Allocation):</strong></p><ul><li>Quy ước hệ trục địa chỉ của <span class="math-inline">$16\text{ KB}$</span> bộ nhớ từ <span class="math-inline">$0\text{K}$</span> đến <span class="math-inline">$16\text{K}$</span> (dưới dạng nửa khoảng <span class="math-inline">$[a, b)$</span> tính bằng KB).</li><li>Mô phỏng tuần tự từng mốc <span class="math-inline">$T_0 \to T_1 \to T_2 \to T_3 \to T_4$</span> cho cả hai chiến lược, vẽ sơ đồ phân bố địa chỉ sau từng bước.</li><li><strong>Điểm bẫy quan trọng ở Buddy Allocation tại <span class="math-inline">$T_3$</span>:</strong> Sau <span class="math-inline">$T_2$</span>, bộ nhớ có khối rỗi <span class="math-inline">$[0, 8\text{K})$</span> (cỡ <span class="math-inline">$8\text{K}$</span>) và khối rỗi <span class="math-inline">$[12\text{K}, 16\text{K})$</span> (cỡ <span class="math-inline">$4\text{K}$</span>). Tại <span class="math-inline">$T_3$</span>, <span class="math-inline">$P_3$</span> yêu cầu <span class="math-inline">$3\text{K}$</span> (cần khối cỡ <span class="math-inline">$2^2 = 4\text{K}$</span>). Vì hệ thống <strong>đã có sẵn khối rỗi đúng cỡ <span class="math-inline">$4\text{K}$</span></strong> là <span class="math-inline">$[12\text{K}, 16\text{K})$</span>, thuật toán Buddy cấp thẳng khối này cho <span class="math-inline">$P_3$</span> thay vì chẻ đôi khối <span class="math-inline">$8\text{K}$</span> <span class="math-inline">$[0, 8\text{K})$</span>. Nhờ vậy tới <span class="math-inline">$T_4$</span>, <span class="math-inline">$P_4$</span> yêu cầu <span class="math-inline">$6\text{K}$</span> (cần khối <span class="math-inline">$8\text{K}$</span>) sẽ được nạp vào <span class="math-inline">$[0, 8\text{K})$</span>.</li><li>Lưu ý cách dùng thuật ngữ trong đề bài: đề viết <em>"phân đoạn trong và phân đoạn ngoài"</em> là cách dịch cũ của <em>phân mảnh trong (Internal fragmentation)</em> và <em>phân mảnh ngoài (External fragmentation)</em>. Khi trả lời cần giải thích rõ giá trị cho từng trường hợp.</li></ul></li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>1. Phân biệt chiến lược Phân đoạn và chiến lược Phân trang; xác định địa chỉ vật lý:</strong></p>
+<p><em>a) Bảng phân biệt 2 chiến lược quản lý bộ nhớ Phân đoạn (Segmentation) và Phân trang (Paging):</em></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Tiêu chí so sánh</th><th style="text-align:left">Phân đoạn (Segmentation)</th><th style="text-align:left">Phân trang (Paging)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Góc nhìn &amp; nguyên tắc chia</strong></td><td style="text-align:left">Chia theo <strong>cấu trúc logic tự nhiên</strong> của chương trình theo quan điểm người dùng (đoạn mã chính, hàm/thủ tục, dữ liệu, ngăn xếp...).</td><td style="text-align:left">Chia hoàn toàn theo <strong>kích thước vật lý</strong>, trong suốt với người dùng: bộ nhớ logic chia thành các <strong>Trang (Pages)</strong>, bộ nhớ vật lý chia thành các <strong>Khung trang (Frames)</strong>.</td></tr><tr><td style="text-align:left"><strong>Kích thước đơn vị chia</strong></td><td style="text-align:left"><strong>Không cố định</strong>, thay đổi tùy theo độ dài từng đoạn logic của chương trình.</td><td style="text-align:left"><strong>Cố định và bằng nhau</strong>, luôn là lũy thừa của <span class="math-inline">$2$</span> (thường từ <span class="math-inline">$512\text{ B}$</span> đến <span class="math-inline">$16\text{ MB}$</span>, phổ biến là <span class="math-inline">$4\text{ KB}$</span>).</td></tr><tr><td style="text-align:left"><strong>Địa chỉ logic</strong></td><td style="text-align:left">Cặp 2 chiều <span class="math-inline">$\langle s, d\rangle$</span>: người dùng/trình biên dịch nhận thức rõ số hiệu đoạn <span class="math-inline">$s$</span> và độ lệch <span class="math-inline">$d$</span> trong đoạn.</td><td style="text-align:left">Địa chỉ tuyến tính một chiều được phần cứng tự động tách thành <span class="math-inline">$\langle p, d\rangle$</span>: <span class="math-inline">$m - n$</span> bit cao là số hiệu trang <span class="math-inline">$p$</span>, <span class="math-inline">$n$</span> bit thấp là độ lệch <span class="math-inline">$d$</span> (với kích thước trang <span class="math-inline">$2^n$</span>).</td></tr><tr><td style="text-align:left"><strong>Bảng ánh xạ &amp; phép tính địa chỉ</strong></td><td style="text-align:left">Dùng <strong>Bảng quản lý đoạn (Segment Table)</strong> lưu cặp <span class="math-inline">$(\text{Base}, \text{Length})$</span>. Phải kiểm tra <span class="math-inline">$0 \le d &lt; \text{Length}$</span>, sau đó tính bằng phép cộng: <span class="math-inline">$\text{ĐCVL} = \text{Base} + d$</span>.</td><td style="text-align:left">Dùng <strong>Bảng trang (Page Table)</strong> lưu số hiệu khung trang <span class="math-inline">$f$</span>. Không cần kiểm tra giới hạn theo từng trang vì mọi trang đều cố định; chuyển đổi bằng phép ghép bit: <span class="math-inline">$\text{ĐCVL} = f \times \text{Kích thước trang} + d$</span>.</td></tr><tr><td style="text-align:left"><strong>Hiện tượng phân mảnh</strong></td><td style="text-align:left">Không bị phân mảnh trong, nhưng <strong>bị phân mảnh ngoài</strong> (do các đoạn kích thước khác nhau được nạp/giải phóng liên tục).</td><td style="text-align:left"><strong>Không bị phân mảnh ngoài</strong>, nhưng <strong>bị phân mảnh trong</strong> ở trang cuối cùng của mỗi tiến trình (trung bình <span class="math-inline">$\frac{1}{2}$</span> kích thước trang).</td></tr><tr><td style="text-align:left"><strong>Bảo vệ &amp; chia sẻ</strong></td><td style="text-align:left">Rất thuận tiện và tự nhiên vì mỗi đoạn tương ứng với một đơn vị logic có quyền truy cập riêng (chỉ đọc mã lệnh, đọc/ghi dữ liệu).</td><td style="text-align:left">Có thể chia sẻ các trang mã thuần (<code>Reentrant code</code>), nhưng kém tự nhiên hơn do ranh giới trang cắt ngang không gian logic.</td></tr></tbody></table></div>
+<p><em>b) Xác định địa chỉ vật lý tương ứng với các địa chỉ logic:</em></p>
+<p>Hệ thống có bảng quản lý gồm 5 đoạn (<span class="math-inline">$0, 1, 2, 3, 4$</span>, tức <span class="math-inline">$\text{STLR} = 5$</span>).</p>
+<ul><li><p><strong>Với địa chỉ logic <span class="math-inline">$(3, 400)$</span>:</strong></p><ul><li>Số hiệu đoạn <span class="math-inline">$s = 3 &lt; 5$</span> (hợp lệ). Tra bảng quản lý đoạn tại <span class="math-inline">$s = 3$</span> thu được: <span class="math-inline">$\text{Base}_3 = 2327$</span>, <span class="math-inline">$\text{Length}_3 = 580$</span>.</li><li>Kiểm tra độ lệch: <span class="math-inline">$0 \le d = 400 &lt; \text{Length}_3 = 580$</span> (<strong>hợp lệ</strong>).</li><li><p>Địa chỉ vật lý tương ứng là:</p><div class="math-display">$$\text{Địa chỉ vật lý} = \text{Base}_3 + d = 2327 + 400 = 2727$$</div></li></ul></li><li><p><strong>Với địa chỉ logic <span class="math-inline">$(4, 112)$</span>:</strong></p><ul><li>Số hiệu đoạn <span class="math-inline">$s = 4 &lt; 5$</span> (hợp lệ). Tra bảng quản lý đoạn tại <span class="math-inline">$s = 4$</span> thu được: <span class="math-inline">$\text{Base}_4 = 1952$</span>, <span class="math-inline">$\text{Length}_4 = 96$</span>.</li><li>Kiểm tra độ lệch: <span class="math-inline">$d = 112 \ge \text{Length}_4 = 96$</span> (<strong>vượt quá giới hạn đoạn 4</strong>).</li><li>Kết luận: <strong>Địa chỉ logic không hợp lệ</strong>, hệ thống phát sinh lỗi truy nhập bộ nhớ ngoài phạm vi đoạn (<em>Trap: addressing error</em>) và <strong>không tồn tại địa chỉ vật lý hợp lệ</strong>.</li></ul></li></ul>
+<hr>
+<p><strong>2. Mô phỏng cấp phát bộ nhớ <span class="math-inline">$16\text{ KB}$</span> theo First Fit và Buddy Allocation:</strong></p>
+<p>Quy ước địa chỉ bộ nhớ <span class="math-inline">$16\text{ KB}$</span> trải dài liên tục từ vị trí <span class="math-inline">$0\text{K}$</span> đến <span class="math-inline">$16\text{K}$</span> (kí hiệu nửa khoảng <span class="math-inline">$[a, b)$</span> tương ứng vùng từ <span class="math-inline">$a\text{ KB}$</span> đến <span class="math-inline">$b\text{ KB}$</span>).</p>
+<p><strong>Trường hợp A: Chiến lược phân chương động — lựa chọn vùng trống kiểu First Fit</strong></p>
+<p>Diễn biến trạng thái bộ nhớ qua từng thời điểm:</p>
+<ul><li><strong>Ban đầu:</strong> 1 vùng trống duy nhất <span class="math-inline">$[0\text{K}, 16\text{K})$</span> (kích thước <span class="math-inline">$16\text{ KB}$</span>).</li><li><p><strong>Tại <span class="math-inline">$T_0$</span> (<span class="math-inline">$P_1$</span> yêu cầu nạp <span class="math-inline">$7\text{K}$</span>):</strong> Vùng trống đầu tiên <span class="math-inline">$[0\text{K}, 16\text{K})$</span> đủ lớn (<span class="math-inline">$16\text{K} \ge 7\text{K}$</span>). Cấp phát <span class="math-inline">$7\text{K}$</span> đầu cho <span class="math-inline">$P_1$</span>.</p><ul><li>Đã cấp: <span class="math-inline">$P_1: [0\text{K}, 7\text{K})$</span> (<span class="math-inline">$7\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[7\text{K}, 16\text{K})$</span> (<span class="math-inline">$9\text{K}$</span>).</li></ul></li><li><p><strong>Tại <span class="math-inline">$T_1$</span> (<span class="math-inline">$P_2$</span> yêu cầu nạp <span class="math-inline">$4\text{K}$</span>):</strong> Vùng trống đầu tiên đủ lớn là <span class="math-inline">$[7\text{K}, 16\text{K})$</span> (<span class="math-inline">$9\text{K} \ge 4\text{K}$</span>). Cấp phát <span class="math-inline">$4\text{K}$</span> cho <span class="math-inline">$P_2$</span>.</p><ul><li>Đã cấp: <span class="math-inline">$P_1: [0\text{K}, 7\text{K})$</span> (<span class="math-inline">$7\text{K}$</span>); <span class="math-inline">$P_2: [7\text{K}, 11\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[11\text{K}, 16\text{K})$</span> (<span class="math-inline">$5\text{K}$</span>).</li></ul></li><li><p><strong>Tại <span class="math-inline">$T_2$</span> (Giải phóng <span class="math-inline">$P_1$</span>):</strong> Vùng <span class="math-inline">$[0\text{K}, 7\text{K})$</span> được thu hồi thành vùng trống (không kề với vùng trống <span class="math-inline">$[11\text{K}, 16\text{K})$</span> vì bị <span class="math-inline">$P_2$</span> ngăn cách).</p><ul><li>Đã cấp: <span class="math-inline">$P_2: [7\text{K}, 11\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[0\text{K}, 7\text{K})$</span> (<span class="math-inline">$7\text{K}$</span>) và <span class="math-inline">$[11\text{K}, 16\text{K})$</span> (<span class="math-inline">$5\text{K}$</span>).</li></ul></li><li><p><strong>Tại <span class="math-inline">$T_3$</span> (<span class="math-inline">$P_3$</span> yêu cầu nạp <span class="math-inline">$3\text{K}$</span>):</strong> Duyệt từ địa chỉ thấp lên cao, vùng trống <strong>đầu tiên</strong> đủ lớn là <span class="math-inline">$[0\text{K}, 7\text{K})$</span> (<span class="math-inline">$7\text{K} \ge 3\text{K}$</span>). Cấp phát <span class="math-inline">$3\text{K}$</span> đầu của vùng này cho <span class="math-inline">$P_3$</span>.</p><ul><li>Đã cấp: <span class="math-inline">$P_3: [0\text{K}, 3\text{K})$</span> (<span class="math-inline">$3\text{K}$</span>); <span class="math-inline">$P_2: [7\text{K}, 11\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[3\text{K}, 7\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>) và <span class="math-inline">$[11\text{K}, 16\text{K})$</span> (<span class="math-inline">$5\text{K}$</span>).</li></ul></li><li><strong>Tại <span class="math-inline">$T_4$</span> (<span class="math-inline">$P_4$</span> yêu cầu nạp <span class="math-inline">$6\text{K}$</span>):</strong> Các vùng trống hiện có là <span class="math-inline">$[3\text{K}, 7\text{K})$</span> (<span class="math-inline">$4\text{K} &lt; 6\text{K}$</span>) và <span class="math-inline">$[11\text{K}, 16\text{K})$</span> (<span class="math-inline">$5\text{K} &lt; 6\text{K}$</span>). Không có vùng trống liên tục nào <span class="math-inline">$\ge 6\text{K}$</span> nên <strong><span class="math-inline">$P_4$</span> phải chờ</strong>.</li></ul>
+<p>Sơ đồ trạng thái bộ nhớ First Fit khi kết thúc (<span class="math-inline">$T_4$</span>):</p>
+<pre class="diagram"><code>0K       3K         7K         11K         16K
++--------+----------+----------+-----------+
+| P3 (3K)| Trống(4K)|  P2 (4K) | Trống(5K) |
++--------+----------+----------+-----------+
+                                      Hàng đợi: P4 (6K)</code></pre>
+<p>Tổng kết trạng thái bộ nhớ (First Fit):</p>
+<ul><li><p><strong>Vị trí / lượng bộ nhớ đã cấp phát:</strong></p><ul><li><span class="math-inline">$P_3$</span>: từ <span class="math-inline">$0\text{K}$</span> đến <span class="math-inline">$3\text{K}$</span> (lượng bộ nhớ <span class="math-inline">$3\text{ KB}$</span>).</li><li><span class="math-inline">$P_2$</span>: từ <span class="math-inline">$7\text{K}$</span> đến <span class="math-inline">$11\text{K}$</span> (lượng bộ nhớ <span class="math-inline">$4\text{ KB}$</span>).</li></ul></li><li><p><strong>Vị trí / lượng bộ nhớ tự do:</strong></p><ul><li>Vùng trống 1: từ <span class="math-inline">$3\text{K}$</span> đến <span class="math-inline">$7\text{K}$</span> (lượng bộ nhớ <span class="math-inline">$4\text{ KB}$</span>).</li><li>Vùng trống 2: từ <span class="math-inline">$11\text{K}$</span> đến <span class="math-inline">$16\text{K}$</span> (lượng bộ nhớ <span class="math-inline">$5\text{ KB}$</span>).</li><li>Tổng bộ nhớ tự do: <span class="math-inline">$4 + 5 = 9\text{ KB}$</span>.</li></ul></li><li><strong>Tiến trình phải chờ:</strong> <span class="math-inline">$P_4$</span> (<span class="math-inline">$6\text{ KB}$</span>).</li><li><strong>Phân đoạn trong (phân mảnh trong):</strong> <strong><span class="math-inline">$0\text{ KB}$</span></strong> (do phân chương động cấp phát đúng bằng kích thước tiến trình yêu cầu).</li><li><strong>Phân đoạn ngoài (phân mảnh ngoài):</strong> <strong><span class="math-inline">$9\text{ KB}$</span></strong> (gồm hai mảnh trống rời rạc <span class="math-inline">$4\text{ KB}$</span> và <span class="math-inline">$5\text{ KB}$</span>; tổng dung lượng trống <span class="math-inline">$9\text{ KB} &gt; 6\text{ KB}$</span> nhưng không liên tục nên không nạp được <span class="math-inline">$P_4$</span>).</li></ul>
+<hr>
+<p><strong>Trường hợp B: Chiến lược phân chương động — Buddy Allocation</strong></p>
+<p>Diễn biến trạng thái bộ nhớ qua từng thời điểm:</p>
+<ul><li><strong>Ban đầu:</strong> 1 khối trống kích thước <span class="math-inline">$16\text{K}$</span> tại <span class="math-inline">$[0\text{K}, 16\text{K})$</span>.</li><li><p><strong>Tại <span class="math-inline">$T_0$</span> (<span class="math-inline">$P_1$</span> yêu cầu nạp <span class="math-inline">$7\text{K}$</span>):</strong> Lũy thừa của <span class="math-inline">$2$</span> nhỏ nhất <span class="math-inline">$\ge 7\text{K}$</span> là <span class="math-inline">$2^3 = 8\text{K}$</span> (vì <span class="math-inline">$4 &lt; 7 \le 8$</span>). Chưa có khối <span class="math-inline">$8\text{K}$</span> rỗi nên tách đôi khối <span class="math-inline">$[0\text{K}, 16\text{K})$</span> thành hai buddy <span class="math-inline">$8\text{K}$</span>: <span class="math-inline">$[0\text{K}, 8\text{K})$</span> và <span class="math-inline">$[8\text{K}, 16\text{K})$</span>. Cấp khối <span class="math-inline">$[0\text{K}, 8\text{K})$</span> cho <span class="math-inline">$P_1$</span> (dùng <span class="math-inline">$7\text{K}$</span>, dư nội bộ <span class="math-inline">$1\text{K}$</span>).</p><ul><li>Đã cấp: <span class="math-inline">$P_1 \to [0\text{K}, 8\text{K})$</span> (<span class="math-inline">$8\text{K}$</span> cấp, thực dùng <span class="math-inline">$7\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[8\text{K}, 16\text{K})$</span> (<span class="math-inline">$8\text{K}$</span>).</li></ul></li><li><p><strong>Tại <span class="math-inline">$T_1$</span> (<span class="math-inline">$P_2$</span> yêu cầu nạp <span class="math-inline">$4\text{K}$</span>):</strong> Lũy thừa của <span class="math-inline">$2$</span> nhỏ nhất <span class="math-inline">$\ge 4\text{K}$</span> là <span class="math-inline">$2^2 = 4\text{K}$</span>. Chưa có khối <span class="math-inline">$4\text{K}$</span> rỗi nên tách đôi khối <span class="math-inline">$[8\text{K}, 16\text{K})$</span> thành hai buddy <span class="math-inline">$4\text{K}$</span>: <span class="math-inline">$[8\text{K}, 12\text{K})$</span> và <span class="math-inline">$[12\text{K}, 16\text{K})$</span>. Cấp khối <span class="math-inline">$[8\text{K}, 12\text{K})$</span> cho <span class="math-inline">$P_2$</span> (dùng <span class="math-inline">$4\text{K}$</span>, dư nội bộ <span class="math-inline">$0\text{K}$</span>).</p><ul><li>Đã cấp: <span class="math-inline">$P_1 \to [0\text{K}, 8\text{K})$</span> (<span class="math-inline">$8\text{K}$</span>); <span class="math-inline">$P_2 \to [8\text{K}, 12\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[12\text{K}, 16\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li></ul></li><li><p><strong>Tại <span class="math-inline">$T_2$</span> (Giải phóng <span class="math-inline">$P_1$</span>):</strong> Khối <span class="math-inline">$[0\text{K}, 8\text{K})$</span> được giải phóng. Khối buddy anh em của nó là <span class="math-inline">$[8\text{K}, 16\text{K})$</span> hiện không rỗi toàn phần (vì <span class="math-inline">$[8\text{K}, 12\text{K})$</span> đang cấp cho <span class="math-inline">$P_2$</span>) nên <strong>không hợp nhất được</strong>.</p><ul><li>Đã cấp: <span class="math-inline">$P_2 \to [8\text{K}, 12\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[0\text{K}, 8\text{K})$</span> (<span class="math-inline">$8\text{K}$</span>) và <span class="math-inline">$[12\text{K}, 16\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>).</li></ul></li><li><p><strong>Tại <span class="math-inline">$T_3$</span> (<span class="math-inline">$P_3$</span> yêu cầu nạp <span class="math-inline">$3\text{K}$</span>):</strong> Lũy thừa của <span class="math-inline">$2$</span> nhỏ nhất <span class="math-inline">$\ge 3\text{K}$</span> là <span class="math-inline">$2^2 = 4\text{K}$</span> (vì <span class="math-inline">$2 &lt; 3 \le 4$</span>). Trong danh sách khối rỗi <strong>đã có sẵn khối cỡ <span class="math-inline">$4\text{K}$</span></strong> là <span class="math-inline">$[12\text{K}, 16\text{K})$</span>, do đó theo đúng thuật toán Buddy Allocation hệ thống cấp ngay khối <span class="math-inline">$[12\text{K}, 16\text{K})$</span> cho <span class="math-inline">$P_3$</span> (không tách khối <span class="math-inline">$8\text{K}$</span> <span class="math-inline">$[0\text{K}, 8\text{K})$</span>). Khối <span class="math-inline">$[12\text{K}, 16\text{K})$</span> thực dùng <span class="math-inline">$3\text{K}$</span>, dư nội bộ <span class="math-inline">$1\text{K}$</span>.</p><ul><li>Đã cấp: <span class="math-inline">$P_2 \to [8\text{K}, 12\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>); <span class="math-inline">$P_3 \to [12\text{K}, 16\text{K})$</span> (<span class="math-inline">$4\text{K}$</span>, thực dùng <span class="math-inline">$3\text{K}$</span>).</li><li>Tự do: <span class="math-inline">$[0\text{K}, 8\text{K})$</span> (<span class="math-inline">$8\text{K}$</span>).</li></ul></li><li><strong>Tại <span class="math-inline">$T_4$</span> (<span class="math-inline">$P_4$</span> yêu cầu nạp <span class="math-inline">$6\text{K}$</span>):</strong> Lũy thừa của <span class="math-inline">$2$</span> nhỏ nhất <span class="math-inline">$\ge 6\text{K}$</span> là <span class="math-inline">$2^3 = 8\text{K}$</span> (vì <span class="math-inline">$4 &lt; 6 \le 8$</span>). Hiện có sẵn khối rỗi cỡ <span class="math-inline">$8\text{K}$</span> là <span class="math-inline">$[0\text{K}, 8\text{K})$</span>, do đó cấp phát khối <span class="math-inline">$[0\text{K}, 8\text{K})$</span> cho <span class="math-inline">$P_4$</span> (thực dùng <span class="math-inline">$6\text{K}$</span>, dư nội bộ <span class="math-inline">$2\text{K}$</span>).</li></ul>
+<p>Sơ đồ trạng thái bộ nhớ Buddy Allocation khi kết thúc (<span class="math-inline">$T_4$</span>):</p>
+<pre class="diagram"><code>0K                    8K          12K         16K
++---------------------+-----------+-----------+
+| P4 (cấp 8K, dùng 6K)|  P2 (4K)  |P3(4K,d.3K)|
++---------------------+-----------+-----------+
+                                      Hàng đợi: Rỗng</code></pre>
+<p>Tổng kết trạng thái bộ nhớ (Buddy Allocation):</p>
+<ul><li><p><strong>Vị trí / lượng bộ nhớ đã cấp phát:</strong></p><ul><li><span class="math-inline">$P_4$</span>: từ <span class="math-inline">$0\text{K}$</span> đến <span class="math-inline">$8\text{K}$</span> (được cấp khối <span class="math-inline">$8\text{ KB}$</span>, tiến trình thực dùng <span class="math-inline">$6\text{ KB}$</span>).</li><li><span class="math-inline">$P_2$</span>: từ <span class="math-inline">$8\text{K}$</span> đến <span class="math-inline">$12\text{K}$</span> (được cấp khối <span class="math-inline">$4\text{ KB}$</span>, tiến trình thực dùng <span class="math-inline">$4\text{ KB}$</span>).</li><li><span class="math-inline">$P_3$</span>: từ <span class="math-inline">$12\text{K}$</span> đến <span class="math-inline">$16\text{K}$</span> (được cấp khối <span class="math-inline">$4\text{ KB}$</span>, tiến trình thực dùng <span class="math-inline">$3\text{ KB}$</span>).</li></ul></li><li><strong>Vị trí / lượng bộ nhớ tự do:</strong> <strong><span class="math-inline">$0\text{ KB}$</span></strong> (toàn bộ <span class="math-inline">$16\text{ KB}$</span> đã được phân bổ thành các khối cấp phát).</li><li><strong>Tiến trình phải chờ:</strong> <strong>Không có</strong> (cả <span class="math-inline">$P_2, P_3, P_4$</span> đều đã được nạp vào bộ nhớ).</li><li><p><strong>Phân đoạn trong (phân mảnh trong):</strong></p><p><em>(gồm <span class="math-inline">$2\text{ KB}$</span> dư trong khối của <span class="math-inline">$P_4$</span> và <span class="math-inline">$1\text{ KB}$</span> dư trong khối của <span class="math-inline">$P_3$</span>).</em></p><div class="math-display">$$(8 - 6) + (4 - 4) + (4 - 3) = 2 + 0 + 1 = 3\text{ KB}$$</div></li><li><strong>Phân đoạn ngoài (phân mảnh ngoài):</strong> <strong><span class="math-inline">$0\text{ KB}$</span></strong> (không còn vùng trống tự do nào bên ngoài các khối đã cấp và không có tiến trình nào phải chờ).</li></ul>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (3 điểm)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Trên hệ thống Linux, sử dụng người dùng <code>root</code>, đưa ra các câu lệnh để thực hiện các yêu cầu sau:</p>
+<ul><li>Tạo ra người dùng <code>toantin1</code>, <code>toantin2</code> thuộc nhóm <code>toantin</code>.</li><li>Tạo ra người dùng <code>toancoban1</code> thuộc nhóm <code>toancoban</code>.</li><li>Tạo thư mục <code>toantin</code>, phân quyền để <code>toantin1</code> có thể đọc, ghi dữ liệu, <code>toantin2</code> chỉ đọc.</li><li>Tạo thư mục <code>toancoban</code>, phân quyền để <code>toancoban1</code> có thể đọc, ghi dữ liệu.</li><li>Giả thiết các người dùng, nhóm và thư mục trên đều chưa tồn tại trên hệ thống.</li></ul>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Quản trị người dùng &amp; nhóm trên Linux (ngoài giáo trình C1–C5, theo chuẩn thực hành Linux):</strong></p><ul><li><code>groupadd &lt;ten_nhom&gt;</code>: tạo một nhóm người dùng mới trên hệ thống.</li><li><code>useradd -g &lt;nhom_chinh&gt; &lt;ten_nguoi_dung&gt;</code> (hoặc <code>useradd -m -g &lt;nhom_chinh&gt; &lt;ten_nguoi_dung&gt;</code> để tạo kèm thư mục cá nhân <code>/home/&lt;ten_nguoi_dung&gt;</code>): tạo tài khoản người dùng mới và gán nhóm chính cho người dùng đó.</li></ul></li><li><p><strong>Tạo thư mục &amp; gán chủ sở hữu:</strong></p><ul><li><code>mkdir &lt;ten_thu_muc&gt;</code>: tạo thư mục mới.</li><li><code>chown &lt;nguoi_so_huu&gt;:&lt;nhom_so_huu&gt; &lt;doi_tuong&gt;</code> (hoặc tách riêng <code>chown &lt;nguoi_so_huu&gt; &lt;doi_tuong&gt;</code> và <code>chgrp &lt;nhom_so_huu&gt; &lt;doi_tuong&gt;</code>): đổi chủ sở hữu (owner) và nhóm sở hữu (group) cho tệp hoặc thư mục.</li></ul></li><li><p><strong>Cơ chế phân quyền Linux (<code>chmod</code>):</strong></p><ul><li>Quyền đối với một đối tượng chia làm 3 lớp: <strong>User/Owner (<code>u</code>)</strong>, <strong>Group (<code>g</code>)</strong>, <strong>Others (<code>o</code>)</strong>.</li><li><p>Ba bit quyền cơ bản và giá trị bát phân tương ứng:</p><ul><li><code>r</code> (read, giá trị <span class="math-inline">$4$</span>): với thư mục là quyền liệt kê danh sách tệp bên trong (<code>ls</code>).</li><li><code>w</code> (write, giá trị <span class="math-inline">$2$</span>): với thư mục là quyền tạo mới, xóa hoặc đổi tên tệp/thư mục con bên trong.</li><li><code>x</code> (execute/search, giá trị <span class="math-inline">$1$</span>): với <strong>thư mục</strong>, bit <code>x</code> là quyền đi vào thư mục (<code>cd</code>) và truy xuất inode các tệp bên trong (bắt buộc phải có bit <code>x</code> kèm theo <code>r</code>/<code>w</code> thì người dùng mới mở hoặc ghi được dữ liệu bên trong thư mục).</li></ul></li></ul></li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Thứ tự thực hiện bắt buộc:</strong> Vì đề bài giả thiết người dùng, nhóm và thư mục đều chưa tồn tại, ta phải <strong>tạo nhóm trước (<code>groupadd</code>) rồi mới tạo người dùng thuộc nhóm (<code>useradd -g</code>)</strong>, sau đó tạo thư mục (<code>mkdir</code>), đổi chủ sở hữu/nhóm cho thư mục (<code>chown</code>), cuối cùng mới phân quyền (<code>chmod</code>).</li><li><p><strong>Xử lý quan hệ giữa <code>toantin1</code> và <code>toantin2</code> trên thư mục <code>toantin</code>:</strong></p><ul><li>Cả <code>toantin1</code> và <code>toantin2</code> đều nằm trong nhóm <code>toantin</code>. Để phân biệt quyền của <code>toantin1</code> (đọc, ghi) với <code>toantin2</code> (chỉ đọc), ta gán <code>toantin1</code> làm <strong>chủ sở hữu (<code>u</code>)</strong> của thư mục <code>toantin</code> và gán <code>toantin</code> làm <strong>nhóm sở hữu (<code>g</code>)</strong> của thư mục <code>toantin</code>.</li><li>Khi đó: lớp <code>u</code> áp dụng cho <code>toantin1</code> (cấp <code>rwx</code> = <span class="math-inline">$7$</span>), lớp <code>g</code> áp dụng cho các thành viên còn lại của nhóm <code>toantin</code> là <code>toantin2</code> (cấp <code>r-x</code> = <span class="math-inline">$5$</span>), và lớp <code>o</code> áp dụng cho người ngoài nhóm như <code>toancoban1</code> (cấp <code>---</code> = <span class="math-inline">$0$</span> để bảo mật).</li></ul></li><li><p><strong>Lỗi dễ mất điểm:</strong></p><ul><li>Quên tạo nhóm trước khi chạy <code>useradd -g</code> (sẽ báo lỗi nhóm không tồn tại).</li><li>Không đổi chủ sở hữu thư mục từ <code>root</code> sang <code>toantin1</code> và <code>toancoban1</code> (vì lệnh chạy dưới quyền <code>root</code> nên thư mục mới tạo mặc định thuộc về <code>root:root</code>, dẫn tới <code>toantin1</code> và <code>toancoban1</code> rơi vào nhóm <code>other</code> và không ghi được dữ liệu).</li><li>Thiếu giải thích vai trò bit <code>x</code> đối với thư mục khi đặt quyền <code>750</code> và <code>700</code>.</li></ul></li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Dưới quyền quản trị <code>root</code>, thực hiện lần lượt các câu lệnh sau:</p>
+<p><strong>Bước 1: Tạo các nhóm người dùng <code>toantin</code> và <code>toancoban</code></strong></p>
+<pre class="diagram"><code>groupadd toantin
+groupadd toancoban</code></pre>
+<p><em>(Tạo hai nhóm mới trước khi gán người dùng vào nhóm.)</em></p>
+<p><strong>Bước 2: Tạo các người dùng thuộc nhóm tương ứng</strong></p>
+<pre class="diagram"><code>useradd -m -g toantin toantin1
+useradd -m -g toantin toantin2
+useradd -m -g toancoban toancoban1</code></pre>
+<ul><li><p>Giải thích:</p><ul><li><code>-g toantin</code>: chỉ định nhóm chính (<em>primary group</em>) của <code>toantin1</code> và <code>toantin2</code> là <code>toantin</code>.</li><li><code>-g toancoban</code>: chỉ định nhóm chính của <code>toancoban1</code> là <code>toancoban</code>.</li><li><code>-m</code>: tự động tạo thư mục cá nhân (<code>/home/toantin1</code>, <code>/home/toantin2</code>, <code>/home/toancoban1</code>); nếu đề không yêu cầu thư mục home có thể bỏ cờ <code>-m</code> thành <code>useradd -g ...</code>.</li></ul></li></ul>
+<p><strong>Bước 3: Tạo thư mục <code>toantin</code> và phân quyền cho <code>toantin1</code>, <code>toantin2</code></strong></p>
+<pre class="diagram"><code>mkdir toantin
+chown toantin1:toantin toantin
+chmod 750 toantin</code></pre>
+<ul><li><p>Giải thích chi tiết từng lệnh và từng bit quyền:</p><ol><li><code>mkdir toantin</code>: tạo thư mục <code>toantin</code> (trong thư mục làm việc hiện tại; nếu muốn đặt tại thư mục gốc hệ thống thì dùng đường dẫn <code>/toantin</code>).</li><li><code>chown toantin1:toantin toantin</code> (tương đương chạy hai lệnh <code>chown toantin1 toantin</code> và <code>chgrp toantin toantin</code>): chuyển quyền sở hữu (<code>owner</code>) sang <code>toantin1</code> và nhóm sở hữu (<code>group</code>) sang <code>toantin</code>.</li><li><p><code>chmod 750 toantin</code> (hoặc viết theo dạng ký tự <code>chmod u=rwx,g=rx,o= toantin</code>), cho chuỗi quyền <code>drwxr-x---</code>:</p><ul><li><strong>Lớp Owner (<code>u</code> = <code>toantin1</code>) = <code>7</code> (<code>rwx</code> = <span class="math-inline">$4 + 2 + 1$</span>):</strong> Cho phép <code>toantin1</code> đọc danh sách nội dung (<code>r</code>), tạo/xóa/ghi dữ liệu (<code>w</code>) và đi vào thao tác bên trong thư mục (<code>x</code>).</li><li><strong>Lớp Group (<code>g</code> = <code>toantin</code>, áp dụng cho <code>toantin2</code>) = <code>5</code> (<code>r-x</code> = <span class="math-inline">$4 + 0 + 1$</span>):</strong> Cho phép <code>toantin2</code> đi vào thư mục (<code>x</code>) và chỉ đọc/liệt kê dữ liệu (<code>r</code>), tuyệt đối không có quyền ghi/xóa/sửa (<code>w = 0</code>).</li><li><strong>Lớp Others (<code>o</code> = người dùng ngoài nhóm, như <code>toancoban1</code>) = <code>0</code> (<code>---</code>):</strong> Không có quyền đọc, ghi hay truy cập thư mục <code>toantin</code>.</li></ul></li></ol><ul><li><em>(Lưu ý kỹ thuật về bit <code>x</code> trên thư mục: Với thư mục trong Linux, nếu không cấp bit <code>x</code> thì người dùng không thể <code>cd</code> vào hoặc mở tệp bên trong; do đó dù chỉ đọc cũng cần <code>r-x</code> (<code>5</code>) và đọc-ghi cần <code>rwx</code> (<code>7</code>).)</em></li></ul></li></ul>
+<p><strong>Bước 4: Tạo thư mục <code>toancoban</code> và phân quyền cho <code>toancoban1</code></strong></p>
+<pre class="diagram"><code>mkdir toancoban
+chown toancoban1:toancoban toancoban
+chmod 700 toancoban</code></pre>
+<ul><li><p>Giải thích chi tiết từng lệnh và từng bit quyền:</p><ol><li><code>mkdir toancoban</code>: tạo thư mục <code>toancoban</code>.</li><li><code>chown toancoban1:toancoban toancoban</code>: đặt <code>toancoban1</code> làm chủ sở hữu (<code>owner</code>) và <code>toancoban</code> làm nhóm sở hữu (<code>group</code>).</li><li><p><code>chmod 700 toancoban</code> (hoặc viết theo dạng ký tự <code>chmod u=rwx,g=,o= toancoban</code>), cho chuỗi quyền <code>drwx------</code>:</p><ul><li><strong>Lớp Owner (<code>u</code> = <code>toancoban1</code>) = <code>7</code> (<code>rwx</code> = <span class="math-inline">$4 + 2 + 1$</span>):</strong> Cho phép <code>toancoban1</code> đọc, ghi dữ liệu và truy cập bên trong thư mục <code>toancoban</code>.</li><li><strong>Lớp Group (<code>g</code>) = <code>0</code> (<code>---</code>) và Others (<code>o</code>) = <code>0</code> (<code>---</code>):</strong> Ngăn các người dùng khác (như <code>toantin1</code>, <code>toantin2</code>) đọc, ghi hoặc truy cập vào thư mục <code>toancoban</code> theo nguyên tắc đặc quyền tối thiểu.</li></ul></li></ol></li></ul>
+<p><strong>Tổng hợp toàn bộ chuỗi lệnh hoàn chỉnh (chạy dưới quyền <code>root</code>):</strong></p>
+<pre class="diagram"><code>groupadd toantin
+groupadd toancoban
+useradd -m -g toantin toantin1
+useradd -m -g toantin toantin2
+useradd -m -g toancoban toancoban1
+mkdir toantin
+chown toantin1:toantin toantin
+chmod 750 toantin
+mkdir toancoban
+chown toancoban1:toancoban toancoban
+chmod 700 toancoban</code></pre>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Raw heavy PDFs/slides (~291 MB) — host on Google Drive / OneDrive instead
+Tài liệu raw/
+
+# Local AI agent skills & workspace configs
+.agents/
+
+# Stray long-filename markdown prompt in knowledge_maps
+knowledge_maps/*.md
+
+# Local exports & OS metadata
+sao_luu_on_thi_*.json
+lich_on_thi_*.ics
+.DS_Store
+Thumbs.db
+*.tmp

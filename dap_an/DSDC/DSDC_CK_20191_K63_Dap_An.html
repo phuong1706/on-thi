@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20191 (K63, Đề 2) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 2 — Kỳ 20191 (<code>DSDC_CK_20191_K63.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1</a>
+<a class="toc-h3" href="#sec-8">Câu 2</a>
+<a class="toc-h3" href="#sec-13">Câu 3</a>
+<a class="toc-h3" href="#sec-18">Câu 4</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20191 (K63, Đề 2) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20191_K63.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 2 — Kỳ 20191 (<code>DSDC_CK_20191_K63.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>Chứng minh tập hợp <span class="math-inline">$X$</span> dưới đây cùng hai phép toán cộng và nhân thông thường là một trường:</p>
+<div class="math-display">$$X = \{a + b\sqrt[3]{7} + c\sqrt[3]{49} \mid a, b, c \in \mathbb{Q}\}.$$</div>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa trường và tiêu chuẩn trường con (Bài giảng <code>B12</code>):</strong> Cho <span class="math-inline">$(F, +, \cdot)$</span> là một trường (ở đây <span class="math-inline">$F = \mathbb{R}$</span>). Tập con <span class="math-inline">$X \subseteq \mathbb{R}$</span> là một trường con (và do đó bản thân <span class="math-inline">$(X, +, \cdot)$</span> là một trường) nếu:</p>
+<ol><li><span class="math-inline">$X$</span> chứa <span class="math-inline">$0$</span> và <span class="math-inline">$1$</span> (<span class="math-inline">$1 \neq 0$</span>);</li><li><span class="math-inline">$X$</span> đóng dưới phép cộng và phép lấy phần tử đối (<span class="math-inline">$\forall u, v \in X,\ u + v \in X,\ -u \in X$</span>);</li><li><span class="math-inline">$X$</span> đóng dưới phép nhân (<span class="math-inline">$\forall u, v \in X,\ u \cdot v \in X$</span>);</li><li>Mọi phần tử khác <span class="math-inline">$0$</span> của <span class="math-inline">$X$</span> đều có phần tử nghịch đảo nằm trong <span class="math-inline">$X$</span> (<span class="math-inline">$\forall u \in X \setminus \{0\},\ u^{-1} \in X$</span>).</li></ol></li><li><strong>Tính độc lập tuyến tính của <span class="math-inline">$\{1, \sqrt[3]{7}, \sqrt[3]{49}\}$</span> trên <span class="math-inline">$\mathbb{Q}$</span> (và phương pháp xuống thang chia hết cho <span class="math-inline">$7$</span>):</strong> Dùng để chứng minh mẫu số hữu tỉ của nghịch đảo luôn khác <span class="math-inline">$0$</span> khi <span class="math-inline">$a, b, c$</span> không đồng thời bằng <span class="math-inline">$0$</span>.</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Chứng minh tập hợp mở rộng trường bậc <span class="math-inline">$3$</span> <span class="math-inline">$\mathbb{Q}(\sqrt[3]{7})$</span> với các phép toán thông thường của <span class="math-inline">$\mathbb{R}$</span> là một trường.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ol><li>Vì <span class="math-inline">$X \subseteq \mathbb{R}$</span> kế thừa sẵn các tính chất giao hoán, kết hợp, phân phối của phép cộng và nhân số thực, ta chỉ cần kiểm tra tiêu chuẩn trường con: chứa <span class="math-inline">$0, 1$</span>, đóng cộng, đóng phần tử đối, đóng nhân (sử dụng <span class="math-inline">$(\sqrt[3]{7})^3 = 7$</span>, <span class="math-inline">$\sqrt[3]{7}\cdot\sqrt[3]{49} = 7$</span>, <span class="math-inline">$(\sqrt[3]{49})^2 = 7\sqrt[3]{7}$</span>), và đóng nghịch đảo cho <span class="math-inline">$u = a + b\sqrt[3]{7} + c\sqrt[3]{49} \neq 0$</span>.</li><li><p>Để tìm nghịch đảo <span class="math-inline">$u^{-1} \in X$</span>: đặt <span class="math-inline">$\alpha = \sqrt[3]{7}$</span> (<span class="math-inline">$\alpha^3 = 7$</span>), nhân cả tử và mẫu (hoặc giải hệ phương trình <span class="math-inline">$(a + b\alpha + c\alpha^2)(x + y\alpha + z\alpha^2) = 1$</span>) để ra công thức Cramer:</p>
+<div class="math-display">$$x = \frac{a^2 - 7bc}{D}, \quad y = \frac{7c^2 - ab}{D}, \quad z = \frac{b^2 - ac}{D}, \quad \text{với } D = a^3 + 7b^3 + 49c^3 - 21abc.$$</div></li><li><strong>Bắt buộc chứng minh <span class="math-inline">$D \neq 0$</span></strong> khi <span class="math-inline">$(a, b, c) \neq (0, 0, 0)$</span> (sử dụng <span class="math-inline">$D = (a + b\alpha + c\alpha^2)\big((a^2 - 7bc) + (7c^2 - ab)\alpha + (b^2 - ac)\alpha^2\big)$</span> và phép xuống thang chia hết cho <span class="math-inline">$7$</span> trên <span class="math-inline">$\mathbb{Z}$</span>, vì <span class="math-inline">$D = 0 \implies a^3 + 7b^3 + 49c^3 = 21abc$</span> quy đồng về số nguyên <span class="math-inline">$\implies 7 \mid a \implies 7 \mid b \implies 7 \mid c$</span>).</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên chứng minh <span class="math-inline">$D = a^3 + 7b^3 + 49c^3 - 21abc \neq 0$</span> khi <span class="math-inline">$(a, b, c) \neq (0, 0, 0)$</span>; hoặc viết công thức nghịch đảo xong không kiểm tra ngược lại tích <span class="math-inline">$u \cdot u^{-1} = 1$</span>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Đặt <span class="math-inline">$\alpha = \sqrt[3]{7}$</span>, khi đó <span class="math-inline">$\alpha^2 = \sqrt[3]{49}$</span> và <span class="math-inline">$\alpha^3 = 7$</span>. Tập hợp <span class="math-inline">$X$</span> viết lại thành:</p>
+<div class="math-display">$$X = \{a + b\alpha + c\alpha^2 \mid a, b, c \in \mathbb{Q}\} \subseteq \mathbb{R}.$$</div>
+<p>Vì <span class="math-inline">$X$</span> là tập con của trường số thực <span class="math-inline">$(\mathbb{R}, +, \cdot)$</span>, nên hai phép toán cộng và nhân thông thường trên <span class="math-inline">$X$</span> tự động kế thừa tính kết hợp, tính giao hoán và tính phân phối của phép nhân đối với phép cộng. Do đó để chứng minh <span class="math-inline">$(X, +, \cdot)$</span> là một trường, ta kiểm tra các điều kiện của một trường con của <span class="math-inline">$\mathbb{R}$</span>:</p>
+<p><strong>1. Chứa phần tử không và phần tử đơn vị (<span class="math-inline">$1 \neq 0$</span>):</strong></p>
+<ul><li><span class="math-inline">$0 = 0 + 0\alpha + 0\alpha^2 \in X$</span> (vì <span class="math-inline">$0 \in \mathbb{Q}$</span>).</li><li><span class="math-inline">$1 = 1 + 0\alpha + 0\alpha^2 \in X$</span> (vì <span class="math-inline">$1 \in \mathbb{Q}$</span>), và <span class="math-inline">$1 \neq 0$</span>.</li></ul>
+<p><strong>2. Tính đóng dưới phép cộng và phép lấy phần tử đối:</strong><br>
+Xét hai phần tử bất kỳ <span class="math-inline">$u = a + b\alpha + c\alpha^2 \in X$</span> và <span class="math-inline">$v = a' + b'\alpha + c'\alpha^2 \in X$</span> (<span class="math-inline">$a, b, c, a', b', c' \in \mathbb{Q}$</span>):</p>
+<ul><li><span class="math-inline">$u + v = (a + a') + (b + b')\alpha + (c + c')\alpha^2 \in X$</span> (vì <span class="math-inline">$a + a', b + b', c + c' \in \mathbb{Q}$</span>).</li><li><span class="math-inline">$-u = (-a) + (-b)\alpha + (-c)\alpha^2 \in X$</span> (vì <span class="math-inline">$-a, -b, -c \in \mathbb{Q}$</span>).</li></ul>
+<p><strong>3. Tính đóng dưới phép nhân:</strong><br>
+Thực hiện phép nhân <span class="math-inline">$u \cdot v$</span> và thay <span class="math-inline">$\alpha^3 = 7$</span>, <span class="math-inline">$\alpha^4 = 7\alpha$</span>:</p>
+<div class="math-display">$$\begin{aligned}
+u \cdot v &amp;= (a + b\alpha + c\alpha^2)(a' + b'\alpha + c'\alpha^2) \\
+          &amp;= aa' + (ab' + ba')\alpha + (ac' + bb' + ca')\alpha^2 + (bc' + cb')\alpha^3 + cc'\alpha^4 \\
+          &amp;= (aa' + 7bc' + 7cb') + (ab' + ba' + 7cc')\alpha + (ac' + bb' + ca')\alpha^2.
+\end{aligned}$$</div>
+<p>Vì <span class="math-inline">$a, b, c, a', b', c' \in \mathbb{Q}$</span> nên cả <span class="math-inline">$3$</span> hệ số <span class="math-inline">$(aa' + 7bc' + 7cb')$</span>, <span class="math-inline">$(ab' + ba' + 7cc')$</span>, <span class="math-inline">$(ac' + bb' + ca')$</span> đều thuộc <span class="math-inline">$\mathbb{Q}$</span>. Suy ra <span class="math-inline">$u \cdot v \in X$</span>.</p>
+<p><strong>4. Sự tồn tại nghịch đảo của mọi phần tử khác <span class="math-inline">$0$</span>:</strong><br>
+Giả sử <span class="math-inline">$u = a + b\alpha + c\alpha^2 \in X \setminus \{0\}$</span>. Khi đó <span class="math-inline">$a, b, c \in \mathbb{Q}$</span> không đồng thời bằng <span class="math-inline">$0$</span>.<br>
+Ta tìm <span class="math-inline">$v = x + y\alpha + z\alpha^2 \in X$</span> sao cho <span class="math-inline">$u \cdot v = 1$</span>. Từ công thức tích ở bước <span class="math-inline">$3$</span> (với <span class="math-inline">$(a', b', c') = (x, y, z)$</span>), xét biểu thức liên hợp bậc <span class="math-inline">$2$</span>:</p>
+<div class="math-display">$$w = (a^2 - 7bc) + (7c^2 - ab)\alpha + (b^2 - ac)\alpha^2.$$</div>
+<p>Vì <span class="math-inline">$a, b, c \in \mathbb{Q}$</span> nên <span class="math-inline">$w \in X$</span>. Ta tính trực tiếp tích <span class="math-inline">$u \cdot w$</span>:</p>
+<div class="math-display">$$\begin{aligned}
+u \cdot w &amp;= \big[a(a^2 - 7bc) + 7b(b^2 - ac) + 7c(7c^2 - ab)\big] \\
+          &amp;\quad + \big[a(7c^2 - ab) + b(a^2 - 7bc) + 7c(b^2 - ac)\big]\alpha \\
+          &amp;\quad + \big[a(b^2 - ac) + b(7c^2 - ab) + c(a^2 - 7bc)\big]\alpha^2.
+\end{aligned}$$</div>
+<p>Rút gọn các hệ số của <span class="math-inline">$\alpha$</span> và <span class="math-inline">$\alpha^2$</span>:</p>
+<ul><li>Hệ số của <span class="math-inline">$\alpha$</span>: <span class="math-inline">$7ac^2 - a^2b + a^2b - 7b^2c + 7b^2c - 7ac^2 = 0$</span>.</li><li>Hệ số của <span class="math-inline">$\alpha^2$</span>: <span class="math-inline">$ab^2 - a^2c + 7bc^2 - ab^2 + a^2c - 7bc^2 = 0$</span>.</li><li>Hệ số tự do: <span class="math-inline">$D = a^3 + 7b^3 + 49c^3 - 21abc$</span>.</li></ul>
+<p>Vậy <span class="math-inline">$u \cdot w = D$</span>.</p>
+<p><em>Chứng minh <span class="math-inline">$D \neq 0$</span>:</em><br>
+Giả sử phản chứng rằng <span class="math-inline">$D = a^3 + 7b^3 + 49c^3 - 21abc = 0$</span>.<br>
+Vì <span class="math-inline">$a, b, c \in \mathbb{Q}$</span> không đồng thời bằng <span class="math-inline">$0$</span>, gọi <span class="math-inline">$M &gt; 0$</span> là mẫu số chung dương của <span class="math-inline">$a, b, c$</span>. Nhân hai vế phương trình <span class="math-inline">$D = 0$</span> với <span class="math-inline">$M^3$</span> và đặt <span class="math-inline">$p = Ma, q = Mb, r = Mc \in \mathbb{Z}$</span>, ta được bộ ba số nguyên <span class="math-inline">$(p, q, r) \neq (0, 0, 0)$</span> thỏa mãn:</p>
+<div class="math-display">$$p^3 + 7q^3 + 49r^3 = 21pqr.$$</div>
+<p>Chia cả hai vế cho ước chung lớn nhất <span class="math-inline">$\gcd(p, q, r)^3$</span> nếu cần, ta có thể giả sử thêm <span class="math-inline">$\gcd(p, q, r) = 1$</span>.</p>
+<ul><li>Từ <span class="math-inline">$p^3 = 21pqr - 7q^3 - 49r^3 = 7(3pqr - q^3 - 7r^3)$</span>, suy ra <span class="math-inline">$7 \mid p^3$</span>. Vì <span class="math-inline">$7$</span> là số nguyên tố nên <span class="math-inline">$7 \mid p$</span>. Đặt <span class="math-inline">$p = 7p_1$</span> với <span class="math-inline">$p_1 \in \mathbb{Z}$</span>.</li><li><p>Thay <span class="math-inline">$p = 7p_1$</span> vào phương trình: <span class="math-inline">$343p_1^3 + 7q^3 + 49r^3 = 147p_1 q r$</span>. Chia hai vế cho <span class="math-inline">$7$</span> được:</p>
+<div class="math-display">$$49p_1^3 + q^3 + 7r^3 = 21 p_1 q r \implies q^3 = 7(3 p_1 q r - 7p_1^3 - r^3).$$</div>
+<p>Suy ra <span class="math-inline">$7 \mid q^3 \implies 7 \mid q$</span>. Đặt <span class="math-inline">$q = 7q_1$</span> với <span class="math-inline">$q_1 \in \mathbb{Z}$</span>.</p></li><li><p>Thay <span class="math-inline">$q = 7q_1$</span> vào phương trình trên: <span class="math-inline">$49p_1^3 + 343q_1^3 + 7r^3 = 147 p_1 q_1 r$</span>. Chia hai vế cho <span class="math-inline">$7$</span> được:</p>
+<div class="math-display">$$7p_1^3 + 49q_1^3 + r^3 = 21 p_1 q_1 r \implies r^3 = 7(3 p_1 q_1 r - p_1^3 - 7q_1^3).$$</div>
+<p>Suy ra <span class="math-inline">$7 \mid r^3 \implies 7 \mid r$</span>.<br>
+Như vậy <span class="math-inline">$7$</span> là ước chung của cả <span class="math-inline">$p, q, r$</span>, mâu thuẫn với <span class="math-inline">$\gcd(p, q, r) = 1$</span>. Vậy <span class="math-inline">$D \neq 0$</span>.</p></li></ul>
+<p>Do <span class="math-inline">$D \in \mathbb{Q} \setminus \{0\}$</span>, chia hai vế của <span class="math-inline">$u \cdot w = D$</span> cho <span class="math-inline">$D$</span> ta được:</p>
+<div class="math-display">$$u^{-1} = \frac{1}{D} w = \frac{a^2 - 7bc}{D} + \frac{7c^2 - ab}{D}\alpha + \frac{b^2 - ac}{D}\alpha^2.$$</div>
+<p>Vì <span class="math-inline">$a, b, c, D \in \mathbb{Q}$</span> (<span class="math-inline">$D \neq 0$</span>) nên cả ba hệ số đều thuộc <span class="math-inline">$\mathbb{Q}$</span>, tức là <span class="math-inline">$u^{-1} \in X$</span> và <span class="math-inline">$u \cdot u^{-1} = u^{-1} \cdot u = 1$</span>.</p>
+<p><strong>Kết luận:</strong> <span class="math-inline">$(X, +, \cdot)$</span> thỏa mãn đầy đủ các tiên đề của một trường.</p>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Chứng minh trong nửa nhóm hữu hạn luôn tồn tại phần tử lũy đẳng.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Nửa nhóm (Bài giảng <code>B6</code>):</strong> Tập hợp khác rỗng <span class="math-inline">$S$</span> trang bị phép toán hai ngôi kết hợp (<span class="math-inline">$a(bc) = (ab)c$</span> với mọi <span class="math-inline">$a, b, c \in S$</span>). Nhờ tính kết hợp, lũy thừa nguyên dương <span class="math-inline">$a^n$</span> (<span class="math-inline">$n \in \mathbb{N}^*$</span>) được xác định duy nhất và thỏa <span class="math-inline">$a^m a^n = a^{m+n}$</span>, <span class="math-inline">$(a^m)^n = a^{mn}$</span>.</li><li><strong>Phần tử lũy đẳng (Bài giảng <code>B5</code>, <code>B6</code>):</strong> Phần tử <span class="math-inline">$e \in S$</span> được gọi là <em>phần tử lũy đẳng</em> nếu <span class="math-inline">$e^2 = e$</span> (tức <span class="math-inline">$e \cdot e = e$</span>).</li><li><strong>Nguyên lý Dirichlet (Bài giảng <code>B2</code>):</strong> Một dãy vô hạn các phần tử lấy giá trị trong một tập hữu hạn <span class="math-inline">$S$</span> phải có ít nhất hai chỉ số phân biệt nhận cùng một giá trị.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Bài chứng minh định lý kinh điển trong nửa nhóm hữu hạn.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ol><li>Lấy một phần tử <span class="math-inline">$a \in S$</span> bất kỳ (<span class="math-inline">$S \neq \emptyset$</span>) và xét dãy vô hạn các lũy thừa <span class="math-inline">$a^1, a^2, a^3, \dots \in S$</span>.</li><li>Vì <span class="math-inline">$S$</span> hữu hạn (giả sử <span class="math-inline">$|S| = n$</span>), theo nguyên lý Dirichlet, tồn tại hai số nguyên dương <span class="math-inline">$i &lt; j$</span> sao cho <span class="math-inline">$a^i = a^j$</span>.</li><li>Đặt <span class="math-inline">$d = j - i \ge 1$</span>, suy ra <span class="math-inline">$a^i = a^{i+d}$</span>. Bằng quy nạp (hoặc nhân thêm <span class="math-inline">$a^d$</span> nhiều lần), ta chứng minh được <span class="math-inline">$a^i = a^{i + kd}$</span> với mọi <span class="math-inline">$k \in \mathbb{N}$</span>, và tổng quát <span class="math-inline">$a^m = a^{m + kd}$</span> với mọi <span class="math-inline">$m \ge i, k \ge 0$</span>.</li><li>Chọn bội số <span class="math-inline">$m = id$</span> (hiển nhiên <span class="math-inline">$m \ge i$</span> vì <span class="math-inline">$d \ge 1$</span>) hoặc chọn <span class="math-inline">$e = a^{id}$</span>: khi đó <span class="math-inline">$e^2 = a^{2id} = a^{id + id} = a^{id} = e$</span>!</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Không chứng minh bước trung gian <span class="math-inline">$a^m = a^{m + kd}$</span> (viết nhảy cóc từ <span class="math-inline">$a^i = a^{i+d}$</span> suy thẳng ra <span class="math-inline">$e = a^{id}$</span> là lũy đẳng); hoặc giả sử <span class="math-inline">$S$</span> có phần tử đơn vị hay nghịch đảo (nửa nhóm không bắt buộc có đơn vị hay nghịch đảo!).</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Cho <span class="math-inline">$(S, \cdot)$</span> là một nửa nhóm hữu hạn (nên <span class="math-inline">$S \neq \emptyset$</span> và phép toán trên <span class="math-inline">$S$</span> có tính kết hợp).</p>
+<p><strong>Bước 1: Tìm hai lũy thừa bằng nhau của một phần tử:</strong><br>
+Lấy một phần tử bất kỳ <span class="math-inline">$a \in S$</span>. Xét dãy vô hạn các lũy thừa nguyên dương của <span class="math-inline">$a$</span>:</p>
+<div class="math-display">$$a^1,\; a^2,\; a^3,\; \dots,\; a^{n+1}, \quad \text{với } n = |S| \ge 1.$$</div>
+<p>Vì có <span class="math-inline">$n + 1$</span> phần tử <span class="math-inline">$a^1, \dots, a^{n+1}$</span> đều thuộc tập <span class="math-inline">$S$</span> chỉ gồm <span class="math-inline">$n$</span> phần tử, theo nguyên lý Dirichlet tồn tại ít nhất hai chỉ số <span class="math-inline">$i, j \in \{1, 2, \dots, n + 1\}$</span> với <span class="math-inline">$i &lt; j$</span> sao cho:</p>
+<div class="math-display">$$a^i = a^j.$$</div>
+<p><strong>Bước 2: Thiết lập tính tuần hoàn của dãy lũy thừa kể từ chỉ số <span class="math-inline">$i$</span>:</strong><br>
+Đặt <span class="math-inline">$d = j - i \ge 1$</span>, ta có <span class="math-inline">$a^i = a^{i+d}$</span>.<br>
+Ta chứng minh bằng quy nạp theo <span class="math-inline">$k \in \mathbb{N}$</span> rằng:</p>
+<div class="math-display">$$a^{i + kd} = a^i \quad \forall k \ge 0.$$</div>
+<ul><li>Với <span class="math-inline">$k = 0$</span>: <span class="math-inline">$a^{i + 0} = a^i$</span> (hiển nhiên đúng).</li><li><p>Giả sử đúng với <span class="math-inline">$k$</span>, tức <span class="math-inline">$a^{i+kd} = a^i$</span>. Khi đó với <span class="math-inline">$k + 1$</span>, nhờ tính kết hợp của phép toán trong nửa nhóm:</p>
+<div class="math-display">$$a^{i + (k+1)d} = a^{(i + kd) + d} = a^{i + kd} \cdot a^d = a^i \cdot a^d = a^{i + d} = a^i.$$</div>
+<p>Vậy <span class="math-inline">$a^{i + kd} = a^i$</span> đúng với mọi <span class="math-inline">$k \in \mathbb{N}$</span>.</p></li></ul>
+<p>Từ đó, với mọi số nguyên <span class="math-inline">$m \ge i$</span> (viết <span class="math-inline">$m = i + r$</span> với <span class="math-inline">$r \ge 0$</span>) và mọi <span class="math-inline">$k \in \mathbb{N}$</span>, ta có:</p>
+<div class="math-display">$$a^{m + kd} = a^{(i + kd) + r} = a^{i + kd} \cdot a^r = a^i \cdot a^r = a^{i + r} = a^m.$$</div>
+<p><strong>Bước 3: Chỉ ra phần tử lũy đẳng:</strong><br>
+Chọn số nguyên dương <span class="math-inline">$m = id$</span>. Vì <span class="math-inline">$d \ge 1$</span> nên <span class="math-inline">$m = id \ge i$</span>. Đặt:</p>
+<div class="math-display">$$e = a^{id} \in S.$$</div>
+<p>Khi đó, bình phương của <span class="math-inline">$e$</span> là:</p>
+<div class="math-display">$$e^2 = e \cdot e = a^{id} \cdot a^{id} = a^{id + id}.$$</div>
+<p>Áp dụng đẳng thức <span class="math-inline">$a^{m + kd} = a^m$</span> với <span class="math-inline">$m = id \ge i$</span> và <span class="math-inline">$k = i \in \mathbb{N}$</span>, ta thu được:</p>
+<div class="math-display">$$e^2 = a^{id + id} = a^{id} = e.$$</div>
+<p>Vậy <span class="math-inline">$e = a^{id}$</span> là một phần tử lũy đẳng trong nửa nhóm <span class="math-inline">$S$</span>. (Điều phải chứng minh).</p>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hai đa thức <span class="math-inline">$p = x^3 + 2x^2 + 4x + 3$</span>, <span class="math-inline">$q = 2x + 1$</span>.<br>
+a) Xác định thương và phần dư trong phép chia <span class="math-inline">$p$</span> cho <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_5[x]$</span>.<br>
+b) Tìm tất cả các phần tử nghịch đảo của <span class="math-inline">$q$</span> trên vành <span class="math-inline">$\mathbb{Z}_4[x]$</span>.<br>
+c) Mô tả vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span> (phần tử của vành, phép toán trên vành).</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Phép chia có dư đa thức trên trường <span class="math-inline">$\mathbb{Z}_5$</span> (Bài giảng <code>B13</code>):</strong> Chia đa thức theo hệ số trong <span class="math-inline">$\mathbb{Z}_5$</span>; lưu ý trong <span class="math-inline">$\mathbb{Z}_5$</span>, nghịch đảo của hệ số cao nhất <span class="math-inline">$2$</span> là <span class="math-inline">$2^{-1} = 3$</span> (vì <span class="math-inline">$2 \cdot 3 = 6 \equiv 1 \pmod 5$</span>).</li><li><strong>Phần tử khả nghịch và tính duy nhất của nghịch đảo trong vành có đơn vị (Bài giảng <code>B12</code>, <code>B13</code>):</strong> Trong mọi vành có đơn vị <span class="math-inline">$R$</span>, nếu một phần tử <span class="math-inline">$q \in R$</span> có phần tử nghịch đảo thì phần tử nghịch đảo đó là <strong>duy nhất</strong> (nếu <span class="math-inline">$qb = 1$</span> và <span class="math-inline">$cq = 1$</span> thì <span class="math-inline">$c = c(qb) = (cq)b = b$</span>). Trên vành có ước của <span class="math-inline">$0$</span> như <span class="math-inline">$\mathbb{Z}_4$</span>, một đa thức bậc <span class="math-inline">$\ge 1$</span> vẫn có thể khả nghịch nếu hệ số bậc cao nhất là phần tử lũy linh (ở đây <span class="math-inline">$2^2 \equiv 0 \pmod 4$</span>!).</li><li><strong>Vành thương <span class="math-inline">$F[x]/(q)$</span> (Bài giảng <code>B12</code>, <code>B14</code>):</strong> Với <span class="math-inline">$q \in \mathbb{Z}_3[x]$</span> bậc <span class="math-inline">$1$</span>, mọi lớp ghép đều có đại diện duy nhất bậc <span class="math-inline">$&lt; 1$</span> (tức là các hằng số <span class="math-inline">$0, 1, 2 \in \mathbb{Z}_3$</span>).</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Ba câu hỏi khảo sát cùng cặp đa thức <span class="math-inline">$(p, q)$</span> trên ba vành hệ số khác nhau: <span class="math-inline">$\mathbb{Z}_5$</span>, <span class="math-inline">$\mathbb{Z}_4$</span> (vành không nguyên!) và <span class="math-inline">$\mathbb{Z}_3$</span>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): Đặt phép chia đa thức <span class="math-inline">$x^3 + 2x^2 + 4x + 3$</span> cho <span class="math-inline">$2x + 1$</span> trên <span class="math-inline">$\mathbb{Z}_5[x]$</span> rõ từng bước rút gọn hệ số (mỗi bước nhân <span class="math-inline">$2x + 1$</span> với <span class="math-inline">$c = \text{hệ số đầu} \cdot 3 \bmod 5$</span>). Kiểm tra lại <span class="math-inline">$p = (2x + 1)(3x^2 + 2x + 1) + 2$</span> trên <span class="math-inline">$\mathbb{Z}_5[x]$</span>.</li><li>Ý (b): Đây là câu bẫy hay gặp! Trên trường thì đa thức bậc <span class="math-inline">$\ge 1$</span> không thể khả nghịch, nhưng <span class="math-inline">$\mathbb{Z}_4$</span> có phần tử lũy linh <span class="math-inline">$2$</span> (<span class="math-inline">$2^2 = 0 \pmod 4$</span>). Tính trực tiếp <span class="math-inline">$(2x + 1)(2x + 1) = 4x^2 + 4x + 1 \equiv 1 \pmod 4$</span>! Do đó <span class="math-inline">$2x + 1$</span> chính là một phần tử nghịch đảo của <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_4[x]$</span>; đồng thời vì <span class="math-inline">$\mathbb{Z}_4[x]$</span> là vành có đơn vị <span class="math-inline">$1$</span>, nghịch đảo nếu có phải <strong>duy nhất</strong>, nên tập tất cả nghịch đảo chỉ gồm đúng <span class="math-inline">$1$</span> phần tử là <span class="math-inline">$2x + 1$</span>.</li><li>Ý (c): Trên <span class="math-inline">$\mathbb{Z}_3[x]$</span>, <span class="math-inline">$\deg(q) = 1$</span>, nên mọi đa thức chia cho <span class="math-inline">$q = 2x + 1$</span> cho dư có bậc <span class="math-inline">$&lt; 1$</span> (tức thuộc <span class="math-inline">$\{0, 1, 2\}$</span>). Chứng minh <span class="math-inline">$3$</span> lớp <span class="math-inline">$\overline{0} = 0+(q)$</span>, <span class="math-inline">$\overline{1} = 1+(q)$</span>, <span class="math-inline">$\overline{2} = 2+(q)$</span> phân biệt, rồi lập cả <strong>bảng cộng</strong> và <strong>bảng nhân</strong> của vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span> (thể hiện đẳng cấu với trường <span class="math-inline">$\mathbb{Z}_3$</span>).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (a) tính nhầm phép trừ modulo <span class="math-inline">$5$</span>; ở ý (b) kết luận vội vàng "không có nghịch đảo vì <span class="math-inline">$\deg(q) = 1$</span>" hoặc không chứng minh tính <em>duy nhất</em> để trả lời chữ <em>"tất cả"</em>; ở ý (c) quên lập bảng hoặc viết công thức cộng/nhân thiếu chi tiết.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Xác định thương và phần dư trong phép chia <span class="math-inline">$p$</span> cho <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_5[x]$</span>:</strong></p>
+<p>Trong trường <span class="math-inline">$\mathbb{Z}_5 = \{0, 1, 2, 3, 4\}$</span>, phần tử nghịch đảo của <span class="math-inline">$2$</span> là <span class="math-inline">$2^{-1} = 3$</span> (vì <span class="math-inline">$2 \cdot 3 = 6 \equiv 1 \pmod 5$</span>).<br>
+Thực hiện phép chia có dư đa thức <span class="math-inline">$p(x) = x^3 + 2x^2 + 4x + 3$</span> cho <span class="math-inline">$q(x) = 2x + 1$</span> trên <span class="math-inline">$\mathbb{Z}_5[x]$</span>:</p>
+<ul><li><strong>Bước 1 (khử <span class="math-inline">$x^3$</span>):</strong> Hệ số của <span class="math-inline">$x^2$</span> trong thương là <span class="math-inline">$1 \cdot 2^{-1} = 3 \in \mathbb{Z}_5$</span>.<br>
+Lấy <span class="math-inline">$p(x) - 3x^2(2x + 1) = (x^3 + 2x^2 + 4x + 3) - (6x^3 + 3x^2) = (x^3 + 2x^2 + 4x + 3) - (x^3 + 3x^2) = -x^2 + 4x + 3 = 4x^2 + 4x + 3$</span> (vì <span class="math-inline">$-1 \equiv 4 \pmod 5$</span>).</li><li><strong>Bước 2 (khử <span class="math-inline">$4x^2$</span>):</strong> Hệ số của <span class="math-inline">$x$</span> trong thương là <span class="math-inline">$4 \cdot 2^{-1} = 4 \cdot 3 = 12 \equiv 2 \pmod 5$</span>.<br>
+Lấy <span class="math-inline">$(4x^2 + 4x + 3) - 2x(2x + 1) = (4x^2 + 4x + 3) - (4x^2 + 2x) = 2x + 3$</span>.</li><li><strong>Bước 3 (khử <span class="math-inline">$2x$</span>):</strong> Hệ số tự do trong thương là <span class="math-inline">$2 \cdot 2^{-1} = 1 \in \mathbb{Z}_5$</span>.<br>
+Lấy <span class="math-inline">$(2x + 3) - 1(2x + 1) = 2$</span>.</li></ul>
+<p>Vì đa thức dư <span class="math-inline">$r(x) = 2$</span> có bậc <span class="math-inline">$0 &lt; \deg(q) = 1$</span>, phép chia dừng lại.<br>
+<em>(Kiểm chứng lại trên <span class="math-inline">$\mathbb{Z}_5[x]$</span>: <span class="math-inline">$(2x + 1)(3x^2 + 2x + 1) + 2 = 6x^3 + (4+3)x^2 + (2+2)x + 1 + 2 = x^3 + 2x^2 + 4x + 3 = p(x)$</span>).</em></p>
+<p><strong>Kết luận:</strong> Trên <span class="math-inline">$\mathbb{Z}_5[x]$</span>, thương là <strong><span class="math-inline">$3x^2 + 2x + 1$</span></strong> và phần dư là <strong><span class="math-inline">$2$</span></strong>.</p>
+<p><strong>b) Tìm tất cả các phần tử nghịch đảo của <span class="math-inline">$q = 2x + 1$</span> trên vành <span class="math-inline">$\mathbb{Z}_4[x]$</span>:</strong></p>
+<p>Trong vành <span class="math-inline">$\mathbb{Z}_4 = \{0, 1, 2, 3\}$</span>, ta có <span class="math-inline">$4 \equiv 0 \pmod 4$</span>. Thử bình phương đa thức <span class="math-inline">$q = 2x + 1$</span> trên vành đa thức <span class="math-inline">$\mathbb{Z}_4[x]$</span>:</p>
+<div class="math-display">$$(2x + 1)(2x + 1) = 4x^2 + 4x + 1 = 0 \cdot x^2 + 0 \cdot x + 1 = 1.$$</div>
+<p>Như vậy <span class="math-inline">$h(x) = 2x + 1$</span> là một phần tử nghịch đảo của <span class="math-inline">$q$</span> trên <span class="math-inline">$\mathbb{Z}_4[x]$</span>.</p>
+<p><strong>Chứng minh tính duy nhất của phần tử nghịch đảo:</strong><br>
+Vì <span class="math-inline">$\mathbb{Z}_4[x]$</span> là một vành giao hoán có đơn vị <span class="math-inline">$1$</span>, giả sử <span class="math-inline">$h_1, h_2 \in \mathbb{Z}_4[x]$</span> đều là phần tử nghịch đảo của <span class="math-inline">$q$</span>, nghĩa là <span class="math-inline">$q h_1 = 1$</span> và <span class="math-inline">$h_2 q = 1$</span>. Khi đó:</p>
+<div class="math-display">$$h_1 = 1 \cdot h_1 = (h_2 q) h_1 = h_2 (q h_1) = h_2 \cdot 1 = h_2.$$</div>
+<p>Do đó phần tử nghịch đảo trong <span class="math-inline">$\mathbb{Z}_4[x]$</span> là duy nhất.</p>
+<p><strong>Kết luận:</strong> Phần tử nghịch đảo duy nhất của <span class="math-inline">$q = 2x + 1$</span> trên vành <span class="math-inline">$\mathbb{Z}_4[x]$</span> là <strong><span class="math-inline">$2x + 1$</span></strong>.</p>
+<p><strong>c) Mô tả vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span> với <span class="math-inline">$q = 2x + 1$</span>:</strong></p>
+<p><strong>1. Các phần tử của vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span>:</strong><br>
+Vì <span class="math-inline">$\mathbb{Z}_3 = \{0, 1, 2\}$</span> là một trường và <span class="math-inline">$q(x) = 2x + 1 \in \mathbb{Z}_3[x]$</span> có bậc <span class="math-inline">$\deg(q) = 1$</span>, theo phép chia có dư trong <span class="math-inline">$\mathbb{Z}_3[x]$</span>, mọi đa thức <span class="math-inline">$f(x) \in \mathbb{Z}_3[x]$</span> đều biểu diễn duy nhất dưới dạng:</p>
+<div class="math-display">$$f(x) = s(x)(2x + 1) + r, \quad \text{với } r = 0 \text{ hoặc } \deg(r) &lt; 1 \text{ (tức } r \in \mathbb{Z}_3 = \{0, 1, 2\}\text{)}.$$</div>
+<p>Khi đó <span class="math-inline">$f(x) - r \in (q)$</span>, nên <span class="math-inline">$f(x) + (q) = r + (q)$</span>.<br>
+Hơn nữa, <span class="math-inline">$3$</span> lớp <span class="math-inline">$0 + (q)$</span>, <span class="math-inline">$1 + (q)$</span>, <span class="math-inline">$2 + (q)$</span> đôi một phân biệt: nếu <span class="math-inline">$r_1 + (q) = r_2 + (q)$</span> với <span class="math-inline">$r_1, r_2 \in \{0, 1, 2\}$</span> thì <span class="math-inline">$r_1 - r_2 = h(x)(2x + 1)$</span>; nếu <span class="math-inline">$r_1 \neq r_2$</span> thì <span class="math-inline">$h(x) \neq 0$</span>, suy ra <span class="math-inline">$0 = \deg(r_1 - r_2) = \deg(h) + 1 \ge 1$</span> (vô lý).</p>
+<p>Vậy vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span> có đúng <strong><span class="math-inline">$3$</span> phần tử phân biệt</strong>:</p>
+<div class="math-display">$$\mathbb{Z}_3[x]/(q) = \big\{\overline{0},\; \overline{1},\; \overline{2}\big\}, \quad \text{trong đó } \overline{r} = r + (2x + 1) \text{ với } r \in \{0, 1, 2\}.$$</div>
+<p><em>(Lưu ý cách rút gọn bất kỳ lớp <span class="math-inline">$f(x) + (q)$</span> nào: trong vành thương, <span class="math-inline">$2x + 1 \equiv 0 \pmod{(q)} \implies 2x \equiv -1 \equiv 2 \pmod{(q)} \implies x \equiv 1 \pmod{(q)}$</span>, nên <span class="math-inline">$f(x) + (q) = f(1) + (q)$</span>).</em></p>
+<p><strong>2. Các phép toán trên vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span>:</strong><br>
+Với <span class="math-inline">$\overline{a} = a + (q)$</span> và <span class="math-inline">$\overline{b} = b + (q)$</span> (<span class="math-inline">$a, b \in \mathbb{Z}_3$</span>):</p>
+<ul><li>Phép cộng: <span class="math-inline">$\overline{a} + \overline{b} = ((a + b) \bmod 3) + (q)$</span>.</li><li>Phép nhân: <span class="math-inline">$\overline{a} \cdot \overline{b} = ((ab) \bmod 3) + (q)$</span>.</li><li>Phần tử không: <span class="math-inline">$\overline{0} = 0 + (q)$</span>; phần tử đơn vị: <span class="math-inline">$\overline{1} = 1 + (q)$</span>.</li></ul>
+<p>Bảng phép cộng và bảng phép nhân của vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(q)$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$+$</span></th><th style="text-align:center"><span class="math-inline">$\overline{0}$</span></th><th style="text-align:center"><span class="math-inline">$\overline{1}$</span></th><th style="text-align:center"><span class="math-inline">$\overline{2}$</span></th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$\overline{0}$</span></strong></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{1}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{2}$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$\overline{1}$</span></strong></td><td style="text-align:center"><span class="math-inline">$\overline{1}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{2}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$\overline{2}$</span></strong></td><td style="text-align:center"><span class="math-inline">$\overline{2}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{1}$</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$\cdot$</span></th><th style="text-align:center"><span class="math-inline">$\overline{0}$</span></th><th style="text-align:center"><span class="math-inline">$\overline{1}$</span></th><th style="text-align:center"><span class="math-inline">$\overline{2}$</span></th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$\overline{0}$</span></strong></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$\overline{1}$</span></strong></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{1}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{2}$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$\overline{2}$</span></strong></td><td style="text-align:center"><span class="math-inline">$\overline{0}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{2}$</span></td><td style="text-align:center"><span class="math-inline">$\overline{1}$</span></td></tr></tbody></table></div>
+<p><strong>3. Cấu trúc đẳng cấu:</strong> Vành thương <span class="math-inline">$\mathbb{Z}_3[x]/(2x + 1)$</span> là một <strong>trường</strong> gồm <span class="math-inline">$3$</span> phần tử, đẳng cấu với trường <span class="math-inline">$\mathbb{Z}_3$</span>.</p>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Tìm tất cả các đồng cấu vành từ <span class="math-inline">$\mathbb{Z}_6$</span> vào <span class="math-inline">$\mathbb{Z}_{10}$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa đồng cấu vành (Bài giảng <code>B12</code>):</strong></p>
+<ul><li>Theo định nghĩa chuẩn trong đại số đại cương tổng quát: ánh xạ <span class="math-inline">$\varphi: R \to S$</span> là đồng cấu vành nếu bảo toàn phép cộng và phép nhân: <span class="math-inline">$\varphi(x + y) = \varphi(x) + \varphi(y)$</span> và <span class="math-inline">$\varphi(xy) = \varphi(x)\varphi(y)$</span> với mọi <span class="math-inline">$x, y \in R$</span>.</li><li><em>Lưu ý đối chiếu Slide <code>B12</code> (Trang 10):</em> Khi xét đồng cấu giữa hai vành có đơn vị (đồng cấu vành có đơn vị), bài giảng <code>B12</code> bổ sung điều kiện <span class="math-inline">$\varphi(1_R) = 1_S$</span>. Vì vậy cần trình bày trọn vẹn kết quả theo định nghĩa đồng cấu vành tổng quát (có <span class="math-inline">$2$</span> đồng cấu) và nêu rõ trường hợp nếu áp đặt điều kiện bảo toàn đơn vị (không có đồng cấu nào).</li></ul></li><li><strong>Tính chất ảnh của phần tử sinh trong <span class="math-inline">$\mathbb{Z}_n$</span>:</strong> Mọi phần tử của <span class="math-inline">$\mathbb{Z}_6$</span> đều là bội của <span class="math-inline">$[1]_6$</span>, nên đồng cấu <span class="math-inline">$\varphi: \mathbb{Z}_6 \to \mathbb{Z}_{10}$</span> hoàn toàn xác định bởi <span class="math-inline">$a = \varphi([1]_6)$</span>.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Tìm toàn bộ đồng cấu vành <span class="math-inline">$\varphi: \mathbb{Z}_m \to \mathbb{Z}_n$</span>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ol><li>Đặt <span class="math-inline">$\varphi([1]_6) = [a]_{10}$</span> với <span class="math-inline">$a \in \{0, 1, \dots, 9\}$</span>.</li><li>Dùng tính chất đồng cấu cộng: <span class="math-inline">$[0]_{10} = \varphi([0]_6) = \varphi(6 \cdot [1]_6) = 6 \cdot [a]_{10} = [6a]_{10} \implies 10 \mid 6a \implies 5 \mid a \implies a \in \{0, 5\}$</span>.</li><li>Dùng tính chất đồng cấu nhân: <span class="math-inline">$\varphi([1]_6 \cdot [1]_6) = \varphi([1]_6)\varphi([1]_6) \implies [a]_{10} = [a^2]_{10} \implies 10 \mid a(a - 1)$</span>. Thử cả <span class="math-inline">$a = 0$</span> (<span class="math-inline">$10 \mid 0$</span>) và <span class="math-inline">$a = 5$</span> (<span class="math-inline">$10 \mid 20$</span>) đều thỏa mãn!</li><li><strong>Kiểm tra điều kiện đủ (bắt buộc!):</strong> Với từng ứng viên <span class="math-inline">$\varphi_0([x]_6) = [0]_{10}$</span> và <span class="math-inline">$\varphi_5([x]_6) = [5x]_{10}$</span>, chứng minh tính xác định tốt (nếu <span class="math-inline">$[x]_6 = [y]_6 \implies 6 \mid (x-y) \implies 10 \mid 5(x-y)$</span>) và kiểm tra bảo toàn phép cộng, phép nhân.</li><li>Bổ sung chú thích về quy ước đồng cấu vành có đơn vị <span class="math-inline">$\varphi([1]_6) = [1]_{10}$</span> trong Slide <code>B12</code>: khi đó <span class="math-inline">$a = 1$</span> không thỏa <span class="math-inline">$5 \mid a$</span>, nên không tồn tại đồng cấu vành bảo toàn đơn vị.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra <strong>tính xác định tốt</strong> của <span class="math-inline">$\varphi_5([x]_6) = [5x]_{10}$</span>; quên kiểm tra điều kiện nhân <span class="math-inline">$a^2 \equiv a \pmod{10}$</span> (mà chỉ tìm đồng cấu nhóm cộng); hoặc chỉ trả lời <span class="math-inline">$0$</span> hay chỉ trả lời <span class="math-inline">$2$</span> mà không làm rõ hai quy ước đồng cấu vành (có/không bảo toàn đơn vị <span class="math-inline">$1$</span>).</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ký hiệu <span class="math-inline">$[x]_6$</span> là lớp đồng dư của <span class="math-inline">$x$</span> trong <span class="math-inline">$\mathbb{Z}_6$</span> và <span class="math-inline">$[y]_{10}$</span> là lớp đồng dư của <span class="math-inline">$y$</span> trong <span class="math-inline">$\mathbb{Z}_{10}$</span>.</p>
+<p><strong>Phần 1: Xét đồng cấu vành theo điều kiện bảo toàn phép cộng và phép nhân (<span class="math-inline">$\varphi(x+y)=\varphi(x)+\varphi(y)$</span> và <span class="math-inline">$\varphi(xy)=\varphi(x)\varphi(y)$</span>):</strong></p>
+<ul><li><p><strong>Điều kiện cần:</strong><br>
+Giả sử <span class="math-inline">$\varphi: \mathbb{Z}_6 \to \mathbb{Z}_{10}$</span> là một đồng cấu vành. Đặt <span class="math-inline">$\varphi([1]_6) = [a]_{10}$</span> với <span class="math-inline">$a \in \{0, 1, \dots, 9\}$</span>.</p>
+<ol><li><p>Với mọi <span class="math-inline">$[x]_6 \in \mathbb{Z}_6$</span> (chọn <span class="math-inline">$x \in \{0, 1, \dots, 5\}$</span>), do <span class="math-inline">$[x]_6 = x \cdot [1]_6$</span> và <span class="math-inline">$\varphi$</span> bảo toàn phép cộng nên:</p>
+<div class="math-display">$$\varphi([x]_6) = \varphi(x \cdot [1]_6) = x \cdot \varphi([1]_6) = x \cdot [a]_{10} = [ax]_{10}.$$</div></li><li><p>Vì <span class="math-inline">$\varphi$</span> là đồng cấu nhóm cộng nên <span class="math-inline">$\varphi([0]_6) = [0]_{10}$</span>. Mà <span class="math-inline">$[0]_6 = 6 \cdot [1]_6$</span>, suy ra:</p>
+<div class="math-display">$$[0]_{10} = \varphi(6 \cdot [1]_6) = 6 \cdot [a]_{10} = [6a]_{10} \implies 10 \mid 6a \iff 5 \mid 3a \iff 5 \mid a$$</div>
+<p>(vì <span class="math-inline">$\gcd(5, 3) = 1$</span>). Với <span class="math-inline">$a \in \{0, 1, \dots, 9\}$</span>, điều kiện <span class="math-inline">$5 \mid a$</span> cho <span class="math-inline">$a \in \{0, 5\}$</span>.</p></li><li><p>Vì <span class="math-inline">$\varphi$</span> bảo toàn phép nhân nên <span class="math-inline">$[a]_{10} = \varphi([1]_6) = \varphi([1]_6 \cdot [1]_6) = \varphi([1]_6)\varphi([1]_6) = [a^2]_{10}$</span>, tức là:</p>
+<div class="math-display">$$a^2 \equiv a \pmod{10}.$$</div>
+<p>Kiểm tra hai giá trị <span class="math-inline">$a \in \{0, 5\}$</span>:</p>
+<ul><li>Với <span class="math-inline">$a = 0$</span>: <span class="math-inline">$0^2 = 0 \equiv 0 \pmod{10}$</span> (thỏa mãn).</li><li>Với <span class="math-inline">$a = 5$</span>: <span class="math-inline">$5^2 = 25 \equiv 5 \pmod{10}$</span> (thỏa mãn).</li></ul></li></ol></li></ul>
+<ul><li><p><strong>Điều kiện đủ (kiểm tra cả hai ánh xạ <span class="math-inline">$\varphi_0$</span> và <span class="math-inline">$\varphi_5$</span>):</strong></p>
+<ol><li><p><strong>Xét <span class="math-inline">$\varphi_0: \mathbb{Z}_6 \to \mathbb{Z}_{10}$</span> với <span class="math-inline">$\varphi_0([x]_6) = [0]_{10}$</span> (đồng cấu không):</strong></p>
+<ul><li>Rõ ràng xác định tốt (không phụ thuộc đại diện <span class="math-inline">$x$</span>).</li><li>Với mọi <span class="math-inline">$[x]_6, [y]_6 \in \mathbb{Z}_6$</span>:<br>
+<span class="math-inline">$\varphi_0([x]_6 + [y]_6) = [0]_{10} = [0]_{10} + [0]_{10} = \varphi_0([x]_6) + \varphi_0([y]_6)$</span>;<br>
+<span class="math-inline">$\varphi_0([x]_6 [y]_6) = [0]_{10} = [0]_{10} \cdot [0]_{10} = \varphi_0([x]_6)\varphi_0([y]_6)$</span>.<br>
+Vậy <span class="math-inline">$\varphi_0$</span> là một đồng cấu vành.</li></ul></li></ol>
+<ol><li><p><strong>Xét <span class="math-inline">$\varphi_5: \mathbb{Z}_6 \to \mathbb{Z}_{10}$</span> với <span class="math-inline">$\varphi_5([x]_6) = [5x]_{10}$</span>:</strong></p>
+<ul><li><p><em>Kiểm tra tính xác định tốt:</em> Giả sử <span class="math-inline">$[x]_6 = [y]_6$</span> trong <span class="math-inline">$\mathbb{Z}_6$</span>. Khi đó <span class="math-inline">$x - y = 6k$</span> với <span class="math-inline">$k \in \mathbb{Z}$</span>. Suy ra:</p>
+<div class="math-display">$$5x - 5y = 5(6k) = 30k = 10(3k) \implies 5x \equiv 5y \pmod{10} \implies [5x]_{10} = [5y]_{10}.$$</div>
+<p>Vậy <span class="math-inline">$\varphi_5$</span> xác định tốt.</p></li><li><p><em>Kiểm tra bảo toàn phép cộng:</em> Với mọi <span class="math-inline">$[x]_6, [y]_6 \in \mathbb{Z}_6$</span>:</p>
+<div class="math-display">$$\varphi_5([x]_6 + [y]_6) = \varphi_5([x + y]_6) = [5(x + y)]_{10} = [5x + 5y]_{10} = [5x]_{10} + [5y]_{10} = \varphi_5([x]_6) + \varphi_5([y]_6).$$</div></li><li><p><em>Kiểm tra bảo toàn phép nhân:</em> Với mọi <span class="math-inline">$[x]_6, [y]_6 \in \mathbb{Z}_6$</span>:</p>
+<div class="math-display">$$\varphi_5([x]_6 \cdot [y]_6) = \varphi_5([xy]_6) = [5xy]_{10}.$$</div>
+<p>Mặt khác, <span class="math-inline">$\varphi_5([x]_6)\varphi_5([y]_6) = [5x]_{10}[5y]_{10} = [25xy]_{10}$</span>. Vì <span class="math-inline">$25 \equiv 5 \pmod{10}$</span> nên <span class="math-inline">$[25xy]_{10} = [5xy]_{10}$</span>. Do đó:</p>
+<div class="math-display">$$\varphi_5([x]_6 \cdot [y]_6) = \varphi_5([x]_6)\varphi_5([y]_6).$$</div>
+<p>Vậy <span class="math-inline">$\varphi_5$</span> là một đồng cấu vành (cụ thể: <span class="math-inline">$\varphi_5([0]_6) = \varphi_5([2]_6) = \varphi_5([4]_6) = [0]_{10}$</span> và <span class="math-inline">$\varphi_5([1]_6) = \varphi_5([3]_6) = \varphi_5([5]_6) = [5]_{10}$</span>).</p></li></ul></li></ol></li></ul>
+<p><strong>Phần 2: Lưu ý đối chiếu quy ước đồng cấu vành bảo toàn đơn vị (Bài giảng <code>B12</code>, Trang <span class="math-inline">$10$</span>):</strong><br>
+Nếu áp dụng định nghĩa chặt cho đồng cấu vành có đơn vị (yêu cầu thêm <span class="math-inline">$\varphi([1]_6) = [1]_{10}$</span>), thì giá trị <span class="math-inline">$a$</span> bắt buộc phải bằng <span class="math-inline">$1$</span>. Nhưng khi đó <span class="math-inline">$6 \cdot [1]_{10} = [6]_{10} \neq [0]_{10}$</span>, mâu thuẫn với <span class="math-inline">$\varphi([0]_6) = [0]_{10}$</span>. Do đó <strong>không tồn tại đồng cấu vành bảo toàn đơn vị</strong> nào từ <span class="math-inline">$\mathbb{Z}_6$</span> vào <span class="math-inline">$\mathbb{Z}_{10}$</span>.</p>
+<p><strong>Kết luận:</strong></p>
+<ul><li><p>Theo nghĩa đồng cấu vành tổng quát (bảo toàn phép cộng và phép nhân), có đúng <strong><span class="math-inline">$2$</span> đồng cấu vành</strong> từ <span class="math-inline">$\mathbb{Z}_6$</span> vào <span class="math-inline">$\mathbb{Z}_{10}$</span> là:</p>
+<div class="math-display">$$\varphi_0([x]_6) = [0]_{10} \qquad \text{và} \qquad \varphi_5([x]_6) = [5x]_{10}.$$</div></li><li>Nếu yêu cầu thêm bảo toàn phần tử đơn vị <span class="math-inline">$\varphi([1]_6) = [1]_{10}$</span> thì <strong>không có</strong> đồng cấu vành nào.</li></ul>
+    </main>
+  </div>
+</body>
+</html>

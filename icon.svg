@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#4A7C6F"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#BCD9CE" stroke-opacity="0.45" stroke-width="8"/>
+  <text x="256" y="275" text-anchor="middle" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="146" font-weight="800" fill="#FFFFFF" letter-spacing="6">HUST</text>
+  <text x="256" y="346" text-anchor="middle" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="44" font-weight="600" fill="#E7F2EE" letter-spacing="4">ÔN THI 26–27</text>
+</svg>

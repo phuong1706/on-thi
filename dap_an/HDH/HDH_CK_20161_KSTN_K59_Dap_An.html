@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20161 (KSTN K59 — Đề 1) — Hệ Điều Hành (MI3370)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề 1 — Kỳ 20161 (KSTN K59 — <code>HDH_CK_20161_KSTN_K59.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1</a>
+<a class="toc-h3" href="#sec-8">Câu 2</a>
+<a class="toc-h3" href="#sec-13">Câu 3</a>
+<a class="toc-h3" href="#sec-18">Câu 4</a>
+<a class="toc-h3" href="#sec-23">Câu 5</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20161 (KSTN K59 — Đề 1) — Hệ Điều Hành (MI3370)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Hệ điều hành (MI3370)\Cuối kỳ\HDH_CK_20161_KSTN_K59.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\HĐH\Giao_Trinh_He_Dieu_Hanh_Toan_Tap_C1_C5.docx</code> và <code>He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề 1 — Kỳ 20161 (KSTN K59 — <code>HDH_CK_20161_KSTN_K59.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<ul><li>Định nghĩa các trạng thái cơ bản của tiến trình, sơ đồ biến đổi trạng thái.</li><li>Kiến trúc hệ điều hành kiểu monolithic.</li></ul>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tiến trình và 5 trạng thái cơ bản (Chương 2, Mục 1.1; Bản đồ kiến thức Mục 19):</strong> Định nghĩa các trạng thái <code>New</code>, <code>Ready</code>, <code>Running</code>, <code>Waiting</code> (<code>Blocked</code>), <code>Terminated</code> và các cung chuyển đổi trạng thái trong vòng đời tiến trình.</li><li><strong>Các mô hình cấu trúc Hệ điều hành &amp; Kiến trúc nhân nguyên khối (Chương 1, Mục 6.3; Bản đồ kiến thức Mục 17):</strong> Mô hình <em>Monolithic Kernel</em> (nhân nguyên khối — toàn bộ hệ điều hành chạy trong một không gian địa chỉ duy nhất ở chế độ nhân <em>Kernel mode</em>, đối chiếu kiến trúc UNIX truyền thống).</li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý 1 (Trạng thái tiến trình):</strong> Nêu đủ định nghĩa cả <span class="math-inline">$5$</span> trạng thái cơ bản theo giáo trình HUST (<code>New</code>, <code>Ready</code>, <code>Running</code>, <code>Waiting/Blocked</code>, <code>Terminated</code>), đồng thời chỉ rõ <span class="math-inline">$3$</span> trạng thái hoạt động cốt lõi khi tiến trình đã nằm trong bộ nhớ chính (<code>Ready</code>, <code>Running</code>, <code>Waiting</code>). Vẽ sơ đồ biến đổi trạng thái kèm đầy đủ tên/nguyên nhân của từng cung chuyển đổi (đặc biệt phân biệt <code>Running -&gt; Ready</code> do ngắt hết lượng tử/trưng dụng với <code>Running -&gt; Waiting</code> do đợi I/O hoặc sự kiện).</li><li><strong>Ý 2 (Kiến trúc Monolithic):</strong> Trình bày đúng bản chất của kiến trúc nguyên khối (tất cả thành phần dịch vụ HĐH chạy chung ở <em>Kernel mode</em> trong một khối nhị phân duy nhất), cấu trúc 3 tầng thủ tục điển hình (<em>Main</em>, <em>Service</em>, <em>Utility</em>), sơ đồ minh họa User Space / Kernel Space, phân tích rõ ưu điểm (hiệu năng gọi hàm trực tiếp), nhược điểm (khó bảo trì, lỗi ở một mô-đun có thể làm sập toàn nhân) và ví dụ thực tế (UNIX truyền thống, Linux).</li><li><strong>Lỗi dễ mất điểm:</strong> Quên nêu nguyên nhân chuyển trạng thái trên các mũi tên của sơ đồ tiến trình; hoặc nhầm lẫn <em>Monolithic</em> với <em>Layered</em> hay <em>Microkernel</em>.</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Định nghĩa các trạng thái cơ bản của tiến trình và sơ đồ biến đổi trạng thái:</strong></p>
+<ol><li><p><strong>Định nghĩa các trạng thái cơ bản của tiến trình:</strong></p><p>Trong quá trình tồn tại và thực thi, một tiến trình chuyển đổi qua <strong><span class="math-inline">$5$</span> trạng thái cơ bản</strong> sau (trong đó <span class="math-inline">$3$</span> trạng thái cốt lõi khi tiến trình đang lưu trú trong bộ nhớ chính là <em>Ready</em>, <em>Running</em>, <em>Waiting</em>):</p><ul><li><strong>Mới tạo (<code>New</code>):</strong> Tiến trình vừa mới được tạo lập (khởi tạo cấu trúc quản lý PCB) và đang chờ Hệ điều hành chấp nhận nạp vào bộ nhớ chính.</li><li><strong>Sẵn sàng (<code>Ready</code>):</strong> Tiến trình đã được nạp vào bộ nhớ chính, có đầy đủ tài nguyên cần thiết để chạy và đang nằm trong hàng đợi sẵn sàng (<code>Ready-queue</code>), chỉ chờ Bộ điều phối CPU cấp phát CPU.</li><li><strong>Đang thực hiện (<code>Running</code>):</strong> Các lệnh của tiến trình hiện đang được CPU trực tiếp thực thi (tại mỗi thời điểm trên hệ thống một lõi CPU, có tối đa một tiến trình ở trạng thái này).</li><li><strong>Chờ đợi / Bị khóa (<code>Waiting</code> / <code>Blocked</code>):</strong> Tiến trình tạm thời ngừng thực thi để chờ một sự kiện nào đó xảy ra (ví dụ: chờ thao tác vào/ra I/O hoàn tất, chờ nhận tín hiệu đồng bộ <code>wait(S)</code>, hoặc chờ cấp phát tài nguyên).</li><li><strong>Kết thúc (<code>Terminated</code>):</strong> Tiến trình đã thực thi xong lệnh cuối cùng (hoặc bị hủy bỏ cưỡng bức) và đang chờ Hệ điều hành thu hồi tài nguyên, giải phóng PCB.</li></ul></li><li><strong>Sơ đồ biến đổi trạng thái của tiến trình:</strong></li></ol>
+<pre class="diagram"><code>                       Admitted (Nạp vào RAM)
+   +-----+            -----------------------&gt;            +-------+
+   | New |                                                | Ready |&lt;---+
+   +-----+         +---- Interrupt (Hết lượng tử /        +-------+    |
+                   |     bị tiến trình ưu tiên cao hơn        |        |
+                   |     chiếm CPU)                           |        |
+                   v                                          |        | I/O or Event
+               +-------+    Scheduler Dispatch (Cấp CPU)      |        | Completion
+               | Ready |&lt;-------------------------------------+        | (Hoàn tất I/O /
+               +-------+                                      |        |  có sự kiện)
+                   |                                          v        |
+                   |     Exit (Kết thúc)                  +---------+  |
+                   |   +----------------------------------| Running |  |
+                   |   |                                  +---------+  |
+                   |   v                                      |        |
+               +------------+                                 |        |
+               | Terminated |        I/O or Event Wait        |        |
+               +------------+        (Yêu cầu I/O / đợi       v        |
+                                      tín hiệu đồng bộ)   +---------+  |
+                                                          | Waiting |--+
+                                                          +---------+</code></pre>
+<p>   <em>(Ghi chú thu gọn các cung chính giữa <span class="math-inline">$5$</span> trạng thái)</em>:</p>
+<ul><li><code>New</code> <span class="math-inline">$\longrightarrow$</span> <code>Ready</code> (<em>Admitted</em>): Bộ điều phối dài hạn chấp nhận tiến trình và nạp vào bộ nhớ chính.</li><li><code>Ready</code> <span class="math-inline">$\longrightarrow$</span> <code>Running</code> (<em>Scheduler dispatch</em>): Bộ điều phối CPU chọn tiến trình từ <code>Ready-queue</code> để cấp CPU.</li><li><code>Running</code> <span class="math-inline">$\longrightarrow$</span> <code>Ready</code> (<em>Interrupt</em>): Hết lượng tử thời gian <span class="math-inline">$\tau$</span> (timer interrupt) hoặc bị tiến trình có độ ưu tiên cao hơn trưng dụng CPU.</li><li><code>Running</code> <span class="math-inline">$\longrightarrow$</span> <code>Waiting</code> (<em>I/O or event wait</em>): Tiến trình tự nguyện nhường CPU để chờ thao tác vào/ra hoặc chờ một tín hiệu đồng bộ.</li><li><code>Waiting</code> <span class="math-inline">$\longrightarrow$</span> <code>Ready</code> (<em>I/O or event completion</em>): Thao tác vào/ra hoàn thành hoặc sự kiện/tín hiệu đã xảy ra, tiến trình được chuyển về <code>Ready-queue</code>.</li><li><code>Running</code> <span class="math-inline">$\longrightarrow$</span> <code>Terminated</code> (<em>Exit</em>): Tiến trình hoàn thành công việc (gọi <code>exit()</code>) hoặc bị hủy bỏ.</li></ul>
+<p><strong>b) Kiến trúc hệ điều hành kiểu Monolithic (Nguyên khối):</strong></p>
+<ol><li><p><strong>Khái niệm và nguyên lý tổ chức:</strong></p><ul><li><strong>Kiến trúc Monolithic (nguyên khối / đơn nhân)</strong> là mô hình cấu trúc Hệ điều hành trong đó <strong>toàn bộ nhân và các dịch vụ cốt lõi của Hệ điều hành</strong> (quản lý tiến trình, điều phối CPU, quản lý bộ nhớ, hệ thống file, quản lý thiết bị vào/ra, trình điều khiển thiết bị — <em>device drivers</em>, giao thức mạng...) được biên dịch, liên kết thành <strong>một chương trình thực thi duy nhất</strong> và chạy trong <strong>một không gian địa chỉ chung ở chế độ nhân (<code>Kernel mode</code>)</strong>.</li><li>Trong kiến trúc này không có sự cách ly bảo vệ bộ nhớ giữa các mô-đun bên trong nhân; mọi thành phần giao tiếp trực tiếp với nhau thông qua các lời gọi hàm/thủ tục nội bộ.</li><li><p>Về mặt tổ chức cấu trúc nội bộ (như mô hình <em>UNIX truyền thống</em>), nhân Monolithic thường được chia thành <span class="math-inline">$3$</span> lớp thủ tục chính:</p><ol><li><em>Chương trình chính (Main procedure):</em> Tiếp nhận và gọi thủ tục dịch vụ tương ứng với lời gọi hệ thống được yêu cầu.</li><li><em>Các thủ tục dịch vụ (Service procedures):</em> Thực thi các lời gọi hệ thống (<em>System calls</em>) như <code>read()</code>, <code>write()</code>, <code>open()</code>, <code>fork()</code>...</li><li><em>Các thủ tục tiện ích (Utility procedures):</em> Thực hiện các tác vụ cấp thấp hỗ trợ cho các thủ tục dịch vụ (ví dụ: lấy dữ liệu từ không gian người dùng, thao tác bộ đệm...).</li></ol></li></ul></li><li><strong>Sơ đồ minh họa kiến trúc Monolithic:</strong></li></ol>
+<pre class="diagram"><code>+-----------------------------------------------------------------------+
+|  User Mode (Chế độ người dùng)                                        |
+|  +------------------+   +------------------+   +-------------------+  |
+|  |   Ứng dụng 1     |   |   Ứng dụng 2     |   |   Shell / Tiện ích|  |
+|  +--------+---------+   +--------+---------+   +---------+---------+  |
+|           |                      |                       |            |
+|           +----------------------+-----------------------+            |
+|                                  | System Call Interface              |
++----------------------------------|------------------------------------+
+|  Kernel Mode (Chế độ nhân — Một không gian địa chỉ duy nhất)          |
+|  +-----------------------------------------------------------------+  |
+|  |                       MONOLITHIC KERNEL                         |  |
+|  |  +---------------+  +---------------+  +---------------------+  |  |
+|  |  | Quản lý tiến  |  | Quản lý bộ nhớ|  | Hệ thống File &amp; IPC |  |  |
+|  |  | trình &amp; CPU   |  |               |  |                     |  |  |
+|  |  +---------------+  +---------------+  +---------------------+  |  |
+|  |  +-----------------------------------------------------------+  |  |
+|  |  | Quản lý Vào/Ra, Mạng &amp; Các Trình điều khiển (Drivers)     |  |  |
+|  |  +-----------------------------------------------------------+  |  |
+|  +-----------------------------------------------------------------+  |
++----------------------------------|------------------------------------+
+|  Hardware (CPU, RAM, Đĩa từ, Thiết bị ngoại vi)                       |
++-----------------------------------------------------------------------+</code></pre>
+<ol><li><p><strong>Ưu điểm, nhược điểm và ví dụ:</strong></p><ul><li><strong>Ưu điểm:</strong> Hiệu năng xử lý rất cao và chi phí truyền thông thấp do các thành phần nằm chung một không gian địa chỉ nhân, trao đổi trực tiếp qua lời gọi hàm mà không cần chuyển ngữ cảnh hay truyền thông điệp như mô hình Vi nhân (<em>Microkernel</em>).</li><li><p><strong>Nhược điểm:</strong></p><ul><li>Mã nguồn nhân lớn, phức tạp, khó phát triển, khó kiểm thử và bảo trì khi hệ thống mở rộng.</li><li>Độ cô lập lỗi kém: một lỗi nghiêm trọng (ví dụ lỗi con trỏ, tràn bộ đệm) trong một trình điều khiển thiết bị bất kỳ chạy ở chế độ nhân có thể làm sập toàn bộ hệ thống (<em>kernel panic</em>).</li></ul></li><li><strong>Ví dụ tiêu biểu:</strong> Hệ điều hành <strong>UNIX truyền thống</strong>, <strong>Linux</strong> (Linux hiện đại cho phép nạp/gỡ mô-đun nhân động LKM để tăng tính linh hoạt, nhưng khi đã nạp vào nhân thì mọi mô-đun vẫn chạy chung không gian địa chỉ nhân nên vẫn thuộc kiến trúc Monolithic).</li></ul></li></ol>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<ul><li>Khái niệm semaphore và ứng dụng trong giải quyết loại trừ.</li><li>Thế nào là trạng thái ổn định, không ổn định trong thuật toán Banker. Tìm ví dụ trạng thái ổn định cho hệ thống có <span class="math-inline">$4$</span> tiến trình và <span class="math-inline">$24$</span> tài nguyên cùng loại.</li></ul>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Kỹ thuật Đèn báo — Semaphore của Dijkstra (Chương 2, Mục 4.4; Bản đồ kiến thức Mục 38):</strong> Cấu trúc <code>Semaphore</code> gồm biến nguyên <code>value</code> và hàng đợi <code>Ptr</code>, hai thao tác nguyên tử <code>wait(S)</code> / <code>signal(S)</code> (kết hợp <code>block()</code> và <code>wakeup()</code>), và mẫu đồng bộ loại trừ lẫn nhau bằng <code>mutex = 1</code>.</li><li><strong>Trạng thái an toàn (ổn định), không an toàn (không ổn định) &amp; Thuật toán Banker (Chương 2, Mục 5.3; Bản đồ kiến thức Mục 45, 46):</strong> Định nghĩa trạng thái an toàn/không an toàn, chuỗi an toàn <span class="math-inline">$\langle P_{i_1}, P_{i_2}, \dots, P_{i_n} \rangle$</span>, ma trận <code>Allocation</code>, <code>Max</code>, <code>Need = Max - Allocation</code>, <code>Available</code> và thủ tục kiểm tra an toàn <code>Safe()</code>.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý 1 (Semaphore &amp; loại trừ lẫn nhau):</strong> Trình bày chuẩn xác định nghĩa Semaphore (biến nguyên + hàng đợi các tiến trình chờ) và hai thao tác nguyên tử <code>wait(S)</code>, <code>signal(S)</code> (theo cài đặt chuẩn không chờ đợi tích cực bằng <code>block()</code>/<code>wakeup()</code> trong giáo trình). Sau đó nêu mã giả giải quyết bài toán loại trừ lẫn nhau cho <span class="math-inline">$n$</span> tiến trình bằng <code>Semaphore mutex = 1</code> và phân tích rõ lý do đảm bảo các yêu cầu đoạn găng.</li><li><p><strong>Ý 2 (Banker — trạng thái ổn định/không ổn định &amp; ví dụ):</strong></p><ul><li>Lưu ý thuật ngữ: trong đề thi, <em>trạng thái ổn định</em> tương ứng với <strong>Trạng thái an toàn (<code>Safe state</code>)</strong>, và <em>trạng thái không ổn định</em> tương ứng với <strong>Trạng thái không an toàn (<code>Unsafe state</code>)</strong>.</li><li>Khi xây dựng ví dụ <span class="math-inline">$4$</span> tiến trình (<span class="math-inline">$P_0, P_1, P_2, P_3$</span>) và <span class="math-inline">$24$</span> tài nguyên cùng loại (<code>Total = 24</code>), cần chọn bộ số liệu sao cho các tiến trình đều có <code>Allocation &gt; 0</code>, <code>Need &gt; 0</code> và <code>Available</code> nhỏ hơn hầu hết <code>Need</code> (không tầm thường), sau đó chạy thuật toán kiểm tra an toàn từng bước <code>Work</code>/<code>Finish</code> để chứng minh sự tồn tại của chuỗi an toàn.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Viết <code>wait</code>/<code>signal</code> không nêu tính nguyên tử; quên kiểm tra tổng <span class="math-inline">$\sum \text{Allocation} \le 24$</span> hoặc thiếu bảng tính <code>Need</code>, thiếu vết <code>Work</code>/<code>Finish</code> từng bước khi chứng minh ví dụ là trạng thái ổn định.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Khái niệm Semaphore và ứng dụng trong giải quyết loại trừ lẫn nhau:</strong></p>
+<ol><li><p><strong>Khái niệm Semaphore (Đèn báo):</strong></p><ul><li><strong>Semaphore</strong> (ký hiệu <span class="math-inline">$S$</span>, do E. W. Dijkstra đề xuất) là một công cụ đồng bộ tiến trình, bao gồm một biến nguyên không âm được khởi tạo ban đầu và sau đó chỉ có thể được truy nhập thông qua <strong>hai thao tác nguyên tử (atomic operations)</strong> là <code>wait(S)</code> (còn gọi là <span class="math-inline">$P(S)$</span>) và <code>signal(S)</code> (còn gọi là <span class="math-inline">$V(S)$</span>).</li><li>Tính <strong>nguyên tử</strong> nghĩa là mỗi thao tác <code>wait(S)</code> hoặc <code>signal(S)</code> phải được thực hiện trọn vẹn, không bị tiến trình khác xen ngang làm gián đoạn trong quá trình cập nhật biến <span class="math-inline">$S$</span>.</li><li>Để khắc phục nhược điểm chờ đợi tích cực (<em>busy waiting</em> gây lãng phí CPU), theo cài đặt chuẩn trong giáo trình, mỗi <code>Semaphore</code> gồm một biến nguyên <code>value</code> và một danh sách hàng đợi <code>Ptr</code> chứa các tiến trình đang bị khóa trên đèn báo đó:</li></ul></li></ol>
+<pre class="diagram"><code>typedef struct {
+    int value;
+    struct process *Ptr;   // Hàng đợi các tiến trình chờ trên đèn báo S
+} Semaphore;
+
+void wait(Semaphore *S) {
+    S-&gt;value--;
+    if (S-&gt;value &lt; 0) {
+        /* Đưa tiến trình hiện tại vào hàng đợi S-&gt;Ptr */
+        block();           // Chuyển tiến trình sang trạng thái Waiting
+    }
+}
+
+void signal(Semaphore *S) {
+    S-&gt;value++;
+    if (S-&gt;value &lt;= 0) {
+        /* Lấy một tiến trình P ra khỏi hàng đợi S-&gt;Ptr */
+        wakeup(P);         // Chuyển P sang hàng đợi Ready-queue
+    }
+}</code></pre>
+<p>   <em>(Khi <code>S-&gt;value &lt; 0</code>, trị tuyệt đối <span class="math-inline">$|S.\text{value}|$</span> chính là số tiến trình đang xếp hàng chờ trên đèn báo <span class="math-inline">$S$</span>).</em></p>
+<ol><li><p><strong>Ứng dụng Semaphore trong giải quyết loại trừ lẫn nhau (Mutual Exclusion):</strong></p><ul><li>Xét <span class="math-inline">$n$</span> tiến trình <span class="math-inline">$P_1, P_2, \dots, P_n$</span> cùng chia sẻ một tài nguyên găng và cần truy nhập đoạn găng (<em>Critical Section</em>) một cách loại trừ lẫn nhau.</li><li>Ta sử dụng một Semaphore nhị phân tên là <code>mutex</code>, <strong>khởi tạo giá trị ban đầu bằng <span class="math-inline">$1$</span></strong> (<code>mutex.value = 1</code>, hàng đợi <code>mutex.Ptr = rỗng</code>).</li><li>Cấu trúc của mỗi tiến trình <span class="math-inline">$P_i$</span> (<span class="math-inline">$i = 1, \dots, n$</span>) như sau:</li></ul></li></ol>
+<pre class="diagram"><code>// Khởi tạo chung: Semaphore mutex = { .value = 1, .Ptr = NULL };
+
+while (TRUE) {
+    wait(&amp;mutex);          // Giao thức vào (Entry section)
+    /* --- ĐOẠN GĂNG CỦA P_i (Critical Section) --- */
+    signal(&amp;mutex);        // Giao thức ra (Exit section)
+    /* --- Phần còn lại của P_i (Remainder section) --- */
+}</code></pre>
+<ul><li><p><strong>Giải thích hoạt động:</strong></p><ul><li>Ban đầu <code>mutex.value = 1</code>. Khi tiến trình đầu tiên (ví dụ <span class="math-inline">$P_1$</span>) gọi <code>wait(&amp;mutex)</code>, <code>mutex.value</code> giảm còn <span class="math-inline">$0 \ge 0$</span> nên <span class="math-inline">$P_1$</span> không bị <code>block()</code> và được phép đi vào đoạn găng.</li><li>Trong lúc <span class="math-inline">$P_1$</span> đang ở trong đoạn găng, nếu có <span class="math-inline">$k$</span> tiến trình khác lần lượt gọi <code>wait(&amp;mutex)</code>, các lệnh này làm <code>mutex.value</code> giảm xuống <span class="math-inline">$-1, -2, \dots, -k &lt; 0$</span>; cả <span class="math-inline">$k$</span> tiến trình đều bị <code>block()</code> đưa vào hàng đợi <code>mutex.Ptr</code>. Do đó <strong>tại mọi thời điểm có tối đa <span class="math-inline">$1$</span> tiến trình ở trong đoạn găng</strong> (thỏa mãn <em>Loại trừ lẫn nhau</em>).</li><li>Khi <span class="math-inline">$P_1$</span> hoàn tất đoạn găng và gọi <code>signal(&amp;mutex)</code>, <code>mutex.value</code> tăng lên <span class="math-inline">$1$</span>. Nếu vẫn còn tiến trình đợi (<code>mutex.value &lt;= 0</code>), hệ thống đánh thức một tiến trình từ <code>mutex.Ptr</code> đưa vào <code>Ready-queue</code> để tiến trình đó vào đoạn găng kế tiếp (thỏa mãn <em>Tiến triển</em>; nếu hàng đợi <code>mutex.Ptr</code> quản lý theo FIFO thì đảm bảo cả <em>Chờ đợi hữu hạn</em>).</li></ul></li></ul>
+<p><strong>b) Trạng thái ổn định, không ổn định trong thuật toán Banker và ví dụ minh họa:</strong></p>
+<ol><li><p><strong>Định nghĩa trạng thái ổn định (an toàn) và không ổn định (không an toàn):</strong></p><ul><li><p><strong>Trạng thái ổn định / trạng thái an toàn (<code>Safe state</code>):</strong> Một trạng thái phân phối tài nguyên của hệ thống được gọi là <em>trạng thái ổn định (an toàn)</em> nếu tồn tại ít nhất một thứ tự thực hiện đầy đủ tất cả các tiến trình <span class="math-inline">$\langle P_{i_1}, P_{i_2}, \dots, P_{i_n} \rangle$</span> (gọi là <strong>chuỗi an toàn — <code>Safe sequence</code></strong>) sao cho tại mỗi bước <span class="math-inline">$k$</span> (<span class="math-inline">$k = 1, \dots, n$</span>), lượng tài nguyên mà tiến trình <span class="math-inline">$P_{i_k}$</span> còn có thể yêu cầu thêm (<code>Need</code>[<span class="math-inline">$i_k$</span>]) đều nhỏ hơn hoặc bằng tổng lượng tài nguyên hiện đang rỗi (<code>Available</code>) cộng với toàn bộ lượng tài nguyên mà các tiến trình đứng trước nó (<span class="math-inline">$P_{i_1}, \dots, P_{i_{k-1}}$</span>) đang nắm giữ và sẽ hoàn trả sau khi kết thúc:</p><p>Khi ở trạng thái ổn định (an toàn), hệ thống <strong>chắc chắn không xảy ra bế tắc (<code>Deadlock</code>)</strong>.</p><div class="math-display">$$\text{Need}[i_k] \le \text{Available} + \sum_{j=1}^{k-1} \text{Allocation}[i_j].$$</div></li><li><strong>Trạng thái không ổn định / trạng thái không an toàn (<code>Unsafe state</code>):</strong> Là trạng thái mà <strong>không tồn tại</strong> bất kỳ chuỗi an toàn nào (mọi cách sắp xếp các tiến trình đều bị kẹt lại ở một tập các tiến trình có <code>Need</code> vượt quá lượng tài nguyên có thể thu hồi). Trạng thái không ổn định <strong>không nhất thiết đã bế tắc ngay</strong>, nhưng hệ thống mất khả năng đảm bảo an toàn và <strong>có nguy cơ dẫn tới bế tắc</strong> nếu các tiến trình đồng loạt yêu cầu đến mức tối đa <code>Max</code>.</li></ul></li><li><p><strong>Ví dụ trạng thái ổn định cho hệ thống có <span class="math-inline">$4$</span> tiến trình và <span class="math-inline">$24$</span> tài nguyên cùng loại:</strong></p><ul><li>Xét hệ thống có <span class="math-inline">$4$</span> tiến trình <span class="math-inline">$P_0, P_1, P_2, P_3$</span> và <span class="math-inline">$1$</span> loại tài nguyên <span class="math-inline">$R$</span> với tổng số lượng <code>Total = 24</code>.</li><li>Giả sử tại thời điểm <span class="math-inline">$t_0$</span>, bảng phân phối tài nguyên <code>Allocation</code>, nhu cầu tối đa <code>Max</code> và nhu cầu còn lại <code>Need = Max - Allocation</code> như sau:</li></ul></li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Tiến trình</th><th style="text-align:center"><code>Allocation</code> (Đang giữ)</th><th style="text-align:center"><code>Max</code> (Tối đa)</th><th style="text-align:center"><code>Need = Max - Allocation</code> (Còn cần)</th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$P_0$</span></td><td style="text-align:center"><span class="math-inline">$4$</span></td><td style="text-align:center"><span class="math-inline">$10$</span></td><td style="text-align:center"><span class="math-inline">$10 - 4 = 6$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_1$</span></td><td style="text-align:center"><span class="math-inline">$6$</span></td><td style="text-align:center"><span class="math-inline">$8$</span></td><td style="text-align:center"><span class="math-inline">$8 - 6 = 2$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_2$</span></td><td style="text-align:center"><span class="math-inline">$5$</span></td><td style="text-align:center"><span class="math-inline">$14$</span></td><td style="text-align:center"><span class="math-inline">$14 - 5 = 9$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$P_3$</span></td><td style="text-align:center"><span class="math-inline">$6$</span></td><td style="text-align:center"><span class="math-inline">$15$</span></td><td style="text-align:center"><span class="math-inline">$15 - 6 = 9$</span></td></tr></tbody></table></div>
+<ul><li><p><strong>Tính số tài nguyên đang rỗi <code>Available</code>:</strong></p><div class="math-display">$$\sum_{i=0}^{3} \text{Allocation}[i] = 4 + 6 + 5 + 6 = 21.$$</div><div class="math-display">$$\text{Available} = \text{Total} - \sum_{i=0}^{3} \text{Allocation}[i] = 24 - 21 = 3.$$</div></li><li><p><strong>Kiểm chứng tính ổn định (an toàn) bằng thuật toán Banker:</strong></p><ul><li>Khởi tạo: <code>Work = Available = 3</code>, <code>Finish = [False, False, False, False]</code>.</li></ul></li></ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Bước</th><th style="text-align:center">Giá trị <code>Work</code> đầu bước</th><th style="text-align:center">Tiến trình xét <span class="math-inline">$P_i$</span></th><th style="text-align:left">Kiểm tra điều kiện (<code>Finish[i] == False</code> và <code>Need[i] &lt;= Work</code>)</th><th style="text-align:center">Cập nhật <code>Work = Work + Allocation[i]</code></th><th style="text-align:center">Cập nhật <code>Finish</code></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$3$</span></td><td style="text-align:center"><span class="math-inline">$P_1$</span></td><td style="text-align:left"><code>Finish[1] = False</code>, <code>Need[1] = 2 &lt;= 3</code> (Thỏa mãn)</td><td style="text-align:center"><span class="math-inline">$3 + 6 = 9$</span></td><td style="text-align:center"><code>[F, T, F, F]</code></td></tr><tr><td style="text-align:center"><span class="math-inline">$2$</span></td><td style="text-align:center"><span class="math-inline">$9$</span></td><td style="text-align:center"><span class="math-inline">$P_0$</span></td><td style="text-align:left"><code>Finish[0] = False</code>, <code>Need[0] = 6 &lt;= 9</code> (Thỏa mãn)</td><td style="text-align:center"><span class="math-inline">$9 + 4 = 13$</span></td><td style="text-align:center"><code>[T, T, F, F]</code></td></tr><tr><td style="text-align:center"><span class="math-inline">$3$</span></td><td style="text-align:center"><span class="math-inline">$13$</span></td><td style="text-align:center"><span class="math-inline">$P_2$</span></td><td style="text-align:left"><code>Finish[2] = False</code>, <code>Need[2] = 9 &lt;= 13</code> (Thỏa mãn)</td><td style="text-align:center"><span class="math-inline">$13 + 5 = 18$</span></td><td style="text-align:center"><code>[T, T, T, F]</code></td></tr><tr><td style="text-align:center"><span class="math-inline">$4$</span></td><td style="text-align:center"><span class="math-inline">$18$</span></td><td style="text-align:center"><span class="math-inline">$P_3$</span></td><td style="text-align:left"><code>Finish[3] = False</code>, <code>Need[3] = 9 &lt;= 18</code> (Thỏa mãn)</td><td style="text-align:center"><span class="math-inline">$18 + 6 = 24$</span></td><td style="text-align:center"><code>[T, T, T, T]</code></td></tr></tbody></table></div>
+<ul><li><strong>Kết luận:</strong> Vì <code>Finish[i] == True</code> với mọi <span class="math-inline">$i \in \{0, 1, 2, 3\}$</span> và tồn tại chuỗi an toàn <span class="math-inline">$\langle P_1, P_0, P_2, P_3 \rangle$</span>, trạng thái phân phối tài nguyên trên là một <strong>trạng thái ổn định (an toàn)</strong> cho hệ thống <span class="math-inline">$4$</span> tiến trình và <span class="math-inline">$24$</span> tài nguyên cùng loại.</li></ul>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<ul><li>Trình bày quá trình biến đổi địa chỉ ảo trong sơ đồ tổ chức bộ nhớ ảo theo trang bằng phương án kết hợp.</li><li>Tìm ví dụ truy xuất trang để <span class="math-inline">$2$</span> chiến lược loại bỏ trang FIFO và LFU loại bỏ cùng <span class="math-inline">$1$</span> trang bộ nhớ (được cấp <span class="math-inline">$5$</span> page frame).</li></ul>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Chiến lược phân trang, Bộ đệm chuyển hóa địa chỉ TLB và Bộ nhớ ảo (Chương 3, Mục 2.4 và Mục 3.1; Bản đồ kiến thức Mục 58, 59, 61, 62):</strong> Cấu trúc địa chỉ ảo <span class="math-inline">$\langle p, d \rangle$</span>, phương án kết hợp tra cứu song song trên bộ nhớ kết hợp (TLB) và bảng trang (Page Table) trong bộ nhớ chính, bit hợp lệ <code>Valid-Invalid</code> (<span class="math-inline">$v/i$</span>) và quy trình <span class="math-inline">$6$</span> bước xử lý ngắt Lỗi trang (<em>Page Fault</em>).</li><li><strong>Các chiến lược thay thế trang (Chương 3, Mục 3.2; Bản đồ kiến thức Mục 64, 67):</strong> Thuật toán thay thế trang <strong>FIFO</strong> (<em>First-In, First-Out</em> — loại trang vào bộ nhớ sớm nhất) và <strong>LFU</strong> (<em>Least Frequently Used</em> — loại trang có tần suất tham chiếu ít nhất).</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p><strong>Ý 1 (Biến đổi địa chỉ ảo theo phương án kết hợp):</strong></p><ul><li>Trong tổ chức bộ nhớ ảo theo trang, <em>phương án kết hợp</em> là phương án <strong>kết hợp Bộ đệm kết hợp TLB (<em>Translation Look-aside Buffer</em>) với Bảng trang (<em>Page Table</em>) đặt trong bộ nhớ chính</strong>, kèm bit trạng thái <code>Valid-Invalid</code> của bộ nhớ ảo để xử lý <em>Page Fault</em> khi trang chưa có trong RAM.</li><li>Trình bày rõ luồng xử lý qua <span class="math-inline">$3$</span> nhánh: (1) <em>TLB Hit</em> <span class="math-inline">$\to$</span> ghép ngay <span class="math-inline">$\langle f, d \rangle$</span>; (2) <em>TLB Miss</em> nhưng bit trong bảng trang là <code>v</code> (<em>Valid</em>) <span class="math-inline">$\to$</span> lấy <span class="math-inline">$f$</span> từ bảng trang, cập nhật TLB và ghép <span class="math-inline">$\langle f, d \rangle$</span>; (3) <em>TLB Miss</em> và bit trong bảng trang là <code>i</code> (<em>Invalid</em>) <span class="math-inline">$\to$</span> phát sinh <em>Page Fault</em>, thực hiện <span class="math-inline">$6$</span> bước nạp trang từ đĩa vào RAM, cập nhật bảng trang/TLB rồi chạy lại lệnh.</li></ul></li><li><p><strong>Ý 2 (Ví dụ FIFO và LFU loại bỏ cùng <span class="math-inline">$1$</span> trang với <span class="math-inline">$5$</span> khung trang):</strong></p><ul><li>Với <span class="math-inline">$5$</span> khung trang (<em>page frame</em>), <span class="math-inline">$5$</span> trang phân biệt đầu tiên (ví dụ <code>1, 2, 3, 4, 5</code>) chỉ lấp đầy <span class="math-inline">$5$</span> khung mà chưa gây loại trang. Trang <code>1</code> nằm đầu hàng đợi FIFO.</li><li>Để đến lần nạp trang thứ <span class="math-inline">$6$</span> (trang <code>6</code>), cả FIFO và LFU đều loại bỏ đúng trang <code>1</code>, ta cho truy xuất lại các trang <code>2, 3, 4, 5</code> một lần nữa trước khi truy xuất <code>6</code>: chuỗi <code>1, 2, 3, 4, 5, 2, 3, 4, 5, 6</code>.</li><li>Khi gặp <code>6</code>, trong <span class="math-inline">$5$</span> khung đang có <code>{1, 2, 3, 4, 5}</code>: trang <code>1</code> vừa là trang vào sớm nhất (FIFO chọn loại <code>1</code>), vừa là trang có tần suất nhỏ nhất duy nhất bằng <span class="math-inline">$1$</span> so với tần suất <span class="math-inline">$2$</span> của các trang <code>2, 3, 4, 5</code> (LFU cũng chọn loại <code>1</code> mà không phụ thuộc quy tắc phá hòa).</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Quên bước xử lý <em>Page Fault</em> khi trang ở ngoài đĩa trong mô hình bộ nhớ ảo; hoặc chọn ví dụ LFU bị đồng hạng tần suất mà không giải thích quy tắc phá hòa; hoặc quên lập bảng khung trang qua từng bước truy xuất.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Quá trình biến đổi địa chỉ ảo trong sơ đồ tổ chức bộ nhớ ảo theo trang bằng phương án kết hợp:</strong></p>
+<ol><li><p><strong>Nguyên lý tổ chức của phương án kết hợp:</strong></p><ul><li>Địa chỉ ảo (địa chỉ logic) do CPU sinh ra gồm hai phần <span class="math-inline">$\langle p, d \rangle$</span>: <strong>số hiệu trang ảo <span class="math-inline">$p$</span></strong> (<em>Page number</em>, gồm <span class="math-inline">$m - n$</span> bit cao với không gian ảo <span class="math-inline">$2^m$</span> bytes) và <strong>độ lệch trong trang <span class="math-inline">$d$</span></strong> (<em>Page offset</em>, gồm <span class="math-inline">$n$</span> bit thấp với kích thước trang <span class="math-inline">$2^n$</span> bytes).</li><li><p><strong>Phương án kết hợp</strong> kết hợp hai cấu trúc tra cứu:</p><ul><li><strong>Bộ nhớ kết hợp tốc độ cao TLB (<em>Translation Look-aside Buffer</em>):</strong> Lưu trữ một tập nhỏ các cặp <span class="math-inline">$(p, f)$</span> được truy nhập gần đây/thường xuyên, cho phép tìm kiếm <strong>song song</strong> tất cả các phần tử trong một chu kỳ phần cứng.</li><li><strong>Bảng trang đầy đủ (<em>Page Table</em>) đặt trong bộ nhớ chính (RAM):</strong> Lưu ánh xạ toàn bộ các trang của tiến trình, trong đó mỗi phần tử chứa số hiệu khung trang vật lý <span class="math-inline">$f$</span> và <strong>bit trạng thái <code>Valid – Invalid</code> (<span class="math-inline">$v/i$</span>)</strong> cho biết trang đang có mặt trong RAM (<code>v</code>) hay đang nằm trên bộ nhớ ngoài (<code>i</code>).</li></ul></li></ul></li><li><strong>Sơ đồ khối quá trình biến đổi địa chỉ:</strong></li></ol>
+<pre class="diagram"><code>   Địa chỉ ảo &lt;p, d&gt; (từ CPU)
+         |
+         +------------------------------+
+         | (1) Tra song song TLB        | (2) Nếu TLB Miss: tra Bảng trang (RAM)
+         v                              v
+   +-----------+  TLB Hit         +-------------+   bit = v (Valid)
+   |    TLB    |----------&gt; f     | Page Table  |--------------------&gt; f
+   |  (p -&gt; f) |            |     | (p -&gt; f,v/i)|  &amp; cập nhật TLB      |
+   +-----------+            |     +-------------+                      |
+         |                  |           |                              |
+         +--(TLB Miss)------+           | bit = i (Invalid)            |
+                            |           v                              |
+                            |     [Ngắt Lỗi trang - Page Fault]        |
+                            |     -&gt; HĐH nạp trang p từ Đĩa vào khung f|
+                            |     -&gt; Cập nhật Page Table (v) &amp; TLB     |
+                            |     -&gt; Khởi động lại lệnh                |
+                            v                                          v
+                      +--------------------------------------------------+
+                      | Ghép số hiệu khung f với độ lệch d -&gt; &lt;f, d&gt;     |
+                      | (Địa chỉ vật lý = f * Kích_thước_trang + d)      |
+                      +--------------------------------------------------+
+                                               |
+                                               v
+                                       Bộ nhớ chính (RAM)</code></pre>
+<ol><li><p><strong>Các bước biến đổi địa chỉ ảo chi tiết:</strong></p><ul><li><strong>Bước 1 (Tách địa chỉ và tra cứu TLB):</strong> Khi CPU phát ra địa chỉ ảo <span class="math-inline">$\langle p, d \rangle$</span>, phần cứng MMU đưa số hiệu trang <span class="math-inline">$p$</span> vào tìm kiếm đồng thời trên tất cả các dòng của TLB.</li><li><strong>Bước 2 (Trường hợp TLB Hit — tìm thấy <span class="math-inline">$p$</span> trong TLB):</strong> Phần cứng lấy ngay số hiệu khung trang vật lý <span class="math-inline">$f$</span> tương ứng từ TLB, ghép với độ lệch <span class="math-inline">$d$</span> thành địa chỉ vật lý <span class="math-inline">$\langle f, d \rangle$</span> (tức <span class="math-inline">$f \times 2^n + d$</span>) để truy nhập trực tiếp RAM (chỉ tốn <span class="math-inline">$1$</span> lần truy nhập bộ nhớ chính).</li><li><p><strong>Bước 3 (Trường hợp TLB Miss — không tìm thấy <span class="math-inline">$p$</span> trong TLB):</strong> MMU sử dụng thanh ghi cơ sở bảng trang (<code>PTBR</code>) cộng với chỉ số <span class="math-inline">$p$</span> để đọc phần tử thứ <span class="math-inline">$p$</span> trong Bảng trang ở RAM và kiểm tra bit <code>Valid – Invalid</code>:</p><ul><li><p><strong>Nếu bit trạng thái là <code>v</code> (<em>Valid</em> — trang đang nằm trong RAM):</strong></p><ol><li>Đọc số hiệu khung trang <span class="math-inline">$f$</span> từ phần tử thứ <span class="math-inline">$p$</span> của Bảng trang.</li><li>Nạp cặp ánh xạ <span class="math-inline">$(p, f)$</span> vào TLB để phục vụ các lần truy nhập kế tiếp (nếu TLB đã đầy thì thay thế một mục cũ trong TLB).</li><li>Ghép <span class="math-inline">$f$</span> với <span class="math-inline">$d$</span> tạo thành địa chỉ vật lý <span class="math-inline">$\langle f, d \rangle$</span> và truy nhập RAM.</li></ol></li><li><p><strong>Nếu bit trạng thái là <code>i</code> (<em>Invalid</em> — trang chưa có trong RAM):</strong></p><ol><li>Phần cứng phát sinh ngắt <strong>Lỗi trang (<em>Page Fault</em>)</strong>, chuyển quyền điều khiển cho Hệ điều hành.</li><li>HĐH kiểm tra tính hợp lệ của địa chỉ ảo trong PCB (nếu truy nhập bất hợp pháp thì hủy tiến trình).</li><li>Nếu hợp lệ, HĐH tìm một khung trang trống <span class="math-inline">$f$</span> trong RAM (nếu RAM đầy thì chạy thuật toán thay thế trang để chọn trang hy sinh, ghi ra đĩa nếu bit <code>Dirty = 1</code>).</li><li>HĐH phát lệnh đọc trang <span class="math-inline">$p$</span> từ đĩa từ/vùng swap nạp vào khung trang <span class="math-inline">$f$</span>.</li><li>HĐH cập nhật Bảng trang (ghi số khung <span class="math-inline">$f$</span>, đặt bit thành <code>v</code>) và cập nhật TLB.</li><li>HĐH khởi động lại (<em>restart</em>) lệnh vừa bị ngắt; khi lệnh thực hiện lại, tra cứu sẽ tìm thấy khung <span class="math-inline">$f$</span> hợp lệ và ghép <span class="math-inline">$\langle f, d \rangle$</span> truy nhập dữ liệu thành công.</li></ol></li></ul></li></ul></li></ol>
+<p><strong>b) Ví dụ chuỗi truy xuất trang để FIFO và LFU loại bỏ cùng <span class="math-inline">$1$</span> trang bộ nhớ (với <span class="math-inline">$5$</span> page frame):</strong></p>
+<ol><li><p><strong>Chọn chuỗi truy xuất trang:</strong><br>
+Xét hệ thống được cấp <span class="math-inline">$5$</span> khung trang vật lý (ban đầu đều trống) và chuỗi gồm <span class="math-inline">$10$</span> lượt truy xuất trang sau:</p><div class="math-display">$$1,\; 2,\; 3,\; 4,\; 5,\; 2,\; 3,\; 4,\; 5,\; 6$$</div></li><li><p><strong>Bảng mô phỏng thuật toán FIFO (Vào trước – Ra trước):</strong></p><ul><li>Nguyên tắc: Khi đầy <span class="math-inline">$5$</span> khung mà xảy ra lỗi trang, chọn thay thế trang đã được nạp vào bộ nhớ <strong>lâu nhất</strong> (đứng đầu hàng đợi FIFO).</li></ul></li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Bước</th><th style="text-align:center"><span class="math-inline">$1$</span></th><th style="text-align:center"><span class="math-inline">$2$</span></th><th style="text-align:center"><span class="math-inline">$3$</span></th><th style="text-align:center"><span class="math-inline">$4$</span></th><th style="text-align:center"><span class="math-inline">$5$</span></th><th style="text-align:center"><span class="math-inline">$6$</span></th><th style="text-align:center"><span class="math-inline">$7$</span></th><th style="text-align:center"><span class="math-inline">$8$</span></th><th style="text-align:center"><span class="math-inline">$9$</span></th><th style="text-align:center"><span class="math-inline">$10$</span></th></tr></thead><tbody><tr><td style="text-align:left"><strong>Trang truy xuất</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$2$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$3$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$4$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$5$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$2$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$3$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$4$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$5$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$6$</span></strong></td></tr><tr><td style="text-align:left"><strong>Khung 1</strong></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>6</code></td></tr><tr><td style="text-align:left"><strong>Khung 2</strong></td><td style="text-align:center">—</td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>2</code></td></tr><tr><td style="text-align:left"><strong>Khung 3</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td><td style="text-align:center"><code>3</code></td></tr><tr><td style="text-align:left"><strong>Khung 4</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center"><code>4</code></td><td style="text-align:center"><code>4</code></td><td style="text-align:center"><code>4</code></td><td style="text-align:center"><code>4</code></td><td style="text-align:center"><code>4</code></td><td style="text-align:center"><code>4</code></td><td style="text-align:center"><code>4</code></td></tr><tr><td style="text-align:left"><strong>Khung 5</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center"><code>5</code></td><td style="text-align:center"><code>5</code></td><td style="text-align:center"><code>5</code></td><td style="text-align:center"><code>5</code></td><td style="text-align:center"><code>5</code></td><td style="text-align:center"><code>5</code></td></tr><tr><td style="text-align:left"><strong>Trạng thái</strong></td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Trúng</td><td style="text-align:center">Trúng</td><td style="text-align:center">Trúng</td><td style="text-align:center">Trúng</td><td style="text-align:center"><strong>Lỗi (Loại <code>1</code>)</strong></td></tr></tbody></table></div>
+<ul><li><strong>Nhận xét FIFO:</strong> Tại bước <span class="math-inline">$10$</span> khi truy xuất trang <code>6</code>, thứ tự nạp vào bộ nhớ từ sớm nhất đến muộn nhất là <code>1, 2, 3, 4, 5</code>, do đó FIFO <strong>loại bỏ trang <code>1</code></strong> để nạp trang <code>6</code>. Tổng số lỗi trang là <span class="math-inline">$6$</span>.</li></ul>
+<ol><li><p><strong>Bảng mô phỏng thuật toán LFU (Ít sử dụng nhất):</strong></p><ul><li>Nguyên tắc: Duy trì bộ đếm số lần truy xuất (<em>tần suất</em>) của từng trang; khi xảy ra lỗi trang và bộ nhớ đầy, chọn thay thế trang đang nằm trong khung trang có <strong>số lần sử dụng ít nhất</strong>.</li></ul></li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Bước</th><th style="text-align:center"><span class="math-inline">$1$</span></th><th style="text-align:center"><span class="math-inline">$2$</span></th><th style="text-align:center"><span class="math-inline">$3$</span></th><th style="text-align:center"><span class="math-inline">$4$</span></th><th style="text-align:center"><span class="math-inline">$5$</span></th><th style="text-align:center"><span class="math-inline">$6$</span></th><th style="text-align:center"><span class="math-inline">$7$</span></th><th style="text-align:center"><span class="math-inline">$8$</span></th><th style="text-align:center"><span class="math-inline">$9$</span></th><th style="text-align:center"><span class="math-inline">$10$</span></th></tr></thead><tbody><tr><td style="text-align:left"><strong>Trang truy xuất</strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$2$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$3$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$4$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$5$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$2$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$3$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$4$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$5$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$6$</span></strong></td></tr><tr><td style="text-align:left"><strong>Khung 1</strong></td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>1</code>(1)</td><td style="text-align:center"><code>6</code>(1)</td></tr><tr><td style="text-align:left"><strong>Khung 2</strong></td><td style="text-align:center">—</td><td style="text-align:center"><code>2</code>(1)</td><td style="text-align:center"><code>2</code>(1)</td><td style="text-align:center"><code>2</code>(1)</td><td style="text-align:center"><code>2</code>(1)</td><td style="text-align:center"><code>2</code>(2)</td><td style="text-align:center"><code>2</code>(2)</td><td style="text-align:center"><code>2</code>(2)</td><td style="text-align:center"><code>2</code>(2)</td><td style="text-align:center"><code>2</code>(2)</td></tr><tr><td style="text-align:left"><strong>Khung 3</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center"><code>3</code>(1)</td><td style="text-align:center"><code>3</code>(1)</td><td style="text-align:center"><code>3</code>(1)</td><td style="text-align:center"><code>3</code>(1)</td><td style="text-align:center"><code>3</code>(2)</td><td style="text-align:center"><code>3</code>(2)</td><td style="text-align:center"><code>3</code>(2)</td><td style="text-align:center"><code>3</code>(2)</td></tr><tr><td style="text-align:left"><strong>Khung 4</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center"><code>4</code>(1)</td><td style="text-align:center"><code>4</code>(1)</td><td style="text-align:center"><code>4</code>(1)</td><td style="text-align:center"><code>4</code>(1)</td><td style="text-align:center"><code>4</code>(2)</td><td style="text-align:center"><code>4</code>(2)</td><td style="text-align:center"><code>4</code>(2)</td></tr><tr><td style="text-align:left"><strong>Khung 5</strong></td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center"><code>5</code>(1)</td><td style="text-align:center"><code>5</code>(1)</td><td style="text-align:center"><code>5</code>(1)</td><td style="text-align:center"><code>5</code>(1)</td><td style="text-align:center"><code>5</code>(2)</td><td style="text-align:center"><code>5</code>(2)</td></tr><tr><td style="text-align:left"><strong>Trạng thái</strong></td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Lỗi</td><td style="text-align:center">Trúng</td><td style="text-align:center">Trúng</td><td style="text-align:center">Trúng</td><td style="text-align:center">Trúng</td><td style="text-align:center"><strong>Lỗi (Loại <code>1</code>)</strong></td></tr></tbody></table></div>
+<p>   <em>(Số trong ngoặc đơn là bộ đếm tần suất sử dụng hiện tại của trang tương ứng trong bảng).</em></p>
+<ul><li><strong>Nhận xét LFU:</strong> Ngay trước bước <span class="math-inline">$10$</span>, tần suất sử dụng của <span class="math-inline">$5$</span> trang đang nằm trong bộ nhớ lần lượt là: <span class="math-inline">$\text{freq}(1) = 1$</span>, <span class="math-inline">$\text{freq}(2) = \text{freq}(3) = \text{freq}(4) = \text{freq}(5) = 2$</span>. Khi truy xuất trang <code>6</code>, trang có tần suất nhỏ nhất duy nhất là trang <code>1</code>, do đó LFU <strong>loại bỏ trang <code>1</code></strong> để nạp trang <code>6</code>. Tổng số lỗi trang là <span class="math-inline">$6$</span>.</li></ul>
+<ol><li><strong>Kết luận:</strong> Với chuỗi truy xuất <span class="math-inline">$1, 2, 3, 4, 5, 2, 3, 4, 5, 6$</span> trên <span class="math-inline">$5$</span> page frame, tại thời điểm cần thay thế trang (bước <span class="math-inline">$10$</span>, nạp trang <code>6</code>), cả <strong>FIFO</strong> và <strong>LFU</strong> đều loại bỏ cùng một trang bộ nhớ là <strong>trang <code>1</code></strong>.</li></ol>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<ul><li>Yếu tố thời gian lượng tử và mức ưu tiên của tiến trình trong lập lịch.</li><li><p>Ví dụ hệ thống file dùng ánh xạ block (kích thước block <span class="math-inline">$8\text{ kbyte}$</span>) khi:</p><ul><li>Tạo file <code>doc1.txt</code> kích thước <span class="math-inline">$10\text{k byte}$</span>.</li><li>Xóa file <code>abc.exe</code>.</li><li>Ghi thêm vào file <code>doc1.txt</code> <span class="math-inline">$8\text{ kbyte}$</span> nữa.</li></ul></li></ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$(0)$</span></th><th style="text-align:center"><span class="math-inline">$(1)\quad \text{Abc.exe (1)}$</span></th><th style="text-align:center"><span class="math-inline">$(2)\quad \text{Abc.exe (0)}$</span></th><th style="text-align:center"><span class="math-inline">$(3)$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$(4)$</span></td><td style="text-align:center"><span class="math-inline">$(5)$</span></td><td style="text-align:center"><span class="math-inline">$(6)$</span></td><td style="text-align:center"><span class="math-inline">$(7)\ \dots$</span></td></tr></tbody></table></div>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Điều phối CPU — Thuật toán Quay vòng (Round Robin), Điều phối theo Độ ưu tiên (Priority Scheduling) và Hàng đợi đa mức có phản hồi (MLFQ) (Chương 2, Mục 3.3; Bản đồ kiến thức Mục 32, 33, 34):</strong> Vai trò của lượng tử thời gian <span class="math-inline">$\tau$</span>, quy tắc chọn <span class="math-inline">$\tau$</span> thực nghiệm, độ ưu tiên tĩnh/động, hai chế độ trưng dụng/không trưng dụng, nạn đói (<em>Starvation</em>) và giải pháp Hóa già (<em>Aging</em>).</li><li><strong>Cài đặt Hệ thống File — Phân phối vùng lưu trữ &amp; Ánh xạ block (Chương 4, Mục 2.1; Bản đồ kiến thức Mục 72):</strong> Cách đánh số block vật lý trên đĩa, tính số block cần cấp theo kích thước block (<span class="math-inline">$8\text{ KB}$</span>), phân mảnh trong ở block cuối, cấp phát và giải phóng block qua từng thao tác tạo/xóa/ghi nối tiếp file.</li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý 1 (Thời gian lượng tử và mức ưu tiên trong lập lịch):</strong> Phân tích tách bạch hai yếu tố: (1) <em>Thời gian lượng tử</em> (<span class="math-inline">$\tau$</span>) trong Round Robin (cơ chế ngắt timer, ảnh hưởng khi <span class="math-inline">$\tau$</span> quá lớn hoặc quá nhỏ, quy tắc <span class="math-inline">$80\%$</span>); (2) <em>Mức ưu tiên</em> trong Priority Scheduling (tiêu chí xác định tĩnh/động, chế độ trưng dụng vs không trưng dụng, hiện tượng nạn đói và kỹ thuật <em>Aging</em>); sau đó nêu sự phối hợp của hai yếu tố này trong <em>MLFQ</em>.</li><li><p><strong>Ý 2 (Ánh xạ block hệ thống file):</strong></p><ul><li>Quan sát kỹ bảng trạng thái đĩa ban đầu: các ô <code>(0)</code>, <code>(1)</code>, <code>(2)</code>, <code>(3)</code>, <code>(4)</code>, <code>(5)</code>, <code>(6)</code>, <code>(7)...</code> là số hiệu <strong>block vật lý</strong> trên đĩa (mỗi block <span class="math-inline">$8\text{ KB}$</span>). Ô <code>(1)</code> chứa <code>Abc.exe (1)</code> và ô <code>(2)</code> chứa <code>Abc.exe (0)</code> biểu thị file <code>Abc.exe</code> đang chiếm <span class="math-inline">$2$</span> block vật lý là <code>(2)</code> (block logic số <span class="math-inline">$0$</span>) và <code>(1)</code> (block logic số <span class="math-inline">$1$</span>); các ô trống <code>(0), (3), (4), (5), (6), (7), ...</code> là các block tự do.</li><li><p>Thực hiện tuần tự <span class="math-inline">$3$</span> thao tác và <strong>vẽ lại bảng trạng thái đĩa + bảng ánh xạ block sau mỗi bước</strong>:</p><ol><li>Tạo <code>doc1.txt</code> (<span class="math-inline">$10\text{ KB}$</span>): cần <span class="math-inline">$\lceil 10/8 \rceil = 2$</span> block <span class="math-inline">$\to$</span> cấp <span class="math-inline">$2$</span> block trống đầu tiên là <code>(0)</code> và <code>(3)</code>.</li><li>Xóa <code>abc.exe</code>: giải phóng các block <code>(2)</code> và <code>(1)</code> về trạng thái trống.</li><li>Ghi thêm <span class="math-inline">$8\text{ KB}$</span> vào <code>doc1.txt</code>: tổng kích thước thành <span class="math-inline">$10 + 8 = 18\text{ KB}$</span>, cần <span class="math-inline">$\lceil 18/8 \rceil = 3$</span> block; phần <span class="math-inline">$6\text{ KB}$</span> còn dư ở cuối block <code>(3)</code> được lấp đầy và cần cấp thêm <span class="math-inline">$1$</span> block mới là block trống nhỏ nhất <code>(1)</code> cho <code>doc1.txt (2)</code>.</li></ol></li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm <code>Abc.exe (1)</code> và <code>Abc.exe (0)</code> là kích thước thay vì chỉ số block logic của file; hoặc cấp phát nhầm thêm <span class="math-inline">$2$</span> block khi ghi thêm <span class="math-inline">$8\text{ KB}$</span> vào <code>doc1.txt</code> mà quên tận dụng <span class="math-inline">$6\text{ KB}$</span> trống còn lại của block cuối <code>doc1.txt (1)</code>, hoặc không vẽ lại bảng đĩa qua từng thao tác.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Yếu tố thời gian lượng tử và mức ưu tiên của tiến trình trong lập lịch:</strong></p>
+<ol><li><p><strong>Yếu tố thời gian lượng tử (<code>Time quantum</code> / <code>Time slice</code>, ký hiệu <span class="math-inline">$\tau$</span>):</strong></p><ul><li><strong>Khái niệm:</strong> Là khoảng thời gian CPU liên tiếp tối đa được cấp cho một tiến trình trong mỗi lượt thực thi ở thuật toán điều phối <strong>Quay vòng (<em>Round Robin — RR</em>)</strong> (thường nằm trong khoảng <span class="math-inline">$10\text{ ms}$</span> đến <span class="math-inline">$100\text{ ms}$</span>).</li><li><strong>Cơ chế hoạt động:</strong> Khi hết <span class="math-inline">$\tau$</span> mà tiến trình vẫn chưa kết thúc (hoặc chưa tự nguyện nhường CPU để làm I/O), bộ định thời (<em>timer</em>) phát sinh ngắt đồng hồ; Hệ điều hành trưng dụng CPU, thực hiện chuyển ngữ cảnh (<em>Context Switch</em>) và đưa tiến trình đó về cuối hàng đợi <code>Ready-queue</code> để nhường lượt cho tiến trình kế tiếp.</li><li><p><strong>Ảnh hưởng của việc lựa chọn giá trị <span class="math-inline">$\tau$</span>:</strong></p><ul><li>Nếu <span class="math-inline">$\tau$</span> <strong>quá lớn</strong>: Hầu hết các tiến trình chạy xong chu kỳ CPU trước khi hết <span class="math-inline">$\tau$</span>, làm thuật toán RR suy biến thành <strong>FCFS</strong>, đánh mất tính phản hồi nhanh của hệ thống phân chia thời gian (<em>time-sharing</em>).</li><li>Nếu <span class="math-inline">$\tau$</span> <strong>quá nhỏ</strong>: Số lần ngắt và chuyển ngữ cảnh (<em>Context Switch</em>) tăng rất cao; vì chuyển ngữ cảnh là chi phí phụ (<em>overhead</em>) thuần túy nên hiệu suất sử dụng CPU hữu ích giảm mạnh.</li><li><strong>Nguyên tắc chọn <span class="math-inline">$\tau$</span> trong thực tế:</strong> Chọn <span class="math-inline">$\tau$</span> lớn hơn nhiều so với thời gian chuyển ngữ cảnh (thường gấp <span class="math-inline">$10$</span>–<span class="math-inline">$100$</span> lần) và theo quy tắc thực nghiệm sao cho <strong>khoảng <span class="math-inline">$80\%$</span> các chu kỳ CPU (<em>CPU bursts</em>) ngắn hơn <span class="math-inline">$\tau$</span></strong>.</li></ul></li></ul></li><li><p><strong>Yếu tố mức ưu tiên (<code>Priority</code>) của tiến trình:</strong></p><ul><li><strong>Khái niệm:</strong> Mỗi tiến trình được gán một giá trị số nguyên biểu thị mức độ ưu tiên (lưu trong PCB). Bộ điều phối luôn chọn cấp CPU cho tiến trình trong <code>Ready-queue</code> có độ ưu tiên cao nhất (quy ước số nhỏ là ưu tiên cao hoặc số lớn là ưu tiên cao tùy hệ điều hành).</li><li><p><strong>Cách xác định độ ưu tiên:</strong></p><ul><li><em>Ưu tiên tĩnh:</em> Xác định cố định khi tạo tiến trình dựa trên thuộc tính nội tại (giới hạn thời gian, nhu cầu bộ nhớ, tỉ lệ I/O so với CPU) hoặc tiêu chí ngoại tại (tiến trình hệ thống hay người dùng, quyền hạn tài khoản...).</li><li><em>Ưu tiên động:</em> Tự động điều chỉnh trong quá trình chạy dựa theo hành vi tiến trình (ví dụ tăng ưu tiên cho tiến trình tương tác/I/O, giảm ưu tiên khi tiến trình dùng hết <span class="math-inline">$\tau$</span>).</li></ul></li><li><p><strong>Hai chế độ điều phối:</strong></p><ul><li><em>Không trưng dụng (Non-preemptive):</em> Tiến trình có độ ưu tiên cao mới đến được xếp lên đầu hàng đợi nhưng phải chờ tiến trình đang chạy tự giải phóng CPU.</li><li><em>Có trưng dụng (Preemptive):</em> Nếu có tiến trình mới đến <code>Ready-queue</code> có độ ưu tiên cao hơn tiến trình đang chạy, Hệ điều hành lập tức trưng dụng CPU để cấp cho tiến trình mới.</li></ul></li><li><strong>Nhược điểm Nạn đói (<code>Starvation</code>) và giải pháp Hóa già (<code>Aging</code>):</strong> Các tiến trình có mức ưu tiên thấp có thể bị bỏ đói vô hạn nếu luôn có tiến trình ưu tiên cao hơn xuất hiện. Để khắc phục, Hệ điều hành áp dụng kỹ thuật <strong>Hóa già (<em>Aging</em>)</strong>: tăng dần độ ưu tiên của những tiến trình đã phải chờ lâu trong <code>Ready-queue</code> để đảm bảo mọi tiến trình đều được thực thi sau một thời gian hữu hạn.</li></ul></li><li><strong>Phối hợp cả hai yếu tố trong lập lịch hiện đại:</strong><br>
+Trong các bộ lập lịch thực tế như <strong>Hàng đợi đa mức có phản hồi (<em>MLFQ</em>)</strong>, mức ưu tiên dùng để phân tầng hàng đợi và quyết định quyền được chạy trước, còn thời gian lượng tử <span class="math-inline">$\tau$</span> dùng để giới hạn thời gian chiếm dụng CPU ở mỗi mức (ví dụ hàng đợi ưu tiên cao <span class="math-inline">$Q_0$</span> dùng <span class="math-inline">$\tau = 8\text{ ms}$</span>, nếu chạy hết <span class="math-inline">$\tau$</span> mà chưa xong thì hạ xuống hàng đợi ưu tiên thấp hơn <span class="math-inline">$Q_1$</span> với <span class="math-inline">$\tau = 16\text{ ms}$</span>, rồi xuống <span class="math-inline">$Q_2$</span> dùng <code>FCFS</code>).</li></ol>
+<p><strong>b) Mô phỏng hệ thống file dùng ánh xạ block (kích thước block <span class="math-inline">$= 8\text{ KB}$</span>):</strong></p>
+<ul><li><p><strong>Quy ước ban đầu từ bảng đề bài:</strong></p><ul><li>Mỗi ô <span class="math-inline">$(i)$</span> biểu diễn block vật lý thứ <span class="math-inline">$i$</span> trên đĩa có kích thước <span class="math-inline">$8\text{ KB}$</span> (<span class="math-inline">$8192\text{ bytes}$</span>).</li><li>Ký hiệu <code>TenFile (k)</code> trong ô <span class="math-inline">$(i)$</span> cho biết block vật lý <span class="math-inline">$(i)$</span> đang lưu <strong>block logic thứ <span class="math-inline">$k$</span></strong> (đánh số từ <span class="math-inline">$0$</span>) của tệp <code>TenFile</code>; các ô để trống <code>(0), (3), (4), (5), (6), (7), ...</code> là các block tự do, khi cấp phát mới hệ thống chọn các block trống có chỉ số nhỏ nhất trước.</li><li>Trạng thái ban đầu: <code>Abc.exe</code> chiếm <span class="math-inline">$2$</span> block vật lý là <code>(2)</code> (chứa <code>Abc.exe (0)</code>) và <code>(1)</code> (chứa <code>Abc.exe (1)</code>). Bảng ánh xạ của <code>Abc.exe</code> là <code>[2, 1]</code>.</li></ul></li></ul>
+<ol><li><p><strong>Bước 1 — Tạo file <code>doc1.txt</code> kích thước <span class="math-inline">$10\text{ KB}$</span>:</strong></p><p>Trạng thái đĩa sau Bước 1:</p><ul><li><p>Số block cần cấp cho <code>doc1.txt</code>:</p><p><em>(trong đó <code>doc1.txt (0)</code> chứa <span class="math-inline">$8\text{ KB}$</span> đầu và <code>doc1.txt (1)</code> chứa <span class="math-inline">$2\text{ KB}$</span> tiếp theo, còn dư <span class="math-inline">$8 - 2 = 6\text{ KB}$</span> trống ở cuối block thứ hai)</em>.</p><div class="math-display">$$\left\lceil \frac{10\text{ KB}}{8\text{ KB}} \right\rceil = 2\text{ blocks}$$</div></li><li>Hai block trống đầu tiên trên đĩa là <code>(0)</code> và <code>(3)</code> (vì <code>(1)</code> và <code>(2)</code> đang thuộc về <code>Abc.exe</code>).</li><li>Hệ thống cấp phát: <code>(0)</code> <span class="math-inline">$\leftarrow$</span> <code>doc1.txt (0)</code>, <code>(3)</code> <span class="math-inline">$\leftarrow$</span> <code>doc1.txt (1)</code>.</li><li>Bảng ánh xạ block của <code>doc1.txt</code>: <code>0 -&gt; (0)</code>, <code>1 -&gt; (3)</code> (danh sách block: <code>[0, 3]</code>).</li></ul></li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$(0)\quad \text{doc1.txt (0)}$</span></th><th style="text-align:center"><span class="math-inline">$(1)\quad \text{Abc.exe (1)}$</span></th><th style="text-align:center"><span class="math-inline">$(2)\quad \text{Abc.exe (0)}$</span></th><th style="text-align:center"><span class="math-inline">$(3)\quad \text{doc1.txt (1)}$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$(4)$</span></td><td style="text-align:center"><span class="math-inline">$(5)$</span></td><td style="text-align:center"><span class="math-inline">$(6)$</span></td><td style="text-align:center"><span class="math-inline">$(7)\ \dots$</span></td></tr></tbody></table></div>
+<ol><li><p><strong>Bước 2 — Xóa file <code>abc.exe</code> (<code>Abc.exe</code>):</strong></p><p>Trạng thái đĩa sau Bước 2:</p><ul><li>Hệ thống xóa mục quản lý của <code>Abc.exe</code> và giải phóng các block vật lý đang được cấp phát cho tệp này là <code>(2)</code> và <code>(1)</code> về trạng thái tự do (trống).</li><li>Các block của <code>doc1.txt</code> là <code>(0)</code> và <code>(3)</code> vẫn giữ nguyên.</li></ul></li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$(0)\quad \text{doc1.txt (0)}$</span></th><th style="text-align:center"><span class="math-inline">$(1)$</span></th><th style="text-align:center"><span class="math-inline">$(2)$</span></th><th style="text-align:center"><span class="math-inline">$(3)\quad \text{doc1.txt (1)}$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$(4)$</span></td><td style="text-align:center"><span class="math-inline">$(5)$</span></td><td style="text-align:center"><span class="math-inline">$(6)$</span></td><td style="text-align:center"><span class="math-inline">$(7)\ \dots$</span></td></tr></tbody></table></div>
+<ol><li><p><strong>Bước 3 — Ghi thêm vào file <code>doc1.txt</code> <span class="math-inline">$8\text{ KB}$</span> nữa:</strong></p><p>Trạng thái đĩa sau Bước 3:</p><ul><li><p>Sau khi ghi nối tiếp <span class="math-inline">$8\text{ KB}$</span>, tổng kích thước của <code>doc1.txt</code> trở thành:</p><div class="math-display">$$10\text{ KB} + 8\text{ KB} = 18\text{ KB}.$$</div></li><li><p>Tổng số block cần thiết cho <code>doc1.txt</code> lúc này là:</p><div class="math-display">$$\left\lceil \frac{18\text{ KB}}{8\text{ KB}} \right\rceil = 3\text{ blocks}.$$</div></li><li>Cụ thể: <span class="math-inline">$6\text{ KB}$</span> đầu của phần dữ liệu mới được ghi vào <span class="math-inline">$6\text{ KB}$</span> còn trống trong block <code>(3)</code> (lấp đầy <code>doc1.txt (1)</code> thành <span class="math-inline">$8\text{ KB}$</span>); phần còn lại <span class="math-inline">$8 - 6 = 2\text{ KB}$</span> được lưu vào <strong><span class="math-inline">$1$</span> block mới</strong> là block trống có chỉ số nhỏ nhất hiện tại trên đĩa: block <code>(1)</code> <span class="math-inline">$\leftarrow$</span> <code>doc1.txt (2)</code> (còn dư <span class="math-inline">$6\text{ KB}$</span> phân mảnh trong ở block cuối).</li><li>Bảng ánh xạ block cuối cùng của <code>doc1.txt</code>: <code>0 -&gt; (0)</code>, <code>1 -&gt; (3)</code>, <code>2 -&gt; (1)</code> (danh sách block: <code>[0, 3, 1]</code>).</li></ul></li></ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$(0)\quad \text{doc1.txt (0)}$</span></th><th style="text-align:center"><span class="math-inline">$(1)\quad \text{doc1.txt (2)}$</span></th><th style="text-align:center"><span class="math-inline">$(2)$</span></th><th style="text-align:center"><span class="math-inline">$(3)\quad \text{doc1.txt (1)}$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$(4)$</span></td><td style="text-align:center"><span class="math-inline">$(5)$</span></td><td style="text-align:center"><span class="math-inline">$(6)$</span></td><td style="text-align:center"><span class="math-inline">$(7)\ \dots$</span></td></tr></tbody></table></div>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<ul><li>Một số nhược điểm của Linux.</li><li>Cú pháp lệnh trong Linux/UNIX, cho ví dụ.</li></ul>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Kiến thức mở rộng về Hệ điều hành Linux/UNIX (ngoài giáo trình C1–C5, theo quy định <code>hust-exam-solver</code>):</strong> Đặc điểm thực tế của hệ sinh thái Linux (giao diện quản trị, trình điều khiển phần cứng, phần mềm thương mại/game, sự phân mảnh bản phân phối, mô hình hỗ trợ và kiến trúc nhân monolithic) cùng cú pháp chuẩn dòng lệnh POSIX/Shell trong Linux/UNIX.</li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý 1 (Nhược điểm của Linux):</strong> Trình bày rõ ràng <span class="math-inline">$5$</span>–<span class="math-inline">$6$</span> nhược điểm thực tế, mang tính kỹ thuật và hệ sinh thái của Linux (tránh nêu cảm tính chung chung): độ dốc học tập với giao diện dòng lệnh, hỗ trợ phần cứng/driver từ hãng sản xuất, thiếu phần mềm thương mại và game gốc, sự phân mảnh giữa nhiều bản phân phối (<em>distro</em>), và đặc thù hỗ trợ kỹ thuật / rủi ro từ nhân nguyên khối (<em>monolithic</em>).</li><li><strong>Ý 2 (Cú pháp lệnh trong Linux/UNIX &amp; ví dụ):</strong> Nêu chuẩn mẫu <code>tên_lệnh [tùy_chọn] [đối_số]</code>, giải thích vai trò từng thành phần (tính phân biệt chữ hoa/thường, tùy chọn ngắn <code>-x</code> vs tùy chọn dài <code>--xxx</code>, cách gộp tùy chọn ngắn, đối số đầu vào/đích, các ký tự nối/chuyển hướng cơ bản như <code>;</code>, <code>|</code>, <code>&gt;</code>, <code>&lt;</code>), rồi đưa ra các ví dụ cụ thể kèm phân tích từng thành phần.</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ liệt kê tên nhược điểm quá vắn tắt mà không giải thích nguyên nhân; viết sai cú pháp lệnh (ví dụ quên phân biệt tùy chọn và đối số, hoặc viết ví dụ nhưng không chỉ rõ đâu là lệnh, đâu là tùy chọn, đâu là đối số).</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Một số nhược điểm của hệ điều hành Linux:</strong></p>
+<ol><li><strong>Khó tiếp cận với người dùng phổ thông (độ dốc học tập cao):</strong> Nhiều thao tác cấu hình hệ thống, quản trị mạng, phân quyền và khắc phục sự cố trong Linux đòi hỏi làm việc qua giao diện dòng lệnh (<em>Command Line Interface — Shell</em>) và chỉnh sửa trực tiếp các tệp cấu hình văn bản (trong <code>/etc/</code>), kém trực quan hơn so với các tác vụ đồ họa mặc định trên Windows hoặc macOS.</li><li><strong>Hệ sinh thái phần mềm thương mại và trò chơi (Games) còn hạn chế:</strong> Nhiều bộ phần mềm chuyên ngành phổ biến (như Adobe Creative Cloud, Microsoft Office bản cài đặt đầy đủ, phần mềm CAD/kế toán chuyên dụng) và nhiều trò chơi AAA không hỗ trợ chạy trực tiếp (<em>native</em>) trên Linux, buộc người dùng phải chạy qua lớp tương thích (Wine, Proton) hoặc máy ảo với hiệu năng và độ ổn định không đồng đều.</li><li><strong>Hỗ trợ phần cứng và trình điều khiển (<em>Drivers</em>) từ nhà sản xuất chậm hoặc thiếu:</strong> Một số hãng phần cứng (card đồ họa rời, card Wi-Fi mới, máy in, bảng vẽ, thiết bị ngoại vi chuyên dụng) ưu tiên phát triển driver cho Windows/macOS và không cung cấp driver chính thức hoặc thông số mở cho Linux, gây khó khăn khi cài đặt trên phần cứng đời mới.</li><li><strong>Sự phân mảnh giữa nhiều bản phân phối (<em>Distributions</em>):</strong> Linux có hàng trăm bản phân phối khác nhau (Ubuntu, Debian, Fedora, Arch Linux, RHEL...) sử dụng các trình quản lý gói khác nhau (<code>apt</code>, <code>dnf</code>/<code>yum</code>, <code>pacman</code>...), thư viện và vị trí tệp cấu hình có thể sai khác, làm tăng chi phí đóng gói/kiểm thử phần mềm và gây bỡ ngỡ cho người dùng khi chuyển đổi giữa các bản phân phối.</li><li><strong>Khó khăn về hỗ trợ kỹ thuật chính thức và trách nhiệm bảo hành:</strong> Phần lớn các bản phân phối Linux miễn phí dựa vào cộng đồng; khi gặp sự cố nghiêm trọng, người dùng thường phải tự tra cứu hoặc nhờ diễn đàn cộng đồng hỗ trợ (trừ khi sử dụng các gói hỗ trợ thương mại trả phí như Red Hat Enterprise Linux hoặc SUSE Linux Enterprise).</li><li><strong>Đặc thù của nhân nguyên khối (<em>Monolithic</em>) và rủi ro cấu hình sai quyền:</strong> Dù hỗ trợ nạp động mô-đun nhân (<em>LKM</em>), nhân Linux vẫn mang kiến trúc nguyên khối nên lỗi ở một driver/mô-đun bên thứ ba trong không gian nhân có thể gây treo toàn hệ thống (<em>kernel panic</em>); ngoài ra nếu người quản trị lạm dụng quyền <code>root</code>/<code>sudo</code> hoặc cấp quyền rộng quá mức (như <code>chmod 777</code>) sẽ dễ làm suy giảm tính bảo mật vốn có của hệ thống.</li></ol>
+<p><strong>b) Cú pháp lệnh trong Linux/UNIX và ví dụ:</strong></p>
+<ol><li><strong>Cú pháp tổng quát của một dòng lệnh trong Shell (Linux/UNIX):</strong></li></ol>
+<pre class="diagram"><code>tên_lệnh  [tùy_chọn]  [đối_số]</code></pre>
+<p>   <em>(Trong tài liệu tiếng Anh: <code>command [options] [arguments]</code>, trong đó cặp dấu ngoặc vuông <code>[...]</code> biểu thị thành phần không bắt buộc).</em></p>
+<ul><li><strong><code>tên_lệnh</code> (<code>command</code>):</strong> Tên tệp chương trình thực thi hoặc lệnh nội trú của Shell (<em>built-in</em>). Đây là thành phần <strong>bắt buộc</strong>; Linux/UNIX <strong>phân biệt chữ hoa và chữ thường</strong> (<em>case-sensitive</em>, ví dụ <code>ls</code> hợp lệ còn <code>LS</code> là lệnh khác hoặc báo lỗi).</li><li><p><strong><code>[tùy_chọn]</code> (<code>options</code> / <code>flags</code>):</strong> Dùng để điều chỉnh hành vi hoặc định dạng đầu ra của lệnh:</p><ul><li><em>Tùy chọn ngắn (short options):</em> Bắt đầu bằng một dấu gạch ngang <code>-</code> kèm một ký tự (ví dụ <code>-l</code>, <code>-a</code>). Nhiều tùy chọn ngắn có thể viết gộp sau một dấu <code>-</code> (ví dụ <code>-la</code> tương đương <code>-l -a</code>).</li><li><em>Tùy chọn dài (long options):</em> Bắt đầu bằng hai dấu gạch ngang <code>--</code> kèm tên đầy đủ dễ đọc (ví dụ <code>--all</code>, <code>--human-readable</code>).</li></ul></li><li><strong><code>[đối_số]</code> (<code>arguments</code>):</strong> Đối tượng mà lệnh tác động tới (tên tệp, đường dẫn thư mục, tên người dùng, chuỗi mẫu tìm kiếm, giá trị tham số cho tùy chọn...). Các thành phần trên dòng lệnh được phân tách nhau bằng một hoặc nhiều khoảng trắng (<em>space</em> / <em>tab</em>).</li><li><strong>Mở rộng ghép lệnh trên Shell:</strong> Có thể kết hợp nhiều lệnh trên một dòng bằng toán tử <code>;</code> (chạy tuần tự), <code>&amp;&amp;</code> (chạy lệnh sau nếu lệnh trước thành công), <code>||</code> (chạy lệnh sau nếu lệnh trước thất bại), toán tử chuyển hướng (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>) và đường ống (<code>|</code> — truyền đầu ra chuẩn của lệnh trước sang đầu vào chuẩn của lệnh sau).</li></ul>
+<ol><li><p><strong>Ví dụ minh họa cụ thể:</strong></p><ul><li><p><strong>Ví dụ 1: Liệt kê chi tiết toàn bộ tệp và thư mục trong <code>/home/user</code></strong></p><pre class="diagram"><code>     ls -la /home/user</code></pre><ul><li><code>ls</code>: <strong>tên lệnh</strong> (liệt kê nội dung thư mục).</li><li><code>-la</code>: <strong>tùy chọn</strong> gộp từ <code>-l</code> (hiển thị dạng danh sách chi tiết gồm quyền truy nhập, số liên kết, chủ sở hữu, kích thước, thời gian sửa đổi) và <code>-a</code> (hiển thị cả các tệp ẩn có tên bắt đầu bằng dấu <code>.</code>).</li><li><code>/home/user</code>: <strong>đối số</strong> (đường dẫn thư mục cần liệt kê).</li></ul></li><li><p><strong>Ví dụ 2: Sao chép đệ quy cả thư mục nguồn sang thư mục đích</strong></p><pre class="diagram"><code>     cp -r /home/user/docs /home/user/backup</code></pre><ul><li><code>cp</code>: <strong>tên lệnh</strong> (sao chép tệp/thư mục).</li><li><code>-r</code>: <strong>tùy chọn</strong> (sao chép đệ quy toàn bộ thư mục con và các tệp bên trong).</li><li><code>/home/user/docs</code> và <code>/home/user/backup</code>: hai <strong>đối số</strong> (đường dẫn nguồn và đường dẫn đích).</li></ul></li><li><p><strong>Ví dụ 3: Thay đổi quyền truy nhập tệp bằng <code>chmod</code></strong></p><pre class="diagram"><code>     chmod 755 run.sh</code></pre><ul><li><code>chmod</code>: <strong>tên lệnh</strong> (thay đổi quyền truy nhập).</li><li><code>755</code> và <code>run.sh</code>: hai <strong>đối số</strong> (không có tùy chọn <code>-...</code>), trong đó <code>755</code> quy định quyền ở hệ bát phân (<code>rwxr-xr-x</code>: chủ sở hữu có toàn quyền đọc/ghi/thực thi, nhóm và người dùng khác có quyền đọc và thực thi) áp dụng cho tệp <code>run.sh</code>.</li></ul></li><li><p><strong>Ví dụ 4: Lệnh kết hợp đường ống (<code>|</code>) và tìm kiếm văn bản</strong></p><pre class="diagram"><code>     grep -i &quot;error&quot; /var/log/syslog | head -n 5</code></pre><ul><li>Lệnh 1: <code>grep</code> là <strong>tên lệnh</strong>, <code>-i</code> là <strong>tùy chọn</strong> (tìm kiếm không phân biệt hoa/thường), <code>&quot;error&quot;</code> và <code>/var/log/syslog</code> là các <strong>đối số</strong> (từ khóa cần tìm và tệp nhật ký nguồn).</li><li>Toán tử <code>|</code> chuyển toàn bộ kết quả tìm thấy sang lệnh 2 (<code>head</code> với tùy chọn <code>-n</code> và đối số <code>5</code>) để chỉ lấy <span class="math-inline">$5$</span> dòng đầu tiên.</li></ul></li></ul></li></ol>
+    </main>
+  </div>
+</body>
+</html>

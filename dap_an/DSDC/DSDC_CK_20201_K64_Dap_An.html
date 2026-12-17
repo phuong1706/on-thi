@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Kỳ 20201 (K64) — Đại Số Đại Cương (MI2150)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h2" href="#sec-2">Đề Kỳ 20201 (<code>DSDC_CK_20201_K64.pdf</code>)</a>
+<a class="toc-h3" href="#sec-3">Câu 1 (2đ)</a>
+<a class="toc-h3" href="#sec-8">Câu 2 (3đ)</a>
+<a class="toc-h3" href="#sec-13">Câu 3 (2đ)</a>
+<a class="toc-h3" href="#sec-18">Câu 4 (2đ)</a>
+<a class="toc-h3" href="#sec-23">Câu 5 (1đ)</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Kỳ 20201 (K64) — Đại Số Đại Cương (MI2150)</h1>
+<blockquote><p><strong>Đề thi gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Đề thi\Đại số đại cương (MI2150)\Cuối kỳ\DSDC_CK_20201_K64.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\DSDC\</code> (<code>B1</code>–<code>B19</code>) và <code>Dai_so_dai_cuong_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h2 id="sec-2">Đề Kỳ 20201 (<code>DSDC_CK_20201_K64.pdf</code>)</h2>
+<h3 id="sec-3" class="q-title">Câu 1 (2đ)</h3>
+<h4 id="sec-4" class="sub-head sub-de">1. Đề bài</h4>
+<p>a) Chứng minh tập hợp <span class="math-inline">$G = \left\{\begin{bmatrix} x &amp; x \\ x &amp; x \end{bmatrix} \;\middle|\; x \in \mathbb{R},\ x \neq 0\right\}$</span> là một nhóm với phép nhân ma trận.<br>
+b) Cho <span class="math-inline">$G$</span> là một nhóm với phép nhân modulo <span class="math-inline">$56$</span>. Biết <span class="math-inline">$|G| = 12$</span> và <span class="math-inline">$5; 15 \in G$</span>. Xác định tất cả các phần tử của <span class="math-inline">$G$</span>.</p>
+<h4 id="sec-5" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa nhóm (Bài giảng <code>B7</code>):</strong> Tập hợp <span class="math-inline">$G$</span> cùng phép toán hai ngôi <span class="math-inline">$*$</span> là một nhóm nếu thỏa mãn <span class="math-inline">$4$</span> điều kiện:</p>
+<ol><li>Tính đóng (<span class="math-inline">$\forall A, B \in G,\ A * B \in G$</span>);</li><li>Tính kết hợp (<span class="math-inline">$\forall A, B, C \in G,\ (A * B) * C = A * (B * C)$</span>);</li><li>Tồn tại phần tử đơn vị <span class="math-inline">$E \in G$</span> sao cho <span class="math-inline">$\forall A \in G,\ E * A = A * E = A$</span>;</li><li>Tồn tại phần tử nghịch đảo (<span class="math-inline">$\forall A \in G,\ \exists A^{-1} \in G:\ A * A^{-1} = A^{-1} * A = E$</span>).</li></ol></li><li><p><strong>Nhóm con sinh bởi phần tử và Định lý Lagrange (Bài giảng <code>B7</code>, <code>B11</code>):</strong></p>
+<ul><li>Mọi nhóm con của một nhóm đều phải chứa phần tử đơn vị <span class="math-inline">$e$</span>, và đóng dưới phép toán của nhóm.</li><li>Nếu <span class="math-inline">$H$</span> là nhóm con của <span class="math-inline">$G$</span> và <span class="math-inline">$g \in G \setminus H$</span>, thì lớp kề <span class="math-inline">$gH = \{gh \mid h \in H\}$</span> có đúng <span class="math-inline">$|H|$</span> phần tử và hoàn toàn rời với <span class="math-inline">$H$</span> (<span class="math-inline">$gH \cap H = \emptyset$</span>).</li></ul></li></ul>
+<h4 id="sec-6" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Ý (a) chứng minh tập ma trận suy biến (<span class="math-inline">$\det = 0$</span>) vẫn tạo thành nhóm nhân (với phần tử đơn vị <em>không phải</em> ma trận đơn vị <span class="math-inline">$I_2$</span>!); ý (b) xác định một nhóm con cấp <span class="math-inline">$12$</span> của <span class="math-inline">$\mathbb{Z}_{56}^{\times}$</span> từ hai phần tử <span class="math-inline">$5, 15$</span>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): ký hiệu <span class="math-inline">$A(x) = \begin{bmatrix} x &amp; x \\ x &amp; x \end{bmatrix}$</span>. Tính <span class="math-inline">$A(x)A(y) = A(2xy)$</span>. Vì <span class="math-inline">$x, y \neq 0 \implies 2xy \neq 0$</span> nên có tính đóng; phép nhân ma trận vuông cấp <span class="math-inline">$2$</span> tự động có tính kết hợp; giải <span class="math-inline">$A(x)A(e) = A(x) \iff 2xe = x \implies e = \frac{1}{2}$</span> (lưu ý <span class="math-inline">$E = A(1/2) \neq I_2$</span>); giải <span class="math-inline">$A(x)A(y) = A(1/2) \iff 2xy = \frac{1}{2} \implies y = \frac{1}{4x} \neq 0$</span>.</li><li>Ý (b): trước hết xác định phần tử đơn vị <span class="math-inline">$e$</span> của nhóm <span class="math-inline">$G$</span> (vì <span class="math-inline">$5 \in G$</span> và <span class="math-inline">$\gcd(5, 56) = 1$</span>, từ <span class="math-inline">$5e \equiv 5 \pmod{56}$</span> suy ra <span class="math-inline">$e = 1$</span>). Sau đó tính các lũy thừa của <span class="math-inline">$5$</span> modulo <span class="math-inline">$56$</span> để thu được nhóm con cyclic <span class="math-inline">$\langle 5 \rangle$</span> gồm <span class="math-inline">$6$</span> phần tử. Vì <span class="math-inline">$15 \notin \langle 5 \rangle$</span> và <span class="math-inline">$|G| = 12 = 2 \cdot 6$</span>, lớp kề <span class="math-inline">$15 \cdot \langle 5 \rangle$</span> (modulo <span class="math-inline">$56$</span>) cho thêm đúng <span class="math-inline">$6$</span> phần tử mới nữa, đủ <span class="math-inline">$12$</span> phần tử của <span class="math-inline">$G$</span>!</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý (a), nhầm phần tử đơn vị là <span class="math-inline">$I_2$</span> rồi kết luận sai không có đơn vị, hoặc quên chỉ ra <span class="math-inline">$2xy \neq 0$</span> và <span class="math-inline">$\frac{1}{4x} \neq 0$</span>; ở ý (b), quên giải thích tại sao phần tử đơn vị của <span class="math-inline">$G$</span> phải là <span class="math-inline">$1$</span> (trên lý thuyết một tập con vẫn có thể có đơn vị khác <span class="math-inline">$1$</span> nếu phần tử trong <span class="math-inline">$G$</span> không nguyên tố cùng nhau với <span class="math-inline">$56$</span>, nên phải dùng <span class="math-inline">$\gcd(5, 56) = 1$</span>).</li></ul>
+<h4 id="sec-7" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Chứng minh <span class="math-inline">$G$</span> là một nhóm với phép nhân ma trận:</strong></p>
+<p>Đặt ký hiệu <span class="math-inline">$A(x) = \begin{bmatrix} x &amp; x \\ x &amp; x \end{bmatrix}$</span> với <span class="math-inline">$x \in \mathbb{R} \setminus \{0\}$</span>. Khi đó <span class="math-inline">$G = \{A(x) \mid x \in \mathbb{R},\ x \neq 0\}$</span>.</p>
+<p>Kiểm tra đầy đủ <span class="math-inline">$4$</span> điều kiện của nhóm:</p>
+<ol><li><p><strong>Tính đóng:</strong> Với mọi <span class="math-inline">$A(x), A(y) \in G$</span> (<span class="math-inline">$x \neq 0,\ y \neq 0$</span>), ta có:</p>
+<div class="math-display">$$A(x) A(y) = \begin{bmatrix} x &amp; x \\ x &amp; x \end{bmatrix} \begin{bmatrix} y &amp; y \\ y &amp; y \end{bmatrix} = \begin{bmatrix} 2xy &amp; 2xy \\ 2xy &amp; 2xy \end{bmatrix} = A(2xy).$$</div>
+<p>Vì <span class="math-inline">$x \neq 0$</span> và <span class="math-inline">$y \neq 0$</span> nên <span class="math-inline">$2xy \neq 0$</span> và <span class="math-inline">$2xy \in \mathbb{R}$</span>, suy ra <span class="math-inline">$A(2xy) \in G$</span>. Vậy phép nhân ma trận là phép toán hai ngôi đóng trên <span class="math-inline">$G$</span>.</p></li><li><p><strong>Tính kết hợp:</strong> Phép nhân các ma trận vuông cấp <span class="math-inline">$2$</span> trên <span class="math-inline">$\mathbb{R}$</span> có tính kết hợp, nên với mọi <span class="math-inline">$A(x), A(y), A(z) \in G$</span>:</p>
+<div class="math-display">$$\big(A(x) A(y)\big) A(z) = A(x) \big(A(y) A(z)\big).$$</div></li><li><p><strong>Phần tử đơn vị:</strong> Chọn <span class="math-inline">$E = A\!\left(\dfrac{1}{2}\right) = \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix}$</span>. Vì <span class="math-inline">$\dfrac{1}{2} \in \mathbb{R} \setminus \{0\}$</span> nên <span class="math-inline">$E \in G$</span>.<br>
+Với mọi <span class="math-inline">$A(x) \in G$</span>, ta có:</p>
+<div class="math-display">$$A(x) E = A\!\left(2 \cdot x \cdot \frac{1}{2}\right) = A(x), \qquad E A(x) = A\!\left(2 \cdot \frac{1}{2} \cdot x\right) = A(x).$$</div>
+<p>Vậy <span class="math-inline">$E = A\!\left(\dfrac{1}{2}\right)$</span> là phần tử đơn vị của <span class="math-inline">$G$</span>.</p></li><li><p><strong>Phần tử nghịch đảo:</strong> Với mỗi <span class="math-inline">$A(x) \in G$</span> (<span class="math-inline">$x \neq 0$</span>), đặt <span class="math-inline">$B = A\!\left(\dfrac{1}{4x}\right) = \begin{bmatrix} \frac{1}{4x} &amp; \frac{1}{4x} \\ \frac{1}{4x} &amp; \frac{1}{4x} \end{bmatrix}$</span>. Vì <span class="math-inline">$x \neq 0$</span> nên <span class="math-inline">$\dfrac{1}{4x} \in \mathbb{R} \setminus \{0\}$</span>, do đó <span class="math-inline">$B \in G$</span>. Ta kiểm tra:</p>
+<div class="math-display">$$A(x) B = A\!\left(2 \cdot x \cdot \frac{1}{4x}\right) = A\!\left(\frac{1}{2}\right) = E, \qquad B A(x) = A\!\left(2 \cdot \frac{1}{4x} \cdot x\right) = A\!\left(\frac{1}{2}\right) = E.$$</div>
+<p>Vậy mọi phần tử <span class="math-inline">$A(x) \in G$</span> đều có nghịch đảo <span class="math-inline">$A(x)^{-1} = A\!\left(\dfrac{1}{4x}\right) \in G$</span>.</p></li></ol>
+<p>Từ <span class="math-inline">$4$</span> điều kiện trên, suy ra <span class="math-inline">$(G, \cdot)$</span> là một nhóm (hơn nữa là nhóm Abel).</p>
+<p><strong>b) Xác định tất cả các phần tử của nhóm <span class="math-inline">$G$</span>:</strong></p>
+<p><em>(Ký hiệu các phần tử của <span class="math-inline">$\mathbb{Z}_{56}$</span> bằng đại diện nguyên trong <span class="math-inline">$\{0, 1, \dots, 55\}$</span> với phép nhân theo modulo <span class="math-inline">$56$</span>).</em></p>
+<ol><li><strong>Xác định phần tử đơn vị <span class="math-inline">$e$</span> của <span class="math-inline">$G$</span>:</strong><br>
+Vì <span class="math-inline">$5 \in G$</span> và <span class="math-inline">$e \in G$</span> là phần tử đơn vị của <span class="math-inline">$G$</span>, ta có <span class="math-inline">$5 \cdot e \equiv 5 \pmod{56} \iff 5(e - 1) \equiv 0 \pmod{56}$</span>.<br>
+Vì <span class="math-inline">$\gcd(5, 56) = 1$</span>, suy ra <span class="math-inline">$56 \mid (e - 1)$</span>, và do <span class="math-inline">$e \in \{0, 1, \dots, 55\}$</span> nên <span class="math-inline">$e = 1$</span>.</li></ol>
+<ol><li><p><strong>Tìm nhóm con cyclic <span class="math-inline">$H = \langle 5 \rangle$</span> sinh bởi <span class="math-inline">$5$</span> trong <span class="math-inline">$G$</span>:</strong><br>
+Tính lần lượt các lũy thừa của <span class="math-inline">$5$</span> modulo <span class="math-inline">$56$</span>:</p>
+<ul><li><span class="math-inline">$5^1 \equiv 5 \pmod{56}$</span>;</li><li><span class="math-inline">$5^2 = 25 \equiv 25 \pmod{56}$</span>;</li><li><span class="math-inline">$5^3 \equiv 25 \cdot 5 = 125 = 2 \cdot 56 + 13 \equiv 13 \pmod{56}$</span>;</li><li><span class="math-inline">$5^4 \equiv 13 \cdot 5 = 65 = 56 + 9 \equiv 9 \pmod{56}$</span>;</li><li><span class="math-inline">$5^5 \equiv 9 \cdot 5 = 45 \equiv 45 \pmod{56}$</span>;</li><li><p><span class="math-inline">$5^6 \equiv 45 \cdot 5 = 225 = 4 \cdot 56 + 1 \equiv 1 \pmod{56}$</span>.<br>
+Do đó nhóm con <span class="math-inline">$H = \langle 5 \rangle$</span> có <span class="math-inline">$6$</span> phần tử:</p>
+<div class="math-display">$$H = \{1,\; 5,\; 25,\; 13,\; 9,\; 45\} \subseteq G.$$</div></li></ul></li></ol>
+<ol><li><p><strong>Tìm <span class="math-inline">$6$</span> phần tử còn lại của <span class="math-inline">$G$</span> qua phần tử <span class="math-inline">$15 \in G$</span>:</strong><br>
+Ta thấy <span class="math-inline">$15 \in G$</span> và <span class="math-inline">$15 \notin H$</span>, suy ra lớp kề <span class="math-inline">$15 \cdot H = \{15h \bmod 56 \mid h \in H\} \subseteq G$</span> hoàn toàn rời với <span class="math-inline">$H$</span> (<span class="math-inline">$15 \cdot H \cap H = \emptyset$</span>) và có đúng <span class="math-inline">$|15 \cdot H| = |H| = 6$</span> phần tử:</p>
+<ul><li><span class="math-inline">$15 \cdot 1 \equiv 15 \pmod{56}$</span>;</li><li><span class="math-inline">$15 \cdot 5 = 75 = 56 + 19 \equiv 19 \pmod{56}$</span>;</li><li><span class="math-inline">$15 \cdot 25 = 375 = 6 \cdot 56 + 39 \equiv 39 \pmod{56}$</span>;</li><li><span class="math-inline">$15 \cdot 13 = 195 = 3 \cdot 56 + 27 \equiv 27 \pmod{56}$</span>;</li><li><span class="math-inline">$15 \cdot 9 = 135 = 2 \cdot 56 + 23 \equiv 23 \pmod{56}$</span>;</li><li><span class="math-inline">$15 \cdot 45 = 675 = 12 \cdot 56 + 3 \equiv 3 \pmod{56}$</span>.</li></ul>
+<p>Do đó <span class="math-inline">$15 \cdot H = \{15,\; 19,\; 39,\; 27,\; 23,\; 3\} \subseteq G$</span>.<br>
+Vì <span class="math-inline">$H \cup (15 \cdot H) \subseteq G$</span> và <span class="math-inline">$|H \cup (15 \cdot H)| = 6 + 6 = 12 = |G|$</span>, nên hợp hai tập này chính là toàn bộ nhóm <span class="math-inline">$G$</span>.</p></li></ol>
+<p><em>(Kiểm chứng tính đóng: vì <span class="math-inline">$15^2 = 225 \equiv 1 \pmod{56} \in H$</span>, nên <span class="math-inline">$H \cup 15H$</span> đóng kín dưới phép nhân modulo <span class="math-inline">$56$</span>).</em></p>
+<p><strong>Kết luận:</strong> Tập hợp các phần tử của <span class="math-inline">$G$</span> là:</p>
+<div class="math-display">$$G = \{1,\; 3,\; 5,\; 9,\; 13,\; 15,\; 19,\; 23,\; 25,\; 27,\; 39,\; 45\} \pmod{56}.$$</div>
+<hr>
+<h3 id="sec-8" class="q-title">Câu 2 (3đ)</h3>
+<h4 id="sec-9" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho tập hợp <span class="math-inline">$P = \{1, 2, \dots, 12\}$</span> và quan hệ <span class="math-inline">$R$</span> trên <span class="math-inline">$P$</span> xác định bởi: <span class="math-inline">$aRb$</span> khi và chỉ khi <span class="math-inline">$a$</span> là ước của <span class="math-inline">$b$</span>.<br>
+a) Vẽ biểu đồ Hasse của <span class="math-inline">$P$</span>. <span class="math-inline">$P$</span> có phải tập được sắp thứ tự toàn phần không?<br>
+b) Xác định chặn trên nhỏ nhất (<span class="math-inline">$\sup$</span>), chặn dưới lớn nhất (<span class="math-inline">$\inf$</span>), phần tử tối đại, phần tử tối tiểu, phần tử lớn nhất (<span class="math-inline">$\max$</span>), phần tử nhỏ nhất (<span class="math-inline">$\min$</span>) của <span class="math-inline">$S = \{6, 10\}$</span>.<br>
+c) <span class="math-inline">$P$</span> có phải một dàn không? Vì sao? Nếu không, hãy xác định tập con <span class="math-inline">$S$</span> lớn nhất của <span class="math-inline">$P$</span> sao cho <span class="math-inline">$S$</span> là một dàn.</p>
+<h4 id="sec-10" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Biểu đồ Hasse của quan hệ chia hết (Bài giảng <code>B16</code>):</strong> Phần tử <span class="math-inline">$b$</span> phủ <span class="math-inline">$a$</span> trên <span class="math-inline">$P$</span> (<span class="math-inline">$a \prec b$</span>) khi và chỉ khi <span class="math-inline">$b = p \cdot a$</span> với <span class="math-inline">$p$</span> là số nguyên tố và <span class="math-inline">$b \in P$</span>.</li><li><p><strong>Thứ tự toàn phần và các phần tử đặc biệt (Bài giảng <code>B16</code>):</strong></p>
+<ul><li><span class="math-inline">$(P, R)$</span> được sắp toàn phần nếu với mọi <span class="math-inline">$a, b \in P$</span>, ta có <span class="math-inline">$aRb$</span> hoặc <span class="math-inline">$bRa$</span>.</li><li>Phần tử tối đại, tối tiểu, <span class="math-inline">$\max, \min$</span> của <span class="math-inline">$S$</span> xét trên nội bộ <span class="math-inline">$S$</span>; <span class="math-inline">$\inf(S), \sup(S)$</span> xét trên <span class="math-inline">$P$</span>.</li></ul></li><li><strong>Dàn (Bài giảng <code>B17</code>):</strong> Mọi cặp phần tử của tập sắp thứ tự đều có <span class="math-inline">$\inf$</span> và <span class="math-inline">$\sup$</span>. Đặc biệt, mọi dàn hữu hạn đều có phần tử lớn nhất <span class="math-inline">$1_S$</span> và phần tử nhỏ nhất <span class="math-inline">$0_S$</span>.</li></ul>
+<h4 id="sec-11" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Quan hệ chia hết trên <span class="math-inline">$\{1, 2, \dots, 12\}$</span> kết hợp bài toán tìm tập con lớn nhất là một dàn.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ul><li>Ý (a): phân tầng theo số ước nguyên tố (kể cả bội): tầng <span class="math-inline">$0$</span>: <span class="math-inline">$\{1\}$</span>; tầng <span class="math-inline">$1$</span> (số nguyên tố): <span class="math-inline">$\{2, 3, 5, 7, 11\}$</span>; tầng <span class="math-inline">$2$</span> (tích <span class="math-inline">$2$</span> số nguyên tố): <span class="math-inline">$\{4, 6, 9, 10\}$</span>; tầng <span class="math-inline">$3$</span> (tích <span class="math-inline">$3$</span> số nguyên tố): <span class="math-inline">$\{8, 12\}$</span>. Nối đúng các cạnh <span class="math-inline">$a \prec p \cdot a$</span> và kiểm tra còn các cặp không so sánh được (như <span class="math-inline">$2$</span> và <span class="math-inline">$3$</span>).</li><li>Ý (b): <span class="math-inline">$6$</span> và <span class="math-inline">$10$</span> không chia hết nhau; tập chặn dưới là <span class="math-inline">$\{1, 2\} \implies \inf = 2$</span>; tập chặn trên trong <span class="math-inline">$P$</span> là <span class="math-inline">$\emptyset$</span> (vì <span class="math-inline">$\operatorname{BCNN}(6, 10) = 30 &gt; 12$</span>) <span class="math-inline">$\implies$</span> không tồn tại <span class="math-inline">$\sup$</span>.</li><li>Ý (c): <span class="math-inline">$P$</span> không phải dàn vì <span class="math-inline">$\{6, 10\}$</span> không có <span class="math-inline">$\sup$</span>. Để tìm tập con <span class="math-inline">$S \subseteq P$</span> lớn nhất là một dàn (xét với thứ tự cảm sinh từ <span class="math-inline">$R$</span>): dùng tính chất <strong>mọi dàn hữu hạn <span class="math-inline">$S$</span> đều có phần tử lớn nhất <span class="math-inline">$M = \sup(S) \in S$</span></strong>! Do đó mọi phần tử <span class="math-inline">$x \in S$</span> đều phải thỏa mãn <span class="math-inline">$x \mid M$</span>, suy ra <span class="math-inline">$S \subseteq D_M = \{d \in P : d \mid M\}$</span>. Kiểm tra số ước <span class="math-inline">$\tau(M)$</span> của các số <span class="math-inline">$M \in \{1, \dots, 12\}$</span>, thấy <span class="math-inline">$\tau(12) = 6$</span> là lớn nhất duy nhất (các số khác có <span class="math-inline">$\le 4$</span> ước). Sau đó kiểm tra trực tiếp <span class="math-inline">$D_{12} = \{1, 2, 3, 4, 6, 12\}$</span> quả thực là một dàn!</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Vẽ thiếu cạnh <span class="math-inline">$5 \prec 10$</span> hoặc <span class="math-inline">$3 \prec 9$</span> hoặc vẽ dư cạnh bắc cầu <span class="math-inline">$1 \prec 4$</span>; ở ý (c) chỉ đoán <span class="math-inline">$S = \{1, 2, 3, 4, 6, 12\}$</span> hoặc hiểu nhầm thành <span class="math-inline">$\{1, 2, 4, 8\}$</span> mà không chứng minh tính lớn nhất bằng phần tử <span class="math-inline">$\max(S) = M$</span>.</li></ul>
+<h4 id="sec-12" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Vẽ biểu đồ Hasse của <span class="math-inline">$P$</span> và xét tính sắp toàn phần:</strong></p>
+<p>Trên <span class="math-inline">$P = \{1, 2, \dots, 12\}$</span>, <span class="math-inline">$b$</span> phủ <span class="math-inline">$a$</span> (<span class="math-inline">$a \prec b$</span>) khi <span class="math-inline">$b = p \cdot a$</span> với <span class="math-inline">$p$</span> nguyên tố:</p>
+<ul><li><span class="math-inline">$1 \prec 2, 3, 5, 7, 11$</span>;</li><li><span class="math-inline">$2 \prec 4, 6, 10$</span>;</li><li><span class="math-inline">$3 \prec 6, 9$</span>;</li><li><span class="math-inline">$5 \prec 10$</span>;</li><li><span class="math-inline">$4 \prec 8, 12$</span>;</li><li><span class="math-inline">$6 \prec 12$</span>.</li></ul>
+<p>Biểu đồ Hasse của <span class="math-inline">$P$</span>:</p>
+<pre class="diagram"><code>         8     12
+          \   /  \
+           \ /    \
+            4      6     9     10
+             \    / \   /     /  \
+              \  /   \ /     /    \
+               2      3     5      7     11
+                \     |    /      /     /
+                 \    |   /      /     /
+                  +---+---+-----+-----+
+                          1</code></pre>
+<p><strong><span class="math-inline">$P$</span> không phải là tập được sắp thứ tự toàn phần</strong>, vì chẳng hạn với hai phần tử <span class="math-inline">$2, 3 \in P$</span>, ta có <span class="math-inline">$2 \nmid 3$</span> và <span class="math-inline">$3 \nmid 2$</span> (tức là <span class="math-inline">$2$</span> và <span class="math-inline">$3$</span> không so sánh được với nhau theo quan hệ <span class="math-inline">$R$</span>).</p>
+<p><strong>b) Xác định các phần tử đặc biệt của <span class="math-inline">$S = \{6, 10\}$</span>:</strong></p>
+<p>Trong <span class="math-inline">$S = \{6, 10\}$</span>, vì <span class="math-inline">$6 \nmid 10$</span> và <span class="math-inline">$10 \nmid 6$</span> nên <span class="math-inline">$6$</span> và <span class="math-inline">$10$</span> không so sánh được với nhau:</p>
+<ul><li><strong>Chặn trên nhỏ nhất (<span class="math-inline">$\sup(S)$</span>):</strong> Tập các chặn trên của <span class="math-inline">$S$</span> trong <span class="math-inline">$P$</span> là <span class="math-inline">$\{x \in P \mid 6 \mid x \text{ và } 10 \mid x\} = \{x \in P \mid 30 \mid x\} = \emptyset$</span>. Vì tập chặn trên rỗng nên <strong>không tồn tại <span class="math-inline">$\sup(S)$</span></strong>.</li><li><strong>Chặn dưới lớn nhất (<span class="math-inline">$\inf(S)$</span>):</strong> Tập các chặn dưới của <span class="math-inline">$S$</span> trong <span class="math-inline">$P$</span> là <span class="math-inline">$\{x \in P \mid x \mid 6 \text{ và } x \mid 10\} = \{1, 2\}$</span>. Trong tập <span class="math-inline">$\{1, 2\}$</span>, <span class="math-inline">$2$</span> là phần tử lớn nhất (<span class="math-inline">$1 \mid 2$</span>), nên <strong><span class="math-inline">$\inf(S) = 2$</span></strong>.</li><li><strong>Phần tử tối đại của <span class="math-inline">$S$</span>:</strong> <span class="math-inline">$6$</span> và <span class="math-inline">$10$</span> (vì <span class="math-inline">$6 \nmid 10$</span> và <span class="math-inline">$10 \nmid 6$</span>).</li><li><strong>Phần tử tối tiểu của <span class="math-inline">$S$</span>:</strong> <span class="math-inline">$6$</span> và <span class="math-inline">$10$</span>.</li><li><strong>Phần tử lớn nhất (<span class="math-inline">$\max(S)$</span>):</strong> Không tồn tại (vì <span class="math-inline">$S$</span> có <span class="math-inline">$2$</span> phần tử tối đại khác nhau).</li><li><strong>Phần tử nhỏ nhất (<span class="math-inline">$\min(S)$</span>):</strong> Không tồn tại (vì <span class="math-inline">$S$</span> có <span class="math-inline">$2$</span> phần tử tối tiểu khác nhau).</li></ul>
+<p><strong>c) <span class="math-inline">$P$</span> có là dàn không? Tìm tập con <span class="math-inline">$S$</span> lớn nhất của <span class="math-inline">$P$</span> là một dàn:</strong></p>
+<ul><li><strong><span class="math-inline">$P$</span> không phải là một dàn:</strong> Theo câu (b), cặp phần tử <span class="math-inline">$\{6, 10\}$</span> thuộc <span class="math-inline">$P$</span> không có chặn trên nhỏ nhất <span class="math-inline">$\sup\{6, 10\}$</span> trong <span class="math-inline">$P$</span>, vi phạm định nghĩa dàn.</li></ul>
+<ul><li><p><strong>Tìm tập con <span class="math-inline">$S \subseteq P$</span> lớn nhất sao cho <span class="math-inline">$(S, R)$</span> là một dàn:</strong><br>
+Giả sử <span class="math-inline">$S \subseteq P$</span> là một tập con khác rỗng sao cho <span class="math-inline">$(S, R)$</span> là một dàn. Vì <span class="math-inline">$S$</span> hữu hạn, giả sử <span class="math-inline">$S = \{s_1, s_2, \dots, s_k\}$</span>. Khi đó phần tử:</p>
+<div class="math-display">$$M = \sup_S(S) = s_1 \vee s_2 \vee \dots \vee s_k \in S$$</div>
+<p>phải tồn tại và là phần tử lớn nhất của <span class="math-inline">$S$</span>. Điều đó có nghĩa là với mọi <span class="math-inline">$x \in S$</span>, ta đều có <span class="math-inline">$x \mid M$</span>, hay nói cách khác <span class="math-inline">$S$</span> phải là tập con của tập hợp các ước dương của <span class="math-inline">$M$</span>:</p>
+<div class="math-display">$$S \subseteq D_M = \{d \in \mathbb{N}^* : d \mid M\} \subseteq P \implies |S| \le |D_M| = \tau(M).$$</div>
+<p>Ta tính số ước dương <span class="math-inline">$\tau(M)$</span> cho từng <span class="math-inline">$M \in \{1, 2, \dots, 12\}$</span>:</p>
+<ul><li><span class="math-inline">$\tau(1) = 1$</span>;</li><li><span class="math-inline">$\tau(2) = \tau(3) = \tau(5) = \tau(7) = \tau(11) = 2$</span>;</li><li><span class="math-inline">$\tau(4) = \tau(9) = 3$</span>;</li><li><span class="math-inline">$\tau(6) = \tau(8) = \tau(10) = 4$</span>;</li><li><span class="math-inline">$\tau(12) = |\{1, 2, 3, 4, 6, 12\}| = 6$</span>.</li></ul>
+<p>Như vậy <span class="math-inline">$|S| \le \max_{1 \le M \le 12} \tau(M) = 6$</span>, và dấu bằng chỉ có thể xảy ra khi <span class="math-inline">$M = 12$</span> và <span class="math-inline">$S = D_{12} = \{1, 2, 3, 4, 6, 12\}$</span>.</p>
+<p><strong>Kiểm tra <span class="math-inline">$S = \{1, 2, 3, 4, 6, 12\}$</span> thực sự là một dàn:</strong><br>
+Với mọi <span class="math-inline">$a, b \in D_{12}$</span>:</p>
+<ul><li>Vì <span class="math-inline">$a \mid 12$</span> và <span class="math-inline">$b \mid 12$</span> nên <span class="math-inline">$\gcd(a, b) \mid 12$</span> và <span class="math-inline">$\operatorname{lcm}(a, b) \mid 12$</span>, suy ra cả <span class="math-inline">$\gcd(a, b)$</span> và <span class="math-inline">$\operatorname{lcm}(a, b)$</span> đều thuộc <span class="math-inline">$D_{12}$</span>.</li><li>Mọi chặn dưới chung của <span class="math-inline">$a, b$</span> trong <span class="math-inline">$D_{12}$</span> đều chia hết <span class="math-inline">$\gcd(a, b)$</span>, nên <span class="math-inline">$\inf_{D_{12}}\{a, b\} = \gcd(a, b) \in D_{12}$</span>; mọi chặn trên chung của <span class="math-inline">$a, b$</span> trong <span class="math-inline">$D_{12}$</span> đều chia hết cho <span class="math-inline">$\operatorname{lcm}(a, b)$</span>, nên <span class="math-inline">$\sup_{D_{12}}\{a, b\} = \operatorname{lcm}(a, b) \in D_{12}$</span>.<br>
+Vậy <span class="math-inline">$D_{12}$</span> là một dàn có <span class="math-inline">$6$</span> phần tử.</li></ul></li></ul>
+<p><strong>Kết luận:</strong> Tập con <span class="math-inline">$S$</span> lớn nhất của <span class="math-inline">$P$</span> để <span class="math-inline">$S$</span> là một dàn là duy nhất:</p>
+<div class="math-display">$$S = \{1, 2, 3, 4, 6, 12\}.$$</div>
+<hr>
+<h3 id="sec-13" class="q-title">Câu 3 (2đ)</h3>
+<h4 id="sec-14" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho hàm Boole <span class="math-inline">$f(x, y, z)$</span> xác định bởi bảng bên:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x$</span></th><th style="text-align:center"><span class="math-inline">$y$</span></th><th style="text-align:center"><span class="math-inline">$z$</span></th><th style="text-align:center"><span class="math-inline">$f(x, y, z)$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr></tbody></table></div>
+<p>a) Hàm <span class="math-inline">$f(x, y, z)$</span> có thể xác định bởi biểu thức logic <span class="math-inline">$P$</span> nào biết rằng có một cách biểu diễn có dạng <span class="math-inline">$(x \wedge y) \vee Q$</span>?<br>
+b) Hãy vẽ mạch thực hiện hàm này sử dụng các cổng logic <code>AND</code>, <code>OR</code>, <code>NOT</code> với số đầu vào cho các cổng <code>AND</code>, <code>OR</code> tùy ý.</p>
+<h4 id="sec-15" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dạng chuẩn 1 (dùng ký hiệu logic <span class="math-inline">$\land, \lor, \neg$</span> theo đề bài — Bài giảng <code>B19</code>):</strong> Biểu diễn hàm Boole dưới dạng tuyển của các hội sơ cấp cực tiểu tại các dòng có <span class="math-inline">$f = 1$</span>.</li><li><strong>Biểu đồ Karnaugh <span class="math-inline">$3$</span> biến (Bài giảng <code>B19</code>):</strong> Hàng <span class="math-inline">$x \in \{0, 1\}$</span>, cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>; gom các ô <span class="math-inline">$1$</span> thành nhóm tối đại.</li></ul>
+<h4 id="sec-16" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Đề dùng ký hiệu logic <span class="math-inline">$(\land, \lor, \neg)$</span> thay cho <span class="math-inline">$(\cdot, +, \bar{\cdot})$</span> và gợi ý sẵn một hạng tử <span class="math-inline">$(x \land y)$</span> trong dạng rút gọn.</li><li><strong>Hướng tư duy:</strong> Đọc <span class="math-inline">$4$</span> dòng có <span class="math-inline">$f = 1$</span>: <span class="math-inline">$(0,0,1), (0,1,1), (1,1,0), (1,1,1)$</span>. Lập biểu đồ Karnaugh, khoanh hai nhóm <span class="math-inline">$2$</span> ô là <span class="math-inline">$(x \land y)$</span> và <span class="math-inline">$(\neg x \land z)$</span> (lưu ý nếu bỏ qua <span class="math-inline">$(1, 1, 1)$</span> chỉ ghép với <span class="math-inline">$(0, 1, 1)$</span> thì không ra được dạng <span class="math-inline">$(x \land y) \vee Q$</span>). Sau đó vẽ mạch dùng <span class="math-inline">$1$</span> cổng <code>NOT</code>, <span class="math-inline">$2$</span> cổng <code>AND</code>, <span class="math-inline">$1$</span> cổng <code>OR</code>.</li><li><strong>Lỗi dễ mất điểm:</strong> Viết sai ký hiệu logic (đề hỏi biểu thức logic dạng <span class="math-inline">$(x \land y) \lor Q$</span> nên cần giữ nhất quán ký hiệu <span class="math-inline">$\land, \lor, \neg$</span>); hoặc chọn <span class="math-inline">$Q$</span> chưa tối giản như <span class="math-inline">$(\neg x \land \neg y \land z) \lor (\neg x \land y \land z)$</span>.</li></ul>
+<h4 id="sec-17" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>a) Xác định biểu thức logic <span class="math-inline">$P = (x \land y) \lor Q$</span>:</strong></p>
+<p>Từ bảng chân trị, <span class="math-inline">$f(x, y, z) = 1$</span> tại <span class="math-inline">$4$</span> tổ hợp: <span class="math-inline">$(0,0,1), (0,1,1), (1,1,0), (1,1,1)$</span>.<br>
+Viết <span class="math-inline">$f(x, y, z)$</span> ở dạng chuẩn tuyển các hội cực tiểu (dạng chuẩn <span class="math-inline">$1$</span>):</p>
+<div class="math-display">$$f(x, y, z) = (\neg x \land \neg y \land z) \lor (\neg x \land y \land z) \lor (x \land y \land \neg z) \lor (x \land y \land z).$$</div>
+<p>Lập biểu đồ Karnaugh <span class="math-inline">$3$</span> biến với hàng <span class="math-inline">$x \in \{0, 1\}$</span> và cột theo mã Gray <span class="math-inline">$yz \in \{00, 01, 11, 10\}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$x \backslash yz$</span></th><th style="text-align:center"><span class="math-inline">$00$</span> (<span class="math-inline">$\neg y \land \neg z$</span>)</th><th style="text-align:center"><span class="math-inline">$01$</span> (<span class="math-inline">$\neg y \land z$</span>)</th><th style="text-align:center"><span class="math-inline">$11$</span> (<span class="math-inline">$y \land z$</span>)</th><th style="text-align:center"><span class="math-inline">$10$</span> (<span class="math-inline">$y \land \neg z$</span>)</th></tr></thead><tbody><tr><td style="text-align:center"><strong><span class="math-inline">$0$</span> (<span class="math-inline">$\neg x$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><strong><span class="math-inline">$1$</span> (<span class="math-inline">$x$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1$</span></strong></td></tr></tbody></table></div>
+<p>Trên biểu đồ Karnaugh, để phủ toàn bộ <span class="math-inline">$4$</span> ô <span class="math-inline">$1$</span> ta khoanh <span class="math-inline">$2$</span> nhóm <span class="math-inline">$2$</span> ô rời nhau:</p>
+<ol><li>Nhóm <span class="math-inline">$\{(1, 11), (1, 10)\}$</span>: giữ nguyên <span class="math-inline">$x = 1, y = 1$</span>, khử <span class="math-inline">$z \implies x \land y$</span>.</li><li>Nhóm <span class="math-inline">$\{(0, 01), (0, 11)\}$</span>: giữ nguyên <span class="math-inline">$x = 0, z = 1$</span>, khử <span class="math-inline">$y \implies \neg x \land z$</span>.</li></ol>
+<p>*(Kiểm chứng bằng biến đổi đại số trực tiếp từ dạng chuẩn <span class="math-inline">$1$</span>:</p>
+<div class="math-display">$$(\neg x \land \neg y \land z) \lor (\neg x \land y \land z) = (\neg x \land z) \land (\neg y \lor y) = \neg x \land z,$$</div>
+<p><div class="math-display">$$(x \land y \land \neg z) \lor (x \land y \land z) = (x \land y) \land (\neg z \lor z) = x \land y.)$$</div>*</p>
+<p>Do đó hàm <span class="math-inline">$f(x, y, z)$</span> được xác định bởi biểu thức logic tối tiểu:</p>
+<div class="math-display">$$P = (x \land y) \lor (\neg x \land z), \qquad \text{với } Q = \neg x \land z.$$</div>
+<p><strong>b) Vẽ mạch thực hiện hàm này bằng các cổng <code>AND</code>, <code>OR</code>, <code>NOT</code>:</strong></p>
+<p>Từ biểu thức <span class="math-inline">$P = (x \land y) \lor (\neg x \land z)$</span>, mạch sử dụng <span class="math-inline">$1$</span> cổng <code>NOT</code>, <span class="math-inline">$2$</span> cổng <code>AND</code> và <span class="math-inline">$1$</span> cổng <code>OR</code>:</p>
+<ul><li>Cổng <code>NOT</code>: nhận <span class="math-inline">$x \to$</span> đầu ra <span class="math-inline">$\neg x$</span>.</li><li>Cổng <code>AND_1</code>: nhận <span class="math-inline">$x$</span> và <span class="math-inline">$y \to$</span> đầu ra <span class="math-inline">$x \land y$</span>.</li><li>Cổng <code>AND_2</code>: nhận <span class="math-inline">$\neg x$</span> và <span class="math-inline">$z \to$</span> đầu ra <span class="math-inline">$\neg x \land z$</span>.</li><li>Cổng <code>OR</code>: nhận đầu ra của <code>AND_1</code> và <code>AND_2</code> <span class="math-inline">$\to$</span> đầu ra <span class="math-inline">$f(x, y, z)$</span>.</li></ul>
+<pre class="diagram"><code>x --+-----------[AND_1]--+
+    |             ^      |
+    +---[NOT]--+  |      +---[OR] ---&gt; f(x,y,z)
+               |  |      |    ^
+y -------------+--+      |    |
+               |         |    |
+               +---[AND_2]----+
+                     ^
+z -------------------+</code></pre>
+<hr>
+<h3 id="sec-18" class="q-title">Câu 4 (2đ)</h3>
+<h4 id="sec-19" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho vành các đa thức hệ số thực <span class="math-inline">$\mathbb{R}[x]$</span> và ideal <span class="math-inline">$I = \{(x^2 + 1)p(x) \mid p(x) \in \mathbb{R}[x]\}$</span>. Hãy mô tả vành thương <span class="math-inline">$\mathbb{R}[x]/I$</span>.</p>
+<h4 id="sec-20" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Vành thương <span class="math-inline">$R/I$</span> (Bài giảng <code>B12</code>, <code>B14</code>):</strong> Tập các lớp ghép <span class="math-inline">$R/I = \{f + I \mid f \in R\}$</span> cùng hai phép toán:</p>
+<div class="math-display">$$(f + I) + (g + I) = (f + g) + I, \qquad (f + I)(g + I) = (fg) + I.$$</div></li><li><p><strong>Phép chia có dư trên <span class="math-inline">$\mathbb{R}[x]$</span> và Định lý đồng cấu vành (Bài giảng <code>B12</code>, <code>B13</code>):</strong></p>
+<ul><li>Mọi đa thức <span class="math-inline">$f(x) \in \mathbb{R}[x]$</span> chia cho <span class="math-inline">$x^2 + 1$</span> được thương và dư có bậc <span class="math-inline">$&lt; 2$</span>, tức dạng <span class="math-inline">$a + bx$</span> (<span class="math-inline">$a, b \in \mathbb{R}$</span>).</li><li>Nếu <span class="math-inline">$\varphi: R \to S$</span> là toàn cấu vành thì <span class="math-inline">$R/\ker(\varphi) \cong S$</span>.</li></ul></li></ul>
+<h4 id="sec-21" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> "Mô tả vành thương <span class="math-inline">$\mathbb{R}[x]/\langle x^2 + 1 \rangle$</span>" — cần mô tả trọn vẹn cả <strong>tập phần tử phân biệt</strong>, <strong>hai phép toán cộng và nhân</strong> trên dạng chuẩn tắc <span class="math-inline">$(a + bx) + I$</span>, và <strong>cấu trúc đại số đẳng cấu với trường số phức <span class="math-inline">$\mathbb{C}$</span></strong>.</li><li><p><strong>Hướng tư duy:</strong></p>
+<ol><li>Dùng phép chia có dư trên <span class="math-inline">$\mathbb{R}[x]$</span> chứng minh mọi phần tử của <span class="math-inline">$\mathbb{R}[x]/I$</span> đều viết duy nhất dưới dạng <span class="math-inline">$(a + bx) + I$</span> với <span class="math-inline">$a, b \in \mathbb{R}$</span> (tương ứng <span class="math-inline">$1-1$</span> với cặp <span class="math-inline">$(a, b) \in \mathbb{R}^2$</span>);</li><li>Viết rõ công thức cộng và nhân hai phần tử <span class="math-inline">$((a + bx) + I)$</span> và <span class="math-inline">$((c + dx) + I)$</span> rồi rút gọn <span class="math-inline">$x^2 + I = -1 + I$</span>;</li><li>Dùng Định lý đồng cấu vành chứng minh <span class="math-inline">$\mathbb{R}[x]/I \cong \mathbb{C}$</span>, từ đó kết luận vành thương này là một <strong>trường</strong> đẳng cấu với trường số phức <span class="math-inline">$\mathbb{C}$</span>.</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ ghi <span class="math-inline">$\mathbb{R}[x]/I \cong \mathbb{C}$</span> mà không mô tả rõ các phần tử <span class="math-inline">$(a + bx) + I$</span> (chứng minh tính duy nhất của <span class="math-inline">$a, b$</span>) và quy tắc hai phép toán trên vành thương; hoặc khi chứng minh đẳng cấu với <span class="math-inline">$\mathbb{C}$</span> quên chứng minh <span class="math-inline">$\ker(\varphi) = I$</span>.</li></ul>
+<h4 id="sec-22" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>1. Mô tả tập hợp các phần tử phân biệt của vành thương <span class="math-inline">$\mathbb{R}[x]/I$</span>:</strong></p>
+<p>Theo định nghĩa, <span class="math-inline">$\mathbb{R}[x]/I = \{f(x) + I \mid f(x) \in \mathbb{R}[x]\}$</span>, trong đó <span class="math-inline">$I = \langle x^2 + 1 \rangle$</span>.<br>
+Xét phần tử bất kỳ <span class="math-inline">$f(x) + I \in \mathbb{R}[x]/I$</span>. Thực hiện phép chia có dư đa thức <span class="math-inline">$f(x)$</span> cho <span class="math-inline">$x^2 + 1$</span> trên <span class="math-inline">$\mathbb{R}[x]$</span>, tồn tại duy nhất hai đa thức <span class="math-inline">$q(x), r(x) \in \mathbb{R}[x]$</span> sao cho:</p>
+<div class="math-display">$$f(x) = q(x)(x^2 + 1) + r(x), \quad \text{với } r(x) = 0 \text{ hoặc } \deg(r) &lt; 2.$$</div>
+<p>Vì <span class="math-inline">$\deg(r) &lt; 2$</span> (hoặc <span class="math-inline">$r = 0$</span>), ta viết được <span class="math-inline">$r(x) = a + bx$</span> với <span class="math-inline">$a, b \in \mathbb{R}$</span>. Do <span class="math-inline">$f(x) - (a + bx) = q(x)(x^2 + 1) \in I$</span>, ta có:</p>
+<div class="math-display">$$f(x) + I = (a + bx) + I.$$</div>
+<p><em>Tính duy nhất của biểu diễn:</em> Giả sử <span class="math-inline">$(a_1 + b_1 x) + I = (a_2 + b_2 x) + I$</span> với <span class="math-inline">$a_1, b_1, a_2, b_2 \in \mathbb{R}$</span>. Khi đó <span class="math-inline">$(a_1 - a_2) + (b_1 - b_2)x \in I$</span>, nên tồn tại <span class="math-inline">$h(x) \in \mathbb{R}[x]$</span> sao cho <span class="math-inline">$(a_1 - a_2) + (b_1 - b_2)x = h(x)(x^2 + 1)$</span>. Nếu <span class="math-inline">$h(x) \neq 0$</span> thì vế phải có bậc <span class="math-inline">$\ge 2$</span>, trong khi vế trái bằng <span class="math-inline">$0$</span> hoặc có bậc <span class="math-inline">$\le 1$</span> (mâu thuẫn). Do đó <span class="math-inline">$h(x) = 0$</span>, suy ra <span class="math-inline">$a_1 = a_2$</span> và <span class="math-inline">$b_1 = b_2$</span>.</p>
+<p>Vậy vành thương <span class="math-inline">$\mathbb{R}[x]/I$</span> được mô tả chính xác dưới dạng tập các lớp phân biệt:</p>
+<div class="math-display">$$\mathbb{R}[x]/I = \big\{(a + bx) + I \;\big|\; a, b \in \mathbb{R}\big\}.$$</div>
+<p><strong>2. Mô tả hai phép toán trên <span class="math-inline">$\mathbb{R}[x]/I$</span>:</strong></p>
+<p>Xét hai phần tử bất kỳ <span class="math-inline">$u = (a + bx) + I$</span> và <span class="math-inline">$v = (c + dx) + I$</span> (<span class="math-inline">$a, b, c, d \in \mathbb{R}$</span>). Lưu ý rằng vì <span class="math-inline">$x^2 + 1 \in I$</span> nên trong vành thương ta có <span class="math-inline">$x^2 + I = -1 + I$</span>:</p>
+<ul><li><p><strong>Phép cộng:</strong></p>
+<div class="math-display">$$u + v = \big((a + c) + (b + d)x\big) + I.$$</div></li><li><p><strong>Phép nhân:</strong></p>
+<div class="math-display">$$\begin{aligned}
+  u \cdot v &amp;= (a + bx)(c + dx) + I \\
+            &amp;= \big(ac + (ad + bc)x + bd x^2\big) + I \\
+            &amp;= \big((ac - bd) + (ad + bc)x + bd(x^2 + 1)\big) + I \\
+            &amp;= \big((ac - bd) + (ad + bc)x\big) + I.
+  \end{aligned}$$</div></li><li><strong>Phần tử không:</strong> <span class="math-inline">$0 + I$</span>; <strong>phần tử đơn vị:</strong> <span class="math-inline">$1 + I$</span>.</li></ul>
+<p><strong>3. Cấu trúc đẳng cấu với trường số phức <span class="math-inline">$\mathbb{C}$</span>:</strong></p>
+<p>Xét ánh xạ <span class="math-inline">$\varphi: \mathbb{R}[x] \to \mathbb{C}$</span> định nghĩa bởi <span class="math-inline">$\varphi(f(x)) = f(i)$</span> (với <span class="math-inline">$i^2 = -1$</span>).</p>
+<ul><li>Với mọi <span class="math-inline">$f, g \in \mathbb{R}[x]$</span>, <span class="math-inline">$\varphi(f + g) = (f + g)(i) = f(i) + g(i) = \varphi(f) + \varphi(g)$</span>, <span class="math-inline">$\varphi(fg) = (fg)(i) = f(i)g(i) = \varphi(f)\varphi(g)$</span> và <span class="math-inline">$\varphi(1) = 1$</span>, nên <span class="math-inline">$\varphi$</span> là đồng cấu vành.</li><li>Với mọi số phức <span class="math-inline">$a + bi \in \mathbb{C}$</span> (<span class="math-inline">$a, b \in \mathbb{R}$</span>), chọn <span class="math-inline">$f(x) = a + bx \in \mathbb{R}[x]$</span> ta có <span class="math-inline">$\varphi(a + bx) = a + bi$</span>, nên <span class="math-inline">$\varphi$</span> là toàn ánh (<span class="math-inline">$\operatorname{Im}(\varphi) = \mathbb{C}$</span>).</li><li>Tìm hạt nhân <span class="math-inline">$\ker(\varphi)$</span>: nếu <span class="math-inline">$f \in \ker(\varphi)$</span>, chia <span class="math-inline">$f(x) = q(x)(x^2 + 1) + (a + bx)$</span> và thay <span class="math-inline">$x = i$</span> được <span class="math-inline">$0 = f(i) = a + bi$</span>. Vì <span class="math-inline">$a, b \in \mathbb{R}$</span> nên <span class="math-inline">$a = b = 0$</span>, tức <span class="math-inline">$f(x) = q(x)(x^2 + 1) \in I$</span>. Ngược lại mọi <span class="math-inline">$f \in I$</span> đều có <span class="math-inline">$f(i) = 0$</span>. Do đó <span class="math-inline">$\ker(\varphi) = I$</span>.</li></ul>
+<p>Áp dụng <strong>Định lý đồng cấu vành</strong>, ta thu được:</p>
+<div class="math-display">$$\mathbb{R}[x]/I \cong \mathbb{C}.$$</div>
+<p>Như vậy <span class="math-inline">$\mathbb{R}[x]/I$</span> là một <strong>trường</strong>, đẳng cấu với trường số phức <span class="math-inline">$\mathbb{C}$</span> thông qua tương ứng <span class="math-inline">$(a + bx) + I \leftrightarrow a + bi$</span> (trong đó lớp <span class="math-inline">$x + I$</span> đóng vai trò đơn vị ảo <span class="math-inline">$i$</span>).</p>
+<hr>
+<h3 id="sec-23" class="q-title">Câu 5 (1đ)</h3>
+<h4 id="sec-24" class="sub-head sub-de">1. Đề bài</h4>
+<p>Chứng minh mọi đồng cấu dàn đều là ánh xạ tăng.</p>
+<h4 id="sec-25" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa đồng cấu dàn (Bài giảng <code>B17</code>):</strong> Ánh xạ <span class="math-inline">$f: (L_1, \wedge_1, \vee_1) \to (L_2, \wedge_2, \vee_2)$</span> giữa hai dàn là đồng cấu dàn nếu với mọi <span class="math-inline">$a, b \in L_1$</span>:</p>
+<div class="math-display">$$f(a \wedge_1 b) = f(a) \wedge_2 f(b) \qquad \text{và} \qquad f(a \vee_1 b) = f(a) \vee_2 f(b).$$</div></li><li><p><strong>Ánh xạ tăng (bảo toàn thứ tự) và mối liên hệ thứ tự – phép toán dàn (Bài giảng <code>B16</code>, <code>B17</code>):</strong></p>
+<ul><li>Ánh xạ <span class="math-inline">$f: (L_1, \le_1) \to (L_2, \le_2)$</span> là <em>ánh xạ tăng</em> (đơn điệu tăng) nếu với mọi <span class="math-inline">$a, b \in L_1$</span>, <span class="math-inline">$a \le_1 b \implies f(a) \le_2 f(b)$</span>.</li><li>Trong mọi dàn <span class="math-inline">$(L, \wedge, \vee)$</span> với thứ tự cảm sinh <span class="math-inline">$\le$</span>: <span class="math-inline">$a \le b \iff a \wedge b = a \iff a \vee b = b$</span>.</li></ul></li></ul>
+<h4 id="sec-26" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Dấu hiệu nhận dạng:</strong> Câu chứng minh tính chất cơ bản <span class="math-inline">$1$</span> điểm của đồng cấu dàn.</li><li><strong>Hướng tư duy:</strong> Không được nhầm với đẳng cấu dàn (ở đây chỉ có đồng cấu nên chỉ suy ra một chiều <span class="math-inline">$a \le_1 b \implies f(a) \le_2 f(b)$</span>, đó chính xác là định nghĩa <em>ánh xạ tăng</em>). Dùng trực tiếp tương đương <span class="math-inline">$a \le_1 b \iff a \wedge_1 b = a$</span> (cũng nên nhắc lại chứng minh ngắn tương đương này để lời giải thật chặt chẽ), sau đó tác động <span class="math-inline">$f$</span> lên hai vế.</li><li><strong>Lỗi dễ mất điểm:</strong> Không nêu rõ định nghĩa ánh xạ tăng; hoặc viết nhầm thành tương đương hai chiều (đồng cấu không nhất thiết đơn ánh nên chiều đảo sai).</li></ul>
+<h4 id="sec-27" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Cho hai dàn <span class="math-inline">$(L_1, \wedge_1, \vee_1)$</span> và <span class="math-inline">$(L_2, \wedge_2, \vee_2)$</span> với các quan hệ thứ tự cảm sinh lần lượt là <span class="math-inline">$\le_1$</span> và <span class="math-inline">$\le_2$</span>.<br>
+Giả sử <span class="math-inline">$f: L_1 \to L_2$</span> là một đồng cấu dàn, tức là với mọi <span class="math-inline">$x, y \in L_1$</span>:</p>
+<div class="math-display">$$f(x \wedge_1 y) = f(x) \wedge_2 f(y) \qquad \text{và} \qquad f(x \vee_1 y) = f(x) \vee_2 f(y).$$</div>
+<p>Ta cần chứng minh <span class="math-inline">$f$</span> là ánh xạ tăng, tức là với mọi <span class="math-inline">$a, b \in L_1$</span>, nếu <span class="math-inline">$a \le_1 b$</span> thì <span class="math-inline">$f(a) \le_2 f(b)$</span>.</p>
+<p><em>Chứng minh:</em><br>
+Giả sử <span class="math-inline">$a, b \in L_1$</span> thỏa mãn <span class="math-inline">$a \le_1 b$</span>.</p>
+<ul><li><p>Khi đó <span class="math-inline">$a$</span> là chặn dưới chung của <span class="math-inline">$\{a, b\}$</span> (vì <span class="math-inline">$a \le_1 a$</span> và <span class="math-inline">$a \le_1 b$</span>), và mọi chặn dưới chung <span class="math-inline">$c$</span> của <span class="math-inline">$\{a, b\}$</span> đều thỏa <span class="math-inline">$c \le_1 a$</span>, nên chặn dưới lớn nhất là:</p>
+<div class="math-display">$$a \wedge_1 b = \inf\{a, b\} = a.$$</div></li><li><p>Tác động ánh xạ <span class="math-inline">$f$</span> lên hai vế của đẳng thức <span class="math-inline">$a \wedge_1 b = a$</span> và sử dụng tính chất đồng cấu dàn của <span class="math-inline">$f$</span>:</p>
+<div class="math-display">$$f(a) = f(a \wedge_1 b) = f(a) \wedge_2 f(b).$$</div></li><li>Mặt khác, trong dàn <span class="math-inline">$L_2$</span>, theo định nghĩa <span class="math-inline">$f(a) \wedge_2 f(b) = \inf\{f(a), f(b)\}$</span> là chặn dưới của <span class="math-inline">$f(b)$</span>, nên <span class="math-inline">$f(a) \wedge_2 f(b) \le_2 f(b)$</span>.</li><li><p>Thay <span class="math-inline">$f(a) \wedge_2 f(b) = f(a)$</span> vào bất đẳng thức trên, ta thu được:</p>
+<div class="math-display">$$f(a) \le_2 f(b).$$</div></li></ul>
+<p>Vậy với mọi <span class="math-inline">$a, b \in L_1$</span>, <span class="math-inline">$a \le_1 b \implies f(a) \le_2 f(b)$</span>, chứng tỏ mọi đồng cấu dàn đều là ánh xạ tăng.</p>
+    </main>
+  </div>
+</body>
+</html>
