@@ -2826,6 +2826,83 @@
       }
     }
 
+
+    /* MOBILE_MINDMAP_V3 */
+    @media (max-width: 960px) {
+      #dependency-graph.mindmap-workspace {
+        height: auto;
+        min-height: calc(100dvh - 110px);
+        overflow: visible;
+      }
+      #dependency-graph.graph-fullscreen {
+        height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      .mindmap-top-panel {
+        display: flex;
+        flex-direction: column;
+        padding: 0.5rem 0.6rem;
+        margin-bottom: 0.5rem;
+      }
+      .mindmap-top-panel .graph-toolbar {
+        order: -1;
+        gap: 0.4rem;
+      }
+      .mindmap-top-panel .graph-tabs-wrap {
+        max-height: 38dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 0.45rem;
+        margin-bottom: 0;
+        padding-top: 0.45rem;
+        padding-bottom: 0;
+        border-top: 1px dashed var(--border-color);
+        border-bottom: none;
+      }
+      .graph-view-meta {
+        min-width: 0;
+        width: 100%;
+        font-size: 0.76rem;
+      }
+      .graph-controls {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 2px;
+      }
+      .graph-controls::-webkit-scrollbar {
+        display: none;
+      }
+      .graph-controls > * {
+        flex-shrink: 0;
+      }
+      .graph-tab-btn {
+        font-size: 0.72rem;
+        padding: 0.22rem 0.5rem;
+      }
+      .mermaid-viewport {
+        flex: 1 1 auto;
+        min-height: 62dvh;
+        height: 65dvh;
+      }
+      #dependency-graph.graph-fullscreen .mermaid-viewport {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+      }
+      .mindmap-footer {
+        padding-top: 0.45rem;
+        gap: 0.35rem;
+      }
+      .graph-legend {
+        font-size: 0.7rem;
+        gap: 0.4rem;
+      }
+    }
+
     /* =========================================================================
        10. PRINT & PDF EXPORT STYLES (@media print)
        ========================================================================= */
@@ -10393,6 +10470,19 @@
         const collapsed = mindmapTopPanel.classList.toggle("tabs-collapsed");
         toggleGraphTabsBtn.textContent = collapsed ? "▾ Mở nhánh" : "▴ Thu gọn nhánh";
         setTimeout(() => fitGraphToViewport(true), 80);
+      });
+
+      /* MOBILE_MINDMAP_V3 */
+      if (window.innerWidth <= 768 && mindmapTopPanel && toggleGraphTabsBtn) {
+        mindmapTopPanel.classList.add("tabs-collapsed");
+        toggleGraphTabsBtn.textContent = "▾ Chọn nhánh";
+      }
+      document.getElementById("graph-tabs-wrap")?.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768 && e.target.closest(".graph-tab-btn") && mindmapTopPanel && toggleGraphTabsBtn) {
+          mindmapTopPanel.classList.add("tabs-collapsed");
+          toggleGraphTabsBtn.textContent = "▾ Chọn nhánh";
+          setTimeout(() => fitGraphToViewport(true), 120);
+        }
       });
 
       function parseMermaidEdges(mermaidSrc) {
