@@ -46,6 +46,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      overflow-x: clip;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -82,8 +83,15 @@
     .top-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
+    .secondary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mobile-tools-toggle { display: none; }
     button, .btn {
       font: inherit;
       font-size: 0.85rem;
@@ -94,6 +102,7 @@
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.15s, border-color 0.15s;
     }
     button:hover, .btn:hover { background: var(--surface-soft); }
@@ -114,7 +123,7 @@
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 16px 36px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -167,6 +176,12 @@
       .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    .section-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     .exam-card {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -176,6 +191,8 @@
       flex-direction: column;
       gap: 4px;
       position: relative;
+      min-width: 0;
+      overflow: hidden;
     }
     .exam-card.pair-1 {
       background: linear-gradient(180deg, #FFFDFB 0%, var(--pair1-bg) 100%);
@@ -189,22 +206,43 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      flex-wrap: wrap;
+      gap: 4px 6px;
     }
     .exam-days {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent);
+      white-space: nowrap;
     }
     .exam-name { font-size: 0.88rem; font-weight: 700; }
     .exam-meta { font-size: 0.76rem; color: var(--muted); }
     .exam-pair-tag {
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 6px;
       align-self: flex-start;
       margin-top: 2px;
+      max-width: 100%;
+      line-height: 1.28;
+    }
+    .exam-card .badge-pending {
+      white-space: normal;
+      max-width: 100%;
+      line-height: 1.28;
+      font-size: 0.69rem;
+      border-radius: 6px;
+      padding: 2px 7px;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+    .summary-card.collapsed .countdown-grid,
+    .summary-card.collapsed .pair-legend {
+      display: none;
+    }
+    .summary-card.collapsed .global-bars {
+      margin-top: 0;
     }
     .exam-card.pair-1 .exam-pair-tag { background: #F8DEC9; color: var(--vldc2-tx); }
     .exam-card.pair-2 .exam-pair-tag { background: #F5D5E4; color: var(--triet-tx); }
@@ -297,7 +335,7 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    select, input[type="text"], input[type="date"], input[type="number"], textarea {
+    select, input[type="text"], input[type="date"], input[type="number"], input[type="url"], input[type="password"], textarea {
       font: inherit;
       font-size: 0.86rem;
       padding: 6px 10px;
@@ -305,6 +343,10 @@
       border: 1px solid var(--border);
       background: #FFFDF9;
       color: var(--text);
+    }
+    .search-input {
+      flex: 1;
+      min-width: 180px;
     }
 
     /* Huy hiệu môn pastel */
@@ -724,6 +766,65 @@
       border: 1px solid var(--border);
       color: var(--muted);
     }
+
+    @media (max-width: 720px) {
+      .topbar { position: static; }
+      .topbar-inner { padding: 10px 12px; gap: 8px; }
+      .brand h1 { font-size: 0.98rem; line-height: 1.25; }
+      .brand p { font-size: 0.75rem; }
+      .top-actions { width: 100%; gap: 6px; }
+      .top-actions button { padding: 6px 10px; font-size: 0.78rem; }
+      .mobile-tools-toggle { display: inline-flex; align-items: center; }
+      .secondary-actions { display: none; width: 100%; gap: 6px; }
+      .secondary-actions.open { display: flex; }
+
+      .main-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: rgba(250, 248, 244, 0.96);
+        backdrop-filter: blur(8px);
+        padding: 8px 12px;
+        margin: 0 -12px;
+        border-bottom: 1px solid var(--border);
+        gap: 6px;
+      }
+      .main-tabs::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 7px 12px;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 10px 12px 36px; gap: 12px; }
+      .summary-card, .card, .day-card, .toolbar, .chapter-group, .lib-card { padding: 11px 12px; }
+      .section-head { gap: 6px; margin-bottom: 8px; }
+      .section-title { font-size: 0.93rem; }
+      .pair-legend { gap: 6px; }
+      .pair-pill {
+        font-size: 0.72rem;
+        border-radius: 8px;
+        padding: 4px 8px;
+        line-height: 1.3;
+      }
+      .countdown-grid { gap: 8px; }
+      .exam-card { padding: 9px 10px; gap: 4px; }
+      .exam-name { font-size: 0.84rem; line-height: 1.28; }
+      .exam-meta { font-size: 0.72rem; line-height: 1.35; }
+      .bar-label { font-size: 0.75rem; gap: 4px 8px; flex-wrap: wrap; }
+      .search-input { width: 100%; min-width: 0; }
+      .day-progress-wrap { width: 100%; min-width: 0; }
+      .day-progress-text { text-align: left; }
+      .slot-check { width: 20px; height: 20px; }
+      .slot-text, .topic-summary, .topic-trap { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
@@ -736,21 +837,27 @@
       <div class="top-actions">
         <button class="btn-soft" id="btnCloudSync">☁ Đồng bộ Cloud</button>
         <button class="btn-primary" id="btnExportIcs">Xuất lịch .ics</button>
-        <button id="btnExportJson">Xuất JSON</button>
-        <button id="btnImportJson">Nhập JSON</button>
+        <button type="button" class="mobile-tools-toggle" id="btnToggleTools" aria-expanded="false">⋯ Sao lưu</button>
+        <div class="secondary-actions" id="secondaryActions">
+          <button id="btnExportJson">Xuất JSON</button>
+          <button id="btnImportJson">Nhập JSON</button>
+        </div>
         <input type="file" id="importJsonFile" accept=".json" hidden>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="summary-card">
+    <section class="summary-card" id="summaryCard">
       <div class="section-head">
         <h2 class="section-title">Đếm Ngược Ngày Thi (Kíp 2: 08h30–12h00)</h2>
-        <div class="pair-legend">
-          <span class="pair-pill p1">Cặp thi sát ngày 1: 07/01 (VLĐC II) → 08/01 (ĐSĐC)</span>
-          <span class="pair-pill p2">Cặp thi sát ngày 2: 14/01 (Triết) → 15/01 (HĐH)</span>
+        <div class="section-head-actions">
+          <button type="button" class="btn-sm btn-soft" id="btnToggleCountdown">Thu gọn</button>
         </div>
+      </div>
+      <div class="pair-legend" style="margin-bottom:10px;">
+        <span class="pair-pill p1">Cặp thi sát ngày 1: 07/01 (VLĐC II) → 08/01 (ĐSĐC)</span>
+        <span class="pair-pill p2">Cặp thi sát ngày 2: 14/01 (Triết) → 15/01 (HĐH)</span>
       </div>
       <div class="countdown-grid" id="countdownGrid"></div>
       <div class="global-bars" id="globalBars"></div>
@@ -784,7 +891,7 @@
       <div class="sub-tabs" id="topicSubTabs"></div>
       <div class="toolbar">
         <div class="btn-group">
-          <input type="text" id="topicSearch" placeholder="Tìm nhanh mục, định lý, bẫy thi..." style="min-width: 240px;">
+          <input type="text" id="topicSearch" class="search-input" placeholder="Tìm nhanh mục, định lý, bẫy thi...">
           <button class="chip-btn active" data-tfilter="all">Tất cả</button>
           <button class="chip-btn" data-tfilter="todo">Chưa xong</button>
           <button class="chip-btn" data-tfilter="done">Đã xong</button>
@@ -824,7 +931,7 @@
         <div class="toolbar">
           <div class="btn-group" id="librarySubjectFilters"></div>
           <div class="btn-group">
-            <input type="text" id="librarySearch" placeholder="Tìm mã đề (vd: 20251, K64, KSTN)..." style="min-width:220px;">
+            <input type="text" id="librarySearch" class="search-input" placeholder="Tìm mã đề (vd: 20251, K64, KSTN)...">
           </div>
         </div>
         <div class="solution-list" id="solutionList"></div>
@@ -1039,6 +1146,7 @@
         topicFilter: "all",
         librarySubject: "ALL",
         rawDriveUrl: "",
+        countdownCollapsed: false,
         updatedAt: 0
       };
       try {
@@ -1135,6 +1243,12 @@
     }
 
     function renderTopSummary() {
+      const summaryCard = document.getElementById("summaryCard");
+      const toggleBtn = document.getElementById("btnToggleCountdown");
+      const isCollapsed = !!state.countdownCollapsed;
+      if (summaryCard) summaryCard.classList.toggle("collapsed", isCollapsed);
+      if (toggleBtn) toggleBtn.textContent = isCollapsed ? "Hiện 6 môn thi" : "Thu gọn";
+
       const grid = document.getElementById("countdownGrid");
       grid.innerHTML = APP_DATA.exams.map(ex => {
         const diff = diffDaysFromToday(ex.date);
@@ -1154,10 +1268,10 @@
               <span class="exam-days">${statusText}</span>
             </div>
             <div class="exam-name">${escapeHtml(ex.name)}</div>
-            <div class="exam-meta">${ex.displayDate} · ${ex.time}</div>
+            <div class="exam-meta">${ex.displayDate} · Kíp 2</div>
             <div class="exam-meta">Mục tiêu: <strong>${escapeHtml(ex.goal)}</strong></div>
             ${ex.pair ? `<span class="exam-pair-tag">${escapeHtml(ex.pair)}</span>` : ""}
-            ${ex.pending ? `<span class="badge badge-pending" style="align-self:flex-start;margin-top:2px;">[Chờ bổ sung tài liệu]</span>` : ""}
+            ${ex.pending ? `<span class="badge badge-pending">Chờ bổ sung tài liệu</span>` : ""}
           </div>
         `;
       }).join("");
@@ -1831,6 +1945,24 @@
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
+
+      // Thu gọn / mở rộng header phụ trên mobile & khối đếm ngược
+      const btnToggleTools = document.getElementById("btnToggleTools");
+      const secondaryActions = document.getElementById("secondaryActions");
+      if (btnToggleTools && secondaryActions) {
+        btnToggleTools.addEventListener("click", () => {
+          const isOpen = secondaryActions.classList.toggle("open");
+          btnToggleTools.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+      const btnToggleCountdown = document.getElementById("btnToggleCountdown");
+      if (btnToggleCountdown) {
+        btnToggleCountdown.addEventListener("click", () => {
+          state.countdownCollapsed = !state.countdownCollapsed;
+          saveState({ skipCloudSync: true });
+          renderTopSummary();
+        });
+      }
 
       // Điều khiển lịch học
       document.getElementById("btnModeToday").addEventListener("click", () => {
