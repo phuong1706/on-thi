@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đáp Án Chi Tiết — Bài Tập Chương 1 — Mệnh đề, Tập hợp, Ánh xạ &amp; Dãy số — Toán Rời Rạc (MI3010)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    aside.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+    .print-btn {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    nav.toc a:hover { background: var(--primary-soft); color: var(--primary); }
+    nav.toc a.toc-h2 { font-weight: 700; margin-top: 8px; color: var(--primary); }
+    nav.toc a.toc-h3 { padding-left: 16px; color: var(--muted); }
+    main.content {
+      max-width: 920px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 36px 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 32px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    h3.q-title {
+      font-size: 18.5px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+    h4.sub-head {
+      font-size: 15px;
+      margin: 18px 0 8px 0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    h4.sub-de { background: #f1f5f9; color: #334155; }
+    h4.sub-kt { background: #ecfeff; color: #0e7490; }
+    h4.sub-td { background: #fffbeb; color: #b45309; }
+    h4.sub-lg { background: #ecfdf5; color: #047857; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: var(--muted);
+      border-radius: 0 6px 6px 0;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 12px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre.diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      line-height: 1.35;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    pre.diagram code {
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    figure.fig-box {
+      margin: 14px auto;
+      padding: 12px 14px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 100%;
+      page-break-inside: avoid;
+    }
+    figure.fig-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.fig-box figcaption {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .svg-wrap {
+      margin: 14px auto;
+      padding: 12px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      page-break-inside: avoid;
+    }
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .table-wrap { overflow-x: auto; margin: 14px 0; page-break-inside: avoid; }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      min-width: 280px;
+      background: #fff;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .math-display {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 4px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 26px 0;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      main.content { margin: 0; border-radius: 0; padding: 22px 18px; }
+    }
+    @media print {
+      aside.sidebar { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 13.5px; }
+      main.content {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        max-width: none;
+      }
+      h2 { break-after: avoid; }
+      h3.q-title { break-after: avoid; }
+      .table-wrap, pre.diagram, figure.fig-box, .svg-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="print-btn" onclick="window.print()">In / Lưu PDF (Ctrl + P)</button>
+      <div class="sidebar-title">Mục lục đáp án</div>
+      <nav class="toc">
+        <a class="toc-h3" href="#sec-2">Bài 1. Mệnh đề chứa biến <span class="math-inline">$P(x)$</span>: "<span class="math-inline">$x \le 4$</span>"</a>
+<a class="toc-h3" href="#sec-7">Bài 2. Xác định giá trị chân lý của mệnh đề lượng từ trên <span class="math-inline">$\mathbb{R}$</span></a>
+<a class="toc-h3" href="#sec-12">Bài 3. Chứng minh tương đương logic <span class="math-inline">$(p \to q) \to q \equiv p \lor q$</span></a>
+<a class="toc-h3" href="#sec-17">Bài 4. Chứng minh suy luận logic từ <span class="math-inline">$(A \land C) \to (B \land C)$</span> và <span class="math-inline">$(A \lor C) \to (B \lor C)$</span></a>
+<a class="toc-h3" href="#sec-22">Bài 5. Các phép toán tập hợp và tích Đề-các</a>
+<a class="toc-h3" href="#sec-27">Bài 6. So sánh <span class="math-inline">$(A \times B) \times (C \times D)$</span> và <span class="math-inline">$A \times (B \times C) \times D$</span></a>
+<a class="toc-h3" href="#sec-32">Bài 7. Chứng minh các đồng nhất thức tập hợp</a>
+<a class="toc-h3" href="#sec-37">Bài 8. Xét tính đơn ánh, toàn ánh, song ánh của ánh xạ <span class="math-inline">$f: \mathbb{R}^2 \to \mathbb{R}^2$</span></a>
+<a class="toc-h3" href="#sec-42">Bài 9. Tìm ảnh <span class="math-inline">$f(A)$</span> và nghịch ảnh <span class="math-inline">$f^{-1}(A)$</span></a>
+<a class="toc-h3" href="#sec-47">Bài 10. Kiểm tra công thức nghiệm của hệ thức truy hồi <span class="math-inline">$a_n = -3a_{n-1} + 4a_{n-2}$</span></a>
+<a class="toc-h3" href="#sec-52">Bài 11. Tính số hạng đầu và kiểm chứng hệ thức truy hồi của <span class="math-inline">$a_n = 2^n + 5 \cdot 3^n$</span></a>
+<a class="toc-h3" href="#sec-57">Bài 12. Tìm công thức tổng quát (biểu diễn đóng) của dãy truy hồi</a>
+<a class="toc-h3" href="#sec-62">Bài 13. Tính giá trị các tổng hữu hạn</a>
+<a class="toc-h3" href="#sec-67">Bài 14. Tính các tổng đóng và tổng số nguyên cụ thể</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <h1 id="sec-1">Đáp Án Chi Tiết — Bài Tập Chương 1 — Mệnh đề, Tập hợp, Ánh xạ &amp; Dãy số — Toán Rời Rạc (MI3010)</h1>
+<blockquote><p><strong>Bộ bài tập gốc:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Bài tập\Toán rời rạc\BT_C1.pdf</code><br>
+<strong>Nguồn đối chiếu bài giảng:</strong> <code>d:\HUST\Tài liệu raw\Chuyên ngành\Giáo trình\TRR\</code> và <code>Toan_roi_rac_Tong_hop_knowledge_map.html</code></p></blockquote>
+<hr>
+<h3 id="sec-2" class="q-title">Bài 1. Mệnh đề chứa biến <span class="math-inline">$P(x)$</span>: "<span class="math-inline">$x \le 4$</span>"</h3>
+<h4 id="sec-3" class="sub-head sub-de">1. Đề bài</h4>
+<p>Gọi <span class="math-inline">$P(x)$</span> là mệnh đề "<span class="math-inline">$x \le 4$</span>". Những mệnh đề sau đây là mệnh đề luôn ĐÚNG?</p>
+<ul><li>a) <span class="math-inline">$P(0)$</span></li><li>b) <span class="math-inline">$P(4)$</span></li><li>c) <span class="math-inline">$P(6)$</span></li></ul>
+<h4 id="sec-4" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Mệnh đề và vị từ (mệnh đề chứa biến):</strong> Một mệnh đề (proposition) là câu khẳng định có giá trị chân lý xác định: hoặc Đúng (<span class="math-inline">$1$</span>/<span class="math-inline">$\mathrm{T}$</span>), hoặc Sai (<span class="math-inline">$0$</span>/<span class="math-inline">$\mathrm{F}$</span>), không thể đồng thời cả hai. Một câu chứa biến <span class="math-inline">$x$</span> như <span class="math-inline">$P(x)$</span> gọi là <em>mệnh đề chứa biến</em> (vị từ); khi thay biến <span class="math-inline">$x$</span> bằng một giá trị cụ thể <span class="math-inline">$a$</span> trong miền xác định, ta thu được một mệnh đề xác định <span class="math-inline">$P(a)$</span> (đối chiếu mạch kiến thức logic vị từ — <code>01_Set_rel_map.pdf</code> và <code>03_Existence.pdf</code>).</li><li><strong>Quy tắc bất đẳng thức không nghiêm ngặt:</strong> Với hai số thực <span class="math-inline">$a, b$</span>, khẳng định <span class="math-inline">$a \le b$</span> có nghĩa là "<span class="math-inline">$a &lt; b$</span> hoặc <span class="math-inline">$a = b$</span>".</li></ul>
+<h4 id="sec-5" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Thay lần lượt từng giá trị cụ thể <span class="math-inline">$x = 0$</span>, <span class="math-inline">$x = 4$</span>, <span class="math-inline">$x = 6$</span> vào phát biểu "<span class="math-inline">$x \le 4$</span>".</li><li>Kiểm tra tính đúng/sai của bất đẳng thức thu được trên tập số thực <span class="math-inline">$\mathbb{R}$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Nhầm lẫn giữa ký hiệu "<span class="math-inline">$&lt;$</span>" (nhỏ hơn hẳn) và "<span class="math-inline">$\le$</span>" (nhỏ hơn hoặc bằng), dẫn đến kết luận sai ở ý b) cho <span class="math-inline">$P(4)$</span>.</li></ul>
+<h4 id="sec-6" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Xét mệnh đề chứa biến <span class="math-inline">$P(x)$</span>: "<span class="math-inline">$x \le 4$</span>". Ta thay từng giá trị cụ thể của <span class="math-inline">$x$</span>:</p>
+<ul><li><strong>a) <span class="math-inline">$P(0)$</span>:</strong> Phát biểu trở thành "<span class="math-inline">$0 \le 4$</span>". Vì <span class="math-inline">$0 &lt; 4$</span> nên bất đẳng thức "<span class="math-inline">$0 &lt; 4$</span> hoặc <span class="math-inline">$0 = 4$</span>" là <strong>ĐÚNG</strong>.</li><li><strong>b) <span class="math-inline">$P(4)$</span>:</strong> Phát biểu trở thành "<span class="math-inline">$4 \le 4$</span>". Vì <span class="math-inline">$4 = 4$</span> nên bất đẳng thức "<span class="math-inline">$4 &lt; 4$</span> hoặc <span class="math-inline">$4 = 4$</span>" là <strong>ĐÚNG</strong>.</li><li><strong>c) <span class="math-inline">$P(6)$</span>:</strong> Phát biểu trở thành "<span class="math-inline">$6 \le 4$</span>". Vì <span class="math-inline">$6 &gt; 4$</span> (tức không xảy ra <span class="math-inline">$6 &lt; 4$</span> và cũng không xảy ra <span class="math-inline">$6 = 4$</span>) nên mệnh đề này là <strong>SAI</strong>.</li></ul>
+<p>Tổng hợp kết quả:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Ý</th><th style="text-align:center">Mệnh đề</th><th style="text-align:center">Phát biểu cụ thể</th><th style="text-align:center">So sánh</th><th style="text-align:center">Giá trị chân lý</th></tr></thead><tbody><tr><td style="text-align:center">a)</td><td style="text-align:center"><span class="math-inline">$P(0)$</span></td><td style="text-align:center"><span class="math-inline">$0 \le 4$</span></td><td style="text-align:center"><span class="math-inline">$0 &lt; 4$</span></td><td style="text-align:center"><strong>ĐÚNG</strong></td></tr><tr><td style="text-align:center">b)</td><td style="text-align:center"><span class="math-inline">$P(4)$</span></td><td style="text-align:center"><span class="math-inline">$4 \le 4$</span></td><td style="text-align:center"><span class="math-inline">$4 = 4$</span></td><td style="text-align:center"><strong>ĐÚNG</strong></td></tr><tr><td style="text-align:center">c)</td><td style="text-align:center"><span class="math-inline">$P(6)$</span></td><td style="text-align:center"><span class="math-inline">$6 \le 4$</span></td><td style="text-align:center"><span class="math-inline">$6 &gt; 4$</span></td><td style="text-align:center"><strong>SAI</strong></td></tr></tbody></table></div>
+<p><strong>Kết luận:</strong> Những mệnh đề đúng là <strong><span class="math-inline">$P(0)$</span></strong> (ý a) và <strong><span class="math-inline">$P(4)$</span></strong> (ý b). Mệnh đề <span class="math-inline">$P(6)$</span> (ý c) là mệnh đề sai.</p>
+<hr>
+<h3 id="sec-7" class="q-title">Bài 2. Xác định giá trị chân lý của mệnh đề lượng từ trên <span class="math-inline">$\mathbb{R}$</span></h3>
+<h4 id="sec-8" class="sub-head sub-de">1. Đề bài</h4>
+<p>Xác định giá trị ĐÚNG (chân lý) của mỗi mệnh đề sau, nếu mỗi giá trị là số thực (<span class="math-inline">$x \in \mathbb{R}$</span>):</p>
+<ul><li>a) <span class="math-inline">$\exists x (x^2 = 2)$</span></li><li>b) <span class="math-inline">$\exists x (x^2 = -1)$</span></li><li>c) <span class="math-inline">$\forall x (x^2 + 2 \ge 1)$</span></li><li>d) <span class="math-inline">$\forall x (x^2 \neq x)$</span></li></ul>
+<h4 id="sec-9" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Lượng từ tồn tại (<span class="math-inline">$\exists$</span>) và lượng từ với mọi (<span class="math-inline">$\forall$</span>):</strong> Trên miền giá trị <span class="math-inline">$D = \mathbb{R}$</span>:</p><ul><li><span class="math-inline">$\exists x \, Q(x)$</span> đúng <span class="math-inline">$\iff$</span> tồn tại ít nhất một phần tử <span class="math-inline">$x_0 \in \mathbb{R}$</span> sao cho <span class="math-inline">$Q(x_0)$</span> đúng. Để bác bỏ, phải chứng minh <span class="math-inline">$\forall x \in \mathbb{R}, \neg Q(x)$</span> (tức <span class="math-inline">$Q(x)$</span> sai với mọi <span class="math-inline">$x \in \mathbb{R}$</span>).</li><li><span class="math-inline">$\forall x \, Q(x)$</span> đúng <span class="math-inline">$\iff$</span> với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, <span class="math-inline">$Q(x)$</span> đều đúng. Để bác bỏ, chỉ cần chỉ ra ít nhất một phản ví dụ <span class="math-inline">$x_0 \in \mathbb{R}$</span> sao cho <span class="math-inline">$Q(x_0)$</span> sai (đối chiếu phương pháp chứng minh bằng phản ví dụ tại <code>03_Existence.pdf</code> — <em>Ch.2 · Phương pháp chứng minh</em>).</li></ul></li><li><strong>Tính chất cơ bản của bình phương số thực:</strong> Với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, luôn có <span class="math-inline">$x^2 \ge 0$</span>.</li></ul>
+<h4 id="sec-10" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Với mệnh đề <strong><span class="math-inline">$\exists x$</span></strong>: Tìm một nghiệm thực cụ thể để khẳng định ĐÚNG; hoặc chứng minh vô nghiệm trên <span class="math-inline">$\mathbb{R}$</span> để khẳng định SAI.</li><li>Với mệnh đề <strong><span class="math-inline">$\forall x$</span></strong>: Chứng minh tổng quát với mọi <span class="math-inline">$x \in \mathbb{R}$</span> để khẳng định ĐÚNG; hoặc chỉ ra một phản ví dụ cụ thể <span class="math-inline">$x_0 \in \mathbb{R}$</span> để khẳng định SAI.</li><li><strong>Điều kiện biên / lỗi dễ mất điểm:</strong> Quên miền xác định là tập <strong>số thực</strong> <span class="math-inline">$\mathbb{R}$</span> nên nhầm ý b) <span class="math-inline">$\exists x(x^2 = -1)$</span> là đúng (trên <span class="math-inline">$\mathbb{C}$</span> mới có nghiệm <span class="math-inline">$i$</span>, còn trên <span class="math-inline">$\mathbb{R}$</span> là vô nghiệm); hoặc quên <span class="math-inline">$x = 0, x = 1$</span> khi xét ý d).</li></ul>
+<h4 id="sec-11" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Do miền xác định của biến <span class="math-inline">$x$</span> là tập số thực <span class="math-inline">$\mathbb{R}$</span>, ta xét từng mệnh đề như sau:</p>
+<ul><li><p><strong>a) <span class="math-inline">$\exists x (x^2 = 2)$</span>:</strong><br>
+Chọn <span class="math-inline">$x_0 = \sqrt{2} \in \mathbb{R}$</span>. Khi đó:</p><p>(Ngoài ra còn có <span class="math-inline">$x_0 = -\sqrt{2} \in \mathbb{R}$</span> cũng thỏa mãn.) Vì tồn tại ít nhất một số thực thỏa mãn <span class="math-inline">$x^2 = 2$</span>, nên mệnh đề này <strong>ĐÚNG</strong>.</p><div class="math-display">$$x_0^2 = (\sqrt{2})^2 = 2.$$</div></li><li><strong>b) <span class="math-inline">$\exists x (x^2 = -1)$</span>:</strong><br>
+Với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, ta luôn có <span class="math-inline">$x^2 \ge 0$</span>. Mà <span class="math-inline">$-1 &lt; 0$</span>, suy ra với mọi <span class="math-inline">$x \in \mathbb{R}$</span> đều có <span class="math-inline">$x^2 \ge 0 &gt; -1$</span>, tức <span class="math-inline">$x^2 \neq -1$</span>.<br>
+Do không tồn tại số thực nào thỏa mãn <span class="math-inline">$x^2 = -1$</span>, nên mệnh đề này <strong>SAI</strong>.</li><li><p><strong>c) <span class="math-inline">$\forall x (x^2 + 2 \ge 1)$</span>:</strong><br>
+Với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, ta có <span class="math-inline">$x^2 \ge 0$</span>. Cộng <span class="math-inline">$2$</span> vào hai vế:</p><p>Do đó bất đẳng thức <span class="math-inline">$x^2 + 2 \ge 1$</span> đúng với mọi <span class="math-inline">$x \in \mathbb{R}$</span>. Vậy mệnh đề này <strong>ĐÚNG</strong>.</p><div class="math-display">$$x^2 + 2 \ge 0 + 2 = 2 > 1.$$</div></li><li><p><strong>d) <span class="math-inline">$\forall x (x^2 \neq x)$</span>:</strong><br>
+Ta xét phản ví dụ <span class="math-inline">$x_0 = 0 \in \mathbb{R}$</span>. Khi đó:</p><p>nên khẳng định <span class="math-inline">$x_0^2 \neq x_0$</span> là sai. (Phản ví dụ khác là <span class="math-inline">$x_0 = 1 \in \mathbb{R}$</span> vì <span class="math-inline">$1^2 = 1$</span>.)<br>
+Vì tồn tại <span class="math-inline">$x_0 \in \mathbb{R}$</span> làm cho <span class="math-inline">$x_0^2 \neq x_0$</span> sai, nên mệnh đề này <strong>SAI</strong>.</p><div class="math-display">$$x_0^2 = 0^2 = 0 = x_0,$$</div></li></ul>
+<p>Tổng hợp kết quả:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Ý</th><th style="text-align:center">Mệnh đề (với <span class="math-inline">$x \in \mathbb{R}$</span>)</th><th style="text-align:center">Giá trị chân lý</th><th style="text-align:left">Căn cứ ngắn gọn</th></tr></thead><tbody><tr><td style="text-align:center">a)</td><td style="text-align:center"><span class="math-inline">$\exists x (x^2 = 2)$</span></td><td style="text-align:center"><strong>ĐÚNG</strong></td><td style="text-align:left">Chọn <span class="math-inline">$x = \sqrt{2} \in \mathbb{R}$</span></td></tr><tr><td style="text-align:center">b)</td><td style="text-align:center"><span class="math-inline">$\exists x (x^2 = -1)$</span></td><td style="text-align:center"><strong>SAI</strong></td><td style="text-align:left"><span class="math-inline">$x^2 \ge 0 &gt; -1$</span> với mọi <span class="math-inline">$x \in \mathbb{R}$</span></td></tr><tr><td style="text-align:center">c)</td><td style="text-align:center"><span class="math-inline">$\forall x (x^2 + 2 \ge 1)$</span></td><td style="text-align:center"><strong>ĐÚNG</strong></td><td style="text-align:left"><span class="math-inline">$x^2 + 2 \ge 2 &gt; 1$</span> với mọi <span class="math-inline">$x \in \mathbb{R}$</span></td></tr><tr><td style="text-align:center">d)</td><td style="text-align:center"><span class="math-inline">$\forall x (x^2 \neq x)$</span></td><td style="text-align:center"><strong>SAI</strong></td><td style="text-align:left">Phản ví dụ <span class="math-inline">$x = 0$</span> (hoặc <span class="math-inline">$x = 1$</span>)</td></tr></tbody></table></div>
+<hr>
+<h3 id="sec-12" class="q-title">Bài 3. Chứng minh tương đương logic <span class="math-inline">$(p \to q) \to q \equiv p \lor q$</span></h3>
+<h4 id="sec-13" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$p, q$</span> là các mệnh đề. Hai mệnh đề <span class="math-inline">$(p \to q) \to q$</span> và <span class="math-inline">$p \lor q$</span> có tương đương logic không? Vì sao?</p>
+<h4 id="sec-14" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Tương đương logic:</strong> Hai mệnh đề hợp thành <span class="math-inline">$P$</span> và <span class="math-inline">$Q$</span> tương đương logic (ký hiệu <span class="math-inline">$P \equiv Q$</span>) khi và chỉ khi chúng có cùng giá trị chân lý với mọi tổ hợp giá trị chân lý của các mệnh đề thành phần (tức <span class="math-inline">$P \leftrightarrow Q$</span> là hằng đúng).</li><li><p><strong>Các luật tương đương logic cơ bản</strong> (đối chiếu quy ước phép toán logic tại <em>Ch.1 · Định nghĩa 1.2 &amp; Mệnh đề 1.1</em>, <code>01_Set_rel_map.pdf</code> Slide 8–11):</p><ol><li>Luật kéo theo: <span class="math-inline">$A \to B \equiv \neg A \lor B$</span>.</li><li>Luật De Morgan: <span class="math-inline">$\neg(A \lor B) \equiv \neg A \land \neg B$</span>.</li><li>Luật phủ định kép: <span class="math-inline">$\neg(\neg A) \equiv A$</span>.</li><li>Luật phân phối: <span class="math-inline">$(A \land B) \lor C \equiv (A \lor C) \land (B \lor C)$</span>.</li><li>Luật trung hòa và bù: <span class="math-inline">$\neg q \lor q \equiv \mathbf{T}$</span> và <span class="math-inline">$X \land \mathbf{T} \equiv X$</span>.</li></ol></li></ul>
+<h4 id="sec-15" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p>Ta có thể kiểm tra bằng <strong>2 cách độc lập</strong> để khẳng định chắc chắn tuyệt đối:</p><ul><li><strong>Cách 1 (Bảng chân trị):</strong> Lập đủ <span class="math-inline">$2^2 = 4$</span> dòng cho mọi cặp giá trị <span class="math-inline">$(p, q)$</span> và so sánh cột <span class="math-inline">$(p \to q) \to q$</span> với cột <span class="math-inline">$p \lor q$</span>.</li><li><strong>Cách 2 (Biến đổi tương đương đại số mệnh đề):</strong> Khử các phép kéo theo, khai triển bằng luật De Morgan và luật phân phối rồi rút gọn.</li></ul></li><li><strong>Lỗi dễ mất điểm:</strong> Khi áp dụng luật kéo theo <span class="math-inline">$(p \to q) \to q$</span>, viết sai thành <span class="math-inline">$\neg(p \to q) \lor \neg q$</span> hoặc quên ngoặc khi dùng luật De Morgan cho <span class="math-inline">$\neg(\neg p \lor q)$</span>.</li></ul>
+<h4 id="sec-16" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Khẳng định:</strong> Hai mệnh đề <span class="math-inline">$(p \to q) \to q$</span> và <span class="math-inline">$p \lor q$</span> <strong>CÓ tương đương logic</strong> với nhau, tức <span class="math-inline">$(p \to q) \to q \equiv p \lor q$</span>.</p>
+<p><strong>Cách 1: Chứng minh bằng bảng chân trị</strong></p>
+<p>Quy ước <span class="math-inline">$1$</span> là ĐÚNG, <span class="math-inline">$0$</span> là SAI. Xét tất cả <span class="math-inline">$2^2 = 4$</span> trường hợp giá trị chân lý của cặp <span class="math-inline">$(p, q)$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$p$</span></th><th style="text-align:center"><span class="math-inline">$q$</span></th><th style="text-align:center"><span class="math-inline">$p \to q$</span></th><th style="text-align:center"><span class="math-inline">$(p \to q) \to q$</span></th><th style="text-align:center"><span class="math-inline">$p \lor q$</span></th><th style="text-align:center">So sánh hai cột</th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center">Bằng nhau</td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center">Bằng nhau</td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center">Bằng nhau</td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center">Bằng nhau</td></tr></tbody></table></div>
+<p>Giải thích chi tiết từng dòng cho cột <span class="math-inline">$(p \to q) \to q$</span>:</p>
+<ul><li>Khi <span class="math-inline">$p = 0, q = 0$</span>: <span class="math-inline">$p \to q = 1$</span>, nên <span class="math-inline">$(p \to q) \to q$</span> là <span class="math-inline">$1 \to 0 = 0$</span>; đồng thời <span class="math-inline">$p \lor q = 0 \lor 0 = 0$</span>.</li><li>Khi <span class="math-inline">$p = 0, q = 1$</span>: <span class="math-inline">$p \to q = 1$</span>, nên <span class="math-inline">$(p \to q) \to q$</span> là <span class="math-inline">$1 \to 1 = 1$</span>; đồng thời <span class="math-inline">$p \lor q = 0 \lor 1 = 1$</span>.</li><li>Khi <span class="math-inline">$p = 1, q = 0$</span>: <span class="math-inline">$p \to q = 0$</span>, nên <span class="math-inline">$(p \to q) \to q$</span> là <span class="math-inline">$0 \to 0 = 1$</span>; đồng thời <span class="math-inline">$p \lor q = 1 \lor 0 = 1$</span>.</li><li>Khi <span class="math-inline">$p = 1, q = 1$</span>: <span class="math-inline">$p \to q = 1$</span>, nên <span class="math-inline">$(p \to q) \to q$</span> là <span class="math-inline">$1 \to 1 = 1$</span>; đồng thời <span class="math-inline">$p \lor q = 1 \lor 1 = 1$</span>.</li></ul>
+<p>Do cột <span class="math-inline">$(p \to q) \to q$</span> và cột <span class="math-inline">$p \lor q$</span> hoàn toàn trùng khớp trong cả <span class="math-inline">$4$</span> trường hợp, nên <span class="math-inline">$(p \to q) \to q \equiv p \lor q$</span>.</p>
+<p><strong>Cách 2: Chứng minh bằng biến đổi tương đương</strong></p>
+<p>Biến đổi vế trái từng bước kèm tên luật logic sử dụng:</p>
+<div class="math-display">$$
+\begin{aligned}
+(p \to q) \to q &\equiv \neg(p \to q) \lor q && \text{(Luật kéo theo: } A \to B \equiv \neg A \lor B\text{)} \\
+&\equiv \neg(\neg p \lor q) \lor q && \text{(Luật kéo theo cho } p \to q\text{)} \\
+&\equiv (\neg(\neg p) \land \neg q) \lor q && \text{(Luật De Morgan)} \\
+&\equiv (p \land \neg q) \lor q && \text{(Luật phủ định kép)} \\
+&\equiv (p \lor q) \land (\neg q \lor q) && \text{(Luật phân phối của } \lor \text{ đối với } \land\text{)} \\
+&\equiv (p \lor q) \land \mathbf{T} && \text{(Luật loại trừ trung gian: } \neg q \lor q \equiv \mathbf{T}\text{)} \\
+&\equiv p \lor q && \text{(Luật trung hòa)}
+\end{aligned}
+$$</div>
+<p><strong>Kết luận:</strong> Hai mệnh đề <span class="math-inline">$(p \to q) \to q$</span> và <span class="math-inline">$p \lor q$</span> <strong>tương đương logic</strong> vì có cùng bảng chân lý trong mọi trường hợp và biến đổi tương đương trực tiếp được từ mệnh đề này sang mệnh đề kia.</p>
+<hr>
+<h3 id="sec-17" class="q-title">Bài 4. Chứng minh suy luận logic từ <span class="math-inline">$(A \land C) \to (B \land C)$</span> và <span class="math-inline">$(A \lor C) \to (B \lor C)$</span></h3>
+<h4 id="sec-18" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho các mệnh đề <span class="math-inline">$A, B$</span> và <span class="math-inline">$C$</span> thỏa mãn <span class="math-inline">$(A \land C) \to (B \land C)$</span> và <span class="math-inline">$(A \lor C) \to (B \lor C)$</span> là các mệnh đề đúng. Chứng minh rằng <span class="math-inline">$A \to B$</span> là mệnh đề đúng.</p>
+<h4 id="sec-19" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Điều kiện để phép kéo theo <span class="math-inline">$A \to B$</span> đúng:</strong> <span class="math-inline">$A \to B$</span> chỉ sai trong duy nhất trường hợp <span class="math-inline">$A = 1$</span> (đúng) và <span class="math-inline">$B = 0$</span> (sai). Trong cả ba trường hợp còn lại, <span class="math-inline">$A \to B$</span> luôn đúng.</li><li><strong>Phương pháp chứng minh trực tiếp, chia trường hợp và chứng minh phản chứng</strong> (đối chiếu <em>Ch.2 · Chứng minh trực tiếp &amp; Phản chứng</em>, <code>03_Existence.pdf</code> Slide 6–12).</li><li><strong>Bảng chân trị:</strong> Quy luật suy diễn <span class="math-inline">$[(P_1 \land P_2) \to (A \to B)]$</span> là hằng đúng khi không tồn tại dòng giá trị nào mà <span class="math-inline">$P_1 = 1, P_2 = 1$</span> nhưng <span class="math-inline">$A \to B = 0$</span>.</li></ul>
+<h4 id="sec-20" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p>Đặt hai giả thiết là:</p><ul><li><span class="math-inline">$P_1$</span>: <span class="math-inline">$(A \land C) \to (B \land C)$</span> (đúng).</li><li><span class="math-inline">$P_2$</span>: <span class="math-inline">$(A \lor C) \to (B \lor C)$</span> (đúng).</li></ul></li><li><p><strong>Cách 1 (Lập luận tự luận trực tiếp / phản chứng):</strong> Giả sử <span class="math-inline">$A$</span> đúng. Xét hai trường hợp theo giá trị chân lý của <span class="math-inline">$C$</span>:</p><ul><li>Trường hợp <span class="math-inline">$C$</span> đúng: dùng <span class="math-inline">$P_1$</span> để suy ra <span class="math-inline">$B$</span> đúng.</li><li>Trường hợp <span class="math-inline">$C$</span> sai: dùng <span class="math-inline">$P_2$</span> để suy ra <span class="math-inline">$B$</span> đúng.</li><li>Cả hai trường hợp đều cho <span class="math-inline">$B$</span> đúng, nên <span class="math-inline">$A \to B$</span> đúng.</li></ul></li><li><strong>Cách 2 (Bảng chân trị):</strong> Kiểm tra đủ <span class="math-inline">$2^3 = 8$</span> dòng của <span class="math-inline">$(A, B, C)$</span> để khẳng định không có phản ví dụ nào.</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ xét một trường hợp của <span class="math-inline">$C$</span> hoặc không nêu rõ vì sao <span class="math-inline">$B \lor C$</span> đúng kết hợp <span class="math-inline">$C$</span> sai lại suy ra được <span class="math-inline">$B$</span> đúng.</li></ul>
+<h4 id="sec-21" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Gọi hai mệnh đề giả thiết là:</p>
+<div class="math-display">$$P_1: (A \land C) \to (B \land C), \qquad P_2: (A \lor C) \to (B \lor C).$$</div>
+<p><strong>Cách 1: Chứng minh trực tiếp kết hợp chia trường hợp</strong></p>
+<p>Để chứng minh <span class="math-inline">$A \to B$</span> đúng, ta giả sử <span class="math-inline">$A$</span> đúng và chứng minh <span class="math-inline">$B$</span> cũng đúng (vì nếu <span class="math-inline">$A$</span> sai thì mệnh đề <span class="math-inline">$A \to B$</span> hiển nhiên đúng). Xét hai trường hợp loại trừ lẫn nhau của mệnh đề <span class="math-inline">$C$</span>:</p>
+<ul><li><strong>Trường hợp 1: <span class="math-inline">$C$</span> đúng.</strong><br>
+Vì <span class="math-inline">$A$</span> đúng và <span class="math-inline">$C$</span> đúng nên phép hội <span class="math-inline">$A \land C$</span> đúng.<br>
+Theo giả thiết <span class="math-inline">$P_1$</span>, phép kéo theo <span class="math-inline">$(A \land C) \to (B \land C)$</span> đúng mà tiền đề <span class="math-inline">$A \land C$</span> đúng, do đó kết luận <span class="math-inline">$B \land C$</span> phải đúng.<br>
+Phép hội <span class="math-inline">$B \land C$</span> chỉ đúng khi cả hai thành phần cùng đúng, suy ra <strong><span class="math-inline">$B$</span> đúng</strong>.</li><li><strong>Trường hợp 2: <span class="math-inline">$C$</span> sai.</strong><br>
+Vì <span class="math-inline">$A$</span> đúng nên phép tuyển <span class="math-inline">$A \lor C$</span> đúng (bất kể <span class="math-inline">$C$</span> đúng hay sai).<br>
+Theo giả thiết <span class="math-inline">$P_2$</span>, phép kéo theo <span class="math-inline">$(A \lor C) \to (B \lor C)$</span> đúng mà tiền đề <span class="math-inline">$A \lor C$</span> đúng, do đó kết luận <span class="math-inline">$B \lor C$</span> phải đúng.<br>
+Mà theo giả thiết của Trường hợp 2 thì <span class="math-inline">$C$</span> sai; để phép tuyển <span class="math-inline">$B \lor C$</span> đúng thì bắt buộc <strong><span class="math-inline">$B$</span> đúng</strong>.</li></ul>
+<p>Trong cả hai trường hợp (dù <span class="math-inline">$C$</span> đúng hay sai), từ giả thiết <span class="math-inline">$A$</span> đúng ta đều suy ra được <span class="math-inline">$B$</span> đúng. Vậy mệnh đề <span class="math-inline">$A \to B$</span> là <strong>mệnh đề đúng</strong>.</p>
+<p><strong>Cách 2: Kiểm chứng bằng bảng chân trị (<span class="math-inline">$2^3 = 8$</span> trường hợp)</strong></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center"><span class="math-inline">$A$</span></th><th style="text-align:center"><span class="math-inline">$B$</span></th><th style="text-align:center"><span class="math-inline">$C$</span></th><th style="text-align:center"><span class="math-inline">$A \land C$</span></th><th style="text-align:center"><span class="math-inline">$B \land C$</span></th><th style="text-align:center"><span class="math-inline">$P_1$</span></th><th style="text-align:center"><span class="math-inline">$A \lor C$</span></th><th style="text-align:center"><span class="math-inline">$B \lor C$</span></th><th style="text-align:center"><span class="math-inline">$P_2$</span></th><th style="text-align:center"><span class="math-inline">$P_1 \land P_2$</span></th><th style="text-align:center"><span class="math-inline">$A \to B$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr><tr><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td></tr></tbody></table></div>
+<p>Quan sát tất cả <span class="math-inline">$6$</span> dòng có <span class="math-inline">$P_1 \land P_2 = 1$</span> (các dòng <span class="math-inline">$1, 2, 3, 4, 7, 8$</span>): tại mọi dòng đó đều có <span class="math-inline">$A \to B = 1$</span>. Hai dòng còn lại có <span class="math-inline">$A \to B = 0$</span> (dòng <span class="math-inline">$5$</span> và dòng <span class="math-inline">$6$</span>) đều vi phạm giả thiết (<span class="math-inline">$P_2 = 0$</span> ở dòng <span class="math-inline">$5$</span> và <span class="math-inline">$P_1 = 0$</span> ở dòng <span class="math-inline">$6$</span>).</p>
+<p><strong>Kết luận:</strong> Nếu <span class="math-inline">$(A \land C) \to (B \land C)$</span> và <span class="math-inline">$(A \lor C) \to (B \lor C)$</span> cùng đúng thì <span class="math-inline">$A \to B$</span> chắc chắn đúng (điều phải chứng minh).</p>
+<hr>
+<h3 id="sec-22" class="q-title">Bài 5. Các phép toán tập hợp và tích Đề-các</h3>
+<h4 id="sec-23" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$A = \{a, b, c, d\}$</span>, <span class="math-inline">$B = \{x, y\}$</span>. Xác định:</p>
+<ul><li>a) <span class="math-inline">$A \times B$</span></li><li>b) <span class="math-inline">$(A \setminus B) \times (B \setminus A)$</span></li><li>c) <span class="math-inline">$(A \cap B) \cup (A \setminus B)$</span></li><li>d) <span class="math-inline">$B \times A$</span></li></ul>
+<h4 id="sec-24" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<p>Theo <em>Ch.1 · Định nghĩa 1.2</em> (<code>01_Set_rel_map.pdf</code> Slide 8–9):</p>
+<ul><li><strong>Giao của hai tập hợp:</strong> <span class="math-inline">$A \cap B = \{u \mid u \in A \text{ và } u \in B\}$</span>.</li><li><strong>Hợp của hai tập hợp:</strong> <span class="math-inline">$A \cup B = \{u \mid u \in A \text{ hoặc } u \in B\}$</span>.</li><li><strong>Hiệu của hai tập hợp:</strong> <span class="math-inline">$A \setminus B = \{u \mid u \in A \text{ và } u \notin B\}$</span>.</li><li><strong>Tích Đề-các:</strong> <span class="math-inline">$A \times B = \{(u, v) \mid u \in A, v \in B\}$</span>. Lưu ý các cặp <span class="math-inline">$(u, v)$</span> là <strong>có thứ tự</strong>: <span class="math-inline">$(u, v) \neq (v, u)$</span> nếu <span class="math-inline">$u \neq v$</span>, do đó nói chung <span class="math-inline">$A \times B \neq B \times A$</span>.</li><li>Với tập hữu hạn, lực lượng <span class="math-inline">$|A \times B| = |A| \cdot |B|$</span>.</li></ul>
+<h4 id="sec-25" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Xác định trước các lực lượng <span class="math-inline">$|A| = 4$</span>, <span class="math-inline">$|B| = 2$</span> nên <span class="math-inline">$|A \times B| = |B \times A| = 4 \cdot 2 = 8$</span> cặp có thứ tự.</li><li>Để tránh thiếu cặp khi liệt kê tích Đề-các, cố định lần lượt từng phần tử của tập thứ nhất rồi ghép với toàn bộ phần tử của tập thứ hai.</li><li><strong>Lỗi dễ mất điểm:</strong> Viết cặp <span class="math-inline">$(a, x)$</span> thành tập hợp <span class="math-inline">$\{a, x\}$</span>, hoặc cho rằng <span class="math-inline">$A \times B = B \times A$</span>.</li></ul>
+<h4 id="sec-26" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ta có <span class="math-inline">$A = \{a, b, c, d\}$</span> (<span class="math-inline">$|A| = 4$</span>) và <span class="math-inline">$B = \{x, y\}$</span> (<span class="math-inline">$|B| = 2$</span>). (Với quy ước các ký hiệu <span class="math-inline">$a, b, c, d, x, y$</span> đại diện cho <span class="math-inline">$6$</span> phần tử phân biệt đôi một.)</p>
+<ul><li><p><strong>a) <span class="math-inline">$A \times B$</span>:</strong><br>
+Ghép mỗi phần tử của <span class="math-inline">$A$</span> (đứng trước) với từng phần tử của <span class="math-inline">$B$</span> (đứng sau):</p><p>Kiểm tra số phần tử: <span class="math-inline">$|A \times B| = |A| \cdot |B| = 4 \cdot 2 = 8$</span>.</p><div class="math-display">$$A \times B = \{(a, x), (a, y), (b, x), (b, y), (c, x), (c, y), (d, x), (d, y)\}.$$</div></li><li><p><strong>b) <span class="math-inline">$(A \setminus B) \times (B \setminus A)$</span>:</strong><br>
+Vì <span class="math-inline">$A$</span> và <span class="math-inline">$B$</span> không có phần tử chung (<span class="math-inline">$A \cap B = \emptyset$</span>), ta tính từng hiệu:</p><p>Do đó:</p><ul><li><span class="math-inline">$A \setminus B = \{u \in A \mid u \notin B\} = \{a, b, c, d\} = A$</span>.</li><li><span class="math-inline">$B \setminus A = \{v \in B \mid v \notin A\} = \{x, y\} = B$</span>.</li></ul><div class="math-display">$$(A \setminus B) \times (B \setminus A) = A \times B = \{(a, x), (a, y), (b, x), (b, y), (c, x), (c, y), (d, x), (d, y)\}.$$</div></li><li><p><strong>c) <span class="math-inline">$(A \cap B) \cup (A \setminus B)$</span>:</strong><br>
+Ta có:</p><p>Hợp hai tập hợp trên:</p><p><em>(Nhận xét thêm: Với hai tập hợp <span class="math-inline">$A, B$</span> bất kỳ, đồng nhất thức <span class="math-inline">$(A \cap B) \cup (A \setminus B) = A$</span> luôn đúng vì mọi phần tử của <span class="math-inline">$A$</span> chỉ có thể hoặc thuộc <span class="math-inline">$B$</span>, hoặc không thuộc <span class="math-inline">$B$</span>.)</em></p><ul><li><span class="math-inline">$A \cap B = \emptyset$</span> (vì không có phần tử nào vừa thuộc <span class="math-inline">$A$</span> vừa thuộc <span class="math-inline">$B$</span>).</li><li><span class="math-inline">$A \setminus B = \{a, b, c, d\}$</span>.</li></ul><div class="math-display">$$(A \cap B) \cup (A \setminus B) = \emptyset \cup \{a, b, c, d\} = \{a, b, c, d\} = A.$$</div></li><li><p><strong>d) <span class="math-inline">$B \times A$</span>:</strong><br>
+Ghép mỗi phần tử của <span class="math-inline">$B$</span> (đứng trước) với từng phần tử của <span class="math-inline">$A$</span> (đứng sau):</p><p>Kiểm tra số phần tử: <span class="math-inline">$|B \times A| = |B| \cdot |A| = 2 \cdot 4 = 8$</span>. Lưu ý <span class="math-inline">$B \times A \neq A \times B$</span> vì thứ tự các thành phần trong mỗi cặp đã bị đảo ngược.</p><div class="math-display">$$B \times A = \{(x, a), (x, b), (x, c), (x, d), (y, a), (y, b), (y, c), (y, d)\}.$$</div></li></ul>
+<hr>
+<h3 id="sec-27" class="q-title">Bài 6. So sánh <span class="math-inline">$(A \times B) \times (C \times D)$</span> và <span class="math-inline">$A \times (B \times C) \times D$</span></h3>
+<h4 id="sec-28" class="sub-head sub-de">1. Đề bài</h4>
+<p>Hai tập hợp <span class="math-inline">$(A \times B) \times (C \times D)$</span> và <span class="math-inline">$A \times (B \times C) \times D$</span> có giống nhau không? Vì sao?</p>
+<h4 id="sec-29" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Định nghĩa tích Đề-các</strong> (<em>Ch.1 · Định nghĩa 1.2</em>, <code>01_Set_rel_map.pdf</code> Slide 9):</p><ul><li>Với hai tập hợp <span class="math-inline">$X, Y$</span>: <span class="math-inline">$X \times Y = \{(x, y) \mid x \in X, y \in Y\}$</span> (tập các <strong>cặp có thứ tự</strong> gồm <span class="math-inline">$2$</span> thành phần).</li><li>Với ba tập hợp <span class="math-inline">$X, Y, Z$</span>: <span class="math-inline">$X \times Y \times Z = \{(x, y, z) \mid x \in X, y \in Y, z \in Z\}$</span> (tập các <strong>bộ ba có thứ tự</strong> gồm <span class="math-inline">$3$</span> thành phần).</li></ul></li><li><strong>Hai tập hợp bằng nhau:</strong> <span class="math-inline">$X = Y$</span> khi và chỉ khi mọi phần tử của <span class="math-inline">$X$</span> đều là phần tử của <span class="math-inline">$Y$</span> và ngược lại. Đặc biệt, hai bộ có thứ tự khác số thành phần (một cặp <span class="math-inline">$2$</span>-bộ khác một bộ <span class="math-inline">$3$</span>-bộ) thì không bằng nhau.</li><li><strong>Tính chất phần tử rỗng:</strong> Nếu có ít nhất một tập trong tích Đề-các bằng <span class="math-inline">$\emptyset$</span> thì cả tích Đề-các bằng <span class="math-inline">$\emptyset$</span>.</li></ul>
+<h4 id="sec-30" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Xét cấu trúc hình thức của một phần tử tổng quát thuộc từng tập hợp (với <span class="math-inline">$a \in A, b \in B, c \in C, d \in D$</span>).</li><li><strong>Điều kiện biên dễ mất điểm:</strong> Phải tách rõ trường hợp <strong>có ít nhất một tập trong <span class="math-inline">$A, B, C, D$</span> rỗng</strong> (lúc đó cả hai tập đều bằng <span class="math-inline">$\emptyset$</span> nên bằng nhau) và trường hợp <strong>cả bốn tập đều khác rỗng</strong> (lúc đó hai tập không bằng nhau về mặt tập hợp, dù có song ánh tự nhiên giữa chúng).</li></ul>
+<h4 id="sec-31" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ta xét hai trường hợp cho bốn tập hợp <span class="math-inline">$A, B, C, D$</span>:</p>
+<ol><li><p><strong>Trường hợp đặc biệt (có ít nhất một tập rỗng):</strong><br>
+Nếu ít nhất một trong bốn tập <span class="math-inline">$A, B, C, D$</span> là tập rỗng <span class="math-inline">$\emptyset$</span>, thì:</p><p>Trong trường hợp này, hai tập hợp <strong>giống nhau</strong> (cùng bằng <span class="math-inline">$\emptyset$</span>).</p><ul><li>Trong <span class="math-inline">$(A \times B) \times (C \times D)$</span>: ít nhất một trong hai thừa số <span class="math-inline">$A \times B$</span> hoặc <span class="math-inline">$C \times D$</span> bằng <span class="math-inline">$\emptyset$</span>, do đó <span class="math-inline">$(A \times B) \times (C \times D) = \emptyset$</span>.</li><li>Trong <span class="math-inline">$A \times (B \times C) \times D$</span>: ít nhất một trong ba thừa số <span class="math-inline">$A$</span>, <span class="math-inline">$B \times C$</span>, <span class="math-inline">$D$</span> bằng <span class="math-inline">$\emptyset$</span>, do đó <span class="math-inline">$A \times (B \times C) \times D = \emptyset$</span>.</li></ul></li><li><p><strong>Trường hợp tổng quát (cả bốn tập <span class="math-inline">$A, B, C, D$</span> đều khác rỗng):</strong><br>
+Ta phân tích cấu trúc của từng phần tử tổng quát (với <span class="math-inline">$a \in A, b \in B, c \in C, d \in D$</span>):</p><p>Vì một bộ hai <span class="math-inline">$((a, b), (c, d))$</span> và một bộ ba <span class="math-inline">$(a, (b, c), d)$</span> có cấu trúc đóng gói và số thành phần hoàn toàn khác nhau, nên chúng là các phần tử khác nhau:</p><p><strong>Ví dụ minh họa cụ thể:</strong> Lấy <span class="math-inline">$A = \{1\}, B = \{2\}, C = \{3\}, D = \{4\}$</span>. Khi đó:</p><p>Rõ ràng <span class="math-inline">$((1, 2), (3, 4)) \neq (1, (2, 3), 4)$</span>, nên hai tập hợp khác nhau.</p><ul><li><p>Mỗi phần tử của <span class="math-inline">$(A \times B) \times (C \times D)$</span> có dạng:</p><p>Đây là một <strong>bộ hai (cặp có thứ tự)</strong> mà thành phần thứ nhất là cặp <span class="math-inline">$(a, b) \in A \times B$</span> và thành phần thứ hai là cặp <span class="math-inline">$(c, d) \in C \times D$</span>.</p><div class="math-display">$$((a, b), (c, d)).$$</div></li><li><p>Mỗi phần tử của <span class="math-inline">$A \times (B \times C) \times D$</span> có dạng:</p><p>Đây là một <strong>bộ ba có thứ tự</strong> mà thành phần thứ nhất là <span class="math-inline">$a \in A$</span>, thành phần thứ hai là cặp <span class="math-inline">$(b, c) \in B \times C$</span> và thành phần thứ ba là <span class="math-inline">$d \in D$</span>.</p><div class="math-display">$$(a, (b, c), d).$$</div></li></ul><div class="math-display">$$((a, b), (c, d)) \neq (a, (b, c), d).$$</div><ul><li><span class="math-inline">$(A \times B) \times (C \times D) = \{((1, 2), (3, 4))\}$</span>.</li><li><span class="math-inline">$A \times (B \times C) \times D = \{(1, (2, 3), 4)\}$</span>.</li></ul></li></ol>
+<p><strong>Nhận xét mở rộng:</strong> Dù <span class="math-inline">$(A \times B) \times (C \times D) \neq A \times (B \times C) \times D$</span> về mặt tập hợp (khi cả bốn tập khác rỗng), tồn tại một song ánh tự nhiên <span class="math-inline">$\varphi$</span> giữa chúng cho bởi:</p>
+<div class="math-display">$$\varphi\bigl(((a, b), (c, d))\bigr) = (a, (b, c), d),$$</div>
+<p>nên chúng có cùng lực lượng (đẳng cấu về mặt tập hợp).</p>
+<p><strong>Kết luận:</strong> Nói chung hai tập hợp <strong>KHÔNG giống nhau</strong> (chỉ bằng nhau khi ít nhất một trong bốn tập <span class="math-inline">$A, B, C, D$</span> là tập rỗng <span class="math-inline">$\emptyset$</span>), vì khi cả bốn tập khác rỗng thì phần tử của tập thứ nhất là các cặp có thứ tự <span class="math-inline">$((a, b), (c, d))$</span>, còn phần tử của tập thứ hai là các bộ ba có thứ tự <span class="math-inline">$(a, (b, c), d)$</span>.</p>
+<hr>
+<h3 id="sec-32" class="q-title">Bài 7. Chứng minh các đồng nhất thức tập hợp</h3>
+<h4 id="sec-33" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$A, B, C, D$</span> là các tập hợp bất kỳ. Chứng minh:</p>
+<ul><li>a) <span class="math-inline">$A \cap (B \setminus C) = (A \cap B) \setminus (A \cap C)$</span></li><li>b) <span class="math-inline">$A \cup (B \setminus A) = A \cup B$</span></li><li>c) <span class="math-inline">$(A \setminus B) \cap (C \setminus D) = (A \cap C) \setminus (B \cup D)$</span></li></ul>
+<h4 id="sec-34" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<p>Theo <em>Ch.1 · Định nghĩa 1.1, Định nghĩa 1.2 &amp; Mệnh đề 1.1</em> (<code>01_Set_rel_map.pdf</code> Slide 6–11):</p>
+<ul><li><strong>Hai tập hợp bằng nhau:</strong> <span class="math-inline">$X = Y \iff (X \subset Y \text{ và } Y \subset X) \iff \forall x, (x \in X \iff x \in Y)$</span>.</li><li><p><strong>Định nghĩa các phép toán:</strong></p><ul><li><span class="math-inline">$x \in A \cap B \iff x \in A \land x \in B$</span>.</li><li><span class="math-inline">$x \in A \cup B \iff x \in A \lor x \in B$</span>.</li><li><span class="math-inline">$x \in A \setminus B \iff x \in A \land x \notin B$</span>.</li></ul></li><li><strong>Các luật logic / đại số tập hợp tương ứng:</strong> luật De Morgan <span class="math-inline">$\neg(x \in B \land x \in C) \iff x \notin B \lor x \notin C$</span> và <span class="math-inline">$\neg(x \in B \lor x \in D) \iff x \notin B \land x \notin D$</span>, luật phân phối, luật kết hợp, luật giao hoán, luật trung hòa và luật lũy đẳng.</li></ul>
+<h4 id="sec-35" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Ta chứng minh chặt chẽ từng đẳng thức bằng <strong>phương pháp tương đương phần tử</strong> (<span class="math-inline">$\forall x$</span>, <span class="math-inline">$x \in \mathrm{VT} \iff x \in \mathrm{VP}$</span>) hoặc <strong>chứng minh hai chiều</strong> (<span class="math-inline">$\mathrm{VT} \subset \mathrm{VP}$</span> và <span class="math-inline">$\mathrm{VP} \subset \mathrm{VT}$</span>), ghi rõ căn cứ logic tại từng bước.</li><li>Kèm theo biểu đồ Venn minh họa trực quan cho ý a) và ý b).</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ vẽ biểu đồ Venn để thay thế chứng minh đại số (biểu đồ Venn chỉ minh họa, không thay thế chứng minh chặt chẽ cho mọi tập hợp). Hoặc bỏ sót một chiều bao hàm (<span class="math-inline">$\subset$</span> hoặc <span class="math-inline">$\supset$</span>).</li></ul>
+<h4 id="sec-36" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>##### a) Chứng minh <span class="math-inline">$A \cap (B \setminus C) = (A \cap B) \setminus (A \cap C)$</span></p>
+<p>Ta chứng minh bằng hai chiều bao hàm:</p>
+<ul><li><p><strong>Chiều thuận: <span class="math-inline">$A \cap (B \setminus C) \subset (A \cap B) \setminus (A \cap C)$</span>.</strong><br>
+Lấy phần tử bất kỳ <span class="math-inline">$x \in A \cap (B \setminus C)$</span>. Theo định nghĩa phép giao và phép hiệu:</p><p>Từ <span class="math-inline">$x \in A$</span> và <span class="math-inline">$x \in B$</span>, suy ra <span class="math-inline">$x \in A \cap B$</span>.<br>
+Từ <span class="math-inline">$x \notin C$</span>, suy ra <span class="math-inline">$x$</span> không thể đồng thời thuộc cả <span class="math-inline">$A$</span> và <span class="math-inline">$C$</span>, tức là <span class="math-inline">$x \notin A \cap C$</span>.<br>
+Kết hợp hai điều trên, ta được <span class="math-inline">$x \in (A \cap B) \setminus (A \cap C)$</span>.<br>
+Vậy <span class="math-inline">$A \cap (B \setminus C) \subset (A \cap B) \setminus (A \cap C)$</span>.</p><ul><li><span class="math-inline">$x \in A$</span>, và</li><li><span class="math-inline">$x \in B \setminus C$</span>, nghĩa là <span class="math-inline">$x \in B$</span> và <span class="math-inline">$x \notin C$</span>.</li></ul></li><li><p><strong>Chiều nghịch: <span class="math-inline">$(A \cap B) \setminus (A \cap C) \subset A \cap (B \setminus C)$</span>.</strong><br>
+Lấy phần tử bất kỳ <span class="math-inline">$x \in (A \cap B) \setminus (A \cap C)$</span>. Theo định nghĩa phép hiệu:</p><p>Áp dụng luật De Morgan cho <span class="math-inline">$x \notin A \cap C$</span>: <span class="math-inline">$x \notin A$</span> hoặc <span class="math-inline">$x \notin C$</span>.<br>
+Tuy nhiên, ta đã biết <span class="math-inline">$x \in A$</span> nên trường hợp <span class="math-inline">$x \notin A$</span> bị loại; bắt buộc xảy ra <span class="math-inline">$x \notin C$</span>.<br>
+Kết hợp <span class="math-inline">$x \in B$</span> và <span class="math-inline">$x \notin C$</span>, ta được <span class="math-inline">$x \in B \setminus C$</span>.<br>
+Kết hợp tiếp với <span class="math-inline">$x \in A$</span>, ta được <span class="math-inline">$x \in A \cap (B \setminus C)$</span>.<br>
+Vậy <span class="math-inline">$(A \cap B) \setminus (A \cap C) \subset A \cap (B \setminus C)$</span>.</p><ul><li><span class="math-inline">$x \in A \cap B$</span>, nghĩa là <span class="math-inline">$x \in A$</span> và <span class="math-inline">$x \in B$</span>, và</li><li><span class="math-inline">$x \notin A \cap C$</span>, nghĩa là <span class="math-inline">$\neg(x \in A \land x \in C)$</span>.</li></ul></li></ul>
+<p>Từ hai chiều bao hàm, suy ra <span class="math-inline">$A \cap (B \setminus C) = (A \cap B) \setminus (A \cap C)$</span> (điều phải chứng minh).</p>
+<p>##### b) Chứng minh <span class="math-inline">$A \cup (B \setminus A) = A \cup B$</span></p>
+<p>Ta chứng minh bằng chuỗi tương đương logic cho phần tử <span class="math-inline">$x$</span> bất kỳ:</p>
+<div class="math-display">$$
+\begin{aligned}
+x \in A \cup (B \setminus A) &\iff (x \in A) \lor (x \in B \setminus A) && \text{(Định nghĩa phép hợp)} \\
+&\iff (x \in A) \lor (x \in B \land x \notin A) && \text{(Định nghĩa phép hiệu)} \\
+&\iff (x \in A \lor x \in B) \land (x \in A \lor x \notin A) && \text{(Luật phân phối của } \lor \text{ đối với } \land\text{)} \\
+&\iff (x \in A \lor x \in B) \land \mathbf{T} && \text{(Luật loại trừ trung gian)} \\
+&\iff x \in A \lor x \in B && \text{(Luật trung hòa)} \\
+&\iff x \in A \cup B && \text{(Định nghĩa phép hợp)}
+\end{aligned}
+$$</div>
+<p>Do đó với mọi <span class="math-inline">$x$</span>, ta có <span class="math-inline">$x \in A \cup (B \setminus A) \iff x \in A \cup B$</span>.<br>
+Suy ra <span class="math-inline">$A \cup (B \setminus A) = A \cup B$</span> (điều phải chứng minh).</p>
+<p>##### c) Chứng minh <span class="math-inline">$(A \setminus B) \cap (C \setminus D) = (A \cap C) \setminus (B \cup D)$</span></p>
+<p>Ta chứng minh bằng chuỗi tương đương logic cho phần tử <span class="math-inline">$x$</span> bất kỳ:</p>
+<div class="math-display">$$
+\begin{aligned}
+x \in (A \setminus B) \cap (C \setminus D) &\iff (x \in A \setminus B) \land (x \in C \setminus D) && \text{(Định nghĩa phép giao)} \\
+&\iff (x \in A \land x \notin B) \land (x \in C \land x \notin D) && \text{(Định nghĩa phép hiệu)} \\
+&\iff (x \in A \land x \in C) \land (x \notin B \land x \notin D) && \text{(Luật giao hoán và kết hợp của } \land\text{)} \\
+&\iff (x \in A \cap C) \land \neg(x \in B \lor x \in D) && \text{(Định nghĩa giao và luật De Morgan)} \\
+&\iff (x \in A \cap C) \land (x \notin B \cup D) && \text{(Định nghĩa phép hợp)} \\
+&\iff x \in (A \cap C) \setminus (B \cup D) && \text{(Định nghĩa phép hiệu)}
+\end{aligned}
+$$</div>
+<p><em>(Ta cũng có thể viết tách hai chiều rõ ràng: nếu <span class="math-inline">$x \in (A \setminus B) \cap (C \setminus D)$</span> thì <span class="math-inline">$x \in A, x \in C$</span> nên <span class="math-inline">$x \in A \cap C$</span>, đồng thời <span class="math-inline">$x \notin B$</span> và <span class="math-inline">$x \notin D$</span> nên <span class="math-inline">$x \notin B \cup D$</span>, do đó <span class="math-inline">$x \in (A \cap C) \setminus (B \cup D)$</span>; ngược lại, nếu <span class="math-inline">$x \in (A \cap C) \setminus (B \cup D)$</span> thì <span class="math-inline">$x \in A, x \in C$</span> và <span class="math-inline">$x \notin B \cup D$</span>, kéo theo <span class="math-inline">$x \notin B$</span> và <span class="math-inline">$x \notin D$</span>, nên <span class="math-inline">$x \in A \setminus B$</span> và <span class="math-inline">$x \in C \setminus D$</span>, tức <span class="math-inline">$x \in (A \setminus B) \cap (C \setminus D)$</span>.)</em></p>
+<p>Vậy <span class="math-inline">$(A \setminus B) \cap (C \setminus D) = (A \cap C) \setminus (B \cup D)$</span> (điều phải chứng minh).</p>
+<p><strong>Minh họa trực quan bằng biểu đồ Venn (cho ý a và ý b):</strong></p>
+<div class="svg-wrap">
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+  <rect width="680" height="230" fill="#ffffff"/>
+  <!-- Panel A: 7a -->
+  <rect x="12" y="12" width="318" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="171" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">a) A ∩ (B \ C) = (A ∩ B) \ (A ∩ C)</text>
+  <defs>
+    <clipPath id="clipA"><circle cx="135" cy="112" r="52"/></clipPath>
+    <clipPath id="clipB"><circle cx="207" cy="112" r="52"/></clipPath>
+    <mask id="maskNotC">
+      <rect x="0" y="0" width="340" height="230" fill="#ffffff"/>
+      <circle cx="171" cy="158" r="50" fill="#000000"/>
+    </mask>
+  </defs>
+  <!-- Shaded region: A ∩ B \ C -->
+  <g clip-path="url(#clipA)" mask="url(#maskNotC)">
+    <circle cx="207" cy="112" r="52" fill="#3b82f6" fill-opacity="0.55"/>
+  </g>
+  <circle cx="135" cy="112" r="52" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+  <circle cx="207" cy="112" r="52" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <circle cx="171" cy="158" r="50" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="103" y="96" font-size="13" font-weight="600" fill="#1e3a8a">A</text>
+  <text x="231" y="96" font-size="13" font-weight="600" fill="#0f766e">B</text>
+  <text x="167" y="196" font-size="13" font-weight="600" fill="#b91c1c">C</text>
+
+  <!-- Panel B: 7b -->
+  <rect x="350" y="12" width="318" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="509" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">b) A ∪ (B \ A) = A ∪ B</text>
+  <circle cx="477" cy="126" r="56" fill="#3b82f6" fill-opacity="0.45" stroke="#1e3a8a" stroke-width="1.8"/>
+  <circle cx="541" cy="126" r="56" fill="#14b8a6" fill-opacity="0.40" stroke="#0f766e" stroke-width="1.8"/>
+  <circle cx="477" cy="126" r="56" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text x="444" y="130" font-size="13" font-weight="600" fill="#0f172a">A</text>
+  <text x="556" y="130" font-size="13" font-weight="600" fill="#0f172a">B \ A</text>
+  <text x="509" y="202" text-anchor="middle" font-size="11.5" fill="#475569">Toàn bộ vùng tô màu là A ∪ B</text>
+</svg>
+</div>
+<hr>
+<h3 id="sec-37" class="q-title">Bài 8. Xét tính đơn ánh, toàn ánh, song ánh của ánh xạ <span class="math-inline">$f: \mathbb{R}^2 \to \mathbb{R}^2$</span></h3>
+<h4 id="sec-38" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$f: \mathbb{R}^2 \to \mathbb{R}^2$</span>, xác định bởi:</p>
+<div class="math-display">$$f(x; y) = (x^3 - 2y;\; 2x + y).$$</div>
+<p>Hỏi <span class="math-inline">$f$</span> có đơn ánh, toàn ánh, song ánh không?</p>
+<h4 id="sec-39" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<p>Theo <em>Ch.1 · Định nghĩa 1.8</em> (<code>01_Set_rel_map.pdf</code> Slide 24):<br>
+Cho ánh xạ <span class="math-inline">$f: X \to Y$</span>.</p>
+<ul><li><strong>Đơn ánh:</strong> <span class="math-inline">$\forall x_1, x_2 \in X, f(x_1) = f(x_2) \implies x_1 = x_2$</span> (tương đương: với mọi <span class="math-inline">$y \in Y$</span>, phương trình <span class="math-inline">$f(x) = y$</span> có <strong>không quá một</strong> nghiệm <span class="math-inline">$x \in X$</span>).</li><li><strong>Toàn ánh:</strong> <span class="math-inline">$f(X) = Y$</span> (tương đương: với mọi <span class="math-inline">$y \in Y$</span>, phương trình <span class="math-inline">$f(x) = y$</span> có <strong>ít nhất một</strong> nghiệm <span class="math-inline">$x \in X$</span>).</li><li><strong>Song ánh:</strong> <span class="math-inline">$f$</span> vừa là đơn ánh, vừa là toàn ánh (tương đương: với mọi <span class="math-inline">$y \in Y$</span>, phương trình <span class="math-inline">$f(x) = y$</span> có <strong>duy nhất một</strong> nghiệm <span class="math-inline">$x \in X$</span>).</li><li><strong>Định lý giá trị trung gian (Giải tích):</strong> Hàm <span class="math-inline">$g(x)$</span> liên tục và đồng biến nghiêm ngặt trên <span class="math-inline">$\mathbb{R}$</span> có <span class="math-inline">$\lim_{x \to -\infty} g(x) = -\infty$</span> và <span class="math-inline">$\lim_{x \to +\infty} g(x) = +\infty$</span> nhận mọi giá trị <span class="math-inline">$c \in \mathbb{R}$</span> tại duy nhất một điểm <span class="math-inline">$x \in \mathbb{R}$</span>.</li></ul>
+<h4 id="sec-40" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Xét phương trình <span class="math-inline">$f(x; y) = (u; v)$</span> với <span class="math-inline">$(u; v) \in \mathbb{R}^2$</span> tùy ý.</li><li>Rút <span class="math-inline">$y = v - 2x$</span> từ phương trình thứ hai rồi thế vào phương trình thứ nhất để khử <span class="math-inline">$y$</span>, đưa về phương trình một ẩn theo <span class="math-inline">$x$</span>: <span class="math-inline">$g(x) = u + 2v$</span>.</li><li>Khảo sát <span class="math-inline">$g(x) = x^3 + 4x$</span>: chứng minh <span class="math-inline">$g$</span> tăng ngặt (bằng đạo hàm và bằng phân tích đại số) để suy ra <strong>đơn ánh</strong>, kết hợp giới hạn ở <span class="math-inline">$\pm\infty$</span> và tính liên tục để suy ra <strong>toàn ánh</strong>.</li><li><strong>Lỗi dễ mất điểm:</strong> Chỉ chứng minh <span class="math-inline">$g'(x) &gt; 0$</span> mà quên nêu tính liên tục và hai giới hạn <span class="math-inline">$\lim_{x \to \pm\infty} g(x) = \pm\infty$</span> khi kết luận toàn ánh!</li></ul>
+<h4 id="sec-41" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Lấy <span class="math-inline">$(u; v) \in \mathbb{R}^2$</span> bất kỳ. Xét hệ phương trình <span class="math-inline">$f(x; y) = (u; v)$</span> với ẩn <span class="math-inline">$(x; y) \in \mathbb{R}^2$</span>:</p>
+<div class="math-display">$$
+\begin{cases}
+x^3 - 2y = u \\
+2x + y = v
+\end{cases}
+\iff
+\begin{cases}
+y = v - 2x \\
+x^3 - 2(v - 2x) = u
+\end{cases}
+\iff
+\begin{cases}
+y = v - 2x \\
+x^3 + 4x = u + 2v.
+\end{cases}
+$$</div>
+<p>Đặt <span class="math-inline">$g(x) = x^3 + 4x$</span> xác định trên <span class="math-inline">$\mathbb{R}$</span> và <span class="math-inline">$c = u + 2v \in \mathbb{R}$</span>.</p>
+<ol><li><p><strong>Xét tính đơn ánh:</strong><br>
+Giả sử <span class="math-inline">$f(x_1; y_1) = f(x_2; y_2)$</span> với <span class="math-inline">$(x_1; y_1), (x_2; y_2) \in \mathbb{R}^2$</span>. Đặt giá trị chung này là <span class="math-inline">$(u; v)$</span>.<br>
+Khi đó <span class="math-inline">$x_1, x_2$</span> cùng thỏa mãn <span class="math-inline">$g(x_1) = g(x_2) = u + 2v$</span>, tức:</p><p>Ta đánh giá nhân tử thứ hai:</p><p>Do đó <span class="math-inline">$(x_1 - x_2) = 0 \implies x_1 = x_2$</span>.<br>
+Thay <span class="math-inline">$x_1 = x_2$</span> vào <span class="math-inline">$y = v - 2x$</span> ta được:</p><p>Vậy <span class="math-inline">$(x_1; y_1) = (x_2; y_2)$</span>, suy ra <strong><span class="math-inline">$f$</span> là đơn ánh</strong>.</p><div class="math-display">$$x_1^3 + 4x_1 = x_2^3 + 4x_2 \iff (x_1^3 - x_2^3) + 4(x_1 - x_2) = 0$$</div><div class="math-display">$$\iff (x_1 - x_2)\bigl(x_1^2 + x_1 x_2 + x_2^2 + 4\bigr) = 0.$$</div><div class="math-display">$$x_1^2 + x_1 x_2 + x_2^2 + 4 = \left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3}{4}x_2^2 + 4 \ge 4 > 0 \qquad \forall x_1, x_2 \in \mathbb{R}.$$</div><div class="math-display">$$y_1 = v - 2x_1 = v - 2x_2 = y_2.$$</div></li><li><p><strong>Xét tính toàn ánh:</strong><br>
+Xét hàm số <span class="math-inline">$g(x) = x^3 + 4x$</span> trên <span class="math-inline">$\mathbb{R}$</span>:</p><p>Theo Định lý giá trị trung gian đối với hàm số liên tục, với mọi <span class="math-inline">$c = u + 2v \in \mathbb{R}$</span>, tồn tại <span class="math-inline">$x_0 \in \mathbb{R}$</span> sao cho <span class="math-inline">$g(x_0) = u + 2v$</span>.<br>
+(Tính duy nhất cũng được bảo đảm do <span class="math-inline">$g$</span> đồng biến nghiêm ngặt.)<br>
+Với <span class="math-inline">$x_0$</span> này, đặt <span class="math-inline">$y_0 = v - 2x_0 \in \mathbb{R}$</span>. Kiểm tra lại:</p><p>Vậy mọi <span class="math-inline">$(u; v) \in \mathbb{R}^2$</span> đều có ít nhất một tạo ảnh <span class="math-inline">$(x_0; y_0) \in \mathbb{R}^2$</span>, suy ra <strong><span class="math-inline">$f$</span> là toàn ánh</strong>.</p><ul><li><span class="math-inline">$g(x)$</span> là hàm đa thức nên <strong>liên tục trên <span class="math-inline">$\mathbb{R}$</span></strong>.</li><li>Đạo hàm <span class="math-inline">$g'(x) = 3x^2 + 4 &gt; 0$</span> với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, nên <span class="math-inline">$g(x)$</span> đồng biến nghiêm ngặt trên <span class="math-inline">$\mathbb{R}$</span>.</li><li><p>Giới hạn tại hai đầu vô cực:</p><div class="math-display">$$\lim_{x \to -\infty} (x^3 + 4x) = -\infty, \qquad \lim_{x \to +\infty} (x^3 + 4x) = +\infty.$$</div></li></ul><div class="math-display">$$f(x_0; y_0) = \bigl(x_0^3 - 2(v - 2x_0);\; 2x_0 + (v - 2x_0)\bigr) = \bigl(x_0^3 + 4x_0 - 2v;\; v\bigr) = (u; v).$$</div></li><li><strong>Xét tính song ánh:</strong><br>
+Vì <span class="math-inline">$f$</span> vừa là đơn ánh, vừa là toàn ánh nên <strong><span class="math-inline">$f$</span> là song ánh</strong>.</li></ol>
+<p><strong>Kết luận:</strong> Ánh xạ <span class="math-inline">$f$</span> là <strong>đơn ánh</strong>, <strong>toàn ánh</strong> và <strong>song ánh</strong>.</p>
+<hr>
+<h3 id="sec-42" class="q-title">Bài 9. Tìm ảnh <span class="math-inline">$f(A)$</span> và nghịch ảnh <span class="math-inline">$f^{-1}(A)$</span></h3>
+<h4 id="sec-43" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$f: \mathbb{R} \to \mathbb{R}$</span> xác định bởi <span class="math-inline">$f(x) = x^2 - 4x + 6$</span>. Tập <span class="math-inline">$A = [-2; 4]$</span>. Xác định <span class="math-inline">$f(A)$</span> và <span class="math-inline">$f^{-1}(A)$</span>.</p>
+<h4 id="sec-44" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<p>Theo <em>Ch.1 · Định nghĩa 1.7</em> (<code>01_Set_rel_map.pdf</code> Slide 22–23):</p>
+<ul><li><p><strong>Ảnh của tập con <span class="math-inline">$A \subset X$</span> qua <span class="math-inline">$f: X \to Y$</span>:</strong></p><div class="math-display">$$f(A) = \{f(x) \mid x \in A\} = \{y \in Y \mid \exists x \in A, f(x) = y\}.$$</div></li><li><p><strong>Nghịch ảnh của tập con <span class="math-inline">$A \subset Y$</span> qua <span class="math-inline">$f: X \to Y$</span>:</strong></p><div class="math-display">$$f^{-1}(A) = \{x \in X \mid f(x) \in A\}.$$</div></li><li><strong>Lưu ý quan trọng:</strong> Ký hiệu <span class="math-inline">$f^{-1}(A)$</span> là <em>nghịch ảnh của tập hợp</em>, luôn xác định với mọi ánh xạ <span class="math-inline">$f$</span>, ngay cả khi <span class="math-inline">$f$</span> không phải là song ánh (ở đây <span class="math-inline">$f(x) = x^2 - 4x + 6$</span> không đơn ánh và không toàn ánh trên <span class="math-inline">$\mathbb{R} \to \mathbb{R}$</span>).</li></ul>
+<h4 id="sec-45" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Đưa tam thức bậc hai về dạng đỉnh parabol: <span class="math-inline">$f(x) = (x - 2)^2 + 2$</span> để thấy ngay trục đối xứng <span class="math-inline">$x = 2$</span> và giá trị nhỏ nhất bằng <span class="math-inline">$2$</span>.</li><li>Khi tìm <strong><span class="math-inline">$f(A)$</span></strong>: kiểm tra đỉnh parabol <span class="math-inline">$x = 2$</span> có nằm trong đoạn <span class="math-inline">$[-2; 4]$</span> không! Có (<span class="math-inline">$-2 &lt; 2 &lt; 4$</span>), nên giá trị nhỏ nhất là <span class="math-inline">$f(2) = 2$</span> (không phải chỉ so sánh hai đầu mút <span class="math-inline">$f(-2)$</span> và <span class="math-inline">$f(4)$</span>!).</li><li>Khi tìm <strong><span class="math-inline">$f^{-1}(A)$</span></strong>: giải bất phương trình kép <span class="math-inline">$-2 \le (x - 2)^2 + 2 \le 4$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Quên kiểm tra đỉnh parabol khi tìm <span class="math-inline">$f([-2; 4])$</span> nên viết nhầm thành <span class="math-inline">$[6; 18]$</span>; hoặc hiểu nhầm <span class="math-inline">$f^{-1}(A)$</span> là hàm ngược nên kết luận "không tồn tại".</li></ul>
+<h4 id="sec-46" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ta biến đổi biểu thức của <span class="math-inline">$f(x)$</span> về dạng bình phương đầy đủ:</p>
+<div class="math-display">$$f(x) = x^2 - 4x + 6 = (x - 2)^2 + 2.$$</div>
+<p>Đây là hàm số bậc hai (đồ thị là parabol có đỉnh <span class="math-inline">$I(2; 2)$</span>, bề lõm quay lên trên):</p>
+<ul><li>Nghịch biến trên <span class="math-inline">$(-\infty; 2]$</span>.</li><li>Đồng biến trên <span class="math-inline">$[2; +\infty)$</span>.</li></ul>
+<p>##### 1) Xác định ảnh <span class="math-inline">$f(A)$</span> với <span class="math-inline">$A = [-2; 4]$</span></p>
+<div class="math-display">$$f(A) = \{f(x) \mid x \in [-2; 4]\}.$$</div>
+<p>Xét <span class="math-inline">$x \in [-2; 4]$</span>, ta có <span class="math-inline">$-4 \le x - 2 \le 2$</span>.<br>
+Bình phương biểu thức <span class="math-inline">$x - 2$</span>:</p>
+<div class="math-display">$$0 \le (x - 2)^2 \le \max\bigl((-4)^2, 2^2\bigr) = \max(16, 4) = 16.$$</div>
+<p>Cộng <span class="math-inline">$2$</span> vào các vế:</p>
+<div class="math-display">$$2 \le (x - 2)^2 + 2 \le 18.$$</div>
+<p>Kiểm tra tính đạt được hai đầu mút (và do hàm liên tục trên <span class="math-inline">$[-2; 4]$</span> nên nhận mọi giá trị giữa <span class="math-inline">$\min$</span> và <span class="math-inline">$\max$</span>):</p>
+<ul><li>Giá trị nhỏ nhất đạt tại <span class="math-inline">$x = 2 \in [-2; 4]$</span>: <span class="math-inline">$f(2) = (2 - 2)^2 + 2 = 2$</span>.</li><li>Giá trị lớn nhất đạt tại <span class="math-inline">$x = -2 \in [-2; 4]$</span>: <span class="math-inline">$f(-2) = (-2 - 2)^2 + 2 = 18$</span>.</li><li>(Tại đầu mút còn lại <span class="math-inline">$x = 4$</span>: <span class="math-inline">$f(4) = (4 - 2)^2 + 2 = 6 \in [2; 18]$</span>.)</li></ul>
+<p>Vậy ảnh của <span class="math-inline">$A$</span> là:</p>
+<div class="math-display">$$f(A) = [2;\; 18].$$</div>
+<p>##### 2) Xác định nghịch ảnh <span class="math-inline">$f^{-1}(A)$</span> với <span class="math-inline">$A = [-2; 4]$</span></p>
+<div class="math-display">$$
+\begin{aligned}
+f^{-1}(A) &= \{x \in \mathbb{R} \mid f(x) \in [-2; 4]\} \\
+&= \{x \in \mathbb{R} \mid -2 \le (x - 2)^2 + 2 \le 4\} \\
+&= \{x \in \mathbb{R} \mid -4 \le (x - 2)^2 \le 2\}.
+\end{aligned}
+$$</div>
+<p>Vì <span class="math-inline">$(x - 2)^2 \ge 0 &gt; -4$</span> luôn đúng với mọi <span class="math-inline">$x \in \mathbb{R}$</span>, nên hệ bất phương trình tương đương với:</p>
+<div class="math-display">$$(x - 2)^2 \le 2 \iff |x - 2| \le \sqrt{2} \iff -\sqrt{2} \le x - 2 \le \sqrt{2} \iff 2 - \sqrt{2} \le x \le 2 + \sqrt{2}.$$</div>
+<p>(Giá trị xấp xỉ để đối chiếu đồ thị: <span class="math-inline">$2 - \sqrt{2} \approx 0.586$</span> và <span class="math-inline">$2 + \sqrt{2} \approx 3.414$</span>.)</p>
+<p>Vậy nghịch ảnh của <span class="math-inline">$A$</span> là:</p>
+<div class="math-display">$$f^{-1}(A) = \bigl[2 - \sqrt{2};\; 2 + \sqrt{2}\bigr].$$</div>
+<p><strong>Đồ thị minh họa <span class="math-inline">$f(x) = x^2 - 4x + 6$</span>, ảnh <span class="math-inline">$f(A) = [2; 18]$</span> và nghịch ảnh <span class="math-inline">$f^{-1}(A) = [2 - \sqrt{2}; 2 + \sqrt{2}]$</span>:</strong></p>
+<div class="svg-wrap">
+<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+  <rect width="600" height="320" fill="#ffffff"/>
+  <!-- Coordinate transform: x in [-2.6, 5.2] -> px = 220 + x*62; y in [-3, 20] -> py = 270 - y*11.2 -->
+  <!-- Shaded band for y in A = [-2, 4] -->
+  <rect x="45" y="225.2" width="525" height="67.2" fill="#fef3c7" fill-opacity="0.55"/>
+  <line x1="45" y1="225.2" x2="570" y2="225.2" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="45" y1="292.4" x2="570" y2="292.4" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Axes -->
+  <line x1="45" y1="270" x2="570" y2="270" stroke="#334155" stroke-width="1.5"/>
+  <line x1="220" y1="22" x2="220" y2="305" stroke="#334155" stroke-width="1.5"/>
+  <!-- Arrows -->
+  <polygon points="570,270 562,266 562,274" fill="#334155"/>
+  <polygon points="220,22 216,30 224,30" fill="#334155"/>
+  <text x="562" y="260" font-size="12" font-weight="600" fill="#334155">x</text>
+  <text x="206" y="30" font-size="12" font-weight="600" fill="#334155">y</text>
+
+  <!-- Highlight f(A) = [2, 18] on y-axis -->
+  <line x1="220" y1="68.4" x2="220" y2="247.6" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <!-- Highlight f^-1(A) = [2-sqrt(2), 2+sqrt(2)] on x-axis -->
+  <line x1="256.3" y1="270" x2="431.7" y2="270" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Parabola y = (x-2)^2 + 2 for x from -2.3 to 5.1 -->
+  <path d="M 77.4 40.5 L 83.6 50.0 L 89.8 59.3 L 96.0 68.4 L 102.2 77.2 L 108.4 85.9 L 114.6 94.3 L 120.8 102.4 L 127.0 110.4 L 133.2 118.1 L 139.4 125.6 L 145.6 132.9 L 151.8 140.0 L 158.0 146.8 L 164.2 153.4 L 170.4 159.8 L 176.6 166.0 L 182.8 171.9 L 189.0 177.6 L 195.2 183.1 L 201.4 188.4 L 207.6 193.4 L 213.8 198.2 L 220.0 202.8 L 226.2 207.2 L 232.4 211.3 L 238.6 215.2 L 244.8 218.9 L 251.0 222.4 L 257.2 225.6 L 263.4 228.7 L 269.6 231.5 L 275.8 234.0 L 282.0 236.4 L 288.2 238.5 L 294.4 240.4 L 300.6 242.1 L 306.8 243.6 L 313.0 244.8 L 319.2 245.8 L 325.4 246.6 L 331.6 247.2 L 337.8 247.5 L 344.0 247.6 L 350.2 247.5 L 356.4 247.2 L 362.6 246.6 L 368.8 245.8 L 375.0 244.8 L 381.2 243.6 L 387.4 242.1 L 393.6 240.4 L 399.8 238.5 L 406.0 236.4 L 412.2 234.0 L 418.4 231.5 L 424.6 228.7 L 430.8 225.6 L 437.0 222.4 L 443.2 218.9 L 449.4 215.2 L 455.6 211.3 L 461.8 207.2 L 468.0 202.8 L 474.2 198.2 L 480.4 193.4 L 486.6 188.4 L 492.8 183.1 L 499.0 177.6 L 505.2 171.9 L 511.4 166.0 L 517.6 159.8 L 523.8 153.4 L 530.0 146.8 L 536.2 140.0"
+        fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <!-- Active arc on A = [-2, 4]: x from -2 to 4 -->
+  <path d="M 96.0 68.4 L 102.2 77.2 L 108.4 85.9 L 114.6 94.3 L 120.8 102.4 L 127.0 110.4 L 133.2 118.1 L 139.4 125.6 L 145.6 132.9 L 151.8 140.0 L 158.0 146.8 L 164.2 153.4 L 170.4 159.8 L 176.6 166.0 L 182.8 171.9 L 189.0 177.6 L 195.2 183.1 L 201.4 188.4 L 207.6 193.4 L 213.8 198.2 L 220.0 202.8 L 226.2 207.2 L 232.4 211.3 L 238.6 215.2 L 244.8 218.9 L 251.0 222.4 L 257.2 225.6 L 263.4 228.7 L 269.6 231.5 L 275.8 234.0 L 282.0 236.4 L 288.2 238.5 L 294.4 240.4 L 300.6 242.1 L 306.8 243.6 L 313.0 244.8 L 319.2 245.8 L 325.4 246.6 L 331.6 247.2 L 337.8 247.5 L 344.0 247.6 L 350.2 247.5 L 356.4 247.2 L 362.6 246.6 L 368.8 245.8 L 375.0 244.8 L 381.2 243.6 L 387.4 242.1 L 393.6 240.4 L 399.8 238.5 L 406.0 236.4 L 412.2 234.0 L 418.4 231.5 L 424.6 228.7 L 430.8 225.6 L 437.0 222.4 L 443.2 218.9 L 449.4 215.2 L 455.6 211.3 L 461.8 207.2 L 468.0 202.8"
+        fill="none" stroke="#2563eb" stroke-width="2.6"/>
+
+  <!-- Guide dashed lines for (-2, 18), (2, 2), (4, 6), and f^-1(A) endpoints -->
+  <line x1="96" y1="68.4" x2="220" y2="68.4" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="96" y1="68.4" x2="96" y2="270" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="344" y1="247.6" x2="220" y2="247.6" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="344" y1="247.6" x2="344" y2="270" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="468" y1="202.8" x2="468" y2="270" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="256.3" y1="225.2" x2="256.3" y2="270" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="431.7" y1="225.2" x2="431.7" y2="270" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Key points -->
+  <circle cx="96" cy="68.4" r="4" fill="#2563eb"/>
+  <circle cx="344" cy="247.6" r="4" fill="#2563eb"/>
+  <circle cx="468" cy="202.8" r="4" fill="#2563eb"/>
+  <circle cx="256.3" cy="225.2" r="4" fill="#d97706"/>
+  <circle cx="431.7" cy="225.2" r="4" fill="#d97706"/>
+
+  <!-- Labels -->
+  <text x="212" y="72" text-anchor="end" font-size="11.5" font-weight="600" fill="#2563eb">18</text>
+  <text x="212" y="222" text-anchor="end" font-size="11" fill="#b45309">4</text>
+  <text x="212" y="251" text-anchor="end" font-size="11.5" font-weight="600" fill="#2563eb">2</text>
+  <text x="212" y="296" text-anchor="end" font-size="11" fill="#b45309">-2</text>
+  <text x="96" y="285" text-anchor="middle" font-size="11" fill="#475569">-2</text>
+  <text x="344" y="285" text-anchor="middle" font-size="11" fill="#475569">2</text>
+  <text x="468" y="285" text-anchor="middle" font-size="11" fill="#475569">4</text>
+  <text x="256" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">2-√2</text>
+  <text x="432" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">2+√2</text>
+  <text x="92" y="56" text-anchor="middle" font-size="11" fill="#1e3a8a">(-2; 18)</text>
+  <text x="344" y="238" text-anchor="middle" font-size="11" fill="#1e3a8a">I(2; 2)</text>
+  <text x="492" y="200" text-anchor="start" font-size="11" fill="#1e3a8a">(4; 6)</text>
+
+  <!-- Legend -->
+  <rect x="338" y="24" width="232" height="54" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="350" y1="42" x2="378" y2="42" stroke="#2563eb" stroke-width="3.5"/>
+  <text x="386" y="46" font-size="11.5" fill="#0f172a">f(A) = [2; 18] (trục Oy)</text>
+  <line x1="350" y1="62" x2="378" y2="62" stroke="#d97706" stroke-width="3.5"/>
+  <text x="386" y="66" font-size="11.5" fill="#0f172a">f⁻¹(A) = [2−√2; 2+√2] (trục Ox)</text>
+</svg>
+</div>
+<p><strong>Kết luận:</strong> <span class="math-inline">$f(A) = [2;\; 18]$</span> và <span class="math-inline">$f^{-1}(A) = \bigl[2 - \sqrt{2};\; 2 + \sqrt{2}\bigr]$</span>.</p>
+<hr>
+<h3 id="sec-47" class="q-title">Bài 10. Kiểm tra công thức nghiệm của hệ thức truy hồi <span class="math-inline">$a_n = -3a_{n-1} + 4a_{n-2}$</span></h3>
+<h4 id="sec-48" class="sub-head sub-de">1. Đề bài</h4>
+<p>Đâu là biểu diễn (nghiệm) của dãy <span class="math-inline">$\{a_n\}$</span> biết <span class="math-inline">$a_n = -3a_{n-1} + 4a_{n-2}$</span> (với <span class="math-inline">$n \ge 2$</span>)?</p>
+<ul><li>a) <span class="math-inline">$a_n = 0$</span></li><li>b) <span class="math-inline">$a_n = 1$</span></li><li>c) <span class="math-inline">$a_n = (-4)^n$</span></li><li>d) <span class="math-inline">$a_n = 2(-4)^n + 3$</span></li></ul>
+<h4 id="sec-49" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<p>Theo <em>Ch.1 · Định lý 2.3</em> (<code>02_Counting.pdf</code> Slide 48–49) về giải công thức truy hồi tuyến tính thuần nhất hệ số hằng bậc <span class="math-inline">$2$</span>:</p>
+<ul><li>Xét hệ thức <span class="math-inline">$a_n = c_1 a_{n-1} + c_2 a_{n-2}$</span> (<span class="math-inline">$c_2 \neq 0$</span>) cùng phương trình đặc trưng <span class="math-inline">$r^2 - c_1 r - c_2 = 0$</span>.</li><li><p>Nếu phương trình đặc trưng có <span class="math-inline">$2$</span> nghiệm phân biệt <span class="math-inline">$r_1, r_2$</span>, thì dãy <span class="math-inline">$\{a_n\}$</span> là nghiệm của hệ thức truy hồi <strong>khi và chỉ khi</strong>:</p><div class="math-display">$$a_n = \alpha_1 r_1^n + \alpha_2 r_2^n \qquad (\alpha_1, \alpha_2 \in \mathbb{R} \text{ tùy ý},\; n = 0, 1, 2, \dots).$$</div></li><li>Muốn kiểm tra một dãy cụ thể có là nghiệm hay không, ta thay trực tiếp công thức <span class="math-inline">$a_n, a_{n-1}, a_{n-2}$</span> vào vế phải <span class="math-inline">$-3a_{n-1} + 4a_{n-2}$</span> và đối chiếu với vế trái <span class="math-inline">$a_n$</span> với mọi <span class="math-inline">$n \ge 2$</span>.</li></ul>
+<h4 id="sec-50" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Vì đề bài <strong>không cho điều kiện đầu</strong> (<span class="math-inline">$a_0, a_1$</span>), hệ thức truy hồi có vô số nghiệm phụ thuộc vào hai hằng số tự do <span class="math-inline">$\alpha_1, \alpha_2$</span>.</li><li>Ta kiểm tra trực tiếp <strong>tất cả 4 phương án</strong> a, b, c, d bằng phép thế vào hệ thức truy hồi, đồng thời giải phương trình đặc trưng để giải thích bản chất (vì sao cả 4 đều là nghiệm!).</li><li><strong>Lỗi dễ mất điểm:</strong> Tưởng đây là câu trắc nghiệm chỉ có một đáp án đúng nên dừng sớm sau khi thấy ý a) hoặc ý c) đúng mà bỏ qua các ý còn lại.</li></ul>
+<h4 id="sec-51" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Ta kiểm tra trực tiếp từng phương án bằng cách thay vào vế phải <span class="math-inline">$\mathrm{VP} = -3a_{n-1} + 4a_{n-2}$</span> với mọi <span class="math-inline">$n \ge 2$</span>:</p>
+<ul><li><p><strong>a) <span class="math-inline">$a_n = 0$</span>:</strong><br>
+Ta có <span class="math-inline">$a_{n-1} = 0$</span> và <span class="math-inline">$a_{n-2} = 0$</span>. Thay vào vế phải:</p><p>Đẳng thức đúng với mọi <span class="math-inline">$n \ge 2$</span>. Vậy <strong><span class="math-inline">$a_n = 0$</span> LÀ biểu diễn nghiệm</strong> của dãy.</p><div class="math-display">$$\mathrm{VP} = -3 \cdot 0 + 4 \cdot 0 = 0 = a_n.$$</div></li><li><p><strong>b) <span class="math-inline">$a_n = 1$</span>:</strong><br>
+Ta có <span class="math-inline">$a_{n-1} = 1$</span> và <span class="math-inline">$a_{n-2} = 1$</span>. Thay vào vế phải:</p><p>Đẳng thức đúng với mọi <span class="math-inline">$n \ge 2$</span>. Vậy <strong><span class="math-inline">$a_n = 1$</span> LÀ biểu diễn nghiệm</strong> của dãy.</p><div class="math-display">$$\mathrm{VP} = -3 \cdot 1 + 4 \cdot 1 = -3 + 4 = 1 = a_n.$$</div></li><li><p><strong>c) <span class="math-inline">$a_n = (-4)^n$</span>:</strong><br>
+Ta có <span class="math-inline">$a_{n-1} = (-4)^{n-1}$</span> và <span class="math-inline">$a_{n-2} = (-4)^{n-2}$</span>. Thay vào vế phải:</p><p>Đẳng thức đúng với mọi <span class="math-inline">$n \ge 2$</span>. Vậy <strong><span class="math-inline">$a_n = (-4)^n$</span> LÀ biểu diễn nghiệm</strong> của dãy.</p><div class="math-display">$$
+  \begin{aligned}
+  \mathrm{VP} &= -3(-4)^{n-1} + 4(-4)^{n-2} \\
+  &= (-4)^{n-2}\bigl[-3 \cdot (-4) + 4\bigr] \\
+  &= (-4)^{n-2}(12 + 4) \\
+  &= (-4)^{n-2} \cdot 16 \\
+  &= (-4)^{n-2} \cdot (-4)^2 \\
+  &= (-4)^n = a_n.
+  \end{aligned}
+  $$</div></li><li><p><strong>d) <span class="math-inline">$a_n = 2(-4)^n + 3$</span>:</strong><br>
+Ta có <span class="math-inline">$a_{n-1} = 2(-4)^{n-1} + 3$</span> và <span class="math-inline">$a_{n-2} = 2(-4)^{n-2} + 3$</span>. Thay vào vế phải:</p><p>Đẳng thức đúng với mọi <span class="math-inline">$n \ge 2$</span>. Vậy <strong><span class="math-inline">$a_n = 2(-4)^n + 3$</span> LÀ biểu diễn nghiệm</strong> của dãy.</p><div class="math-display">$$
+  \begin{aligned}
+  \mathrm{VP} &= -3\bigl[2(-4)^{n-1} + 3\bigr] + 4\bigl[2(-4)^{n-2} + 3\bigr] \\
+  &= 2(-4)^{n-2}\bigl[-3(-4) + 4\bigr] + (-9 + 12) \\
+  &= 2(-4)^{n-2} \cdot 16 + 3 \\
+  &= 2(-4)^n + 3 = a_n.
+  \end{aligned}
+  $$</div></li></ul>
+<p><strong>Đối chiếu bằng nghiệm tổng quát (<em>Ch.1 · Định lý 2.3</em>):</strong><br>
+Phương trình đặc trưng của <span class="math-inline">$a_n + 3a_{n-1} - 4a_{n-2} = 0$</span> là:</p>
+<div class="math-display">$$r^2 + 3r - 4 = 0 \iff (r - 1)(r + 4) = 0 \iff r_1 = 1,\; r_2 = -4.$$</div>
+<p>Do hai nghiệm phân biệt, nghiệm tổng quát có dạng <span class="math-inline">$a_n = \alpha_1 \cdot 1^n + \alpha_2 (-4)^n = \alpha_1 + \alpha_2 (-4)^n$</span> với <span class="math-inline">$\alpha_1, \alpha_2 \in \mathbb{R}$</span> bất kỳ.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Ý</th><th style="text-align:center">Biểu diễn <span class="math-inline">$a_n$</span></th><th style="text-align:center">Tham số <span class="math-inline">$(\alpha_1, \alpha_2)$</span></th><th style="text-align:center"><span class="math-inline">$5$</span> số hạng đầu <span class="math-inline">$(a_0, a_1, a_2, a_3, a_4)$</span></th><th style="text-align:center">Là nghiệm?</th></tr></thead><tbody><tr><td style="text-align:center">a)</td><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:center"><span class="math-inline">$(0, 0)$</span></td><td style="text-align:center"><span class="math-inline">$(0, 0, 0, 0, 0)$</span></td><td style="text-align:center"><strong>Có</strong></td></tr><tr><td style="text-align:center">b)</td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$(1, 0)$</span></td><td style="text-align:center"><span class="math-inline">$(1, 1, 1, 1, 1)$</span></td><td style="text-align:center"><strong>Có</strong></td></tr><tr><td style="text-align:center">c)</td><td style="text-align:center"><span class="math-inline">$(-4)^n$</span></td><td style="text-align:center"><span class="math-inline">$(0, 1)$</span></td><td style="text-align:center"><span class="math-inline">$(1, -4, 16, -64, 256)$</span></td><td style="text-align:center"><strong>Có</strong></td></tr><tr><td style="text-align:center">d)</td><td style="text-align:center"><span class="math-inline">$2(-4)^n + 3$</span></td><td style="text-align:center"><span class="math-inline">$(3, 2)$</span></td><td style="text-align:center"><span class="math-inline">$(5, -5, 35, -125, 515)$</span></td><td style="text-align:center"><strong>Có</strong></td></tr></tbody></table></div>
+<p><strong>Kết luận:</strong> <strong>Cả bốn phương án a), b), c), d)</strong> đều là biểu diễn nghiệm của hệ thức truy hồi <span class="math-inline">$a_n = -3a_{n-1} + 4a_{n-2}$</span> (vì không có điều kiện đầu cố định nên mỗi cặp <span class="math-inline">$(\alpha_1, \alpha_2)$</span> cho một dãy nghiệm thỏa mãn).</p>
+<hr>
+<h3 id="sec-52" class="q-title">Bài 11. Tính số hạng đầu và kiểm chứng hệ thức truy hồi của <span class="math-inline">$a_n = 2^n + 5 \cdot 3^n$</span></h3>
+<h4 id="sec-53" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho <span class="math-inline">$a_n = 2^n + 5 \cdot 3^n$</span>, <span class="math-inline">$\forall n \in \mathbb{N}$</span> (ở đây <span class="math-inline">$\mathbb{N} = \{0, 1, 2, \dots\}$</span>).</p>
+<ul><li>a) Tìm <span class="math-inline">$a_0; a_1; a_2; a_3; a_4$</span></li><li>b) Chứng minh rằng <span class="math-inline">$a_n = 5a_{n-1} - 6a_{n-2}$</span> (với mọi <span class="math-inline">$n \ge 2$</span>).</li></ul>
+<h4 id="sec-54" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Dãy số</strong> (<em>Ch.1 · Định nghĩa 1.10</em>, <code>01_Set_rel_map.pdf</code> Slide 27): là một ánh xạ từ <span class="math-inline">$\mathbb{N}$</span> vào <span class="math-inline">$\mathbb{R}$</span>, ký hiệu <span class="math-inline">$\{a_n\}$</span>.</li><li><strong>Kiểm chứng hệ thức truy hồi:</strong> Thay biểu thức đóng của <span class="math-inline">$a_{n-1}$</span> và <span class="math-inline">$a_{n-2}$</span> vào vế phải, nhóm các hạng tử cùng cơ số lũy thừa <span class="math-inline">$2^{n-2}$</span> và <span class="math-inline">$3^{n-2}$</span> rồi rút gọn về đúng vế trái <span class="math-inline">$a_n$</span>.</li><li>Liên hệ với <em>Ch.1 · Định lý 2.3</em>: hai cơ số <span class="math-inline">$2$</span> và <span class="math-inline">$3$</span> là hai nghiệm của phương trình đặc trưng <span class="math-inline">$r^2 - 5r + 6 = 0$</span>.</li></ul>
+<h4 id="sec-55" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Ở ý a), thay chính xác từng giá trị <span class="math-inline">$n = 0, 1, 2, 3, 4$</span>, lưu ý quy ước <span class="math-inline">$2^0 = 1$</span> và <span class="math-inline">$3^0 = 1$</span>.</li><li>Ở ý b), biến đổi từ vế phải <span class="math-inline">$5a_{n-1} - 6a_{n-2}$</span> bằng cách tách lũy thừa bậc thấp nhất (<span class="math-inline">$2^{n-2}$</span> và <span class="math-inline">$3^{n-2}$</span>) để không nhầm hệ số.</li><li>Có thể dùng các số hạng vừa tính ở ý a) để kiểm tra chéo lại hệ thức ở ý b).</li></ul>
+<h4 id="sec-56" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>##### a) Tìm <span class="math-inline">$a_0; a_1; a_2; a_3; a_4$</span></p>
+<p>Thay lần lượt <span class="math-inline">$n = 0, 1, 2, 3, 4$</span> vào công thức <span class="math-inline">$a_n = 2^n + 5 \cdot 3^n$</span>:</p>
+<ul><li>Với <span class="math-inline">$n = 0$</span>: <span class="math-inline">$a_0 = 2^0 + 5 \cdot 3^0 = 1 + 5 \cdot 1 = 6$</span>.</li><li>Với <span class="math-inline">$n = 1$</span>: <span class="math-inline">$a_1 = 2^1 + 5 \cdot 3^1 = 2 + 5 \cdot 3 = 2 + 15 = 17$</span>.</li><li>Với <span class="math-inline">$n = 2$</span>: <span class="math-inline">$a_2 = 2^2 + 5 \cdot 3^2 = 4 + 5 \cdot 9 = 4 + 45 = 49$</span>.</li><li>Với <span class="math-inline">$n = 3$</span>: <span class="math-inline">$a_3 = 2^3 + 5 \cdot 3^3 = 8 + 5 \cdot 27 = 8 + 135 = 143$</span>.</li><li>Với <span class="math-inline">$n = 4$</span>: <span class="math-inline">$a_4 = 2^4 + 5 \cdot 3^4 = 16 + 5 \cdot 81 = 16 + 405 = 421$</span>.</li></ul>
+<p>Vậy <span class="math-inline">$a_0 = 6;\; a_1 = 17;\; a_2 = 49;\; a_3 = 143;\; a_4 = 421$</span>.</p>
+<p>##### b) Chứng minh <span class="math-inline">$a_n = 5a_{n-1} - 6a_{n-2}$</span> với mọi <span class="math-inline">$n \ge 2$</span></p>
+<p>Với mọi số tự nhiên <span class="math-inline">$n \ge 2$</span>, ta có:</p>
+<div class="math-display">$$a_{n-1} = 2^{n-1} + 5 \cdot 3^{n-1}, \qquad a_{n-2} = 2^{n-2} + 5 \cdot 3^{n-2}.$$</div>
+<p>Thay vào vế phải của đẳng thức cần chứng minh:</p>
+<div class="math-display">$$
+\begin{aligned}
+5a_{n-1} - 6a_{n-2} &= 5\bigl(2^{n-1} + 5 \cdot 3^{n-1}\bigr) - 6\bigl(2^{n-2} + 5 \cdot 3^{n-2}\bigr) \\
+&= \bigl(5 \cdot 2^{n-1} - 6 \cdot 2^{n-2}\bigr) + 5\bigl(5 \cdot 3^{n-1} - 6 \cdot 3^{n-2}\bigr) \\
+&= 2^{n-2}(5 \cdot 2 - 6) + 5 \cdot 3^{n-2}(5 \cdot 3 - 6) \\
+&= 2^{n-2}(10 - 6) + 5 \cdot 3^{n-2}(15 - 6) \\
+&= 2^{n-2} \cdot 4 + 5 \cdot 3^{n-2} \cdot 9 \\
+&= 2^{n-2} \cdot 2^2 + 5 \cdot 3^{n-2} \cdot 3^2 \\
+&= 2^n + 5 \cdot 3^n \\
+&= a_n.
+\end{aligned}
+$$</div>
+<p><strong>Kiểm tra chéo bằng các giá trị ở ý a):</strong></p>
+<ul><li><span class="math-inline">$n = 2$</span>: <span class="math-inline">$5a_1 - 6a_0 = 5 \cdot 17 - 6 \cdot 6 = 85 - 36 = 49 = a_2$</span> (đúng).</li><li><span class="math-inline">$n = 3$</span>: <span class="math-inline">$5a_2 - 6a_1 = 5 \cdot 49 - 6 \cdot 17 = 245 - 102 = 143 = a_3$</span> (đúng).</li><li><span class="math-inline">$n = 4$</span>: <span class="math-inline">$5a_3 - 6a_2 = 5 \cdot 143 - 6 \cdot 49 = 715 - 294 = 421 = a_4$</span> (đúng).</li></ul>
+<p>Vậy <span class="math-inline">$a_n = 5a_{n-1} - 6a_{n-2}$</span> đúng với mọi số tự nhiên <span class="math-inline">$n \ge 2$</span> (điều phải chứng minh).</p>
+<hr>
+<h3 id="sec-57" class="q-title">Bài 12. Tìm công thức tổng quát (biểu diễn đóng) của dãy truy hồi</h3>
+<h4 id="sec-58" class="sub-head sub-de">1. Đề bài</h4>
+<p>Tìm biểu diễn (công thức số hạng tổng quát theo <span class="math-inline">$n$</span>) của các dãy sau (với <span class="math-inline">$n \ge 1$</span>):</p>
+<ul><li>a) <span class="math-inline">$a_n = 3a_{n-1};\; a_0 = 2$</span></li><li>b) <span class="math-inline">$a_n = a_{n-1} + 2;\; a_0 = 3$</span></li><li>c) <span class="math-inline">$a_n = a_{n-1} + n;\; a_0 = 1$</span></li><li>d) <span class="math-inline">$a_n = 2n a_{n-1};\; a_0 = 1$</span></li></ul>
+<h4 id="sec-59" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Cấp số nhân và cấp số cộng</strong> (<em>Ch.1 · Định nghĩa 1.10</em>, <code>01_Set_rel_map.pdf</code> Slide 27):</p><ul><li>Cấp số nhân <span class="math-inline">$a_n = q \cdot a_{n-1}$</span> có số hạng tổng quát <span class="math-inline">$a_n = a_0 q^n$</span>.</li><li>Cấp số cộng <span class="math-inline">$a_n = a_{n-1} + d$</span> có số hạng tổng quát <span class="math-inline">$a_n = a_0 + nd$</span>.</li></ul></li><li><strong>Phương pháp lặp (truy ngược về <span class="math-inline">$a_0$</span>) và chứng minh chặt chẽ bằng Quy nạp toán học</strong> (<em>Ch.2 · Nguyên lý quy nạp toán học</em>, <code>03_Existence.pdf</code>): để chứng minh công thức dự đoán <span class="math-inline">$P(n)$</span> đúng với mọi <span class="math-inline">$n \in \mathbb{N}$</span>, kiểm tra bước cơ sở <span class="math-inline">$n = 0$</span> và bước quy nạp <span class="math-inline">$P(k) \implies P(k+1)$</span>.</li><li><strong>Công thức tổng <span class="math-inline">$n$</span> số nguyên dương đầu tiên:</strong> <span class="math-inline">$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$</span>.</li></ul>
+<h4 id="sec-60" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><p>Với mỗi ý, thực hiện <strong>2 bước chuẩn tự luận HUST</strong>:</p><ol><li>Khai triển lặp (thế ngược liên tiếp) để suy ra công thức tổng quát theo <span class="math-inline">$n$</span>.</li><li>Chứng minh chặt chẽ lại công thức bằng <strong>quy nạp toán học</strong> theo <span class="math-inline">$n \ge 0$</span> để không bị trừ điểm thiếu chặt chẽ ở bước "<span class="math-inline">$\dots$</span>".</li></ol></li><li><strong>Lỗi dễ mất điểm:</strong> Quên quy ước <span class="math-inline">$0! = 1$</span> ở ý d), hoặc nhầm cận trên/số lượng số hạng khi thay <span class="math-inline">$n$</span> vào <span class="math-inline">$a_0 = 1$</span>.</li></ul>
+<h4 id="sec-61" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>##### a) <span class="math-inline">$a_n = 3a_{n-1};\; a_0 = 2$</span></p>
+<p><strong>Bước 1 (Dự đoán bằng thế ngược):</strong><br>
+Với <span class="math-inline">$n \ge 1$</span>:</p>
+<div class="math-display">$$a_n = 3a_{n-1} = 3(3a_{n-2}) = 3^2 a_{n-2} = \dots = 3^n a_0 = 2 \cdot 3^n.$$</div>
+<p><em>(Nhận xét: <span class="math-inline">$\{a_n\}$</span> là cấp số nhân với số hạng đầu <span class="math-inline">$a_0 = 2$</span> và công bội <span class="math-inline">$q = 3$</span>.)</em></p>
+<p><strong>Bước 2 (Chứng minh bằng quy nạp theo <span class="math-inline">$n \in \mathbb{N}$</span>):</strong></p>
+<ul><li><em>Bước cơ sở (<span class="math-inline">$n = 0$</span>):</em> <span class="math-inline">$2 \cdot 3^0 = 2 \cdot 1 = 2 = a_0$</span> (đúng).</li><li><p><em>Bước quy nạp:</em> Giả sử <span class="math-inline">$a_k = 2 \cdot 3^k$</span> đúng với <span class="math-inline">$k \ge 0$</span>. Khi đó với <span class="math-inline">$n = k + 1$</span>:</p><p>Công thức đúng với <span class="math-inline">$n = k + 1$</span>.</p><div class="math-display">$$a_{k+1} = 3a_k = 3 \cdot (2 \cdot 3^k) = 2 \cdot 3^{k+1}.$$</div></li></ul>
+<p>Vậy <strong><span class="math-inline">$a_n = 2 \cdot 3^n$</span></strong> với mọi <span class="math-inline">$n \in \mathbb{N}$</span>.</p>
+<p>##### b) <span class="math-inline">$a_n = a_{n-1} + 2;\; a_0 = 3$</span></p>
+<p><strong>Bước 1 (Dự đoán bằng thế ngược):</strong><br>
+Với <span class="math-inline">$n \ge 1$</span>:</p>
+<div class="math-display">$$a_n = a_{n-1} + 2 = (a_{n-2} + 2) + 2 = a_{n-2} + 2 \cdot 2 = \dots = a_0 + 2n = 2n + 3.$$</div>
+<p><em>(Nhận xét: <span class="math-inline">$\{a_n\}$</span> là cấp số cộng với số hạng đầu <span class="math-inline">$a_0 = 3$</span> và công sai <span class="math-inline">$d = 2$</span>.)</em></p>
+<p><strong>Bước 2 (Chứng minh bằng quy nạp theo <span class="math-inline">$n \in \mathbb{N}$</span>):</strong></p>
+<ul><li><em>Bước cơ sở (<span class="math-inline">$n = 0$</span>):</em> <span class="math-inline">$2 \cdot 0 + 3 = 3 = a_0$</span> (đúng).</li><li><p><em>Bước quy nạp:</em> Giả sử <span class="math-inline">$a_k = 2k + 3$</span> đúng với <span class="math-inline">$k \ge 0$</span>. Khi đó với <span class="math-inline">$n = k + 1$</span>:</p><p>Công thức đúng với <span class="math-inline">$n = k + 1$</span>.</p><div class="math-display">$$a_{k+1} = a_k + 2 = (2k + 3) + 2 = 2(k + 1) + 3.$$</div></li></ul>
+<p>Vậy <strong><span class="math-inline">$a_n = 2n + 3$</span></strong> với mọi <span class="math-inline">$n \in \mathbb{N}$</span>.</p>
+<p>##### c) <span class="math-inline">$a_n = a_{n-1} + n;\; a_0 = 1$</span></p>
+<p><strong>Bước 1 (Dự đoán bằng thế ngược):</strong><br>
+Với <span class="math-inline">$n \ge 1$</span>, cộng dồn các sai phân <span class="math-inline">$a_i - a_{i-1} = i$</span> với <span class="math-inline">$i = 1, 2, \dots, n$</span>:</p>
+<div class="math-display">$$
+\begin{aligned}
+a_n &= a_{n-1} + n \\
+&= a_{n-2} + (n - 1) + n \\
+&= \dots \\
+&= a_0 + 1 + 2 + \dots + n \\
+&= 1 + \sum_{i=1}^{n} i = 1 + \frac{n(n+1)}{2} = \frac{n^2 + n + 2}{2}.
+\end{aligned}
+$$</div>
+<p><strong>Bước 2 (Chứng minh bằng quy nạp theo <span class="math-inline">$n \in \mathbb{N}$</span>):</strong></p>
+<ul><li><em>Bước cơ sở (<span class="math-inline">$n = 0$</span>):</em> <span class="math-inline">$\frac{0^2 + 0 + 2}{2} = \frac{2}{2} = 1 = a_0$</span> (đúng).</li><li><p><em>Bước quy nạp:</em> Giả sử <span class="math-inline">$a_k = 1 + \frac{k(k+1)}{2}$</span> đúng với <span class="math-inline">$k \ge 0$</span>. Khi đó với <span class="math-inline">$n = k + 1$</span>:</p><p>Công thức đúng với <span class="math-inline">$n = k + 1$</span>.</p><div class="math-display">$$a_{k+1} = a_k + (k + 1) = 1 + \frac{k(k+1)}{2} + (k + 1) = 1 + (k + 1)\left(\frac{k}{2} + 1\right) = 1 + \frac{(k+1)(k+2)}{2}.$$</div></li></ul>
+<p>Vậy <strong><span class="math-inline">$a_n = 1 + \dfrac{n(n+1)}{2} = \dfrac{n^2 + n + 2}{2}$</span></strong> với mọi <span class="math-inline">$n \in \mathbb{N}$</span>.</p>
+<p>##### d) <span class="math-inline">$a_n = 2n a_{n-1};\; a_0 = 1$</span></p>
+<p><strong>Bước 1 (Dự đoán bằng thế ngược):</strong><br>
+Với <span class="math-inline">$n \ge 1$</span>:</p>
+<div class="math-display">$$
+\begin{aligned}
+a_n &= (2n) \cdot a_{n-1} \\
+&= (2n) \cdot \bigl(2(n-1)\bigr) \cdot a_{n-2} \\
+&= \dots \\
+&= (2n) \cdot \bigl(2(n-1)\bigr) \cdots (2 \cdot 2) \cdot (2 \cdot 1) \cdot a_0 \\
+&= 2^n \cdot \bigl(n(n-1)\cdots 2 \cdot 1\bigr) \cdot 1 \\
+&= 2^n \cdot n!.
+\end{aligned}
+$$</div>
+<p><strong>Bước 2 (Chứng minh bằng quy nạp theo <span class="math-inline">$n \in \mathbb{N}$</span>):</strong></p>
+<ul><li><em>Bước cơ sở (<span class="math-inline">$n = 0$</span>):</em> <span class="math-inline">$2^0 \cdot 0! = 1 \cdot 1 = 1 = a_0$</span> (đúng).</li><li><p><em>Bước quy nạp:</em> Giả sử <span class="math-inline">$a_k = 2^k \cdot k!$</span> đúng với <span class="math-inline">$k \ge 0$</span>. Khi đó với <span class="math-inline">$n = k + 1$</span>:</p><p>Công thức đúng với <span class="math-inline">$n = k + 1$</span>.</p><div class="math-display">$$a_{k+1} = 2(k + 1) a_k = 2(k + 1) \cdot (2^k \cdot k!) = 2^{k+1} \cdot \bigl((k+1) \cdot k!\bigr) = 2^{k+1} \cdot (k+1)!.$$</div></li></ul>
+<p>Vậy <strong><span class="math-inline">$a_n = 2^n \cdot n!$</span></strong> với mọi <span class="math-inline">$n \in \mathbb{N}$</span>.</p>
+<p><strong>Bảng kiểm tra nhanh <span class="math-inline">$6$</span> số hạng đầu (<span class="math-inline">$n = 0, 1, 2, 3, 4, 5$</span>):</strong></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Ý</th><th style="text-align:center">Công thức đóng</th><th style="text-align:center"><span class="math-inline">$a_0$</span></th><th style="text-align:center"><span class="math-inline">$a_1$</span></th><th style="text-align:center"><span class="math-inline">$a_2$</span></th><th style="text-align:center"><span class="math-inline">$a_3$</span></th><th style="text-align:center"><span class="math-inline">$a_4$</span></th><th style="text-align:center"><span class="math-inline">$a_5$</span></th></tr></thead><tbody><tr><td style="text-align:center">a)</td><td style="text-align:center"><span class="math-inline">$2 \cdot 3^n$</span></td><td style="text-align:center"><span class="math-inline">$2$</span></td><td style="text-align:center"><span class="math-inline">$6$</span></td><td style="text-align:center"><span class="math-inline">$18$</span></td><td style="text-align:center"><span class="math-inline">$54$</span></td><td style="text-align:center"><span class="math-inline">$162$</span></td><td style="text-align:center"><span class="math-inline">$486$</span></td></tr><tr><td style="text-align:center">b)</td><td style="text-align:center"><span class="math-inline">$2n + 3$</span></td><td style="text-align:center"><span class="math-inline">$3$</span></td><td style="text-align:center"><span class="math-inline">$5$</span></td><td style="text-align:center"><span class="math-inline">$7$</span></td><td style="text-align:center"><span class="math-inline">$9$</span></td><td style="text-align:center"><span class="math-inline">$11$</span></td><td style="text-align:center"><span class="math-inline">$13$</span></td></tr><tr><td style="text-align:center">c)</td><td style="text-align:center"><span class="math-inline">$1 + \frac{n(n+1)}{2}$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$2$</span></td><td style="text-align:center"><span class="math-inline">$4$</span></td><td style="text-align:center"><span class="math-inline">$7$</span></td><td style="text-align:center"><span class="math-inline">$11$</span></td><td style="text-align:center"><span class="math-inline">$16$</span></td></tr><tr><td style="text-align:center">d)</td><td style="text-align:center"><span class="math-inline">$2^n \cdot n!$</span></td><td style="text-align:center"><span class="math-inline">$1$</span></td><td style="text-align:center"><span class="math-inline">$2$</span></td><td style="text-align:center"><span class="math-inline">$8$</span></td><td style="text-align:center"><span class="math-inline">$48$</span></td><td style="text-align:center"><span class="math-inline">$384$</span></td><td style="text-align:center"><span class="math-inline">$3840$</span></td></tr></tbody></table></div>
+<hr>
+<h3 id="sec-62" class="q-title">Bài 13. Tính giá trị các tổng hữu hạn</h3>
+<h4 id="sec-63" class="sub-head sub-de">1. Đề bài</h4>
+<p>Tính giá trị của mỗi tổng sau:</p>
+<ul><li>a) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(1 + (-1)^j\bigr)$</span></li><li>b) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(3^j - 2^j\bigr)$</span></li><li>c) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(2 \cdot 3^j + 3 \cdot 2^j\bigr)$</span></li><li>d) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(2^{j+1} - 2^j\bigr)$</span></li></ul>
+<h4 id="sec-64" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><p><strong>Tính tuyến tính của tổng <span class="math-inline">$\Sigma$</span>:</strong> Với mọi hằng số <span class="math-inline">$c_1, c_2$</span>:</p><div class="math-display">$$\sum_{j=0}^{n} (c_1 x_j + c_2 y_j) = c_1 \sum_{j=0}^{n} x_j + c_2 \sum_{j=0}^{n} y_j.$$</div></li><li><p><strong>Tổng cấp số nhân hữu hạn</strong> (<em>Ch.1 · Định nghĩa 1.10</em>): với <span class="math-inline">$r \neq 1$</span>:</p><div class="math-display">$$\sum_{j=0}^{n} r^j = 1 + r + r^2 + \dots + r^n = \frac{r^{n+1} - 1}{r - 1}.$$</div></li><li><p><strong>Tổng sai phân (tổng lồng / telescoping sum):</strong></p><div class="math-display">$$\sum_{j=0}^{n} (u_{j+1} - u_j) = u_{n+1} - u_0.$$</div></li></ul>
+<h4 id="sec-65" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Xác định <strong>số lượng số hạng</strong> khi chỉ số <span class="math-inline">$j$</span> chạy từ <span class="math-inline">$0$</span> đến <span class="math-inline">$8$</span>: có <span class="math-inline">$8 - 0 + 1 = 9$</span> số hạng (cẩn thận không nhầm thành <span class="math-inline">$8$</span>!).</li><li>Tính trước hai tổng cấp số nhân cơ sở dùng chung cho ý b) và c): <span class="math-inline">$\sum_{j=0}^{8} 3^j$</span> và <span class="math-inline">$\sum_{j=0}^{8} 2^j$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Dùng sai số mũ trên tử số của công thức tổng cấp số nhân (viết <span class="math-inline">$r^8 - 1$</span> thay vì <span class="math-inline">$r^9 - 1$</span>), hoặc nhầm <span class="math-inline">$(-1)^0 = -1$</span>.</li></ul>
+<h4 id="sec-66" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>Trước hết, ta tính hai tổng cấp số nhân cơ sở (mỗi tổng gồm <span class="math-inline">$9$</span> số hạng từ <span class="math-inline">$j = 0$</span> đến <span class="math-inline">$j = 8$</span>):</p>
+<ul><li><span class="math-inline">$\displaystyle S_3 = \sum_{j=0}^{8} 3^j = \frac{3^{8+1} - 1}{3 - 1} = \frac{3^9 - 1}{2} = \frac{19683 - 1}{2} = \frac{19682}{2} = 9841.$</span><br>
+<em>(Kiểm tra lũy thừa: <span class="math-inline">$3^3 = 27 \implies 3^6 = 729 \implies 3^9 = 729 \cdot 27 = 19683$</span>.)</em></li><li><span class="math-inline">$\displaystyle S_2 = \sum_{j=0}^{8} 2^j = \frac{2^{8+1} - 1}{2 - 1} = \frac{2^9 - 1}{1} = 512 - 1 = 511.$</span></li></ul>
+<p>Bây giờ ta tính từng ý:</p>
+<p>##### a) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(1 + (-1)^j\bigr)$</span></p>
+<p>Tách tổng theo tính tuyến tính:</p>
+<div class="math-display">$$\sum_{j=0}^{8} \bigl(1 + (-1)^j\bigr) = \sum_{j=0}^{8} 1 + \sum_{j=0}^{8} (-1)^j.$$</div>
+<ul><li><span class="math-inline">$\sum_{j=0}^{8} 1 = 8 - 0 + 1 = 9$</span> (có <span class="math-inline">$9$</span> số <span class="math-inline">$1$</span>).</li><li><span class="math-inline">$\sum_{j=0}^{8} (-1)^j = \frac{(-1)^9 - 1}{(-1) - 1} = \frac{-1 - 1}{-2} = \frac{-2}{-2} = 1$</span>.</li></ul>
+<p>Vậy:</p>
+<div class="math-display">$$\sum_{j=0}^{8} \bigl(1 + (-1)^j\bigr) = 9 + 1 = \mathbf{10}.$$</div>
+<p><em>(Kiểm tra bằng liệt kê từng số hạng: với <span class="math-inline">$j \in \{0, 2, 4, 6, 8\}$</span> có <span class="math-inline">$5$</span> số hạng bằng <span class="math-inline">$1 + 1 = 2$</span>; với <span class="math-inline">$j \in \{1, 3, 5, 7\}$</span> có <span class="math-inline">$4$</span> số hạng bằng <span class="math-inline">$1 - 1 = 0$</span>. Tổng là <span class="math-inline">$5 \cdot 2 + 4 \cdot 0 = 10$</span>.)</em></p>
+<p>##### b) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(3^j - 2^j\bigr)$</span></p>
+<p>Áp dụng tính tuyến tính và kết quả <span class="math-inline">$S_3 = 9841$</span>, <span class="math-inline">$S_2 = 511$</span>:</p>
+<div class="math-display">$$\sum_{j=0}^{8} \bigl(3^j - 2^j\bigr) = \sum_{j=0}^{8} 3^j - \sum_{j=0}^{8} 2^j = S_3 - S_2 = 9841 - 511 = \mathbf{9330}.$$</div>
+<p>##### c) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(2 \cdot 3^j + 3 \cdot 2^j\bigr)$</span></p>
+<p>Áp dụng tính tuyến tính và kết quả <span class="math-inline">$S_3 = 9841$</span>, <span class="math-inline">$S_2 = 511$</span>:</p>
+<div class="math-display">$$
+\begin{aligned}
+\sum_{j=0}^{8} \bigl(2 \cdot 3^j + 3 \cdot 2^j\bigr) &= 2 \sum_{j=0}^{8} 3^j + 3 \sum_{j=0}^{8} 2^j \\
+&= 2 S_3 + 3 S_2 \\
+&= 2 \cdot 9841 + 3 \cdot 511 \\
+&= 19682 + 1533 \\
+&= \mathbf{21215}.
+\end{aligned}
+$$</div>
+<p>##### d) <span class="math-inline">$\displaystyle \sum_{j=0}^{8} \bigl(2^{j+1} - 2^j\bigr)$</span></p>
+<ul><li><p><strong>Cách 1 (Tổng sai phân lồng):</strong><br>
+Đặt <span class="math-inline">$u_j = 2^j$</span>, ta có <span class="math-inline">$u_{j+1} - u_j = 2^{j+1} - 2^j$</span>. Các số hạng trung gian tự triệt tiêu:</p><div class="math-display">$$
+  \begin{aligned}
+  \sum_{j=0}^{8} \bigl(2^{j+1} - 2^j\bigr) &= (2^1 - 2^0) + (2^2 - 2^1) + (2^3 - 2^2) + \dots + (2^9 - 2^8) \\
+  &= 2^9 - 2^0 = 512 - 1 = \mathbf{511}.
+  \end{aligned}
+  $$</div></li><li><p><strong>Cách 2 (Rút gọn hạng tử tổng quát):</strong><br>
+Vì <span class="math-inline">$2^{j+1} - 2^j = 2 \cdot 2^j - 2^j = 2^j$</span>, nên:</p><div class="math-display">$$\sum_{j=0}^{8} \bigl(2^{j+1} - 2^j\bigr) = \sum_{j=0}^{8} 2^j = S_2 = 2^9 - 1 = \mathbf{511}.$$</div></li></ul>
+<p><strong>Bảng tổng hợp giá trị các tổng (đã kiểm chứng bằng Python):</strong></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Ý</th><th style="text-align:center">Biểu thức tổng</th><th style="text-align:center">Kết quả chính xác</th></tr></thead><tbody><tr><td style="text-align:center">a)</td><td style="text-align:center"><span class="math-inline">$\sum_{j=0}^{8} (1 + (-1)^j)$</span></td><td style="text-align:center"><strong><span class="math-inline">$10$</span></strong></td></tr><tr><td style="text-align:center">b)</td><td style="text-align:center"><span class="math-inline">$\sum_{j=0}^{8} (3^j - 2^j)$</span></td><td style="text-align:center"><strong><span class="math-inline">$9330$</span></strong></td></tr><tr><td style="text-align:center">c)</td><td style="text-align:center"><span class="math-inline">$\sum_{j=0}^{8} (2 \cdot 3^j + 3 \cdot 2^j)$</span></td><td style="text-align:center"><strong><span class="math-inline">$21215$</span></strong></td></tr><tr><td style="text-align:center">d)</td><td style="text-align:center"><span class="math-inline">$\sum_{j=0}^{8} (2^{j+1} - 2^j)$</span></td><td style="text-align:center"><strong><span class="math-inline">$511$</span></strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="sec-67" class="q-title">Bài 14. Tính các tổng đóng và tổng số nguyên cụ thể</h3>
+<h4 id="sec-68" class="sub-head sub-de">1. Đề bài</h4>
+<p>Tính các tổng sau:</p>
+<ul><li>a) <span class="math-inline">$\displaystyle \sum_{k=1}^{n} \frac{1}{k(k+1)}$</span> (với <span class="math-inline">$n \in \mathbb{N}^*$</span>)</li><li>b) <span class="math-inline">$\displaystyle \sum_{k=1}^{n} k^2$</span> (với <span class="math-inline">$n \in \mathbb{N}^*$</span>)</li><li>c) <span class="math-inline">$\displaystyle \sum_{k=99}^{200} k^3$</span></li></ul>
+<h4 id="sec-69" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Phương pháp tách phân thức và tổng sai phân (telescoping sum):</strong> <span class="math-inline">$\sum_{k=1}^{n} (u_{k+1} - u_k) = u_{n+1} - u_1$</span>.</li><li><p><strong>Khai triển nhị thức Newton:</strong></p><ul><li><span class="math-inline">$(k + 1)^3 - k^3 = 3k^2 + 3k + 1$</span>.</li><li><span class="math-inline">$(k + 1)^4 - k^4 = 4k^3 + 6k^2 + 4k + 1$</span>.</li></ul></li><li><strong>Tổng <span class="math-inline">$n$</span> số nguyên dương đầu tiên:</strong> <span class="math-inline">$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$</span>.</li><li><strong>Tách cận của tổng:</strong> Với <span class="math-inline">$1 &lt; m \le M$</span>, luôn có <span class="math-inline">$\sum_{k=m}^{M} f(k) = \sum_{k=1}^{M} f(k) - \sum_{k=1}^{m-1} f(k)$</span>.</li></ul>
+<h4 id="sec-70" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li><strong>Ý a):</strong> Phân tích <span class="math-inline">$\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$</span> để khử toàn bộ các số hạng trung gian.</li><li><strong>Ý b):</strong> Dẫn xuất trực tiếp công thức từ đồng nhất thức <span class="math-inline">$(k+1)^3 - k^3 = 3k^2 + 3k + 1$</span> (lấy tổng <span class="math-inline">$k = 1 \dots n$</span> hai vế) rồi rút gọn thành nhân tử.</li><li><strong>Ý c):</strong> Dẫn xuất trực tiếp công thức <span class="math-inline">$\sum_{k=1}^{n} k^3 = \left[\frac{n(n+1)}{2}\right]^2$</span> từ <span class="math-inline">$(k+1)^4 - k^4 = 4k^3 + 6k^2 + 4k + 1$</span>, sau đó áp dụng <span class="math-inline">$\sum_{k=99}^{200} k^3 = \sum_{k=1}^{200} k^3 - \sum_{k=1}^{98} k^3$</span>.</li><li><strong>Lỗi dễ mất điểm:</strong> Ở ý c), trừ nhầm <span class="math-inline">$\sum_{k=1}^{99} k^3$</span> thay vì <span class="math-inline">$\sum_{k=1}^{98} k^3$</span> (làm mất số hạng <span class="math-inline">$99^3$</span>!).</li></ul>
+<h4 id="sec-71" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p>##### a) Tính <span class="math-inline">$\displaystyle S_a = \sum_{k=1}^{n} \frac{1}{k(k+1)}$</span> (<span class="math-inline">$n \in \mathbb{N}^*$</span>)</p>
+<p>Phân tích hạng tử tổng quát thành hiệu hai phân thức đơn:</p>
+<div class="math-display">$$\frac{1}{k(k+1)} = \frac{(k+1) - k}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}.$$</div>
+<p>Lấy tổng từ <span class="math-inline">$k = 1$</span> đến <span class="math-inline">$n$</span> (các số hạng trung gian triệt tiêu theo từng cặp):</p>
+<div class="math-display">$$
+\begin{aligned}
+S_a &= \sum_{k=1}^{n} \left(\frac{1}{k} - \frac{1}{k+1}\right) \\
+&= \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \left(\frac{1}{3} - \frac{1}{4}\right) + \dots + \left(\frac{1}{n} - \frac{1}{n+1}\right) \\
+&= 1 - \frac{1}{n+1} \\
+&= \mathbf{\frac{n}{n+1}}.
+\end{aligned}
+$$</div>
+<p><em>(Kiểm tra với <span class="math-inline">$n = 1$</span>: <span class="math-inline">$\frac{1}{1 \cdot 2} = \frac{1}{2}$</span>; với <span class="math-inline">$n = 2$</span>: <span class="math-inline">$\frac{1}{2} + \frac{1}{6} = \frac{2}{3}$</span>; với <span class="math-inline">$n = 3$</span>: <span class="math-inline">$\frac{2}{3} + \frac{1}{12} = \frac{3}{4}$</span> — hoàn toàn khớp.)</em></p>
+<p>##### b) Tính <span class="math-inline">$\displaystyle S_b = \sum_{k=1}^{n} k^2$</span> (<span class="math-inline">$n \in \mathbb{N}^*$</span>)</p>
+<p>Ta xuất phát từ hằng đẳng thức:</p>
+<div class="math-display">$$(k + 1)^3 - k^3 = 3k^2 + 3k + 1.$$</div>
+<p>Lấy tổng hai vế khi <span class="math-inline">$k$</span> chạy từ <span class="math-inline">$1$</span> đến <span class="math-inline">$n$</span>:</p>
+<div class="math-display">$$\sum_{k=1}^{n} \bigl((k + 1)^3 - k^3\bigr) = 3 \sum_{k=1}^{n} k^2 + 3 \sum_{k=1}^{n} k + \sum_{k=1}^{n} 1.$$</div>
+<p>Vế trái là tổng sai phân lồng nên rút gọn thành <span class="math-inline">$(n + 1)^3 - 1^3 = (n + 1)^3 - 1$</span>. Thay <span class="math-inline">$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$</span> và <span class="math-inline">$\sum_{k=1}^{n} 1 = n$</span> vào vế phải:</p>
+<div class="math-display">$$(n + 1)^3 - 1 = 3 S_b + \frac{3n(n+1)}{2} + n.$$</div>
+<p>Chuyển vế giải theo <span class="math-inline">$3S_b$</span>:</p>
+<div class="math-display">$$
+\begin{aligned}
+3 S_b &= (n + 1)^3 - 1 - n - \frac{3n(n+1)}{2} \\
+&= (n + 1)^3 - (n + 1) - \frac{3n(n+1)}{2} \\
+&= (n + 1)\left[(n + 1)^2 - 1 - \frac{3n}{2}\right] \\
+&= (n + 1)\left[n^2 + 2n - \frac{3n}{2}\right] \\
+&= (n + 1)\left[n^2 + \frac{n}{2}\right] \\
+&= \frac{n(n + 1)(2n + 1)}{2}.
+\end{aligned}
+$$</div>
+<p>Chia cả hai vế cho <span class="math-inline">$3$</span>, ta thu được:</p>
+<div class="math-display">$$S_b = \sum_{k=1}^{n} k^2 = \mathbf{\frac{n(n + 1)(2n + 1)}{6}}.$$</div>
+<p><em>(Kiểm tra với <span class="math-inline">$n = 1$</span>: <span class="math-inline">$\frac{1 \cdot 2 \cdot 3}{6} = 1 = 1^2$</span>; với <span class="math-inline">$n = 3$</span>: <span class="math-inline">$\frac{3 \cdot 4 \cdot 7}{6} = 14 = 1^2 + 2^2 + 3^2$</span>; với <span class="math-inline">$n = 4$</span>: <span class="math-inline">$\frac{4 \cdot 5 \cdot 9}{6} = 30 = 14 + 16$</span> — hoàn toàn khớp.)</em></p>
+<p>##### c) Tính <span class="math-inline">$\displaystyle S_c = \sum_{k=99}^{200} k^3$</span></p>
+<p><strong>Bước 1: Chứng minh công thức tổng lập phương <span class="math-inline">$\displaystyle T(n) = \sum_{k=1}^{n} k^3 = \left[\frac{n(n+1)}{2}\right]^2$</span>.</strong></p>
+<p>Xuất phát từ khai triển nhị thức:</p>
+<div class="math-display">$$(k + 1)^4 - k^4 = 4k^3 + 6k^2 + 4k + 1.$$</div>
+<p>Lấy tổng hai vế khi <span class="math-inline">$k$</span> chạy từ <span class="math-inline">$1$</span> đến <span class="math-inline">$n$</span>:</p>
+<div class="math-display">$$(n + 1)^4 - 1 = 4 T(n) + 6 \sum_{k=1}^{n} k^2 + 4 \sum_{k=1}^{n} k + \sum_{k=1}^{n} 1.$$</div>
+<p>Thay <span class="math-inline">$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$</span> (đã chứng minh ở ý b), <span class="math-inline">$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$</span> và <span class="math-inline">$\sum_{k=1}^{n} 1 = n$</span>:</p>
+<div class="math-display">$$(n + 1)^4 - 1 = 4 T(n) + n(n+1)(2n+1) + 2n(n+1) + n.$$</div>
+<p>Nhóm các hạng tử có nhân tử chung <span class="math-inline">$(n + 1)$</span> sau khi chuyển vế:</p>
+<div class="math-display">$$
+\begin{aligned}
+4 T(n) &= \bigl[(n + 1)^4 - (n + 1)\bigr] - n(n + 1)(2n + 1) - 2n(n + 1) \\
+&= (n + 1)\Bigl[(n + 1)^3 - 1 - n(2n + 1) - 2n\Bigr] \\
+&= (n + 1)\Bigl[(n^3 + 3n^2 + 3n + 1) - 1 - (2n^2 + n) - 2n\Bigr] \\
+&= (n + 1)(n^3 + n^2) \\
+&= n^2(n + 1)^2.
+\end{aligned}
+$$</div>
+<p>Chia cả hai vế cho <span class="math-inline">$4$</span>:</p>
+<div class="math-display">$$T(n) = \sum_{k=1}^{n} k^3 = \frac{n^2(n + 1)^2}{4} = \left(\frac{n(n + 1)}{2}\right)^2.$$</div>
+<p><strong>Bước 2: Áp dụng tách cận cho <span class="math-inline">$k$</span> từ <span class="math-inline">$99$</span> đến <span class="math-inline">$200$</span>.</strong></p>
+<div class="math-display">$$S_c = \sum_{k=99}^{200} k^3 = \sum_{k=1}^{200} k^3 - \sum_{k=1}^{98} k^3 = T(200) - T(98).$$</div>
+<p>Tính chính xác từng thành phần:</p>
+<ul><li><p>Với <span class="math-inline">$n = 200$</span>:</p><div class="math-display">$$\frac{200 \cdot 201}{2} = 100 \cdot 201 = 20100,$$</div><div class="math-display">$$T(200) = 20100^2 = (201 \cdot 100)^2 = (200 + 1)^2 \cdot 10000 = (40000 + 400 + 1) \cdot 10000 = 404{,}010{,}000.$$</div></li><li><p>Với <span class="math-inline">$n = 98$</span>:</p><div class="math-display">$$\frac{98 \cdot 99}{2} = 49 \cdot 99 = 49 \cdot (100 - 1) = 4900 - 49 = 4851,$$</div><div class="math-display">$$
+  \begin{aligned}
+  T(98) = 4851^2 &= (4850 + 1)^2 \\
+  &= 4850^2 + 2 \cdot 4850 + 1 \\
+  &= 23{,}522{,}500 + 9{,}700 + 1 \\
+  &= 23{,}532{,}201.
+  \end{aligned}
+  $$</div></li></ul>
+<p>Thực hiện phép trừ:</p>
+<div class="math-display">$$S_c = T(200) - T(98) = 404{,}010{,}000 - 23{,}532{,}201 = \mathbf{380{,}477{,}799}.$$</div>
+<p><em>(Đã đối chiếu và khớp tuyệt đối với phép cộng trực tiếp bằng Python <code>sum(k**3 for k in range(99, 201)) == 380477799</code>.)</em></p>
+<p><strong>Kết luận tổng hợp Bài 14:</strong></p>
+<ul><li>a) <span class="math-inline">$\displaystyle \sum_{k=1}^{n} \frac{1}{k(k+1)} = \frac{n}{n+1}$</span>.</li><li>b) <span class="math-inline">$\displaystyle \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$</span>.</li><li>c) <span class="math-inline">$\displaystyle \sum_{k=99}^{200} k^3 = 380{,}477{,}799$</span>.</li></ul>
+    </main>
+  </div>
+</body>
+</html>
