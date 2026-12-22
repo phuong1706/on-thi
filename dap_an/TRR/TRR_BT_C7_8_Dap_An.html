@@ -248,6 +248,97 @@
       h3.q-title { break-after: avoid; }
       .table-wrap, pre.diagram, figure.fig-box, .svg-wrap { break-inside: avoid; }
     }
+  
+    /* SLIDE_FMT_CSS */
+    .slide-fmt {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: #f0fdfa;
+      border-left: 4px solid #0f766e;
+      border-radius: 6px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .slide-fmt-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f766e;
+      margin: 0 0 6px 0;
+    }
+    pre.slide-steps {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #0f172a;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .slide-pick {
+      display: inline-block;
+      border: 2px solid #dc2626;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      white-space: nowrap;
+    }
+    .slide-side-tables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+    .slide-side-tables table {
+      margin: 0;
+      min-width: 120px;
+      font-size: 13.5px;
+    }
+    .slide-side-tables th, .slide-side-tables td {
+      padding: 4px 10px;
+      text-align: center;
+    }
+    .slide-side-arrow {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .slide-fmt .table-wrap {
+      margin: 8px 0 4px 0;
+    }
+    .slide-fmt table.slide-compact {
+      font-size: 13px;
+      min-width: auto;
+    }
+    .slide-fmt table.slide-compact th,
+    .slide-fmt table.slide-compact td {
+      padding: 4px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .slide-fmt table.slide-compact th {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    @media print {
+      .slide-fmt {
+        background: #f8fafc !important;
+        border-left: 4px solid #0f766e !important;
+      }
+      .slide-pick {
+        border: 2px solid #dc2626 !important;
+        color: #b91c1c !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1358,6 +1449,23 @@ Tập cạnh (<span class="math-inline">$|E| = 12$</span>): ngoài các cạnh t
   <circle cx="400" cy="194" r="4.5" fill="#16a34a"/><text x="410" y="198" font-size="11" fill="#334155">Lớp 2 (d = 2)</text>
 </svg>
 </div>
+<div class="slide-fmt" data-slide-fmt="c78-b22">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (08-Graph.pdf · Slide 24, 34, 37, 41)</div>
+<pre class="slide-steps">G₁ (8 đỉnh):
+  Ke(a)={b,c,h}; Ke(b)={a,c,h}; Ke(c)={a,b,d,f,g,h}; Ke(d)={c,e,f,g};
+  Ke(e)={d,f,g}; Ke(f)={c,d,e,g}; Ke(g)={c,d,e,f}; Ke(h)={a,b,c}
+  DFS (đệ quy): c – a – b – h – d – e – f – g
+  BFS:          c – a – b – d – f – g – h – e
+  Truy vết (g từ c, cây DFS): g ← f ← e ← d ← c
+
+G₂ (6 đỉnh):
+  Ke(a)={b,c,d,f}; Ke(b)={a,c,d,e}; Ke(c)={a,b,e,f};
+  Ke(d)={a,b,e,f}; Ke(e)={b,c,d,f}; Ke(f)={a,c,d,e}
+  DFS (đệ quy): c – a – b – d – e – f
+  BFS:          c – a – b – e – f – d
+  Truy vết (f từ c, cây DFS): f ← e ← d ← b ← a ← c</pre>
+</div>
+
 <hr>
 <h3 id="sec-112" class="q-title">Bài 23</h3>
 <h4 id="sec-113" class="sub-head sub-de">1. Đề bài</h4>
@@ -2074,6 +2182,23 @@ if __name__ == &quot;__main__&quot;:
 <p>Khởi tạo: đánh dấu <code>visited[c] = true</code>, <span class="math-inline">$\pi[c] = \text{NIL}$</span>, <span class="math-inline">$d[c] = 0$</span>, đưa <span class="math-inline">$c$</span> vào hàng đợi <code>Q = [c]</code>.</p>
 <div class="table-wrap"><table><thead><tr><th style="text-align:center">Bước</th><th style="text-align:center">Đỉnh lấy ra <span class="math-inline">$u = Q.\text{dequeue}()$</span></th><th style="text-align:left">Các đỉnh kề chưa thăm trong <code>ke(u)</code></th><th style="text-align:left">Hàng đợi <span class="math-inline">$Q$</span> sau bước</th><th style="text-align:left">Thứ tự đã thăm (<code>order</code>)</th><th style="text-align:left">Cập nhật <span class="math-inline">$\pi$</span> và khoảng cách <span class="math-inline">$d$</span></th></tr></thead><tbody><tr><td style="text-align:center">1</td><td style="text-align:center"><span class="math-inline">$c$</span></td><td style="text-align:left"><span class="math-inline">$a, b, e, f$</span></td><td style="text-align:left"><code>[a, b, e, f]</code></td><td style="text-align:left"><code>c</code></td><td style="text-align:left"><span class="math-inline">$\pi[a,b,e,f] = c$</span>; <span class="math-inline">$d[a,b,e,f] = 1$</span></td></tr><tr><td style="text-align:center">2</td><td style="text-align:center"><span class="math-inline">$a$</span></td><td style="text-align:left"><span class="math-inline">$d$</span> (<span class="math-inline">$b, c, f$</span> đã đánh dấu)</td><td style="text-align:left"><code>[b, e, f, d]</code></td><td style="text-align:left"><code>c, a</code></td><td style="text-align:left"><span class="math-inline">$\pi[d] = a$</span>; <span class="math-inline">$d[d] = 2$</span></td></tr><tr><td style="text-align:center">3</td><td style="text-align:center"><span class="math-inline">$b$</span></td><td style="text-align:left"><span class="math-inline">$\emptyset$</span> (<span class="math-inline">$a, c, d, e$</span> đã đánh dấu)</td><td style="text-align:left"><code>[e, f, d]</code></td><td style="text-align:left"><code>c, a, b</code></td><td style="text-align:left">—</td></tr><tr><td style="text-align:center">4</td><td style="text-align:center"><span class="math-inline">$e$</span></td><td style="text-align:left"><span class="math-inline">$\emptyset$</span> (<span class="math-inline">$b, c, d, f$</span> đã đánh dấu)</td><td style="text-align:left"><code>[f, d]</code></td><td style="text-align:left"><code>c, a, b, e</code></td><td style="text-align:left">—</td></tr><tr><td style="text-align:center">5</td><td style="text-align:center"><span class="math-inline">$f$</span></td><td style="text-align:left"><span class="math-inline">$\emptyset$</span> (<span class="math-inline">$a, c, d, e$</span> đã đánh dấu)</td><td style="text-align:left"><code>[d]</code></td><td style="text-align:left"><code>c, a, b, e, f</code></td><td style="text-align:left">—</td></tr><tr><td style="text-align:center">6</td><td style="text-align:center"><span class="math-inline">$d$</span></td><td style="text-align:left"><span class="math-inline">$\emptyset$</span> (<span class="math-inline">$a, b, e, f$</span> đã đánh dấu)</td><td style="text-align:left"><code>[]</code></td><td style="text-align:left"><code>c, a, b, e, f, d</code></td><td style="text-align:left">—</td></tr></tbody></table></div>
 <ul><li><strong>Thứ tự thăm đỉnh (BFS, từ điển):</strong> <strong><code>c, a, b, e, f, d</code></strong>.</li><li><strong>Phân lớp theo khoảng cách từ <span class="math-inline">$c$</span>:</strong> Lớp 0: <span class="math-inline">$\{c\}$</span>; Lớp 1: <span class="math-inline">$\{a, b, e, f\}$</span>; Lớp 2: <span class="math-inline">$\{d\}$</span>.</li><li><strong>Mảng đỉnh cha <span class="math-inline">$\pi$</span> (cây BFS):</strong> <span class="math-inline">$\pi[c]=\text{NIL},\ \pi[a]=\pi[b]=\pi[e]=\pi[f]=c,\ \pi[d]=a$</span>.</li></ul>
+<div class="slide-fmt" data-slide-fmt="c78-b35">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (08-Graph.pdf · Slide 24, 34, 37, 41)</div>
+<pre class="slide-steps">G₁ (8 đỉnh):
+  Ke(a)={b,c,h}; Ke(b)={a,c,h}; Ke(c)={a,b,d,f,g,h}; Ke(d)={c,e,f,g};
+  Ke(e)={d,f,g}; Ke(f)={c,d,e,g}; Ke(g)={c,d,e,f}; Ke(h)={a,b,c}
+  DFS (đệ quy): c – a – b – h – d – e – f – g
+  BFS:          c – a – b – d – f – g – h – e
+  Truy vết (e từ c, cây BFS): e ← d ← c
+
+G₂ (6 đỉnh):
+  Ke(a)={b,c,d,f}; Ke(b)={a,c,d,e}; Ke(c)={a,b,e,f};
+  Ke(d)={a,b,e,f}; Ke(e)={b,c,d,f}; Ke(f)={a,c,d,e}
+  DFS (đệ quy): c – a – b – d – e – f
+  BFS:          c – a – b – e – f – d
+  Truy vết (d từ c, cây BFS): d ← a ← c</pre>
+</div>
+
 <hr>
 <h3 id="sec-177" class="q-title">Bài 36</h3>
 <h4 id="sec-178" class="sub-head sub-de">1. Đề bài</h4>

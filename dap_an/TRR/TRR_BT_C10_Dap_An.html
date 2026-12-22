@@ -248,6 +248,97 @@
       h3.q-title { break-after: avoid; }
       .table-wrap, pre.diagram, figure.fig-box, .svg-wrap { break-inside: avoid; }
     }
+  
+    /* SLIDE_FMT_CSS */
+    .slide-fmt {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: #f0fdfa;
+      border-left: 4px solid #0f766e;
+      border-radius: 6px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .slide-fmt-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f766e;
+      margin: 0 0 6px 0;
+    }
+    pre.slide-steps {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #0f172a;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .slide-pick {
+      display: inline-block;
+      border: 2px solid #dc2626;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      white-space: nowrap;
+    }
+    .slide-side-tables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+    .slide-side-tables table {
+      margin: 0;
+      min-width: 120px;
+      font-size: 13.5px;
+    }
+    .slide-side-tables th, .slide-side-tables td {
+      padding: 4px 10px;
+      text-align: center;
+    }
+    .slide-side-arrow {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .slide-fmt .table-wrap {
+      margin: 8px 0 4px 0;
+    }
+    .slide-fmt table.slide-compact {
+      font-size: 13px;
+      min-width: auto;
+    }
+    .slide-fmt table.slide-compact th,
+    .slide-fmt table.slide-compact td {
+      padding: 4px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .slide-fmt table.slide-compact th {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    @media print {
+      .slide-fmt {
+        background: #f8fafc !important;
+        border-left: 4px solid #0f766e !important;
+      }
+      .slide-pick {
+        border: 2px solid #dc2626 !important;
+        color: #b91c1c !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -388,6 +479,51 @@
   </g>
 </svg>
 </div>
+<div class="slide-fmt" data-slide-fmt="c10-b1">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (10_ Trees.pdf · Slide 21–31, 42)</div>
+<strong>Ý (i) — Kruskal chứa DC:</strong>
+<pre class="slide-steps">T = {DC}; (chọn trước cạnh bắt buộc, tổng = 10)
+min E = CE(1) => T = T ∪ {CE}
+min E = DH(1) => T = T ∪ {DH}
+min E = BD(2) => T = T ∪ {BD}
+min E = MO(2) => T = T ∪ {MO}
+min E = NO(2) => T = T ∪ {NO}
+min E = AB(3) => T = T ∪ {AB}
+min E = IL(3) => T = T ∪ {IL}
+min E = JK(3) => T = T ∪ {JK}
+min E = KL(3) => T = T ∪ {KL}
+min E = KM(3) => T = T ∪ {KM}
+min E = GJ(4) => T = T ∪ {GJ}
+min E = AC(5) => loại (tạo chu trình)
+min E = DE(5) => loại (tạo chu trình)
+min E = LN(5) => loại (tạo chu trình)
+min E = EF(6) => T = T ∪ {EF}
+min E = FL(6) => T = T ∪ {FL}
+T = {DC, CE, DH, BD, MO, NO, AB, IL, JK, KL, KM, GJ, EF, FL} là cây khung của G => kết thúc (w(T) = 49)</pre>
+<strong>Ý (ii) — Kruskal (MST):</strong>
+<pre class="slide-steps">T = ∅;
+min E = CE(1) => T = {CE}
+min E = DH(1) => T = T ∪ {DH}
+min E = BD(2) => T = T ∪ {BD}
+min E = MO(2) => T = T ∪ {MO}
+min E = NO(2) => T = T ∪ {NO}
+min E = AB(3) => T = T ∪ {AB}
+min E = IL(3) => T = T ∪ {IL}
+min E = JK(3) => T = T ∪ {JK}
+min E = KL(3) => T = T ∪ {KL}
+min E = KM(3) => T = T ∪ {KM}
+min E = GJ(4) => T = T ∪ {GJ}
+min E = AC(5) => T = T ∪ {AC}
+min E = DE(5) => loại (tạo chu trình)
+min E = LN(5) => loại (tạo chu trình)
+min E = EF(6) => T = T ∪ {EF}
+min E = FL(6) => T = T ∪ {FL}
+T = {CE, DH, BD, MO, NO, AB, IL, JK, KL, KM, GJ, AC, EF, FL} là cây khung của G => kết thúc (w(T) = 44)</pre>
+<strong>Ý (ii) — Prim dạng bảng khoanh tròn (bắt đầu từ A):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th><th>N</th><th>O</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, A</td><td><span class="slide-pick">3, A</span></td><td>5, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>A</td><td>{}</td></tr><tr><td>1</td><td>-</td><td>-</td><td>5, A</td><td><span class="slide-pick">2, B</span></td><td>∞, A</td><td>∞, A</td><td>8, B</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>A, B</td><td>{AB}</td></tr><tr><td>2</td><td>-</td><td>-</td><td>5, A</td><td>-</td><td>5, D</td><td>∞, A</td><td>8, B</td><td><span class="slide-pick">1, D</span></td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>A, B, D</td><td>{AB, BD}</td></tr><tr><td>3</td><td>-</td><td>-</td><td><span class="slide-pick">5, A</span></td><td>-</td><td>5, D</td><td>∞, A</td><td>8, B</td><td>-</td><td>8, H</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>…,H</td><td>+DH</td></tr><tr><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">1, C</span></td><td>7, C</td><td>8, B</td><td>-</td><td>8, H</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>…,C</td><td>+AC</td></tr><tr><td>5</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">6, E</span></td><td>8, B</td><td>-</td><td>8, H</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>…,E</td><td>+CE</td></tr><tr><td>6</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>8, B</td><td>-</td><td>7, F</td><td>∞, A</td><td>∞, A</td><td><span class="slide-pick">6, F</span></td><td>∞, A</td><td>∞, A</td><td>∞, A</td><td>…,F</td><td>+EF</td></tr><tr><td>7</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>8, B</td><td>-</td><td><span class="slide-pick">3, L</span></td><td>∞, A</td><td>3, L</td><td>-</td><td>∞, A</td><td>5, L</td><td>∞, A</td><td>…,L</td><td>+FL</td></tr><tr><td>8</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>8, B</td><td>-</td><td>-</td><td>7, I</td><td><span class="slide-pick">3, L</span></td><td>-</td><td>∞, A</td><td>5, L</td><td>∞, A</td><td>…,I</td><td>+LI</td></tr><tr><td>9</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>8, B</td><td>-</td><td>-</td><td><span class="slide-pick">3, K</span></td><td>-</td><td>-</td><td>3, K</td><td>5, L</td><td>∞, A</td><td>…,K</td><td>+LK</td></tr><tr><td>10</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>4, J</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">3, K</span></td><td>5, L</td><td>∞, A</td><td>…,J</td><td>+KJ</td></tr><tr><td>11</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>4, J</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>5, L</td><td><span class="slide-pick">2, M</span></td><td>…,M</td><td>+KM</td></tr><tr><td>12</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>4, J</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">2, O</span></td><td>-</td><td>…,O</td><td>+MO</td></tr><tr><td>13</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">4, J</span></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>…,N</td><td>+ON</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {AB, BD, DH, AC, CE, EF, FL, LI, LK, KJ, KM, MO, ON, JG}</strong> — Tổng trọng số <strong>w(F) = 44</strong>.</div>
+</div>
+
 <hr>
 <h3 id="sec-7" class="q-title">Bài 2. Tìm cây khung nhỏ nhất của đồ thị cho bởi ma trận khoảng cách <span class="math-inline">$A$</span></h3>
 <h4 id="sec-8" class="sub-head sub-de">1. Đề bài</h4>
@@ -413,6 +549,44 @@
 <p><em>(Kiểm tra tính duy nhất: các cạnh trọng số <span class="math-inline">$4$</span> và <span class="math-inline">$6$</span> đều độc lập không tạo chu trình nên bắt buộc chọn; ở trọng số <span class="math-inline">$10$</span>, cạnh <span class="math-inline">$v_2v_4$</span> tạo chu trình <span class="math-inline">$v_2 - v_5 - v_6 - v_4 - v_2$</span> nên chỉ có <span class="math-inline">$v_1v_3$</span> hợp lệ.)</em></p>
 <p>Tổng trọng số nhỏ nhất là:</p>
 <div class="math-display">$$w(T^*) = 4 + 4 + 6 + 6 + 6 + 10 = 36.$$</div>
+<div class="slide-fmt" data-slide-fmt="c10-b2">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (10_ Trees.pdf · Slide 21–31, 35–42)</div>
+<strong>Kruskal:</strong>
+<pre class="slide-steps">T = ∅;
+min E = v3-v4(4) => T = {v3-v4}
+min E = v6-v7(4) => T = T ∪ {v6-v7}
+min E = v2-v5(6) => T = T ∪ {v2-v5}
+min E = v4-v6(6) => T = T ∪ {v4-v6}
+min E = v5-v6(6) => T = T ∪ {v5-v6}
+min E = v3-v7(7) => loại (tạo chu trình)
+min E = v5-v7(8) => loại (tạo chu trình)
+min E = v1-v3(10) => T = T ∪ {v1-v3}
+T = {v3-v4, v6-v7, v2-v5, v4-v6, v5-v6, v1-v3} là cây khung của G => kết thúc (w(T) = 36)</pre>
+<strong>Prim kiểu tập lát cắt W, F, E* (Slide 35–41, từ v₁):</strong>
+<pre class="slide-steps">W = {v1}, F = {}
+E* = {v1-v3_10; v1-v2_12; v1-v5_14; v1-v7_20}
+Min E* = v1-v3_10 => W = W ∪ {v3}; F = F ∪ {v1-v3}
+W = {v1, v3}, F = {v1-v3}
+E* = {v3-v4_4; v3-v7_7; v1-v2_12; v3-v2_12; v1-v5_14; v1-v7_20}
+Min E* = v3-v4_4 => W = W ∪ {v4}; F = F ∪ {v3-v4}
+W = {v1, v3, v4}, F = {v1-v3, v3-v4}
+E* = {v4-v6_6; v3-v7_7; v4-v2_10; v1-v2_12; v3-v2_12; v1-v5_14; v1-v7_20}
+Min E* = v4-v6_6 => W = W ∪ {v6}; F = F ∪ {v4-v6}
+W = {v1, v3, v4, v6}, F = {v1-v3, v3-v4, v4-v6}
+E* = {v6-v7_4; v6-v5_6; v3-v7_7; v4-v2_10; v1-v2_12; v3-v2_12; v1-v5_14; v1-v7_20}
+Min E* = v6-v7_4 => W = W ∪ {v7}; F = F ∪ {v6-v7}
+W = {v1, v3, v4, v6, v7}, F = {v1-v3, v3-v4, v4-v6, v6-v7}
+E* = {v6-v5_6; v7-v5_8; v4-v2_10; v1-v2_12; v3-v2_12; v1-v5_14}
+Min E* = v6-v5_6 => W = W ∪ {v5}; F = F ∪ {v6-v5}
+W = {v1, v3, v4, v6, v7, v5}, F = {v1-v3, v3-v4, v4-v6, v6-v7, v6-v5}
+E* = {v5-v2_6; v4-v2_10; v1-v2_12; v3-v2_12}
+Min E* = v5-v2_6 => W = W ∪ {v2}; F = F ∪ {v5-v2}
+W = V => F = {v1-v3, v3-v4, v4-v6, v6-v7, v6-v5, v5-v2} (w(F) = 36)</pre>
+<strong>Prim dạng bảng khoanh tròn (Slide 42, từ v₁):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>v1</th><th>v2</th><th>v3</th><th>v4</th><th>v5</th><th>v6</th><th>v7</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, v1</td><td>12, v1</td><td><span class="slide-pick">10, v1</span></td><td>∞, v1</td><td>14, v1</td><td>∞, v1</td><td>20, v1</td><td>v1</td><td>{}</td></tr><tr><td>1</td><td>-</td><td>12, v1</td><td>-</td><td><span class="slide-pick">4, v3</span></td><td>14, v1</td><td>∞, v1</td><td>7, v3</td><td>v1, v3</td><td>{v1-v3}</td></tr><tr><td>2</td><td>-</td><td>10, v4</td><td>-</td><td>-</td><td>14, v1</td><td><span class="slide-pick">6, v4</span></td><td>7, v3</td><td>v1, v3, v4</td><td>{v1-v3, v3-v4}</td></tr><tr><td>3</td><td>-</td><td>10, v4</td><td>-</td><td>-</td><td>6, v6</td><td>-</td><td><span class="slide-pick">4, v6</span></td><td>v1, v3, v4, v6</td><td>{v1-v3, v3-v4, v4-v6}</td></tr><tr><td>4</td><td>-</td><td>10, v4</td><td>-</td><td>-</td><td><span class="slide-pick">6, v6</span></td><td>-</td><td>-</td><td>v1, v3, v4, v6, v7</td><td>{v1-v3, v3-v4, v4-v6, v6-v7}</td></tr><tr><td>5</td><td>-</td><td><span class="slide-pick">6, v5</span></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>v1, v3, v4, v6, v7, v5</td><td>{v1-v3, v3-v4, v4-v6, v6-v7, v6-v5}</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {v1-v3, v3-v4, v4-v6, v6-v7, v6-v5, v5-v2}</strong> — Tổng trọng số <strong>w(F) = 36</strong>.</div>
+</div>
+
 <hr>
 <h3 id="sec-12" class="q-title">Bài 3. Tìm cây khung nhỏ nhất của đồ thị <span class="math-inline">$9$</span> thành phố</h3>
 <h4 id="sec-13" class="sub-head sub-de">1. Đề bài</h4>
@@ -437,6 +611,24 @@
 <div class="math-display">$$T^* = \{\text{Bg–K},\ \text{NH–Bk},\ \text{K–Bk},\ \text{FF–O},\ \text{T–BR},\ \text{NH–FF},\ \text{O–T},\ \text{NH–E}\}$$</div>
 <p>với tổng trọng số nhỏ nhất:</p>
 <div class="math-display">$$w(T^*) = 175 + 192 + 287 + 290 + 311 + 312 + 341 + 410 = 2318.$$</div>
+<div class="slide-fmt" data-slide-fmt="c10-b3">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (10_ Trees.pdf · Slide 21–31, 42)</div>
+<strong>Kruskal:</strong>
+<pre class="slide-steps">T = ∅;
+min E = Bg–K(175) => T = {Bg–K}
+min E = NH–Bk(192) => T = T ∪ {NH–Bk}
+min E = K–Bk(287) => T = T ∪ {K–Bk}
+min E = FF–O(290) => T = T ∪ {FF–O}
+min E = T–BR(311) => T = T ∪ {T–BR}
+min E = NH–FF(312) => T = T ∪ {NH–FF}
+min E = O–T(341) => T = T ∪ {O–T}
+min E = NH–E(410) => T = T ∪ {NH–E}
+T = {Bg–K, NH–Bk, K–Bk, FF–O, T–BR, NH–FF, O–T, NH–E} là cây khung của G => kết thúc (w(T) = 2318)</pre>
+<strong>Prim dạng bảng khoanh tròn (Slide 42, từ NH):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>NH</th><th>FF</th><th>O</th><th>T</th><th>BR</th><th>Bg</th><th>K</th><th>Bk</th><th>E</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, NH</td><td>312, NH</td><td>∞, NH</td><td>948, NH</td><td>∞, NH</td><td>∞, NH</td><td>497, NH</td><td><span class="slide-pick">192, NH</span></td><td>410, NH</td><td>NH</td><td>{}</td></tr><tr><td>1</td><td>-</td><td>312, NH</td><td>776, Bk</td><td>948, NH</td><td>851, Bk</td><td>∞, NH</td><td><span class="slide-pick">287, Bk</span></td><td>-</td><td>410, NH</td><td>NH, Bk</td><td>{NH–Bk}</td></tr><tr><td>2</td><td>-</td><td>312, NH</td><td>776, Bk</td><td>948, NH</td><td>851, Bk</td><td><span class="slide-pick">175, K</span></td><td>-</td><td>-</td><td>410, NH</td><td>NH, Bk, K</td><td>{NH–Bk, Bk–K}</td></tr><tr><td>3</td><td>-</td><td><span class="slide-pick">312, NH</span></td><td>776, Bk</td><td>948, NH</td><td>443, Bg</td><td>-</td><td>-</td><td>-</td><td>410, NH</td><td>…,Bg</td><td>+K–Bg</td></tr><tr><td>4</td><td>-</td><td>-</td><td><span class="slide-pick">290, FF</span></td><td>678, FF</td><td>443, Bg</td><td>-</td><td>-</td><td>-</td><td>410, NH</td><td>…,FF</td><td>+NH–FF</td></tr><tr><td>5</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">341, O</span></td><td>443, Bg</td><td>-</td><td>-</td><td>-</td><td>410, NH</td><td>…,O</td><td>+FF–O</td></tr><tr><td>6</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">311, T</span></td><td>-</td><td>-</td><td>-</td><td>410, NH</td><td>…,T</td><td>+O–T</td></tr><tr><td>7</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">410, NH</span></td><td>…,BR</td><td>+T–BR</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {NH–Bk, Bk–K, K–Bg, NH–FF, FF–O, O–T, T–BR, NH–E}</strong> — Tổng trọng số <strong>w(F) = 2318</strong>.</div>
+</div>
+
 <hr>
 <h3 id="sec-17" class="q-title">Bài 4. Số lá tối thiểu theo <span class="math-inline">$\Delta(T)$</span> và ba mệnh đề tương đương đặc trưng của cây</h3>
 <h4 id="sec-18" class="sub-head sub-de">1. Đề bài</h4>
@@ -1092,6 +1284,43 @@ g & 11 & 7 & 4 & 12 & 9 & 15 & \cdot
 </div>
 <p><strong>Kết luận:</strong> Cả Kruskal và Prim đều cho <strong>2 cây khung nhỏ nhất</strong> cùng tổng trọng số bằng <span class="math-inline">$17$</span>:</p>
 <ul><li><span class="math-inline">$T_1 = \{be(1),\ bc(2),\ de(2),\ af(3),\ cg(4),\ ab(5)\}$</span>, tổng trọng số <span class="math-inline">$W = 17$</span>.</li><li><span class="math-inline">$T_2 = \{be(1),\ bc(2),\ de(2),\ af(3),\ cg(4),\ cf(5)\}$</span>, tổng trọng số <span class="math-inline">$W = 17$</span>. <span class="math-inline">$\blacksquare$</span></li></ul>
+<div class="slide-fmt" data-slide-fmt="c10-b14">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (10_ Trees.pdf · Slide 21–31, 35–42)</div>
+<strong>Kruskal:</strong>
+<pre class="slide-steps">T = ∅;
+min E = be(1) => T = {be}
+min E = bc(2) => T = T ∪ {bc}
+min E = de(2) => T = T ∪ {de}
+min E = af(3) => T = T ∪ {af}
+min E = bd(4) => loại (tạo chu trình)
+min E = cg(4) => T = T ∪ {cg}
+min E = ab(5) => T = T ∪ {ab}
+T = {be, bc, de, af, cg, ab} là cây khung của G => kết thúc (w(T) = 17)</pre>
+<strong>Prim kiểu tập lát cắt W, F, E* (Slide 35–41, từ a):</strong>
+<pre class="slide-steps">W = {a}, F = {}
+E* = {af_3; ab_5; ac_7; ad_8; ae_10; ag_11}
+Min E* = af_3 => W = W ∪ {f}; F = F ∪ {af}
+W = {a, f}, F = {af}
+E* = {ab_5; fc_5; fe_6; ac_7; ad_8; ae_10; fd_10; ag_11; fb_12; fg_15}
+Min E* = ab_5 => W = W ∪ {b}; F = F ∪ {ab}
+W = {a, f, b}, F = {af, ab}
+E* = {be_1; bc_2; bd_4; fc_5; fe_6; ac_7; bg_7; ad_8; ae_10; fd_10; ag_11; fg_15}
+Min E* = be_1 => W = W ∪ {e}; F = F ∪ {be}
+W = {a, f, b, e}, F = {af, ab, be}
+E* = {bc_2; ed_2; bd_4; fc_5; ac_7; bg_7; ec_7; ad_8; eg_9; fd_10; ag_11; fg_15}
+Min E* = bc_2 => W = W ∪ {c}; F = F ∪ {bc}
+W = {a, f, b, e, c}, F = {af, ab, be, bc}
+E* = {ed_2; bd_4; cg_4; cd_6; bg_7; ad_8; eg_9; fd_10; ag_11; fg_15}
+Min E* = ed_2 => W = W ∪ {d}; F = F ∪ {ed}
+W = {a, f, b, e, c, d}, F = {af, ab, be, bc, ed}
+E* = {cg_4; bg_7; eg_9; ag_11; dg_12; fg_15}
+Min E* = cg_4 => W = W ∪ {g}; F = F ∪ {cg}
+W = V => F = {af, ab, be, bc, ed, cg} (w(F) = 17)</pre>
+<strong>Prim dạng bảng khoanh tròn (Slide 42, từ a):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, a</td><td>5, a</td><td>7, a</td><td>8, a</td><td>10, a</td><td><span class="slide-pick">3, a</span></td><td>11, a</td><td>a</td><td>{}</td></tr><tr><td>1</td><td>-</td><td><span class="slide-pick">5, a</span></td><td>5, f</td><td>8, a</td><td>6, f</td><td>-</td><td>11, a</td><td>a, f</td><td>{af}</td></tr><tr><td>2</td><td>-</td><td>-</td><td>2, b</td><td>4, b</td><td><span class="slide-pick">1, b</span></td><td>-</td><td>7, b</td><td>a, f, b</td><td>{af, ab}</td></tr><tr><td>3</td><td>-</td><td>-</td><td><span class="slide-pick">2, b</span></td><td>2, e</td><td>-</td><td>-</td><td>7, b</td><td>a, f, b, e</td><td>{af, ab, be}</td></tr><tr><td>4</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">2, e</span></td><td>-</td><td>-</td><td>4, c</td><td>a, f, b, e, c</td><td>{af, ab, be, bc}</td></tr><tr><td>5</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">4, c</span></td><td>a, f, b, e, c, d</td><td>{af, ab, be, bc, ed}</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {af, ab, be, bc, ed, cg}</strong> — Tổng trọng số <strong>w(F) = 17</strong>.</div>
+</div>
+
 <hr>
 <h3 id="sec-75" class="q-title">Bài 15</h3>
 <h4 id="sec-76" class="sub-head sub-de">1. Đề bài</h4>
@@ -1314,7 +1543,69 @@ g & 11 & 7 & 4 & 12 & 9 & 15 & \cdot
 <div class="math-display">$$T = \{ax(2),\ dg(2),\ ef(2),\ hy(2),\ af(3),\ gh(3),\ bx(4),\ eg(4),\ cx(6)\}, \qquad W(T) = 28.$$</div>
 <p><strong>Tổng kết đối chiếu Bài 15 (Kruskal &amp; Prim trùng khớp hoàn toàn):</strong></p>
 <ul><li>Đồ thị (a): <strong>2</strong> MST (<span class="math-inline">$T_1$</span> dùng <span class="math-inline">$bc(4)$</span>, <span class="math-inline">$T_2$</span> dùng <span class="math-inline">$de(4)$</span>), tổng trọng số <span class="math-inline">$W = 11$</span>.</li><li>Đồ thị (b): <strong>1</strong> MST duy nhất, tổng trọng số <span class="math-inline">$W = 65$</span>.</li><li>Đồ thị (c): <strong>1</strong> MST duy nhất, tổng trọng số <span class="math-inline">$W = 28$</span>. <span class="math-inline">$\blacksquare$</span></li></ul>
-    </main>
+    
+<div class="slide-fmt" data-slide-fmt="c10-b15">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide (10_ Trees.pdf · Slide 21–31, 35–42)</div>
+<strong>Đồ thị (a) — Kruskal:</strong>
+<pre class="slide-steps">T = ∅;
+min E = ad(2) => T = {ad}
+min E = bd(2) => T = T ∪ {bd}
+min E = ce(3) => T = T ∪ {ce}
+min E = bc(4) => T = T ∪ {bc}
+T = {ad, bd, ce, bc} là cây khung của G => kết thúc (w(T) = 11)</pre>
+<strong>Đồ thị (a) — Prim kiểu tập lát cắt W, F, E* (từ a):</strong>
+<pre class="slide-steps">W = {a}, F = {}
+E* = {ad_2; ab_5; ac_7; ae_10}
+Min E* = ad_2 => W = W ∪ {d}; F = F ∪ {ad}
+W = {a, d}, F = {ad}
+E* = {db_2; de_4; ab_5; dc_6; ac_7; ae_10}
+Min E* = db_2 => W = W ∪ {b}; F = F ∪ {db}
+W = {a, d, b}, F = {ad, db}
+E* = {bc_4; de_4; be_5; dc_6; ac_7; ae_10}
+Min E* = bc_4 => W = W ∪ {c}; F = F ∪ {bc}
+W = {a, d, b, c}, F = {ad, db, bc}
+E* = {ce_3; de_4; be_5; ae_10}
+Min E* = ce_3 => W = W ∪ {e}; F = F ∪ {ce}
+W = V => F = {ad, db, bc, ce} (w(F) = 11)</pre>
+<strong>Đồ thị (a) — Prim bảng khoanh tròn (từ a):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, a</td><td>5, a</td><td>7, a</td><td><span class="slide-pick">2, a</span></td><td>10, a</td><td>a</td><td>{}</td></tr><tr><td>1</td><td>-</td><td><span class="slide-pick">2, d</span></td><td>6, d</td><td>-</td><td>4, d</td><td>a, d</td><td>{ad}</td></tr><tr><td>2</td><td>-</td><td>-</td><td><span class="slide-pick">4, b</span></td><td>-</td><td>4, d</td><td>a, d, b</td><td>{ad, db}</td></tr><tr><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">3, c</span></td><td>a, d, b, c</td><td>{ad, db, bc}</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {ad, db, bc, ce}</strong> — Tổng trọng số <strong>w(F) = 11</strong>.</div>
+<strong>Đồ thị (b) — Kruskal:</strong>
+<pre class="slide-steps">T = ∅;
+min E = ag(7) => T = {ag}
+min E = ch(7) => T = T ∪ {ch}
+min E = cd(8) => T = T ∪ {cd}
+min E = ae(9) => T = T ∪ {ae}
+min E = bg(10) => T = T ∪ {bg}
+min E = eg(10) => loại (tạo chu trình)
+min E = fg(11) => T = T ∪ {fg}
+min E = af(13) => loại (tạo chu trình)
+min E = ah(13) => T = T ∪ {ah}
+T = {ag, ch, cd, ae, bg, fg, ah} là cây khung của G => kết thúc (w(T) = 65)</pre>
+<strong>Đồ thị (b) — Prim bảng khoanh tròn (từ a):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, a</td><td>18, a</td><td>∞, a</td><td>∞, a</td><td>9, a</td><td>13, a</td><td><span class="slide-pick">7, a</span></td><td>13, a</td><td>a</td><td>{}</td></tr><tr><td>1</td><td>-</td><td>10, g</td><td>∞, a</td><td>∞, a</td><td><span class="slide-pick">9, a</span></td><td>11, g</td><td>-</td><td>13, a</td><td>a, g</td><td>{ag}</td></tr><tr><td>2</td><td>-</td><td><span class="slide-pick">10, g</span></td><td>∞, a</td><td>16, e</td><td>-</td><td>11, g</td><td>-</td><td>13, a</td><td>a, g, e</td><td>{ag, ae}</td></tr><tr><td>3</td><td>-</td><td>-</td><td>15, b</td><td>16, e</td><td>-</td><td><span class="slide-pick">11, g</span></td><td>-</td><td>13, a</td><td>…,b</td><td>+gb</td></tr><tr><td>4</td><td>-</td><td>-</td><td>15, b</td><td>16, e</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">13, a</span></td><td>…,f</td><td>+gf</td></tr><tr><td>5</td><td>-</td><td>-</td><td><span class="slide-pick">7, h</span></td><td>16, e</td><td>-</td><td>-</td><td>-</td><td>-</td><td>…,h</td><td>+ah</td></tr><tr><td>6</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">8, c</span></td><td>-</td><td>-</td><td>-</td><td>-</td><td>…,c</td><td>+hc</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {ag, ae, gb, gf, ah, hc, cd}</strong> — Tổng trọng số <strong>w(F) = 65</strong>.</div>
+<strong>Đồ thị (c) — Kruskal:</strong>
+<pre class="slide-steps">T = ∅;
+min E = ax(2) => T = {ax}
+min E = dg(2) => T = T ∪ {dg}
+min E = ef(2) => T = T ∪ {ef}
+min E = hy(2) => T = T ∪ {hy}
+min E = af(3) => T = T ∪ {af}
+min E = gh(3) => T = T ∪ {gh}
+min E = ae(4) => loại (tạo chu trình)
+min E = bx(4) => T = T ∪ {bx}
+min E = eg(4) => T = T ∪ {eg}
+min E = de(5) => loại (tạo chu trình)
+min E = gy(5) => loại (tạo chu trình)
+min E = bd(6) => loại (tạo chu trình)
+min E = cx(6) => T = T ∪ {cx}
+T = {ax, dg, ef, hy, af, gh, bx, eg, cx} là cây khung của G => kết thúc (w(T) = 28)</pre>
+<strong>Đồ thị (c) — Prim bảng khoanh tròn (từ a):</strong>
+<div class="table-wrap"><table class="slide-compact"><thead><tr><th>Bước</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th><th>x</th><th>y</th><th>W</th><th>F</th></tr></thead><tbody><tr><td></td><td>0, a</td><td>7, a</td><td>∞, a</td><td>∞, a</td><td>4, a</td><td>3, a</td><td>∞, a</td><td>∞, a</td><td><span class="slide-pick">2, a</span></td><td>∞, a</td><td>a</td><td>{}</td></tr><tr><td>1</td><td>-</td><td>4, x</td><td>6, x</td><td>10, x</td><td>4, a</td><td><span class="slide-pick">3, a</span></td><td>∞, a</td><td>∞, a</td><td>-</td><td>∞, a</td><td>a, x</td><td>{ax}</td></tr><tr><td>2</td><td>-</td><td>4, x</td><td>6, x</td><td>10, x</td><td><span class="slide-pick">2, f</span></td><td>-</td><td>∞, a</td><td>∞, a</td><td>-</td><td>11, f</td><td>a, x, f</td><td>{ax, af}</td></tr><tr><td>3</td><td>-</td><td><span class="slide-pick">4, x</span></td><td>6, x</td><td>5, e</td><td>-</td><td>-</td><td>4, e</td><td>∞, a</td><td>-</td><td>10, e</td><td>…,e</td><td>+fe</td></tr><tr><td>4</td><td>-</td><td>-</td><td>6, x</td><td>5, e</td><td>-</td><td>-</td><td><span class="slide-pick">4, e</span></td><td>∞, a</td><td>-</td><td>10, e</td><td>…,b</td><td>+xb</td></tr><tr><td>5</td><td>-</td><td>-</td><td>6, x</td><td><span class="slide-pick">2, g</span></td><td>-</td><td>-</td><td>-</td><td>3, g</td><td>-</td><td>5, g</td><td>…,g</td><td>+eg</td></tr><tr><td>6</td><td>-</td><td>-</td><td>6, x</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">3, g</span></td><td>-</td><td>5, g</td><td>…,d</td><td>+gd</td></tr><tr><td>7</td><td>-</td><td>-</td><td>6, x</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="slide-pick">2, h</span></td><td>…,h</td><td>+gh</td></tr><tr><td>8</td><td>-</td><td>-</td><td><span class="slide-pick">6, x</span></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>…,y</td><td>+hy</td></tr></tbody></table></div>
+<div style="font-size:13px;margin-top:4px;"><strong>F = {ax, af, fe, xb, eg, gd, gh, hy, xc}</strong> — Tổng trọng số <strong>w(F) = 28</strong>.</div>
+</div>
+</main>
   </div>
 </body>
 </html>

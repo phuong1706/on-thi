@@ -248,6 +248,97 @@
       h3.q-title { break-after: avoid; }
       .table-wrap, pre.diagram, figure.fig-box, .svg-wrap { break-inside: avoid; }
     }
+  
+    /* SLIDE_FMT_CSS */
+    .slide-fmt {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: #f0fdfa;
+      border-left: 4px solid #0f766e;
+      border-radius: 6px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .slide-fmt-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f766e;
+      margin: 0 0 6px 0;
+    }
+    pre.slide-steps {
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #0f172a;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .slide-pick {
+      display: inline-block;
+      border: 2px solid #dc2626;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      white-space: nowrap;
+    }
+    .slide-side-tables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+    .slide-side-tables table {
+      margin: 0;
+      min-width: 120px;
+      font-size: 13.5px;
+    }
+    .slide-side-tables th, .slide-side-tables td {
+      padding: 4px 10px;
+      text-align: center;
+    }
+    .slide-side-arrow {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .slide-fmt .table-wrap {
+      margin: 8px 0 4px 0;
+    }
+    .slide-fmt table.slide-compact {
+      font-size: 13px;
+      min-width: auto;
+    }
+    .slide-fmt table.slide-compact th,
+    .slide-fmt table.slide-compact td {
+      padding: 4px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .slide-fmt table.slide-compact th {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    @media print {
+      .slide-fmt {
+        background: #f8fafc !important;
+        border-left: 4px solid #0f766e !important;
+      }
+      .slide-pick {
+        border: 2px solid #dc2626 !important;
+        color: #b91c1c !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1196,7 +1287,44 @@ $$</div>
 </div>
 <p><strong>Kết luận:</strong> Số bể ít nhất cần dùng để chứa <span class="math-inline">$6$</span> loại cá là <strong><span class="math-inline">$3$</span> bể</strong>, xếp theo phương án:</p>
 <ul><li><strong>Bể 1:</strong> gồm hai loài <strong><span class="math-inline">$C, F$</span></strong>.</li><li><strong>Bể 2:</strong> gồm hai loài <strong><span class="math-inline">$B, D$</span></strong>.</li><li><strong>Bể 3:</strong> gồm hai loài <strong><span class="math-inline">$E, A$</span></strong>.</li></ul>
-    </main>
+    
+<div class="slide-fmt" data-slide-fmt="c13-b10">
+<div class="slide-fmt-title">Trình bày gọn chuẩn slide — Welsh–Powell (14_Coloring.pdf · Slide 16–22)</div>
+<strong>Bước 1:</strong> Lập bảng bậc và sắp xếp giảm dần:
+<div class="slide-side-tables">
+  <table class="slide-compact">
+    <thead><tr><th>Đỉnh</th><th>Bậc</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>2</td></tr>
+      <tr><td>B</td><td>3</td></tr>
+      <tr><td>C</td><td>4</td></tr>
+      <tr><td>D</td><td>2</td></tr>
+      <tr><td>E</td><td>3</td></tr>
+      <tr><td>F</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <span class="slide-side-arrow">→</span>
+  <table class="slide-compact">
+    <thead><tr><th>Đỉnh</th><th>Bậc</th></tr></thead>
+    <tbody>
+      <tr><td>C</td><td>4</td></tr>
+      <tr><td>B</td><td>3</td></tr>
+      <tr><td>E</td><td>3</td></tr>
+      <tr><td>A</td><td>2</td></tr>
+      <tr><td>D</td><td>2</td></tr>
+      <tr><td>F</td><td>2</td></tr>
+    </tbody>
+  </table>
+</div>
+<pre class="slide-steps">Bước 2: dùng màu 1 (Đỏ) tô đỉnh C và các đỉnh không kề C: F
+Bước 3: bỏ các đỉnh C, F
+Bước 4: dùng màu 2 (Xanh) tô đỉnh B và các đỉnh không kề B: D
+Bước 5: bỏ các đỉnh B, D
+Bước 6: dùng màu 3 (Vàng) tô đỉnh E và các đỉnh không kề E: A
+Bước 7: tô màu xong =&gt; kết thúc
+Kết quả: dùng 3 màu (3 bể): M1(C, F); M2(B, D); M3(E, A)</pre>
+</div>
+</main>
   </div>
 </body>
 </html>
