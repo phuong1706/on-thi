@@ -342,7 +342,8 @@
 <a class="toc-h3" href="#sec-12">Bài 3 — Số lần lặp để thuật toán Ford–Fulkerson chắc chắn kết thúc</a>
 <a class="toc-h3" href="#sec-17">Bài 4 — Chứng minh Ford–Fulkerson kết thúc khi băng thông là số hữu tỉ</a>
 <a class="toc-h3" href="#sec-22">Bài 5 — Tìm số lượng lớn nhất đường đi từ <span class="math-inline">$s$</span> đến <span class="math-inline">$t$</span> không giao nhau</a>
-      </nav>
+      <a class="toc-h3" href="#sec-27">Bài 6 (Ví dụ bảng lớp) — Luồng cực đại trên mạng 6 đỉnh (12_MaxFlow)</a>
+</nav>
     </aside>
     <main class="content">
       <h1 id="sec-1">Đáp Án Chi Tiết — Bài Tập Chương 12 — Bài toán luồng cực đại — Toán Rời Rạc (MI3010)</h1>
@@ -440,14 +441,30 @@
 <div class="math-display">$$c(S, T) = c(s, 2) + c(s, 4) + c(s, 5) = 1 + 1 + 5 = 7 = |f^*|.$$</div>
 <p>Theo <strong>Định lý Max-Flow Min-Cut</strong> (<code>12_MaxFlow.pdf</code>, Slide 43), <span class="math-inline">$f^*$</span> là luồng cực đại và <span class="math-inline">$(S, T)$</span> là lát cắt cực tiểu.</p>
 <div class="slide-fmt">
-<pre class="slide-steps">Tóm tắt chuẩn slide (12_MaxFlow.pdf · Slide 30):
-- Mạng ban đầu f = 0
-- Đường tăng 1: s → 4 → t        (δ = 1). Tổng luồng: 1
-- Đường tăng 2: s → 5 → t        (δ = 5). Tổng luồng: 6
-- Đường tăng 3: s → 2 → 4 → t    (δ = 1). Tổng luồng: 7
-- Không còn cung nào có cf &gt; 0 ra khỏi s ⇒ dừng.
-- Luồng cực đại: |f*| = 7
-- Lát cắt cực tiểu: S = {s}, T = {2, 3, 4, 5, 6, t}, c(S, T) = 1 + 1 + 5 = 7</pre>
+<div class="slide-fmt-title">Trình bày gọn chuẩn bảng lớp &amp; slide (12_MaxFlow.pdf · Slide 30)</div>
+<pre class="slide-steps">Mạng thặng dư: khởi tạo f = 0 (cf(u,v) = c(u,v)).
+
+B1: Đường tăng luồng P1 = s → 4 → t
+    δ(P1) = min{cf(s,4), cf(4,t)} = min{1, 3} = 1
+    cf(s,4) = 1 - 1 = 0 (bão hoà)  |  cung ngược cf(4,s) = 1
+    cf(4,t) = 3 - 1 = 2            |  cung ngược cf(t,4) = 1
+    Tổng giá trị luồng hiện tại |f| = 1
+
+B2: Đường tăng luồng P2 = s → 5 → t
+    δ(P2) = min{cf(s,5), cf(5,t)} = min{5, 8} = 5
+    cf(s,5) = 5 - 5 = 0 (bão hoà)  |  cung ngược cf(5,s) = 5
+    cf(5,t) = 8 - 5 = 3            |  cung ngược cf(t,5) = 5
+    Tổng giá trị luồng hiện tại |f| = 1 + 5 = 6
+
+B3: Đường tăng luồng P3 = s → 2 → 4 → t
+    δ(P3) = min{cf(s,2), cf(2,4), cf(4,t)} = min{1, 8, 2} = 1
+    cf(s,2) = 1 - 1 = 0 (bão hoà)  |  cung ngược cf(2,s) = 1
+    cf(2,4) = 8 - 1 = 7            |  cung ngược cf(4,2) = 1
+    cf(4,t) = 2 - 1 = 1            |  cung ngược cf(t,4) = 2
+    Tổng giá trị luồng hiện tại |f| = 6 + 1 = 7
+
+Dừng: không còn cung nào có cf &gt; 0 ra khỏi s ⇒ |f*| = 7.
+Lát cắt cực tiểu: S = {s}, T = {2, 3, 4, 5, 6, t}, c(S,T) = 1 + 1 + 5 = 7.</pre>
 </div>
 <p><strong>Kết luận:</strong> Luồng cực đại có giá trị <strong><span class="math-inline">$|f^*| = 7$</span></strong> (phân bổ như bảng trên) và lát cắt cực tiểu là <strong><span class="math-inline">$S = \{s\},\; T = \{2, 3, 4, 5, 6, t\}$</span></strong> với <span class="math-inline">$c(S, T) = 7$</span>.</p>
 <hr>
@@ -484,15 +501,39 @@
 <div class="math-display">$$f^*(S_{\text{cut}}, T_{\text{cut}}) = (20 + 8 + 10 + 15) - f^*(C, E) = 53 - 0 = 53 = |f^*|.$$</div>
 <p>Theo Định lý Max-Flow Min-Cut, <span class="math-inline">$f^*$</span> là luồng cực đại và <span class="math-inline">$(S_{\text{cut}}, T_{\text{cut}})$</span> là lát cắt cực tiểu.</p>
 <div class="slide-fmt">
-<pre class="slide-steps">Tóm tắt chuẩn slide (12_MaxFlow.pdf · Slide 30 &amp; 43):
-- Mạng ban đầu f = 0
-- Lần 1: S → E → T         (δ = 10). Tổng luồng: 10
-- Lần 2: S → F → T         (δ = 15). Tổng luồng: 25
-- Lần 3: S → E → D → T     (δ = 8).  Tổng luồng: 33
-- Lần 4: S → B → C → D → T (δ = 20). Tổng luồng: 53
-- Tập đạt được trong Gf: S_cut = {S, B, E, F}; T_cut = {C, D, T} (T ∉ S_cut ⇒ dừng)
-- c(S_cut, T_cut) = c(B,C) + c(E,D) + c(E,T) + c(F,T) = 20 + 8 + 10 + 15 = 53 = |f*|
-  (không cộng cung ngược (C,E))</pre>
+<div class="slide-fmt-title">Trình bày gọn chuẩn bảng lớp &amp; slide (12_MaxFlow.pdf · Slides 30, 43)</div>
+<pre class="slide-steps">Mạng thặng dư: khởi tạo f = 0 (cf(u,v) = c(u,v)).
+
+B1: Đường tăng luồng P1 = S → E → T
+    δ(P1) = min{cf(S,E), cf(E,T)} = min{20, 10} = 10
+    cf(S,E) = 20 - 10 = 10          |  cung ngược cf(E,S) = 10
+    cf(E,T) = 10 - 10 = 0 (bão hoà) |  cung ngược cf(T,E) = 10
+    Tổng giá trị luồng hiện tại |f| = 10
+
+B2: Đường tăng luồng P2 = S → F → T
+    δ(P2) = min{cf(S,F), cf(F,T)} = min{20, 15} = 15
+    cf(S,F) = 20 - 15 = 5           |  cung ngược cf(F,S) = 15
+    cf(F,T) = 15 - 15 = 0 (bão hoà) |  cung ngược cf(T,F) = 15
+    Tổng giá trị luồng hiện tại |f| = 10 + 15 = 25
+
+B3: Đường tăng luồng P3 = S → E → D → T
+    δ(P3) = min{cf(S,E), cf(E,D), cf(D,T)} = min{10, 8, 32} = 8
+    cf(S,E) = 10 - 8 = 2            |  cung ngược cf(E,S) = 18
+    cf(E,D) = 8 - 8 = 0 (bão hoà)   |  cung ngược cf(D,E) = 8
+    cf(D,T) = 32 - 8 = 24           |  cung ngược cf(T,D) = 8
+    Tổng giá trị luồng hiện tại |f| = 25 + 8 = 33
+
+B4: Đường tăng luồng P4 = S → B → C → D → T
+    δ(P4) = min{cf(S,B), cf(B,C), cf(C,D), cf(D,T)} = min{25, 20, 30, 24} = 20
+    cf(S,B) = 25 - 20 = 5           |  cung ngược cf(B,S) = 20
+    cf(B,C) = 20 - 20 = 0 (bão hoà) |  cung ngược cf(C,B) = 20
+    cf(C,D) = 30 - 20 = 10          |  cung ngược cf(D,C) = 20
+    cf(D,T) = 24 - 20 = 4           |  cung ngược cf(T,D) = 28
+    Tổng giá trị luồng hiện tại |f| = 33 + 20 = 53
+
+Dừng: tập đạt được trong Gf là S_cut = {S, B, E, F}, T_cut = {C, D, T} (T ∉ S_cut).
+c(S_cut, T_cut) = c(B,C) + c(E,D) + c(E,T) + c(F,T) = 20 + 8 + 10 + 15 = 53 = |f*|
+(không cộng cung ngược (C,E)).</pre>
 </div>
 <p><strong>Kết luận:</strong> Luồng cực đại có giá trị <strong><span class="math-inline">$|f^*| = 53$</span></strong> và lát cắt cực tiểu là <strong><span class="math-inline">$S_{\text{cut}} = \{S, B, E, F\},\; T_{\text{cut}} = \{C, D, T\}$</span></strong> với <span class="math-inline">$c(S_{\text{cut}}, T_{\text{cut}}) = 53$</span>.</p>
 <hr>
@@ -624,9 +665,133 @@ Vì mọi <span class="math-inline">$c(u, v)$</span> đều nguyên bằng <span
 <p>Nếu đề bài yêu cầu các đường đi từ <span class="math-inline">$s$</span> đến <span class="math-inline">$t$</span> <strong>không giao nhau tại bất kỳ đỉnh trung gian nào</strong> (áp dụng kỹ thuật tách đỉnh tại <code>12_MaxFlow.pdf</code>, Slide 47):</p>
 <ul><li>Giữ nguyên <span class="math-inline">$s, t$</span>. Tách mỗi đỉnh trung gian <span class="math-inline">$v \in \{2, 3, 4, 5, 6, 7\}$</span> thành hai đỉnh <span class="math-inline">$v^-, v^+$</span> nối bởi cung nội bộ <span class="math-inline">$(v^-, v^+)$</span> có <span class="math-inline">$c(v^-, v^+) = 1$</span>.</li><li>Mỗi cung gốc <span class="math-inline">$(u, v) \in E$</span> trở thành <span class="math-inline">$(u^+, v^-)$</span> (với <span class="math-inline">$s^+ \equiv s$</span>, <span class="math-inline">$t^- \equiv t$</span>) có khả năng thông qua <span class="math-inline">$c(u^+, v^-) = 1$</span> (hoặc <span class="math-inline">$\infty$</span>).</li><li><p><strong>Tìm luồng cực đại trên mạng tách đỉnh <span class="math-inline">$G'$</span>:</strong></p><ul><li>Lần 1: chọn đường <span class="math-inline">$P_1: s \to 3^- \to 3^+ \to 7^- \to 7^+ \to t$</span> với <span class="math-inline">$\delta_1 = 1$</span>, <span class="math-inline">$|f'| = 1$</span>.</li><li><p>Kiểm tra <span class="math-inline">$G'_{f'}$</span>: xét lát cắt<br>
 Mọi cung từ <span class="math-inline">$S'$</span> sang <span class="math-inline">$T'$</span> trong mạng gốc chỉ đến từ <span class="math-inline">$(3^+, 7^-)$</span> và <span class="math-inline">$(4^+, 7^-)$</span> đều có đầu mút nằm trong <span class="math-inline">$S'$</span>; <strong>duy nhất 1 cung</strong> đi từ <span class="math-inline">$S'$</span> sang <span class="math-inline">$T'$</span> là cung nội bộ <strong><span class="math-inline">$(7^-, 7^+)$</span></strong> có khả năng thông qua <span class="math-inline">$c(7^-, 7^+) = 1$</span>.</p><div class="math-display">$$S' = \{s,\; 2^-,\; 2^+,\; 3^-,\; 3^+,\; 4^-,\; 4^+,\; 7^-\}, \qquad T' = \{5^-,\; 5^+,\; 6^-,\; 6^+,\; 7^+,\; t\}.$$</div></li><li>Do đó <span class="math-inline">$c(S', T') = 1 = |f'^*|$</span>. Không còn đường tăng luồng nào từ <span class="math-inline">$s$</span> đến <span class="math-inline">$t$</span>.</li></ul></li><li>Kết quả: Số lượng lớn nhất đường đi rời đỉnh trung gian là <strong><span class="math-inline">$1$</span></strong> (ví dụ <span class="math-inline">$s \to 3 \to 7 \to t$</span>; mọi đường đi từ <span class="math-inline">$s$</span> đến <span class="math-inline">$t$</span> đều bắt buộc phải đi qua nút thắt <span class="math-inline">$7$</span>).</li></ul>
+<div class="slide-fmt">
+<div class="slide-fmt-title">Tóm tắt chuẩn bảng lớp — Trường hợp rời cạnh (c(e) = 1)</div>
+<pre class="slide-steps">B1: P1 = s → 3 → 7 → t      | δ(P1) = 1 | |f| = 1 | bão hoà (s,3), (3,7), (7,t)
+B2: P2 = s → 4 → 7 → 6 → t  | δ(P2) = 1 | |f| = 2 | bão hoà (s,4), (4,7), (7,6), (6,t)
+Dừng: S = {s, 2, 3, 4}, T = {5, 6, 7, t}; c(S,T) = c(3,7) + c(4,7) = 1 + 1 = 2 = |f*|.</pre>
+</div>
 <p><strong>Kết luận:</strong></p>
 <ul><li><strong>Không giao nhau theo cạnh (rời cạnh — mô hình chuẩn):</strong> tối đa <strong><span class="math-inline">$2$</span> đường đi</strong>, ví dụ <span class="math-inline">$s \to 3 \to 7 \to t$</span> và <span class="math-inline">$s \to 4 \to 7 \to 6 \to t$</span>.</li><li><strong>Không giao nhau theo đỉnh trung gian (rời đỉnh — kỹ thuật tách đỉnh):</strong> tối đa <strong><span class="math-inline">$1$</span> đường đi</strong>, ví dụ <span class="math-inline">$s \to 3 \to 7 \to t$</span> (vì mọi đường đi từ <span class="math-inline">$s$</span> đến <span class="math-inline">$t$</span> đều phải đi qua đỉnh <span class="math-inline">$7$</span>).</li></ul>
-    </main>
+    <hr>
+<h3 id="sec-27" class="q-title">Bài 6 (Ví dụ bảng lớp) — Tìm luồng cực đại &amp; lát cắt cực tiểu trên mạng 6 đỉnh (<code>12_MaxFlow.pdf</code>, Slides 29–30)</h3>
+<h4 id="sec-28" class="sub-head sub-de">1. Đề bài</h4>
+<p>Cho mạng có hướng gồm <span class="math-inline">$6$</span> đỉnh <span class="math-inline">$V = \{s, v_1, v_2, v_3, v_4, t\}$</span> với <span class="math-inline">$10$</span> cung và khả năng thông qua:</p>
+<div class="math-display">$$c(s,v_1)=16,\; c(s,v_2)=13,\; c(v_1,v_2)=10,\; c(v_2,v_1)=4,\; c(v_1,v_3)=12,$$</div>
+<div class="math-display">$$c(v_3,v_2)=9,\; c(v_2,v_4)=14,\; c(v_4,v_3)=7,\; c(v_3,t)=20,\; c(v_4,t)=4.$$</div>
+<p>Tìm <strong>luồng cực đại <span class="math-inline">$|f^*|$</span></strong> và <strong>lát cắt cực tiểu</strong> theo đúng phương pháp trình bày trên bảng lớp (vẽ mạng thặng dư <span class="math-inline">$G_f$</span> nét liền/nét đứt và ghi rõ các bước <code>B1</code>, <code>B2</code>, <code>B3</code>).</p>
+<h4 id="sec-29" class="sub-head sub-kt">2. Kiến thức sử dụng</h4>
+<ul><li><strong>Mạng thặng dư <span class="math-inline">$G_f$</span> &amp; Đường tăng luồng</strong> (<code>12_MaxFlow.pdf</code>, Slides 19, 23; <code>Ch.7 · ĐN 2.3</code>).</li><li><strong>Thuật toán Ford–Fulkerson &amp; Ví dụ gốc</strong> (<code>12_MaxFlow.pdf</code>, Slides 27–30; <code>Ch.7 · TT 2.1</code>).</li><li><strong>Định lý Max-Flow Min-Cut</strong> (<code>12_MaxFlow.pdf</code>, Slide 43; <code>Ch.7 · ĐL 2.1</code>).</li></ul>
+<h4 id="sec-30" class="sub-head sub-td">3. Cách tiếp cận &amp; xử lý bài toán</h4>
+<ul><li>Trên bảng lớp, giảng viên vẽ <strong>1 hình mạng thặng dư <span class="math-inline">$G_f$</span></strong> bắt đầu từ <span class="math-inline">$f = 0$</span>: cập nhật trọng số mới trên cung thuận (nét liền), gạch chéo <code>X</code> cung đã bão hòa (<span class="math-inline">$c_f = 0$</span>), và vẽ <strong>cung ngược bằng nét đứt</strong> ghi dung lượng thặng dư ngược.</li><li><strong>Lưu ý chuẩn hóa tự luận:</strong> Trên bảng thầy viết tắt <code>min{(s,v1), (v1,v3), (v3,t)}</code>; khi đi thi nên viết đầy đủ <strong><code>min{cf(s,v1), cf(v1,v3), cf(v3,t)}</code></strong> và ghi rõ cả cung ngược sinh thêm để không mất điểm trình bày.</li></ul>
+<h4 id="sec-31" class="sub-head sub-lg">4. Lời giải chuẩn tự luận</h4>
+<p><strong>Bước 1: Hình mạng thặng dư <span class="math-inline">$G_f$</span> sau 3 lần lặp (mô phỏng đúng bảng lớp)</strong></p>
+<p><em>(Nét liền xanh/đen: cung thuận còn dung lượng <span class="math-inline">$c_f &gt; 0$</span>; nét đỏ gạch chéo: cung bão hòa <span class="math-inline">$c_f = 0$</span>; nét đứt cam: cung ngược <span class="math-inline">$c_f(v, u) = f(u, v)$</span>.)</em></p>
+<div class="svg-wrap">
+<svg viewBox="0 0 600 285" width="100%" style="max-width:560px;height:auto;display:block;margin:8px auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-mf6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker>
+    <marker id="arr-mf6-sat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="arr-mf6-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+  </defs>
+  <!-- Forward edges (solid) -->
+  <!-- s -> v1: 16->4 -->
+  <line x1="68" y1="128" x2="177" y2="66" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-mf6)"/>
+  <text x="108" y="88" font-size="12.5" font-weight="700" fill="#0f172a">4/16</text>
+  <!-- s -> v2: 13->2 -->
+  <line x1="68" y1="152" x2="177" y2="214" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-mf6)"/>
+  <text x="104" y="198" font-size="12.5" font-weight="700" fill="#0f172a">2/13</text>
+  <!-- v1 -> v2: 10 (unused) -->
+  <line x1="191" y1="76" x2="191" y2="203" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-mf6)"/>
+  <text x="166" y="145" font-size="12" font-weight="700" fill="#0f172a">10</text>
+  <!-- v2 -> v1: 4 (unused) -->
+  <line x1="205" y1="203" x2="205" y2="76" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-mf6)"/>
+  <text x="210" y="145" font-size="12" font-weight="700" fill="#0f172a">4</text>
+  <!-- v1 -> v3: 12->0 (SATURATED X) -->
+  <line x1="219" y1="56" x2="381" y2="56" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-mf6-sat)"/>
+  <text x="292" y="48" font-size="12.5" font-weight="700" fill="#dc2626">0/12 (X)</text>
+  <!-- v3 -> v2: 9 (unused) -->
+  <line x1="385" y1="70" x2="214" y2="212" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-mf6)"/>
+  <text x="290" y="132" font-size="12" font-weight="700" fill="#0f172a">9</text>
+  <!-- v2 -> v4: 14->3 -->
+  <line x1="219" y1="224" x2="381" y2="224" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-mf6)"/>
+  <text x="288" y="216" font-size="12.5" font-weight="700" fill="#0f172a">3/14</text>
+  <!-- v4 -> v3: 7->0 (SATURATED X) -->
+  <line x1="402" y1="203" x2="402" y2="76" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-mf6-sat)"/>
+  <text x="408" y="145" font-size="12.5" font-weight="700" fill="#dc2626">0/7 (X)</text>
+  <!-- v3 -> t: 20->1 -->
+  <line x1="421" y1="67" x2="531" y2="128" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-mf6)"/>
+  <text x="478" y="88" font-size="12.5" font-weight="700" fill="#0f172a">1/20</text>
+  <!-- v4 -> t: 4->0 (SATURATED X) -->
+  <line x1="421" y1="213" x2="531" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-mf6-sat)"/>
+  <text x="476" y="198" font-size="12.5" font-weight="700" fill="#dc2626">0/4 (X)</text>
+  <!-- Reverse edges (dashed) after B1, B2, B3 -->
+  <path d="M 183 41 Q 100 50 55 119" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="90" y="55" font-size="11.5" font-weight="700" fill="#b45309">12↩</text>
+  <path d="M 385 43 Q 300 10 215 43" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="292" y="21" font-size="11.5" font-weight="700" fill="#b45309">12↩</text>
+  <path d="M 544 120 Q 505 55 421 43" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="500" y="56" font-size="11.5" font-weight="700" fill="#b45309">19↩</text>
+  <path d="M 183 240 Q 98 232 55 161" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="86" y="236" font-size="11.5" font-weight="700" fill="#b45309">11↩</text>
+  <path d="M 385 240 Q 300 272 215 240" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="292" y="269" font-size="11.5" font-weight="700" fill="#b45309">11↩</text>
+  <path d="M 544 160 Q 505 225 421 238" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="503" y="233" font-size="11.5" font-weight="700" fill="#b45309">4↩</text>
+  <path d="M 390 73 Q 368 140 390 206" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-mf6-rev)"/>
+  <text x="357" y="145" font-size="11.5" font-weight="700" fill="#b45309">7↩</text>
+  <!-- Vertices -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+    <circle cx="50" cy="140" r="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/><text x="50" y="145" fill="#1e3a8a">s</text>
+    <circle cx="198" cy="56" r="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><text x="198" y="61" fill="#1e3a8a">v₁</text>
+    <circle cx="198" cy="224" r="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><text x="198" y="229" fill="#1e3a8a">v₂</text>
+    <circle cx="402" cy="56" r="20" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/><text x="402" y="61" fill="#14532d">v₃</text>
+    <circle cx="402" cy="224" r="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><text x="402" y="229" fill="#1e3a8a">v₄</text>
+    <circle cx="550" cy="140" r="20" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/><text x="550" y="145" fill="#14532d">t</text>
+  </g>
+</svg>
+</div>
+<p><em>(Đỉnh xanh dương = tập cắt <span class="math-inline">$S = \{s, v_1, v_2, v_4\}$</span>; đỉnh xanh lá = tập cắt <span class="math-inline">$T = \{v_3, t\}$</span>; số trên cung liền ghi dạng <code>c_f/c</code>, nét đứt cam ghi dung lượng ngược.)</em></p>
+<p><strong>Bước 2: Bảng mô phỏng chạy tay 3 lần lặp <code>B1</code>, <code>B2</code>, <code>B3</code></strong></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Bước</th><th style="text-align:left">Đường tăng luồng <span class="math-inline">$P_k$</span></th><th style="text-align:center"><span class="math-inline">$\delta(P_k) = \min c_f$</span></th><th style="text-align:left">Cập nhật cung thuận <span class="math-inline">$c_f$</span> &amp;amp; cung ngược</th><th style="text-align:center">Tổng luồng <span class="math-inline">$\|f\|$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$0$</span></td><td style="text-align:left"><em>(Khởi tạo <span class="math-inline">$f = 0$</span>)</em></td><td style="text-align:center">—</td><td style="text-align:left">Toàn bộ <span class="math-inline">$c_f(u,v) = c(u,v)$</span></td><td style="text-align:center"><span class="math-inline">$0$</span></td></tr><tr><td style="text-align:center"><code>B1</code></td><td style="text-align:left"><span class="math-inline">$s \to v_1 \to v_3 \to t$</span></td><td style="text-align:center"><span class="math-inline">$\min\{16, 12, 20\} = 12$</span></td><td style="text-align:left"><span class="math-inline">$c_f(s,v_1)=4$</span> (ngược <span class="math-inline">$12$</span>); <span class="math-inline">$c_f(v_1,v_3)=0$</span> <strong>(bão hoà)</strong> (ngược <span class="math-inline">$12$</span>); <span class="math-inline">$c_f(v_3,t)=8$</span> (ngược <span class="math-inline">$12$</span>)</td><td style="text-align:center"><span class="math-inline">$12$</span></td></tr><tr><td style="text-align:center"><code>B2</code></td><td style="text-align:left"><span class="math-inline">$s \to v_2 \to v_4 \to t$</span></td><td style="text-align:center"><span class="math-inline">$\min\{13, 14, 4\} = 4$</span></td><td style="text-align:left"><span class="math-inline">$c_f(s,v_2)=9$</span> (ngược <span class="math-inline">$4$</span>); <span class="math-inline">$c_f(v_2,v_4)=10$</span> (ngược <span class="math-inline">$4$</span>); <span class="math-inline">$c_f(v_4,t)=0$</span> <strong>(bão hoà)</strong> (ngược <span class="math-inline">$4$</span>)</td><td style="text-align:center"><span class="math-inline">$16$</span></td></tr><tr><td style="text-align:center"><code>B3</code></td><td style="text-align:left"><span class="math-inline">$s \to v_2 \to v_4 \to v_3 \to t$</span></td><td style="text-align:center"><span class="math-inline">$\min\{9, 10, 7, 8\} = 7$</span></td><td style="text-align:left"><span class="math-inline">$c_f(s,v_2)=2$</span> (ngược <span class="math-inline">$11$</span>); <span class="math-inline">$c_f(v_2,v_4)=3$</span> (ngược <span class="math-inline">$11$</span>); <span class="math-inline">$c_f(v_4,v_3)=0$</span> <strong>(bão hoà)</strong> (ngược <span class="math-inline">$7$</span>); <span class="math-inline">$c_f(v_3,t)=1$</span> (ngược <span class="math-inline">$19$</span>)</td><td style="text-align:center"><strong><span class="math-inline">$23$</span></strong></td></tr></tbody></table></div>
+<p><strong>Bước 3: Trình bày chuẩn bảng lớp (đủ cả <code>B1</code>, <code>B2</code>, <code>B3</code> — nối tiếp phần bảng lớp bị khuất ở cuối <code>B3</code>)</strong></p>
+<div class="slide-fmt">
+<pre class="slide-steps">Mạng thặng dư: khởi tạo f = 0
+
+B1: Đường tăng luồng P1 = s v1 v3 t
+    δ(P1) = min{cf(s,v1), cf(v1,v3), cf(v3,t)} = min{16, 12, 20} = 12
+    cf(s,v1)  = 16 - 12 = 4             | cung ngược cf(v1,s)  = 12
+    cf(v1,v3) = 12 - 12 = 0 (bão hoà)   | cung ngược cf(v3,v1) = 12
+    cf(v3,t)  = 20 - 12 = 8             | cung ngược cf(t,v3)  = 12
+    Tổng giá trị luồng hiện tại |f| = 12
+
+B2: Đường tăng luồng P2 = s v2 v4 t
+    δ(P2) = min{cf(s,v2), cf(v2,v4), cf(v4,t)} = min{13, 14, 4} = 4
+    cf(s,v2)  = 13 - 4 = 9              | cung ngược cf(v2,s)  = 4
+    cf(v2,v4) = 14 - 4 = 10             | cung ngược cf(v4,v2) = 4
+    cf(v4,t)  =  4 - 4 = 0 (bão hoà)    | cung ngược cf(t,v4)  = 4
+    Tổng giá trị luồng hiện tại |f| = 12 + 4 = 16
+
+B3: Đường tăng luồng P3 = s v2 v4 v3 t
+    δ(P3) = min{cf(s,v2), cf(v2,v4), cf(v4,v3), cf(v3,t)} = min{9, 10, 7, 8} = 7
+    cf(s,v2)  =  9 - 7 = 2              | cung ngược cf(v2,s)  = 11
+    cf(v2,v4) = 10 - 7 = 3              | cung ngược cf(v4,v2) = 11
+    cf(v4,v3) =  7 - 7 = 0 (bão hoà)    | cung ngược cf(v3,v4) = 7
+    cf(v3,t)  =  8 - 7 = 1              | cung ngược cf(t,v3)  = 19
+    Tổng giá trị luồng hiện tại |f| = 16 + 7 = 23
+
+Kiểm tra dừng: không còn đường tăng luồng từ s đến t trong Gf ⇒ |f*| = 23.</pre>
+</div>
+<p><strong>Bước 4: Bảng phân bổ luồng cực đại <span class="math-inline">$f^*(u,v)/c(u,v)$</span> &amp; kiểm tra bảo toàn luồng</strong></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Cung</th><th style="text-align:center"><span class="math-inline">$(s,v_1)$</span></th><th style="text-align:center"><span class="math-inline">$(s,v_2)$</span></th><th style="text-align:center"><span class="math-inline">$(v_1,v_2)$</span></th><th style="text-align:center"><span class="math-inline">$(v_2,v_1)$</span></th><th style="text-align:center"><span class="math-inline">$(v_1,v_3)$</span></th><th style="text-align:center"><span class="math-inline">$(v_3,v_2)$</span></th><th style="text-align:center"><span class="math-inline">$(v_2,v_4)$</span></th><th style="text-align:center"><span class="math-inline">$(v_4,v_3)$</span></th><th style="text-align:center"><span class="math-inline">$(v_3,t)$</span></th><th style="text-align:center"><span class="math-inline">$(v_4,t)$</span></th></tr></thead><tbody><tr><td style="text-align:center"><span class="math-inline">$f^*/c$</span></td><td style="text-align:center"><span class="math-inline">$12/16$</span></td><td style="text-align:center"><span class="math-inline">$11/13$</span></td><td style="text-align:center"><span class="math-inline">$0/10$</span></td><td style="text-align:center"><span class="math-inline">$0/4$</span></td><td style="text-align:center"><span class="math-inline">$12/12$</span></td><td style="text-align:center"><span class="math-inline">$0/9$</span></td><td style="text-align:center"><span class="math-inline">$11/14$</span></td><td style="text-align:center"><span class="math-inline">$7/7$</span></td><td style="text-align:center"><span class="math-inline">$19/20$</span></td><td style="text-align:center"><span class="math-inline">$4/4$</span></td></tr></tbody></table></div>
+<ul><li>Đỉnh <span class="math-inline">$v_1$</span>: vào <span class="math-inline">$12$</span> = ra <span class="math-inline">$12$</span>; <span class="math-inline">$v_2$</span>: vào <span class="math-inline">$11$</span> = ra <span class="math-inline">$11$</span>; <span class="math-inline">$v_3$</span>: vào <span class="math-inline">$12+7=19$</span> = ra <span class="math-inline">$19$</span>; <span class="math-inline">$v_4$</span>: vào <span class="math-inline">$11$</span> = ra <span class="math-inline">$7+4=11$</span>.</li><li>Giá trị luồng: <span class="math-inline">$|f^*| = f^*(s,v_1)+f^*(s,v_2) = 12+11 = 23$</span> (và vào <span class="math-inline">$t$</span>: <span class="math-inline">$19+4=23$</span>).</li></ul>
+<p><strong>Bước 5: Lát cắt cực tiểu (Min-Cut)</strong></p>
+<p>Duyệt BFS từ <span class="math-inline">$s$</span> trong mạng thặng dư <span class="math-inline">$G_f$</span> sau <code>B3</code>: từ <span class="math-inline">$s$</span> tới được <span class="math-inline">$v_1$</span> (<span class="math-inline">$c_f=4$</span>), <span class="math-inline">$v_2$</span> (<span class="math-inline">$c_f=2$</span>), từ <span class="math-inline">$v_2$</span> tới <span class="math-inline">$v_4$</span> (<span class="math-inline">$c_f=3$</span>). Các cung ra khỏi <span class="math-inline">$\{s, v_1, v_2, v_4\}$</span> gồm <span class="math-inline">$(v_1,v_3), (v_4,v_3), (v_4,t)$</span> đều bão hòa (<span class="math-inline">$c_f = 0$</span>). Do đó:</p>
+<div class="math-display">$$S = \{s, v_1, v_2, v_4\}, \qquad T = \{v_3, t\}.$$</div>
+<div class="math-display">$$c(S, T) = c(v_1, v_3) + c(v_4, v_3) + c(v_4, t) = 12 + 7 + 4 = 23 = |f^*|.$$</div>
+<p><em>(Lưu ý: cung <span class="math-inline">$(v_3, v_2) = 9$</span> đi ngược chiều <span class="math-inline">$T \to S$</span> nên <strong>không</strong> cộng vào <span class="math-inline">$c(S, T)$</span>.)</em></p>
+<p><strong>Kết luận:</strong> Luồng cực đại có giá trị <strong><span class="math-inline">$|f^*| = 23$</span></strong> và lát cắt cực tiểu là <strong><span class="math-inline">$S = \{s, v_1, v_2, v_4\},\; T = \{v_3, t\}$</span></strong> với <span class="math-inline">$c(S, T) = 23$</span>.</p>
+</main>
   </div>
 </body>
 </html>
