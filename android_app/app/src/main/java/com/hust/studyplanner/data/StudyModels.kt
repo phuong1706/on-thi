@@ -102,17 +102,83 @@ data class UserState(
     var updatedAt: Long = 0L
 )
 
+object AlarmMode {
+    const val ALARM = "ALARM"
+    const val NOTIFICATION = "NOTIFICATION"
+    const val OFF = "OFF"
+}
+
+object VibrateLevel {
+    const val OFF = "OFF"
+    const val NORMAL = "NORMAL"
+    const val STRONG = "STRONG"
+}
+
+data class SlotOverride(
+    val customStart: String? = null,
+    val customEnd: String? = null,
+    val reminderEnabled: Boolean = true,
+    val alarmModeOverride: String? = null
+)
+
+data class CustomReminder(
+    val id: String,
+    val title: String,
+    val note: String,
+    val subject: String,
+    val date: String,
+    val time: String,
+    val useFullScreenAlarm: Boolean = true,
+    val enabled: Boolean = true
+)
+
 data class ReminderSettings(
     val enabled: Boolean = true,
-    val leadMinutes: Int = 15,
+    val leadMinutesList: List<Int> = listOf(15),
     val remindAtStart: Boolean = true,
+    val fullScreenAlarmEnabled: Boolean = true,
+    val snoozeMinutes: Int = 10,
+    val studyRingtoneUri: String = "",
+    val studyRingtoneTitle: String = "Mặc định hệ thống",
+    val examRingtoneUri: String = "",
+    val examRingtoneTitle: String = "Chuông báo thức mặc định",
+    val vibrateLevel: String = VibrateLevel.STRONG,
     val remindSleep: Boolean = true,
+    val sleepHour: Int = 22,
+    val sleepMinute: Int = 30,
     val remindExams: Boolean = true,
+    val quietHoursEnabled: Boolean = false,
+    val quietStartHour: Int = 12,
+    val quietStartMinute: Int = 0,
+    val quietEndHour: Int = 13,
+    val quietEndMinute: Int = 30,
+    val subjectModes: Map<String, String> = defaultSubjectModes(),
+    val nickname: String = "",
+    val motivationText: String = "Tập trung hết mình — Bứt phá kỳ thi cuối kỳ HUST!",
+    val includeExamGoal: Boolean = true,
+    val includeRandomTrap: Boolean = true,
     val selectedCalendarId: Long = -1L,
     val selectedCalendarName: String = "",
     val calendarLeadMinutes: Int = 15,
     val includeFixedInCalendar: Boolean = false
-)
+) {
+    val leadMinutes: Int get() = leadMinutesList.firstOrNull() ?: 15
+
+    fun modeForSubject(subject: String): String =
+        subjectModes[subject] ?: if (subject == "VLDC2" || subject == "GTH") AlarmMode.NOTIFICATION else AlarmMode.ALARM
+
+    companion object {
+        fun defaultSubjectModes(): Map<String, String> = mapOf(
+            "TRR" to AlarmMode.ALARM,
+            "DSDC" to AlarmMode.ALARM,
+            "TRIET" to AlarmMode.ALARM,
+            "HDH" to AlarmMode.ALARM,
+            "MIX" to AlarmMode.ALARM,
+            "VLDC2" to AlarmMode.NOTIFICATION,
+            "GTH" to AlarmMode.NOTIFICATION
+        )
+    }
+}
 
 data class GistSyncConfig(
     val token: String = "",

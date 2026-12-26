@@ -19,14 +19,20 @@ class ReminderActionReceiver : BroadcastReceiver() {
                 if (notifId != -1) NotificationHelper.cancelNotification(context, notifId)
             }
             NotificationHelper.ACTION_SNOOZE -> {
+                val settings = StudyRepository.getReminderSettings(context)
                 val title = intent.getStringExtra(NotificationHelper.EXTRA_TITLE) ?: "Nhắc ca học HUST"
                 val body = intent.getStringExtra(NotificationHelper.EXTRA_BODY) ?: ""
                 val dateIso = intent.getStringExtra(NotificationHelper.EXTRA_DATE) ?: StudyRepository.todayIso()
                 val slotId = intent.getStringExtra(NotificationHelper.EXTRA_SLOT_ID) ?: ""
+                val subject = intent.getStringExtra(NotificationHelper.EXTRA_SUBJECT) ?: ""
                 val kind = intent.getStringExtra(NotificationHelper.EXTRA_KIND) ?: "pre"
-                ReminderScheduler.scheduleSnooze(context, title, body, dateIso, slotId, kind, minutes = 10)
+                val useFs = intent.getBooleanExtra(NotificationHelper.EXTRA_USE_FULLSCREEN, false)
+                ReminderScheduler.scheduleSnooze(
+                    context, title, body, dateIso, slotId, subject, kind,
+                    minutes = settings.snoozeMinutes, useFullScreen = useFs
+                )
                 if (notifId != -1) NotificationHelper.cancelNotification(context, notifId)
-                Toast.makeText(context, "Sẽ nhắc lại sau 10 phút", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Sẽ nhắc lại sau ${settings.snoozeMinutes} phút", Toast.LENGTH_SHORT).show()
             }
         }
     }

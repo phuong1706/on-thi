@@ -15,6 +15,8 @@ object StudyRepository {
     const val PREFS_NAME = "hust_study_planner_prefs"
     private const val KEY_USER_STATE = "user_state_json"
     private const val KEY_REMINDER_SETTINGS = "reminder_settings_json"
+    private const val KEY_SLOT_OVERRIDES = "slot_overrides_json_v1"
+    private const val KEY_CUSTOM_REMINDERS = "custom_reminders_json_v1"
     private const val KEY_GIST_CONFIG = "gist_sync_config_json"
     const val ZONE_ID_STR = "Asia/Ho_Chi_Minh"
     val ZONE_ID: ZoneId = ZoneId.of(ZONE_ID_STR)
@@ -267,12 +269,54 @@ object StudyRepository {
         val raw = prefs(context).getString(KEY_REMINDER_SETTINGS, null) ?: return ReminderSettings()
         return try {
             val o = JSONObject(raw)
+            val leads = mutableListOf<Int>()
+            val leadsArr = o.optJSONArray("leadMinutesList")
+            if (leadsArr != null) {
+                for (i in 0 until leadsArr.length()) {
+                    val v = leadsArr.optInt(i, -1)
+                    if (v > 0 && v !in leads) leads.add(v)
+                }
+            } else if (o.has("leadMinutes")) {
+                val legacy = o.optInt("leadMinutes", 15)
+                if (legacy > 0) leads.add(legacy)
+            } else {
+                leads.add(15)
+            }
+
+            val defaultModes = ReminderSettings.defaultSubjectModes().toMutableMap()
+            o.optJSONObject("subjectModes")?.let { sm ->
+                val keys = sm.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    defaultModes[k] = sm.optString(k, defaultModes[k] ?: AlarmMode.ALARM)
+                }
+            }
+
             ReminderSettings(
                 enabled = o.optBoolean("enabled", true),
-                leadMinutes = o.optInt("leadMinutes", 15),
+                leadMinutesList = leads.sortedDescending(),
                 remindAtStart = o.optBoolean("remindAtStart", true),
+                fullScreenAlarmEnabled = o.optBoolean("fullScreenAlarmEnabled", true),
+                snoozeMinutes = o.optInt("snoozeMinutes", 10).coerceIn(1, 60),
+                studyRingtoneUri = o.optString("studyRingtoneUri", ""),
+                studyRingtoneTitle = o.optString("studyRingtoneTitle", "Mặc định hệ thống"),
+                examRingtoneUri = o.optString("examRingtoneUri", ""),
+                examRingtoneTitle = o.optString("examRingtoneTitle", "Chuông báo thức mặc định"),
+                vibrateLevel = o.optString("vibrateLevel", VibrateLevel.STRONG),
                 remindSleep = o.optBoolean("remindSleep", true),
+                sleepHour = o.optInt("sleepHour", 22).coerceIn(0, 23),
+                sleepMinute = o.optInt("sleepMinute", 30).coerceIn(0, 59),
                 remindExams = o.optBoolean("remindExams", true),
+                quietHoursEnabled = o.optBoolean("quietHoursEnabled", false),
+                quietStartHour = o.optInt("quietStartHour", 12).coerceIn(0, 23),
+                quietStartMinute = o.optInt("quietStartMinute", 0).coerceIn(0, 59),
+                quietEndHour = o.optInt("quietEndHour", 13).coerceIn(0, 23),
+                quietEndMinute = o.optInt("quietEndMinute", 30).coerceIn(0, 59),
+                subjectModes = defaultModes,
+                nickname = o.optString("nickname", ""),
+                motivationText = o.optString("motivationText", "Tập trung hết mình — Bứt phá kỳ thi cuối kỳ HUST!"),
+                includeExamGoal = o.optBoolean("includeExamGoal", true),
+                includeRandomTrap = o.optBoolean("includeRandomTrap", true),
                 selectedCalendarId = o.optLong("selectedCalendarId", -1L),
                 selectedCalendarName = o.optString("selectedCalendarName", ""),
                 calendarLeadMinutes = o.optInt("calendarLeadMinutes", 15),
@@ -286,16 +330,168 @@ object StudyRepository {
     fun saveReminderSettings(context: Context, settings: ReminderSettings) {
         val o = JSONObject().apply {
             put("enabled", settings.enabled)
+            put("leadMinutesList", JSONArray().apply { settings.leadMinutesList.distinct().sortedDescending().forEach { put(it) } })
             put("leadMinutes", settings.leadMinutes)
             put("remindAtStart", settings.remindAtStart)
+            put("fullScreenAlarmEnabled", settings.fullScreenAlarmEnabled)
+            put("snoozeMinutes", settings.snoozeMinutes)
+            put("studyRingtoneUri", settings.studyRingtoneUri)
+            put("studyRingtoneTitle", settings.studyRingtoneTitle)
+            put("examRingtoneUri", settings.examRingtoneUri)
+            put("examRingtoneTitle", settings.examRingtoneTitle)
+            put("vibrateLevel", settings.vibrateLevel)
             put("remindSleep", settings.remindSleep)
+            put("sleepHour", settings.sleepHour)
+            put("sleepMinute", settings.sleepMinute)
             put("remindExams", settings.remindExams)
+            put("quietHoursEnabled", settings.quietHoursEnabled)
+            put("quietStartHour", settings.quietStartHour)
+            put("quietStartMinute", settings.quietStartMinute)
+            put("quietEndHour", settings.quietEndHour)
+            put("quietEndMinute", settings.quietEndMinute)
+            put("subjectModes", JSONObject().apply {
+                settings.subjectModes.forEach { (k, v) -> put(k, v) }
+            })
+            put("nickname", settings.nickname)
+            put("motivationText", settings.motivationText)
+            put("includeExamGoal", settings.includeExamGoal)
+            put("includeRandomTrap", settings.includeRandomTrap)
             put("selectedCalendarId", settings.selectedCalendarId)
             put("selectedCalendarName", settings.selectedCalendarName)
             put("calendarLeadMinutes", settings.calendarLeadMinutes)
             put("includeFixedInCalendar", settings.includeFixedInCalendar)
         }
         prefs(context).edit().putString(KEY_REMINDER_SETTINGS, o.toString()).apply()
+    }
+
+    fun getAllSlotOverrides(context: Context): Map<String, SlotOverride> {
+        val raw = prefs(context).getString(KEY_SLOT_OVERRIDES, null) ?: return emptyMap()
+        return try {
+            val root = JSONObject(raw)
+            val map = mutableMapOf<String, SlotOverride>()
+            val keys = root.keys()
+            while (keys.hasNext()) {
+                val id = keys.next()
+                val o = root.optJSONObject(id) ?: continue
+                map[id] = SlotOverride(
+                    customStart = if (o.isNull("customStart")) null else o.optString("customStart").takeIf { it.isNotBlank() },
+                    customEnd = if (o.isNull("customEnd")) null else o.optString("customEnd").takeIf { it.isNotBlank() },
+                    reminderEnabled = o.optBoolean("reminderEnabled", true),
+                    alarmModeOverride = if (o.isNull("alarmModeOverride")) null else o.optString("alarmModeOverride").takeIf { it.isNotBlank() }
+                )
+            }
+            map
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun getSlotOverride(context: Context, slotId: String): SlotOverride? =
+        getAllSlotOverrides(context)[slotId]
+
+    fun saveSlotOverride(context: Context, slotId: String, override: SlotOverride?) {
+        val current = getAllSlotOverrides(context).toMutableMap()
+        if (override == null || (override.customStart == null && override.customEnd == null && override.reminderEnabled && override.alarmModeOverride == null)) {
+            current.remove(slotId)
+        } else {
+            current[slotId] = override
+        }
+        val root = JSONObject()
+        current.forEach { (id, ov) ->
+            root.put(id, JSONObject().apply {
+                put("customStart", ov.customStart ?: JSONObject.NULL)
+                put("customEnd", ov.customEnd ?: JSONObject.NULL)
+                put("reminderEnabled", ov.reminderEnabled)
+                put("alarmModeOverride", ov.alarmModeOverride ?: JSONObject.NULL)
+            })
+        }
+        prefs(context).edit().putString(KEY_SLOT_OVERRIDES, root.toString()).apply()
+        StudyWidgetProvider.refreshAll(context)
+        ReminderScheduler.rescheduleAll(context)
+    }
+
+    fun getEffectiveSlot(context: Context, slot: StudySlot): StudySlot {
+        val ov = getSlotOverride(context, slot.id) ?: return slot
+        return slot.copy(
+            start = ov.customStart ?: slot.start,
+            end = ov.customEnd ?: slot.end
+        )
+    }
+
+    fun getCustomReminders(context: Context): List<CustomReminder> {
+        val raw = prefs(context).getString(KEY_CUSTOM_REMINDERS, null) ?: return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            buildList {
+                for (i in 0 until arr.length()) {
+                    val o = arr.optJSONObject(i) ?: continue
+                    add(
+                        CustomReminder(
+                            id = o.optString("id", "custom-$i"),
+                            title = o.optString("title", ""),
+                            note = o.optString("note", ""),
+                            subject = o.optString("subject", "MIX"),
+                            date = o.optString("date", todayIso()),
+                            time = o.optString("time", "08:00"),
+                            useFullScreenAlarm = o.optBoolean("useFullScreenAlarm", true),
+                            enabled = o.optBoolean("enabled", true)
+                        )
+                    )
+                }
+            }.sortedWith(compareBy({ it.date }, { it.time }))
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    fun upsertCustomReminder(context: Context, reminder: CustomReminder) {
+        val list = getCustomReminders(context).toMutableList()
+        val idx = list.indexOfFirst { it.id == reminder.id }
+        if (idx >= 0) list[idx] = reminder else list.add(reminder)
+        saveCustomReminders(context, list)
+    }
+
+    fun deleteCustomReminder(context: Context, id: String) {
+        val list = getCustomReminders(context).filterNot { it.id == id }
+        saveCustomReminders(context, list)
+    }
+
+    private fun saveCustomReminders(context: Context, list: List<CustomReminder>) {
+        val arr = JSONArray()
+        for (item in list) {
+            arr.put(JSONObject().apply {
+                put("id", item.id)
+                put("title", item.title)
+                put("note", item.note)
+                put("subject", item.subject)
+                put("date", item.date)
+                put("time", item.time)
+                put("useFullScreenAlarm", item.useFullScreenAlarm)
+                put("enabled", item.enabled)
+            })
+        }
+        prefs(context).edit().putString(KEY_CUSTOM_REMINDERS, arr.toString()).apply()
+        ReminderScheduler.rescheduleAll(context)
+    }
+
+    fun getRandomTrapForSubject(context: Context, subject: String): String? {
+        val list = getPlan(context).topics[subject].orEmpty().filter { it.trap.isNotBlank() }
+        if (list.isEmpty()) return null
+        val done = getState(context).topicDone
+        val pool = list.filter { it.id !in done }.ifEmpty { list }
+        val picked = pool[(System.currentTimeMillis() / 1000L).toInt().mod(pool.size)]
+        return "${picked.title}: ${picked.trap}"
+    }
+
+    fun getExamGoalSummaryForSubject(context: Context, subject: String): String? {
+        val exam = getPlan(context).exams.firstOrNull { it.code == subject } ?: return null
+        val days = daysUntil(exam.date)
+        val countdown = when {
+            days > 0 -> "Còn $days ngày thi"
+            days == 0L -> "THI HÔM NAY"
+            else -> "Đã thi xong"
+        }
+        return "Mục tiêu: ${exam.goal} · $countdown (${exam.displayDate})"
     }
 
     fun getGistConfig(context: Context): GistSyncConfig {
@@ -368,7 +564,7 @@ object StudyRepository {
         val doneSet = getState(context).completedSlots
         val nowTime = LocalTime.now(ZONE_ID)
         val isActualToday = dayIso == todayIso()
-        val trackable = day.slots.filter { it.isTrackable }
+        val trackable = day.slots.filter { it.isTrackable }.map { getEffectiveSlot(context, it) }
         if (isActualToday) {
             trackable.firstOrNull { slot ->
                 if (slot.id in doneSet) return@firstOrNull false
@@ -381,7 +577,7 @@ object StudyRepository {
 
     fun getDayProgress(context: Context, dateIso: String): Pair<Int, Int> {
         val day = getPlan(context).schedule.firstOrNull { it.date == dateIso } ?: return 0 to 0
-        val trackable = day.slots.filter { it.isTrackable }
+        val trackable = day.slots.filter { it.isTrackable }.map { getEffectiveSlot(context, it) }
         val doneSet = getState(context).completedSlots
         return trackable.count { it.id in doneSet } to trackable.size
     }

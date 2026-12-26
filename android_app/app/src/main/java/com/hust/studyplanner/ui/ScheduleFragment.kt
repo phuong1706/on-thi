@@ -1,5 +1,6 @@
 package com.hust.studyplanner.ui
 
+import android.app.TimePickerDialog
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Paint
@@ -19,15 +20,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hust.studyplanner.R
+import com.hust.studyplanner.data.AlarmMode
 import com.hust.studyplanner.data.ExamInfo
+import com.hust.studyplanner.data.SlotOverride
 import com.hust.studyplanner.data.StudyRepository
 import com.hust.studyplanner.data.StudySlot
 import com.hust.studyplanner.data.SubjectStyle
+import com.hust.studyplanner.databinding.DialogEditSlotBinding
 import com.hust.studyplanner.databinding.FragmentScheduleBinding
 import com.hust.studyplanner.databinding.ItemDayHeaderBinding
 import com.hust.studyplanner.databinding.ItemExamCardBinding
 import com.hust.studyplanner.databinding.ItemSlotRowBinding
-import com.hust.studyplanner.reminder.ReminderScheduler
 
 class ScheduleFragment : Fragment(), MainActivity.Refreshable {
 
@@ -244,14 +247,18 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
 
     private fun bindSlotRow(
         sb: ItemSlotRowBinding,
-        slot: StudySlot,
+        rawSlot: StudySlot,
         isDone: Boolean,
         onToggle: () -> Unit
     ) {
         val ctx = requireContext()
+        val ov = StudyRepository.getSlotOverride(ctx, rawSlot.id)
+        val slot = StudyRepository.getEffectiveSlot(ctx, rawSlot)
         sb.tvSlotTime.text = buildString {
             append(slot.period)
             if (slot.start.isNotBlank()) append(" · ").append(slot.start).append("–").append(slot.end)
+            if (ov?.customStart != null || ov?.customEnd != null) append(" · ⏰ Giờ riêng")
+            if (ov != null && !ov.reminderEnabled) append(" · 🔕 Tắt nhắc")
         }
 
         sb.tvSlotSubject.text = if (slot.isExam) "THI ${SubjectStyle.shortLabel(slot.subject)}" else SubjectStyle.label(slot.subject)
@@ -281,7 +288,7 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
             sb.tvFixedDot.visibility = View.VISIBLE
         }
 
-        sb.root.setOnClickListener { showSlotActionDialog(slot) }
+        sb.root.setOnClickListener { showSlotActionDialog(rawSlot) }
     }
 
     private fun applyDoneVisuals(sb: ItemSlotRowBinding, slot: StudySlot, isDone: Boolean) {
@@ -309,47 +316,99 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
         sb.tvSlotText.alpha = if (isDone) 0.65f else 1f
     }
 
-    private fun showSlotActionDialog(slot: StudySlot) {
+    private fun showSlotActionDialog(rawSlot: StudySlot) {
         val ctx = requireContext()
-        val options = mutableListOf<String>()
-        val actions = mutableListOf<() -> Unit>()
+        if (!rawSlot.isTrackable) return
 
-        if (slot.isTrackable) {
-            val done = slot.id in StudyRepository.getState(ctx).completedSlots
-            options.add(if (done) "Bỏ đánh dấu hoàn thành" else "✓ Đánh dấu đã xong ca này")
-            actions.add {
-                StudyRepository.toggleSlotDone(ctx, slot.id, !done)
-                refreshUi()
-            }
-            if (slot.start.isNotBlank()) {
-                options.add("⏰ Đặt báo thức nhắc riêng trước 15 phút")
-                actions.add {
-                    val ok = ReminderScheduler.scheduleSlotQuickReminder(ctx, slot, 15)
-                    Toast.makeText(
-                        ctx,
-                        if (ok) "Đã đặt báo thức nhắc riêng trước 15p ✓" else "Ca học này đã qua hoặc sắp bắt đầu ngay.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+        val ov = StudyRepository.getSlotOverride(ctx, rawSlot.id)
+        val db = DialogEditSlotBinding.inflate(LayoutInflater.from(ctx))
+        db.tvEditSlotContent.text = rawSlot.text
+
+        var customStart = ov?.customStart
+        var customEnd = ov?.customEnd
+
+        fun updateTimeButtons() {
+            db.btnPickStart.text = "Từ ${customStart ?: rawSlot.start}"
+            db.btnPickEnd.text = "Đến ${customEnd ?: rawSlot.end}"
+        }
+        updateTimeButtons()
+
+        db.btnPickStart.setOnClickListener {
+            val cur = StudyRepository.parseTimeSafe(customStart ?: rawSlot.start)
+            TimePickerDialog(ctx, { _, h, m ->
+                customStart = String.format("%02d:%02d", h, m)
+                updateTimeButtons()
+            }, cur?.hour ?: 6, cur?.minute ?: 30, true).show()
+        }
+
+        db.btnPickEnd.setOnClickListener {
+            val cur = StudyRepository.parseTimeSafe(customEnd ?: rawSlot.end)
+            TimePickerDialog(ctx, { _, h, m ->
+                customEnd = String.format("%02d:%02d", h, m)
+                updateTimeButtons()
+            }, cur?.hour ?: 9, cur?.minute ?: 0, true).show()
+        }
+
+        db.btnResetSlotTime.setOnClickListener {
+            customStart = null
+            customEnd = null
+            updateTimeButtons()
+        }
+
+        db.swSlotRemind.isChecked = ov?.reminderEnabled ?: true
+        val modeId = when (ov?.alarmModeOverride) {
+            AlarmMode.ALARM -> R.id.btnSlotModeAlarm
+            AlarmMode.NOTIFICATION -> R.id.btnSlotModeNotif
+            else -> R.id.btnSlotModeDefault
+        }
+        db.toggleSlotMode.check(modeId)
+
+        val done = rawSlot.id in StudyRepository.getState(ctx).completedSlots
+        db.btnSlotQuickDone.text = if (done) "Bỏ xong ca" else "✓ Xong ca"
+
+        val mapPath = SubjectStyle.mapPathForSubject(rawSlot.subject)
+        if (mapPath == null) {
+            db.btnSlotOpenMap.visibility = View.GONE
+        } else {
+            db.btnSlotOpenMap.text = if (rawSlot.subject == "TRIET") "Mở đáp án ↗" else "Mở bản đồ ↗"
+        }
+
+        val dialog = MaterialAlertDialogBuilder(ctx)
+            .setTitle("${rawSlot.displayDate} · ${SubjectStyle.shortLabel(rawSlot.subject)}")
+            .setView(db.root)
+            .setPositiveButton("Lưu tùy chỉnh") { _, _ ->
+                val modeOverride = when (db.toggleSlotMode.checkedButtonId) {
+                    R.id.btnSlotModeAlarm -> AlarmMode.ALARM
+                    R.id.btnSlotModeNotif -> AlarmMode.NOTIFICATION
+                    else -> null
                 }
+                val newOv = SlotOverride(
+                    customStart = customStart,
+                    customEnd = customEnd,
+                    reminderEnabled = db.swSlotRemind.isChecked,
+                    alarmModeOverride = modeOverride
+                )
+                StudyRepository.saveSlotOverride(ctx, rawSlot.id, newOv)
+                refreshUi()
+                Toast.makeText(ctx, "Đã cập nhật ca học & lịch báo thức ✓", Toast.LENGTH_SHORT).show()
             }
-        }
-
-        val mapPath = SubjectStyle.mapPathForSubject(slot.subject)
-        if (mapPath != null) {
-            val label = if (slot.subject == "TRIET") "Mở đáp án Triết K71 ↗" else "Mở Bản đồ kiến thức ${SubjectStyle.shortLabel(slot.subject)} ↗"
-            options.add(label)
-            actions.add {
-                WebViewerActivity.open(ctx, SubjectStyle.label(slot.subject), mapPath)
-            }
-        }
-
-        if (options.isEmpty()) return
-
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle("${slot.displayDate} · ${slot.start}–${slot.end}")
-            .setItems(options.toTypedArray()) { _, which -> actions[which]() }
             .setNegativeButton("Đóng", null)
-            .show()
+            .create()
+
+        db.btnSlotQuickDone.setOnClickListener {
+            StudyRepository.toggleSlotDone(ctx, rawSlot.id, !done)
+            dialog.dismiss()
+            refreshUi()
+        }
+
+        db.btnSlotOpenMap.setOnClickListener {
+            dialog.dismiss()
+            if (mapPath != null) {
+                WebViewerActivity.open(ctx, SubjectStyle.label(rawSlot.subject), mapPath)
+            }
+        }
+
+        dialog.show()
     }
 
     override fun onDestroyView() {

@@ -5,6 +5,8 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import com.hust.studyplanner.data.AlarmMode
+import com.hust.studyplanner.data.ReminderSettings
 import com.hust.studyplanner.data.StudyRepository
 import com.hust.studyplanner.data.StudySlot
 import com.hust.studyplanner.data.SubjectStyle
@@ -28,6 +30,19 @@ object ReminderScheduler {
         }
     }
 
+    fun isInQuietHours(time: LocalTime, settings: ReminderSettings): Boolean {
+        if (!settings.quietHoursEnabled) return false
+        val start = LocalTime.of(settings.quietStartHour, settings.quietStartMinute)
+        val end = LocalTime.of(settings.quietEndHour, settings.quietEndMinute)
+        if (start == end) return false
+        return if (start.isBefore(end)) {
+            !time.isBefore(start) && time.isBefore(end)
+        } else {
+            // Overnight range (e.g. 23:00 -> 06:00)
+            !time.isBefore(start) || time.isBefore(end)
+        }
+    }
+
     fun rescheduleAll(context: Context): Int {
         val appCtx = context.applicationContext
         NotificationHelper.ensureChannels(appCtx)
@@ -38,73 +53,125 @@ object ReminderScheduler {
 
         val plan = StudyRepository.getPlan(appCtx)
         val doneSet = StudyRepository.getState(appCtx).completedSlots
+        val overrides = StudyRepository.getAllSlotOverrides(appCtx)
         val nowMillis = System.currentTimeMillis()
         val alarmsMeta = mutableListOf<UpcomingAlarmInfo>()
         var reqCode = 1001
+
+        val sortedLeads = settings.leadMinutesList.distinct().filter { it > 0 }.sortedDescending()
+        val minLead = sortedLeads.lastOrNull()
 
         for (day in plan.schedule) {
             val localDate = LocalDate.parse(day.date)
             var hasSleep = false
 
-            for (slot in day.slots) {
-                if (slot.sleepReminder) hasSleep = true
-                if (!slot.isTrackable || slot.id in doneSet) continue
+            for (rawSlot in day.slots) {
+                if (rawSlot.sleepReminder) hasSleep = true
+                if (!rawSlot.isTrackable || rawSlot.id in doneSet) continue
+
+                val ov = overrides[rawSlot.id]
+                if (ov != null && !ov.reminderEnabled) continue
+
+                val slot = StudyRepository.getEffectiveSlot(appCtx, rawSlot)
+                val mode = ov?.alarmModeOverride ?: settings.modeForSubject(slot.subject)
+
                 if (slot.isExam && !settings.remindExams) continue
+                if (!slot.isExam && mode == AlarmMode.OFF) continue
 
                 val startTime = StudyRepository.parseTimeSafe(slot.start) ?: continue
                 val startZdt = ZonedDateTime.of(localDate, startTime, StudyRepository.ZONE_ID)
                 val startMillis = startZdt.toInstant().toEpochMilli()
                 val subjName = SubjectStyle.label(slot.subject)
 
-                if (settings.leadMinutes > 0) {
-                    val leadMillis = startMillis - settings.leadMinutes * 60_000L
-                    if (leadMillis > nowMillis + 5_000L) {
+                // Pre-slot lead reminders (supports multiple lead times)
+                for (lead in sortedLeads) {
+                    val leadMillis = startMillis - lead * 60_000L
+                    if (leadMillis <= nowMillis + 5_000L) continue
+                    val triggerTime = startTime.minusMinutes(lead.toLong())
+                    if (!slot.isExam && isInQuietHours(triggerTime, settings)) continue
+
+                    val title = if (slot.isExam) {
+                        "THI sau ${lead}p: $subjName"
+                    } else {
+                        "Sắp tới ca $subjName (còn ${lead}p · ${slot.start})"
+                    }
+                    val kind = if (slot.isExam) "exam" else "pre"
+                    val useFs = slot.isExam && settings.fullScreenAlarmEnabled && lead == minLead
+                    scheduleOne(
+                        appCtx, reqCode, leadMillis, title, slot.text,
+                        day.date, slot.id, slot.subject, kind,
+                        useAlarmClock = slot.isExam || useFs,
+                        useFullScreen = useFs
+                    )
+                    alarmsMeta.add(UpcomingAlarmInfo(reqCode, leadMillis, title, kind, slot.id))
+                    reqCode++
+                }
+
+                // Exact start reminder
+                if (settings.remindAtStart && startMillis > nowMillis + 5_000L) {
+                    if (slot.isExam || !isInQuietHours(startTime, settings)) {
                         val title = if (slot.isExam) {
-                            "THI sau ${settings.leadMinutes}p: $subjName"
+                            "BẮT ĐẦU THI: $subjName (Kíp 2)"
                         } else {
-                            "Sắp tới ca $subjName (${slot.start}–${slot.end})"
+                            "Bắt đầu ca $subjName (${slot.start}–${slot.end})"
                         }
-                        val body = slot.text
-                        val kind = if (slot.isExam) "exam" else "pre"
+                        val kind = if (slot.isExam) "exam_start" else "start"
+                        val useFs = settings.fullScreenAlarmEnabled && (slot.isExam || mode == AlarmMode.ALARM)
                         scheduleOne(
-                            appCtx, reqCode, leadMillis, title, body,
-                            day.date, slot.id, kind, useAlarmClock = slot.isExam
+                            appCtx, reqCode, startMillis, title, slot.text,
+                            day.date, slot.id, slot.subject, kind,
+                            useAlarmClock = slot.isExam || mode == AlarmMode.ALARM,
+                            useFullScreen = useFs
                         )
-                        alarmsMeta.add(UpcomingAlarmInfo(reqCode, leadMillis, title, kind, slot.id))
+                        alarmsMeta.add(UpcomingAlarmInfo(reqCode, startMillis, title, kind, slot.id))
                         reqCode++
                     }
                 }
-
-                if (settings.remindAtStart && startMillis > nowMillis + 5_000L) {
-                    val title = if (slot.isExam) {
-                        "BẮT ĐẦU THI: $subjName (Kíp 2)"
-                    } else {
-                        "Bắt đầu ca $subjName (${slot.start}–${slot.end})"
-                    }
-                    val kind = if (slot.isExam) "exam_start" else "start"
-                    scheduleOne(
-                        appCtx, reqCode, startMillis, title, slot.text,
-                        day.date, slot.id, kind, useAlarmClock = true
-                    )
-                    alarmsMeta.add(UpcomingAlarmInfo(reqCode, startMillis, title, kind, slot.id))
-                    reqCode++
-                }
             }
 
+            // Custom exam-eve sleep reminder
             if (hasSleep && settings.remindSleep) {
-                val sleepZdt = ZonedDateTime.of(localDate, LocalTime.of(22, 30), StudyRepository.ZONE_ID)
+                val sleepTime = LocalTime.of(settings.sleepHour, settings.sleepMinute)
+                val sleepZdt = ZonedDateTime.of(localDate, sleepTime, StudyRepository.ZONE_ID)
                 val sleepMillis = sleepZdt.toInstant().toEpochMilli()
                 if (sleepMillis > nowMillis + 5_000L) {
-                    val title = "Nghỉ ngủ sớm lúc 22h30"
+                    val hhmm = String.format("%02d:%02d", settings.sleepHour, settings.sleepMinute)
+                    val title = "Nghỉ ngủ sớm lúc $hhmm"
                     val body = "Đêm trước ngày thi (${day.displayDate}). Dừng học, chuẩn bị thẻ sinh viên/bút và ngủ đủ giấc!"
                     scheduleOne(
                         appCtx, reqCode, sleepMillis, title, body,
-                        day.date, "", "sleep", useAlarmClock = true
+                        day.date, "", "", "sleep",
+                        useAlarmClock = true,
+                        useFullScreen = settings.fullScreenAlarmEnabled
                     )
                     alarmsMeta.add(UpcomingAlarmInfo(reqCode, sleepMillis, title, "sleep", ""))
                     reqCode++
                 }
             }
+        }
+
+        // User-created custom reminders
+        for (custom in StudyRepository.getCustomReminders(appCtx)) {
+            if (!custom.enabled) continue
+            val cDate = try {
+                LocalDate.parse(custom.date)
+            } catch (_: Exception) {
+                continue
+            }
+            val cTime = StudyRepository.parseTimeSafe(custom.time) ?: continue
+            val cMillis = ZonedDateTime.of(cDate, cTime, StudyRepository.ZONE_ID).toInstant().toEpochMilli()
+            if (cMillis <= nowMillis + 5_000L) continue
+            val title = custom.title.ifBlank { "Nhắc nhở tự tạo (${custom.time})" }
+            val body = custom.note.ifBlank { "Nhắc nhở học tập cá nhân hóa lúc ${custom.time} ngày ${custom.date}." }
+            val useFs = custom.useFullScreenAlarm && settings.fullScreenAlarmEnabled
+            scheduleOne(
+                appCtx, reqCode, cMillis, title, body,
+                custom.date, "", custom.subject, "custom",
+                useAlarmClock = useFs,
+                useFullScreen = useFs
+            )
+            alarmsMeta.add(UpcomingAlarmInfo(reqCode, cMillis, title, "custom", ""))
+            reqCode++
         }
 
         saveMeta(appCtx, alarmsMeta)
@@ -131,25 +198,29 @@ object ReminderScheduler {
     }
 
     fun scheduleSlotQuickReminder(context: Context, slot: StudySlot, leadMinutes: Int): Boolean {
-        val startTime = StudyRepository.parseTimeSafe(slot.start) ?: return false
-        val localDate = LocalDate.parse(slot.date)
+        val effective = StudyRepository.getEffectiveSlot(context, slot)
+        val startTime = StudyRepository.parseTimeSafe(effective.start) ?: return false
+        val localDate = LocalDate.parse(effective.date)
         val startMillis = ZonedDateTime.of(localDate, startTime, StudyRepository.ZONE_ID)
             .toInstant().toEpochMilli()
         val triggerMillis = startMillis - leadMinutes * 60_000L
         if (triggerMillis <= System.currentTimeMillis() + 3_000L) return false
 
-        val reqCode = 90000 + (slot.id.hashCode() and 0x7FFF)
-        val title = "Nhắc riêng: ${SubjectStyle.label(slot.subject)} (${slot.start})"
+        val settings = StudyRepository.getReminderSettings(context)
+        val reqCode = 90000 + (effective.id.hashCode() and 0x7FFF)
+        val title = "Nhắc riêng: ${SubjectStyle.label(effective.subject)} (${effective.start})"
         scheduleOne(
             context.applicationContext,
             reqCode,
             triggerMillis,
             title,
-            slot.text,
-            slot.date,
-            slot.id,
-            if (slot.isExam) "exam" else "pre",
-            useAlarmClock = true
+            effective.text,
+            effective.date,
+            effective.id,
+            effective.subject,
+            if (effective.isExam) "exam" else "pre",
+            useAlarmClock = true,
+            useFullScreen = settings.fullScreenAlarmEnabled
         )
         return true
     }
@@ -160,8 +231,10 @@ object ReminderScheduler {
         body: String,
         dateIso: String,
         slotId: String,
+        subject: String,
         kind: String,
-        minutes: Int = 10
+        minutes: Int = 10,
+        useFullScreen: Boolean = false
     ) {
         val triggerMillis = System.currentTimeMillis() + minutes * 60_000L
         val reqCode = 80000 + ((System.currentTimeMillis() % 9000).toInt())
@@ -173,19 +246,22 @@ object ReminderScheduler {
             body,
             dateIso,
             slotId,
-            if (kind == "sleep") "sleep" else "snooze",
-            useAlarmClock = true
+            subject,
+            if (kind == "sleep") "sleep" else if (kind.startsWith("exam")) "exam" else "snooze",
+            useAlarmClock = true,
+            useFullScreen = useFullScreen
         )
     }
 
     fun scheduleTestAlarmIn10Sec(context: Context) {
         val appCtx = context.applicationContext
         NotificationHelper.ensureChannels(appCtx)
+        val settings = StudyRepository.getReminderSettings(appCtx)
         val triggerMillis = System.currentTimeMillis() + 10_000L
         val nextSlot = StudyRepository.getNextSlotForToday(appCtx)
         val body = nextSlot?.let {
-            "Báo thức AlarmManager hoạt động chính xác! Ca tiếp theo: ${it.start}–${it.end} (${SubjectStyle.label(it.subject)})."
-        } ?: "Báo thức AlarmManager hoạt động chính xác trên máy của bạn!"
+            "Thử báo thức sau 10s thành công! Ca tiếp theo: ${it.start}–${it.end} (${SubjectStyle.label(it.subject)})."
+        } ?: "Báo thức AlarmManager hoạt động chính xác trên máy Vivo của bạn!"
         scheduleOne(
             appCtx,
             77777,
@@ -194,8 +270,10 @@ object ReminderScheduler {
             body,
             StudyRepository.findDefaultDayIso(appCtx),
             nextSlot?.id ?: "",
+            nextSlot?.subject ?: "TRR",
             "test",
-            useAlarmClock = true
+            useAlarmClock = true,
+            useFullScreen = settings.fullScreenAlarmEnabled
         )
     }
 
@@ -220,8 +298,10 @@ object ReminderScheduler {
         body: String,
         dateIso: String,
         slotId: String,
+        subject: String,
         kind: String,
-        useAlarmClock: Boolean
+        useAlarmClock: Boolean,
+        useFullScreen: Boolean
     ) {
         val am = context.getSystemService(AlarmManager::class.java) ?: return
         val intent = Intent(context, ReminderReceiver::class.java).apply {
@@ -230,7 +310,9 @@ object ReminderScheduler {
             putExtra(NotificationHelper.EXTRA_BODY, body)
             putExtra(NotificationHelper.EXTRA_DATE, dateIso)
             putExtra(NotificationHelper.EXTRA_SLOT_ID, slotId)
+            putExtra(NotificationHelper.EXTRA_SUBJECT, subject)
             putExtra(NotificationHelper.EXTRA_KIND, kind)
+            putExtra(NotificationHelper.EXTRA_USE_FULLSCREEN, useFullScreen)
         }
         val pi = PendingIntent.getBroadcast(
             context,

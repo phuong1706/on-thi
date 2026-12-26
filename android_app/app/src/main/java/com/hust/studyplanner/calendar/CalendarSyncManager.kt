@@ -93,7 +93,8 @@ object CalendarSyncManager {
 
             for (day in plan.schedule) {
                 val localDate = LocalDate.parse(day.date)
-                for (slot in day.slots) {
+                for (rawSlot in day.slots) {
+                    val slot = StudyRepository.getEffectiveSlot(context, rawSlot)
                     if (!slot.isTrackable && !(includeFixed && slot.isFixed)) continue
                     val startTime = StudyRepository.parseTimeSafe(slot.start) ?: continue
                     val endTime = StudyRepository.parseTimeSafe(slot.end) ?: continue
