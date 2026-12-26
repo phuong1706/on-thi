@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_schedule"
+        android:icon="@drawable/ic_nav_calendar"
+        android:title="Lịch học" />
+    <item
+        android:id="@+id/nav_reminders"
+        android:icon="@drawable/ic_nav_alarm"
+        android:title="Nhắc &amp; Lịch" />
+    <item
+        android:id="@+id/nav_topics"
+        android:icon="@drawable/ic_nav_book"
+        android:title="Kiến thức" />
+    <item
+        android:id="@+id/nav_sync"
+        android:icon="@drawable/ic_nav_sync"
+        android:title="Đồng bộ" />
+</menu>

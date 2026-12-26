@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HUST Ôn Thi</string>
+    <string name="widget_name">HUST Study Planner</string>
+    <string name="widget_description">Hiển thị ca học tiếp theo hôm nay và đếm ngược kỳ thi gần nhất</string>
+</resources>
