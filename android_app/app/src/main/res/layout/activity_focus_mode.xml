@@ -125,18 +125,110 @@
             android:textColor="#A7CBC0"
             android:textSize="13.5sp" />
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/pbFocusProgress"
+        <LinearLayout
+            android:id="@+id/layoutFocusTimeline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="18dp"
-            android:layout_marginTop="14dp"
-            android:max="100"
-            app:indicatorColor="#6AD1B3"
-            app:trackColor="#243833"
-            app:trackCornerRadius="4dp"
-            app:trackStopIndicatorSize="0dp"
-            app:trackThickness="7dp" />
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvProgressElapsed"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    android:text="Đã qua: 0p"
+                    android:textColor="#6AD1B3"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvProgressPercent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:paddingHorizontal="6dp"
+                    android:text="0%"
+                    android:textColor="#F4FBF8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvProgressTotal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:text="Tổng: 0p"
+                    android:textColor="#A7CBC0"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/pbFocusProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                app:indicatorColor="#6AD1B3"
+                app:trackColor="#243833"
+                app:trackCornerRadius="4dp"
+                app:trackStopIndicatorSize="0dp"
+                app:trackThickness="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTimelineStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    android:text="00:00"
+                    android:textColor="#8BB9AC"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/tvTimelineRemain"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:paddingHorizontal="6dp"
+                    android:text="Còn lại: 0p"
+                    android:textColor="#CDE6DE"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/tvTimelineEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:text="00:00"
+                    android:textColor="#8BB9AC"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/layoutTimerControls"
@@ -312,6 +404,36 @@
                         android:textColor="#8BB9AC"
                         android:textSize="12sp"
                         android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutCardSlotBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvCardSlotTimeline"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFeatureSettings="tnum"
+                            android:text="Ca học: Đã qua 0p / 0p (0%)"
+                            android:textColor="#8BB9AC"
+                            android:textSize="11sp" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/pbCardSlotProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:max="100"
+                            app:indicatorColor="#6AD1B3"
+                            app:trackColor="#243833"
+                            app:trackCornerRadius="2dp"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="4dp" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvFocusTaskBody"

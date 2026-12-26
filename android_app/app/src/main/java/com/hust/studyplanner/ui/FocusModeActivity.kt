@@ -311,18 +311,71 @@ class FocusModeActivity : AppCompatActivity() {
         binding.btnTimerToggle.text = "Tiếp tục"
     }
 
+    private data class SlotTiming(
+        val totalSec: Long,
+        val elapsedSec: Long,
+        val remainSec: Long,
+        val pct: Int,
+        val statusLabel: String,
+        val isActiveDate: Boolean
+    )
+
+    private fun computeSlotTiming(slot: StudySlot, now: ZonedDateTime): SlotTiming? {
+        val stTime = StudyRepository.parseTimeSafe(slot.start) ?: return null
+        val enTime = StudyRepository.parseTimeSafe(slot.end) ?: return null
+        val slotDate = try { LocalDate.parse(slot.date) } catch (_: Exception) { return null }
+        val startZdt = ZonedDateTime.of(slotDate, stTime, StudyRepository.ZONE_ID)
+        val endZdt = ZonedDateTime.of(slotDate, enTime, StudyRepository.ZONE_ID)
+        val totalSec = Duration.between(startZdt, endZdt).seconds.coerceAtLeast(1L)
+
+        if (slotDate != now.toLocalDate()) {
+            return SlotTiming(
+                totalSec = totalSec,
+                elapsedSec = 0L,
+                remainSec = totalSec,
+                pct = 0,
+                statusLabel = "Lịch ngày ${slot.displayDate}",
+                isActiveDate = false
+            )
+        }
+
+        val rawElapsed = Duration.between(startZdt, now).seconds
+        return when {
+            rawElapsed < 0 -> {
+                val waitMin = ((-rawElapsed) + 59L) / 60L
+                SlotTiming(totalSec, 0L, totalSec, 0, "Bắt đầu sau ${formatMinutes(waitMin)}", true)
+            }
+            rawElapsed <= totalSec -> {
+                val remSec = (totalSec - rawElapsed).coerceAtLeast(0L)
+                val pct = ((rawElapsed * 100L) / totalSec).toInt().coerceIn(0, 100)
+                SlotTiming(totalSec, rawElapsed, remSec, pct, "Còn lại: ${formatMinutes(remSec / 60L)}", true)
+            }
+            else -> {
+                SlotTiming(totalSec, totalSec, 0L, 100, "Đã hết giờ ca", true)
+            }
+        }
+    }
+
     private fun updateTimerUi() {
         val totalSec = (remainingMillis / 1000L).coerceAtLeast(0L)
+        val elapsedMs = (totalDurationMillis - remainingMillis).coerceAtLeast(0L)
         val mins = totalSec / 60L
         val secs = totalSec % 60L
         binding.tvFocusClock.text = String.format("%02d:%02d", mins, secs)
         val pct = if (totalDurationMillis > 0L) {
-            (((totalDurationMillis - remainingMillis) * 100L) / totalDurationMillis).toInt().coerceIn(0, 100)
+            ((elapsedMs * 100L) / totalDurationMillis).toInt().coerceIn(0, 100)
         } else 0
         binding.pbFocusProgress.progress = pct
         binding.pbFocusProgress.setIndicatorColor(
             Color.parseColor(if (isBreakPhase) "#F0C97D" else "#6AD1B3")
         )
+        binding.tvProgressElapsed.text = "Đã qua: ${formatMmSs(elapsedMs)}"
+        binding.tvProgressPercent.text = "$pct%"
+        binding.tvProgressTotal.text = "Tổng: ${phaseDurationMinutes()}p"
+        binding.tvTimelineStart.text = "00:00"
+        binding.tvTimelineRemain.text = "Còn lại: ${formatMmSs(remainingMillis)}"
+        binding.tvTimelineEnd.text = String.format("%02d:00", phaseDurationMinutes())
+
         val label = when {
             isBreakPhase -> "Nghỉ giải lao · ${phaseDurationMinutes()} phút"
             mode == Mode.EXAM_90 -> "Bấm giờ luyện đề · 90 phút"
@@ -332,44 +385,46 @@ class FocusModeActivity : AppCompatActivity() {
     }
 
     private fun updateClockAndProgress() {
-        if (mode != Mode.CLOCK) return
         val now = ZonedDateTime.now(StudyRepository.ZONE_ID)
+        val raw = slotsPool.getOrNull(currentIndex)
+        val slot = raw?.let { StudyRepository.getEffectiveSlot(this, it) }
+        val timing = slot?.let { computeSlotTiming(it, now) }
+
+        // Always keep mini slot progress bar updated in Timer modes
+        if (mode != Mode.CLOCK && slot != null && timing != null) {
+            binding.layoutCardSlotBar.visibility = View.VISIBLE
+            binding.pbCardSlotProgress.progress = timing.pct
+            binding.tvCardSlotTimeline.text =
+                "Ca học ${slot.start}–${slot.end}: Đã qua ${formatMinutes(timing.elapsedSec / 60L)} / ${formatMinutes(timing.totalSec / 60L)} (${timing.pct}%)"
+        } else {
+            binding.layoutCardSlotBar.visibility = View.GONE
+        }
+
+        if (mode != Mode.CLOCK) return
+
         binding.tvFocusClock.text = now.format(timeFmt)
         binding.tvFocusSeconds.text = now.format(secFmt)
         binding.pbFocusProgress.setIndicatorColor(Color.parseColor("#6AD1B3"))
 
         val dateStr = now.format(dateFmt).replaceFirstChar { it.uppercase() }
-        val raw = slotsPool.getOrNull(currentIndex)
-        if (raw != null && raw.start.isNotBlank() && raw.end.isNotBlank()) {
-            val slot = StudyRepository.getEffectiveSlot(this, raw)
-            val stTime = StudyRepository.parseTimeSafe(slot.start)
-            val enTime = StudyRepository.parseTimeSafe(slot.end)
-            val slotDate = try { LocalDate.parse(slot.date) } catch (_: Exception) { null }
-            if (stTime != null && enTime != null && slotDate == now.toLocalDate()) {
-                val startZdt = ZonedDateTime.of(slotDate, stTime, StudyRepository.ZONE_ID)
-                val endZdt = ZonedDateTime.of(slotDate, enTime, StudyRepository.ZONE_ID)
-                val totalSec = Duration.between(startZdt, endZdt).seconds.coerceAtLeast(1L)
-                val elapsedSec = Duration.between(startZdt, now).seconds
-                when {
-                    elapsedSec < 0 -> {
-                        val waitMin = (-elapsedSec) / 60L
-                        binding.pbFocusProgress.progress = 0
-                        binding.tvFocusSubClock.text = "$dateStr · Bắt đầu sau ${formatMinutes(waitMin)}"
-                    }
-                    elapsedSec in 0..totalSec -> {
-                        val remMin = (totalSec - elapsedSec) / 60L
-                        binding.pbFocusProgress.progress = ((elapsedSec * 100L) / totalSec).toInt().coerceIn(0, 100)
-                        binding.tvFocusSubClock.text = "$dateStr · Còn ${formatMinutes(remMin)} trong ca"
-                    }
-                    else -> {
-                        binding.pbFocusProgress.progress = 100
-                        binding.tvFocusSubClock.text = "$dateStr · Đã hết giờ ca này"
-                    }
-                }
-                return
-            }
+        if (slot != null && timing != null) {
+            binding.pbFocusProgress.progress = timing.pct
+            binding.tvProgressElapsed.text = "Đã qua: ${formatMinutes(timing.elapsedSec / 60L)}"
+            binding.tvProgressPercent.text = "${timing.pct}%"
+            binding.tvProgressTotal.text = "Tổng: ${formatMinutes(timing.totalSec / 60L)}"
+            binding.tvTimelineStart.text = slot.start
+            binding.tvTimelineRemain.text = timing.statusLabel
+            binding.tvTimelineEnd.text = slot.end
+            binding.tvFocusSubClock.text = if (timing.isActiveDate) "$dateStr · ${timing.statusLabel}" else dateStr
+            return
         }
         binding.pbFocusProgress.progress = 0
+        binding.tvProgressElapsed.text = "Đã qua: 0p"
+        binding.tvProgressPercent.text = "0%"
+        binding.tvProgressTotal.text = "Tổng: 0p"
+        binding.tvTimelineStart.text = "--:--"
+        binding.tvTimelineRemain.text = "Chưa có ca học"
+        binding.tvTimelineEnd.text = "--:--"
         binding.tvFocusSubClock.text = dateStr
     }
 
@@ -448,6 +503,11 @@ class FocusModeActivity : AppCompatActivity() {
         val h = minutes / 60L
         val m = minutes % 60L
         return if (h > 0) "${h}g ${m}p" else "${m}p"
+    }
+
+    private fun formatMmSs(millis: Long): String {
+        val totalSec = (millis / 1000L).coerceAtLeast(0L)
+        return String.format("%02d:%02d", totalSec / 60L, totalSec % 60L)
     }
 
     companion object {
