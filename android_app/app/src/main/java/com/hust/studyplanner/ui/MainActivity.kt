@@ -3,6 +3,10 @@ package com.hust.studyplanner.ui
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.Fragment
 import com.hust.studyplanner.R
 import com.hust.studyplanner.data.GistSyncManager
@@ -18,8 +22,40 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
+        }
+
+        val initialTopBarTop = binding.topBarContainer.paddingTop
+        val initialTopBarLeft = binding.topBarContainer.paddingLeft
+        val initialTopBarRight = binding.topBarContainer.paddingRight
+        val initialBottomNavBottom = binding.bottomNav.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            binding.topBarContainer.setPadding(
+                initialTopBarLeft + insets.left,
+                initialTopBarTop + insets.top,
+                initialTopBarRight + insets.right,
+                binding.topBarContainer.paddingBottom
+            )
+            windowInsets
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav) { v, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, initialBottomNavBottom + insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
 
         NotificationHelper.ensureChannels(this)
         if (StudyRepository.getReminderSettings(this).enabled) {

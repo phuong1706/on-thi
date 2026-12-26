@@ -14,6 +14,10 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.hust.studyplanner.data.StudyRepository
 import com.hust.studyplanner.databinding.ActivityWebViewerBinding
 
@@ -25,8 +29,35 @@ class WebViewerActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityWebViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
+        }
+
+        val initialToolbarTop = binding.webToolbar.paddingTop
+        val initialWebBottom = binding.webView.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            binding.webToolbar.setPadding(
+                insets.left,
+                initialToolbarTop + insets.top,
+                insets.right,
+                binding.webToolbar.paddingBottom
+            )
+            binding.webView.setPadding(
+                insets.left,
+                binding.webView.paddingTop,
+                insets.right,
+                initialWebBottom + insets.bottom
+            )
+            windowInsets
+        }
 
         val title = intent.getStringExtra(EXTRA_TITLE) ?: "Tài liệu HUST"
         currentUrl = intent.getStringExtra(EXTRA_URL) ?: StudyRepository.getPlan(this).baseUrl

@@ -5,19 +5,29 @@
     android:layout_height="match_parent"
     android:background="@color/bg_page">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/topBar"
+    <FrameLayout
+        android:id="@+id/topBarContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@color/bg_page"
-        android:paddingTop="4dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:subtitle="26/12/2026 – 18/01/2027 · 24 ngày"
-        app:subtitleTextColor="@color/text_muted"
-        app:title="HUST Ôn Thi Cuối Kỳ"
-        app:titleTextColor="@color/text_primary" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bg_page"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            app:subtitle="26/12/2026 – 18/01/2027 · 24 ngày"
+            app:subtitleTextAppearance="@style/ToolbarSubtitleStyle"
+            app:subtitleTextColor="@color/text_muted"
+            app:title="HUST Ôn Thi Cuối Kỳ"
+            app:titleTextAppearance="@style/ToolbarTitleStyle"
+            app:titleTextColor="@color/text_primary" />
+    </FrameLayout>
 
     <View
         android:id="@+id/topDivider"
@@ -26,7 +36,7 @@
         android:background="@color/border_subtle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/topBar" />
+        app:layout_constraintTop_toBottomOf="@id/topBarContainer" />
 
     <FrameLayout
         android:id="@+id/fragmentContainer"

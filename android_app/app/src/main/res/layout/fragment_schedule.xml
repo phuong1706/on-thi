@@ -96,6 +96,7 @@
                         app:indicatorColor="@color/accent"
                         app:trackColor="@color/surface_soft"
                         app:trackCornerRadius="4dp"
+                        app:trackStopIndicatorSize="0dp"
                         app:trackThickness="7dp" />
 
                     <LinearLayout
@@ -131,6 +132,7 @@
                         app:indicatorColor="#6D8F85"
                         app:trackColor="@color/surface_soft"
                         app:trackCornerRadius="4dp"
+                        app:trackStopIndicatorSize="0dp"
                         app:trackThickness="7dp" />
                 </LinearLayout>
             </LinearLayout>

@@ -270,7 +270,10 @@ class RemindersCalendarFragment : Fragment(), MainActivity.Refreshable {
         if (calOk) {
             calendars = CalendarSyncManager.listWritableCalendars(ctx)
             val labels = if (calendars.isEmpty()) listOf("Không có lịch ghi được") else calendars.map { it.label }
-            binding.spinnerCalendars.adapter = ArrayAdapter(ctx, android.R.layout.simple_spinner_dropdown_item, labels)
+            val calAdapter = ArrayAdapter(ctx, R.layout.item_spinner_compact, labels).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            binding.spinnerCalendars.adapter = calAdapter
             if (calendars.isNotEmpty()) {
                 val savedIdx = calendars.indexOfFirst { it.id == s.selectedCalendarId }.takeIf { it >= 0 } ?: 0
                 binding.spinnerCalendars.setSelection(savedIdx)
@@ -283,11 +286,14 @@ class RemindersCalendarFragment : Fragment(), MainActivity.Refreshable {
             }
         } else {
             calendars = emptyList()
-            binding.spinnerCalendars.adapter = ArrayAdapter(
+            val placeholderAdapter = ArrayAdapter(
                 ctx,
-                android.R.layout.simple_spinner_dropdown_item,
+                R.layout.item_spinner_compact,
                 listOf("Cấp quyền Lịch để chọn lịch đích...")
-            )
+            ).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            binding.spinnerCalendars.adapter = placeholderAdapter
         }
 
         bindingControls = false

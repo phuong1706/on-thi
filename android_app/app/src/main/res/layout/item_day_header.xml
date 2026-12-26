@@ -57,6 +57,7 @@
             app:indicatorColor="@color/accent"
             app:trackColor="@color/surface_soft"
             app:trackCornerRadius="3dp"
+            app:trackStopIndicatorSize="0dp"
             app:trackThickness="5dp" />
 
         <LinearLayout

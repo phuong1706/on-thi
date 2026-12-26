@@ -102,7 +102,10 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
         }
 
         val dayLabels = plan.schedule.map { "${it.displayDate} (${it.weekday})" }
-        binding.spinnerDay.adapter = ArrayAdapter(ctx, android.R.layout.simple_spinner_dropdown_item, dayLabels)
+        val dayAdapter = ArrayAdapter(ctx, R.layout.item_spinner_compact, dayLabels).apply {
+            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        binding.spinnerDay.adapter = dayAdapter
         binding.spinnerDay.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 if (suppressSpinnerCallback) return
@@ -390,7 +393,10 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
                     b.tvPairTag.visibility = View.VISIBLE
                     b.tvPairTag.text = "Cặp sát ngày 07–08/01"
                     b.tvPairTag.setTextColor(Color.parseColor("#944A1C"))
-                    b.tvPairTag.setBackgroundColor(Color.parseColor("#F8DEC9"))
+                    b.tvPairTag.background = GradientDrawable().apply {
+                        cornerRadius = 16f
+                        setColor(Color.parseColor("#F8DEC9"))
+                    }
                 }
                 ex.date == "2027-01-14" || ex.date == "2027-01-15" -> {
                     b.examCard.setCardBackgroundColor(Color.parseColor("#FDEFF4"))
@@ -398,7 +404,10 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
                     b.tvPairTag.visibility = View.VISIBLE
                     b.tvPairTag.text = "Cặp sát ngày 14–15/01"
                     b.tvPairTag.setTextColor(Color.parseColor("#8D3255"))
-                    b.tvPairTag.setBackgroundColor(Color.parseColor("#F5D5E4"))
+                    b.tvPairTag.background = GradientDrawable().apply {
+                        cornerRadius = 16f
+                        setColor(Color.parseColor("#F5D5E4"))
+                    }
                 }
                 else -> {
                     b.examCard.setCardBackgroundColor(Color.WHITE)
