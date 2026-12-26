@@ -73,7 +73,7 @@
       "date": "2026-12-26",
       "displayDate": "26/12/2026",
       "weekday": "Thứ 7",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2026-12-26-1",
@@ -103,12 +103,23 @@
       "date": "2026-12-27",
       "displayDate": "27/12/2026",
       "weekday": "Chủ nhật",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2026-12-27-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 1 P1) — Học thuộc 6đ C1 (VĐCB & 2 mặt) + 4đ C1 (4 lý do VĐCB) theo Triet_K71_De_Cuong_Dap_An.html.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2026-12-27-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -117,7 +128,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-27-2",
+          "id": "slot24-2026-12-27-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "13:20",
@@ -128,7 +139,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-27-3",
+          "id": "slot24-2026-12-27-4",
           "period": "Tối",
           "start": "19:45",
           "end": "23:30",
@@ -144,12 +155,23 @@
       "date": "2026-12-28",
       "displayDate": "28/12/2026",
       "weekday": "Thứ 2",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2026-12-28-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 1 P2) — Truy hồi nhanh 6đ C1, 4đ C1 (15p) + học thuộc 4đ C2 (đối lập PP biện chứng vs siêu hình & ý nghĩa).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2026-12-28-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -158,7 +180,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-28-2",
+          "id": "slot24-2026-12-28-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:30",
@@ -169,7 +191,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-28-3",
+          "id": "slot24-2026-12-28-4",
           "period": "Tối",
           "start": "20:15",
           "end": "23:30",
@@ -185,12 +207,23 @@
       "date": "2026-12-29",
       "displayDate": "29/12/2026",
       "weekday": "Thứ 3",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2026-12-29-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 2 P1) — Học thuộc 6đ C2 (Định nghĩa vật chất của Lênin, hoàn cảnh ra đời & 4 ý nghĩa khoa học).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2026-12-29-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -199,7 +232,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-29-2",
+          "id": "slot24-2026-12-29-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:50",
@@ -210,7 +243,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-29-3",
+          "id": "slot24-2026-12-29-4",
           "period": "Tối",
           "start": "21:10",
           "end": "23:30",
@@ -226,12 +259,23 @@
       "date": "2026-12-30",
       "displayDate": "30/12/2026",
       "weekday": "Thứ 4",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2026-12-30-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 2 P2) — Truy hồi nhanh 6đ C2 (15p) + học thuộc 6đ C3 (Nguồn gốc tự nhiên/xã hội & bản chất của ý thức).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2026-12-30-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -240,7 +284,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-30-2",
+          "id": "slot24-2026-12-30-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:45",
@@ -251,7 +295,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-30-3",
+          "id": "slot24-2026-12-30-4",
           "period": "Tối",
           "start": "19:00",
           "end": "23:30",
@@ -267,12 +311,23 @@
       "date": "2026-12-31",
       "displayDate": "31/12/2026",
       "weekday": "Thứ 5",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2026-12-31-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 3 P1) — Học thuộc 6đ C4 (Cơ sở lý luận của Nguyên tắc toàn diện & vận dụng của ĐCSVN).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2026-12-31-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -281,7 +336,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-31-2",
+          "id": "slot24-2026-12-31-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:30",
@@ -292,7 +347,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2026-12-31-3",
+          "id": "slot24-2026-12-31-4",
           "period": "Tối",
           "start": "20:15",
           "end": "23:30",
@@ -308,12 +363,23 @@
       "date": "2027-01-01",
       "displayDate": "01/01/2027",
       "weekday": "Thứ 6",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2027-01-01-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 3 P2) — Truy hồi nhanh 6đ C4 (15p) + học thuộc 6đ C5 (Quy luật chuyển hóa Lượng – Chất & ý nghĩa PPL).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-01-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -322,7 +388,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-01-2",
+          "id": "slot24-2027-01-01-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:50",
@@ -333,7 +399,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-01-3",
+          "id": "slot24-2027-01-01-4",
           "period": "Tối",
           "start": "21:10",
           "end": "23:30",
@@ -349,16 +415,16 @@
       "date": "2027-01-02",
       "displayDate": "02/01/2027",
       "weekday": "Thứ 7",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2027-01-02-1",
           "period": "Sáng",
           "start": "06:30",
           "end": "07:45",
-          "subject": "TRR",
+          "subject": "TRIET",
           "type": "study",
-          "text": "TRR — Nhẩm hệ quả Euler phẳng, định lý bắt tay & công thức đếm.",
+          "text": "Triết K71 (Học thuộc — Cụm 4 · dừng 07h45 kịp đi dạy 08h00) — Học thuộc 6đ C6 (Trực quan sinh động → Tư duy trừu tượng → Thực tiễn) & 4đ C3 (NTCT ↔ NTLT).",
           "pendingMaterial": false,
           "sleepReminder": false
         },
@@ -369,7 +435,7 @@
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
-          "text": "TRR — Thi thử đề tổng hợp tự chọn (tỷ lệ 70% Ch.4+ / 30% Ch.2–3) bấm giờ 90 phút.",
+          "text": "TRR — Nhẩm hệ quả Euler phẳng, định lý bắt tay & công thức đếm (15p) + thi thử đề tổng hợp tự chọn (tỷ lệ 70% Ch.4+ / 30% Ch.2–3) bấm giờ 90 phút.",
           "pendingMaterial": false,
           "sleepReminder": false
         },
@@ -401,12 +467,23 @@
       "date": "2027-01-03",
       "displayDate": "03/01/2027",
       "weekday": "Chủ nhật",
-      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp trọn nền tảng từ đầu (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH) & Nước rút TRR (thi 04/01)",
+      "stage": "Chặng 1 (26/12 tối – 03/01 · 9 ngày): Nạp nền tảng (TRR 70/30, ĐSĐC Ch.1–4, VLĐC II Ch.1–7, mở nền HĐH & GTH), học thuộc Triết K71 Cụm 1–4 mỗi sáng 06h30–08h00 & Nước rút TRR (thi 04/01)",
       "slots": [
         {
           "id": "slot24-2027-01-03-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Ôn lặp Vòng 1 — Cụm 1–4) — Tự truy hồi ẩn đáp án trọn 9 câu Cụm 1–4 (6đ C1–C6, 4đ C1–C3), đánh dấu ý hay quên.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-03-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRR",
           "type": "study",
@@ -415,7 +492,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-03-2",
+          "id": "slot24-2027-01-03-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "13:20",
@@ -426,7 +503,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-03-3",
+          "id": "slot24-2027-01-03-4",
           "period": "Tối",
           "start": "19:45",
           "end": "22:30",
@@ -442,21 +519,32 @@
       "date": "2027-01-04",
       "displayDate": "04/01/2027",
       "weekday": "Thứ 2",
-      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01) và cặp thi sát ngày VLĐC II (07/01), ĐSĐC (08/01)",
+      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01), cặp thi sát ngày VLĐC II (07/01) – ĐSĐC (08/01) & hoàn tất Vòng 1 Triết K71 (Cụm 5)",
       "slots": [
         {
           "id": "slot24-2027-01-04-1",
           "period": "Sáng",
           "start": "06:30",
-          "end": "08:15",
-          "subject": "TRR",
+          "end": "08:00",
+          "subject": "TRIET",
           "type": "study",
-          "text": "TRR — Đọc lướt tóm tắt.",
+          "text": "Triết K71 (Nhẩm nhẹ — Cụm 1–4) — Đọc nhẩm từ khóa neo trí nhớ 9 câu Cụm 1–4 (ôn nhẹ không nạp câu mới để giữ tỉnh táo trước giờ thi TRR).",
           "pendingMaterial": false,
           "sleepReminder": false
         },
         {
           "id": "slot24-2027-01-04-2",
+          "period": "Sáng",
+          "start": "08:00",
+          "end": "08:15",
+          "subject": "TRR",
+          "type": "study",
+          "text": "TRR — Đọc lướt tóm tắt trước khi vào phòng thi.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-04-3",
           "period": "Sáng",
           "start": "08:30",
           "end": "12:00",
@@ -467,7 +555,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-04-3",
+          "id": "slot24-2027-01-04-4",
           "period": "Chiều",
           "start": "12:00",
           "end": "13:15",
@@ -478,7 +566,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-04-4",
+          "id": "slot24-2027-01-04-5",
           "period": "Chiều",
           "start": "13:15",
           "end": "17:30",
@@ -489,7 +577,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-04-5",
+          "id": "slot24-2027-01-04-6",
           "period": "Tối",
           "start": "18:00",
           "end": "20:00",
@@ -500,7 +588,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-04-6",
+          "id": "slot24-2027-01-04-7",
           "period": "Tối",
           "start": "20:15",
           "end": "23:30",
@@ -516,12 +604,23 @@
       "date": "2027-01-05",
       "displayDate": "05/01/2027",
       "weekday": "Thứ 3",
-      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01) và cặp thi sát ngày VLĐC II (07/01), ĐSĐC (08/01)",
+      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01), cặp thi sát ngày VLĐC II (07/01) – ĐSĐC (08/01) & hoàn tất Vòng 1 Triết K71 (Cụm 5)",
       "slots": [
         {
           "id": "slot24-2027-01-05-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 5 P1 · LLSX–QHSX) — Học thuộc 6đ C7 (QL QHSX phù hợp LLSX & vận dụng ĐCSVN) + 4đ C4 (Người lao động là yếu tố quyết định nhất).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-05-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "DSDC",
           "type": "study",
@@ -530,7 +629,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-05-2",
+          "id": "slot24-2027-01-05-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:50",
@@ -541,7 +640,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-05-3",
+          "id": "slot24-2027-01-05-4",
           "period": "Tối",
           "start": "21:10",
           "end": "23:30",
@@ -557,12 +656,23 @@
       "date": "2027-01-06",
       "displayDate": "06/01/2027",
       "weekday": "Thứ 4",
-      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01) và cặp thi sát ngày VLĐC II (07/01), ĐSĐC (08/01)",
+      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01), cặp thi sát ngày VLĐC II (07/01) – ĐSĐC (08/01) & hoàn tất Vòng 1 Triết K71 (Cụm 5)",
       "slots": [
         {
           "id": "slot24-2027-01-06-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Học thuộc — Cụm 5 P2 · LLSX–QHSX) — Truy hồi nhanh 6đ C7, 4đ C4 (15p) + học thuộc 4đ C5 (Công cụ lao động động nhất, CM nhất) & 4đ C6 (5 lý do KH là LLSX trực tiếp + VD).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-06-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "VLDC2",
           "type": "study",
@@ -571,7 +681,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-06-2",
+          "id": "slot24-2027-01-06-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:45",
@@ -582,7 +692,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-06-3",
+          "id": "slot24-2027-01-06-4",
           "period": "Tối",
           "start": "19:00",
           "end": "22:30",
@@ -598,21 +708,32 @@
       "date": "2027-01-07",
       "displayDate": "07/01/2027",
       "weekday": "Thứ 5",
-      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01) và cặp thi sát ngày VLĐC II (07/01), ĐSĐC (08/01)",
+      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01), cặp thi sát ngày VLĐC II (07/01) – ĐSĐC (08/01) & hoàn tất Vòng 1 Triết K71 (Cụm 5)",
       "slots": [
         {
           "id": "slot24-2027-01-07-1",
           "period": "Sáng",
           "start": "06:30",
-          "end": "08:15",
-          "subject": "VLDC2",
+          "end": "08:00",
+          "subject": "TRIET",
           "type": "study",
-          "text": "VLĐC II — Rà nhanh công thức & đơn vị.",
+          "text": "Triết K71 (Nhẩm nhẹ — Cụm 5 LLSX) — Truy hồi nhẹ 4 câu LLSX–QHSX (6đ C7, 4đ C4–C6), không nạp câu mới để giữ sức trước giờ thi VLĐC II.",
           "pendingMaterial": false,
           "sleepReminder": false
         },
         {
           "id": "slot24-2027-01-07-2",
+          "period": "Sáng",
+          "start": "08:00",
+          "end": "08:15",
+          "subject": "VLDC2",
+          "type": "study",
+          "text": "VLĐC II — Rà nhanh công thức & đơn vị SI trước khi vào phòng thi.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-07-3",
           "period": "Sáng",
           "start": "08:30",
           "end": "12:00",
@@ -623,7 +744,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-07-3",
+          "id": "slot24-2027-01-07-4",
           "period": "Chiều",
           "start": "12:00",
           "end": "13:15",
@@ -634,7 +755,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-07-4",
+          "id": "slot24-2027-01-07-5",
           "period": "Chiều",
           "start": "13:15",
           "end": "17:30",
@@ -645,7 +766,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-07-5",
+          "id": "slot24-2027-01-07-6",
           "period": "Tối",
           "start": "18:00",
           "end": "20:00",
@@ -656,7 +777,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-07-6",
+          "id": "slot24-2027-01-07-7",
           "period": "Tối",
           "start": "20:15",
           "end": "22:30",
@@ -672,21 +793,32 @@
       "date": "2027-01-08",
       "displayDate": "08/01/2027",
       "weekday": "Thứ 6",
-      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01) và cặp thi sát ngày VLĐC II (07/01), ĐSĐC (08/01)",
+      "stage": "Chặng 2 (04/01 – 08/01 · 5 ngày): Vượt ải TRR (04/01), cặp thi sát ngày VLĐC II (07/01) – ĐSĐC (08/01) & hoàn tất Vòng 1 Triết K71 (Cụm 5)",
       "slots": [
         {
           "id": "slot24-2027-01-08-1",
           "period": "Sáng",
           "start": "06:30",
-          "end": "08:15",
-          "subject": "DSDC",
+          "end": "08:00",
+          "subject": "TRIET",
           "type": "study",
-          "text": "ĐSĐC — Đọc lướt 6 khung lời giải mẫu.",
+          "text": "Triết K71 (Nhẩm nhẹ — Cụm 1–4 & LLSX) — Rà nhẹ từ khóa 13 câu đã thuộc (không nạp bài mới để giữ tỉnh táo trước giờ thi ĐSĐC).",
           "pendingMaterial": false,
           "sleepReminder": false
         },
         {
           "id": "slot24-2027-01-08-2",
+          "period": "Sáng",
+          "start": "08:00",
+          "end": "08:15",
+          "subject": "DSDC",
+          "type": "study",
+          "text": "ĐSĐC — Đọc lướt 6 khung lời giải mẫu trước khi vào phòng thi.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-08-3",
           "period": "Sáng",
           "start": "08:30",
           "end": "12:00",
@@ -697,7 +829,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-08-3",
+          "id": "slot24-2027-01-08-4",
           "period": "Chiều",
           "start": "12:00",
           "end": "13:30",
@@ -708,18 +840,18 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-08-4",
+          "id": "slot24-2027-01-08-5",
           "period": "Chiều",
           "start": "13:30",
           "end": "17:50",
           "subject": "TRIET",
           "type": "study",
-          "text": "Triết K71 — Cụm 1 & Cụm 2 (6đ C1, C2, C3 + 4đ C1, C2: VĐCB, BC vs SH, Vật chất & Ý thức).",
+          "text": "Triết K71 — Hoàn tất Cụm 5 (TTXH–YTXH): học thuộc trọn 6đ C8 (Biện chứng TTXH–YTXH, 5 biểu hiện độc lập tương đối & vận dụng ĐCSVN), 4đ C7 (3 NN lạc hậu + VD), 4đ C8 (tính vượt trước) → xong đủ 16/16 câu K71.",
           "pendingMaterial": false,
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-08-5",
+          "id": "slot24-2027-01-08-6",
           "period": "Tối",
           "start": "17:50",
           "end": "21:10",
@@ -730,7 +862,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-08-6",
+          "id": "slot24-2027-01-08-7",
           "period": "Tối",
           "start": "21:10",
           "end": "23:30",
@@ -746,7 +878,7 @@
       "date": "2027-01-09",
       "displayDate": "09/01/2027",
       "weekday": "Thứ 7",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-09-1",
@@ -755,7 +887,7 @@
           "end": "07:45",
           "subject": "TRIET",
           "type": "study",
-          "text": "Triết K71 — Truy hồi C1–C2.",
+          "text": "Triết K71 (Vòng 2 — Cụm 5 TTXH–YTXH · dừng 07h45 kịp đi dạy 08h00) — Tự truy hồi ẩn đáp án 6đ C8, 4đ C7, 4đ C8.",
           "pendingMaterial": false,
           "sleepReminder": false
         },
@@ -777,7 +909,7 @@
           "end": "17:45",
           "subject": "TRIET",
           "type": "study",
-          "text": "Triết K71 — Cụm 3 & Cụm 4 (6đ C4, C5, C6 + 4đ C3: Nguyên tắc toàn diện/MLHPB, Lượng–Chất, Nhận thức cảm tính–lý tính).",
+          "text": "Triết K71 — Luyện viết khung 4 tầng Cụm 1–3 (6đ C1–C5 + 4đ C1–C2), đủ ý nghĩa PPL & liên hệ thực tiễn ĐCSVN.",
           "pendingMaterial": false,
           "sleepReminder": false
         },
@@ -798,12 +930,23 @@
       "date": "2027-01-10",
       "displayDate": "10/01/2027",
       "weekday": "Chủ nhật",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-10-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Vòng 2 — Cụm 1 & Cụm 2) — Tự truy hồi ẩn đáp án trọn 6đ C1–C3 + 4đ C1–C2 trên Triet_K71_De_Cuong_Dap_An.html.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-10-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "HDH",
           "type": "study",
@@ -812,24 +955,24 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-10-2",
+          "id": "slot24-2027-01-10-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "13:20",
           "subject": "TRIET",
           "type": "study",
-          "text": "Triết K71 — Nhẩm từ khóa C3–C4.",
+          "text": "Triết K71 — Nhẩm nhanh từ khóa Cụm 3–4 (6đ C4–C6, 4đ C3).",
           "pendingMaterial": false,
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-10-3",
+          "id": "slot24-2027-01-10-4",
           "period": "Tối",
           "start": "19:45",
           "end": "23:30",
           "subject": "TRIET",
           "type": "study",
-          "text": "Triết K71 — Cụm 5 (TRỌNG TÂM 62,5% câu 4đ): 6đ C7, C8 + 4đ C4–C8 (LLSX–QHSX, TTXH–YTXH) → xong đủ 16 câu K71.",
+          "text": "Triết K71 — Luyện viết khung 4 tầng Cụm 4 & Cụm 5 (6đ C6–C8 + 4đ C3–C8, ưu tiên 5 câu 4đ Cụm 5).",
           "pendingMaterial": false,
           "sleepReminder": false
         }
@@ -839,12 +982,23 @@
       "date": "2027-01-11",
       "displayDate": "11/01/2027",
       "weekday": "Thứ 2",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-11-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Vòng 2 — Cụm 3 & Cụm 4) — Tự truy hồi ẩn đáp án 6đ C4–C6 + 4đ C3 (Nguyên tắc toàn diện, Lượng–Chất, Nhận thức–Thực tiễn).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-11-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "HDH",
           "type": "study",
@@ -853,7 +1007,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-11-2",
+          "id": "slot24-2027-01-11-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:30",
@@ -864,7 +1018,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-11-3",
+          "id": "slot24-2027-01-11-4",
           "period": "Tối",
           "start": "20:15",
           "end": "23:30",
@@ -880,12 +1034,23 @@
       "date": "2027-01-12",
       "displayDate": "12/01/2027",
       "weekday": "Thứ 3",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-12-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Vòng 2 — Cụm 5 trọng tâm) — Tự truy hồi ẩn đáp án trọn 7 câu Cụm 5 (6đ C7–C8, 4đ C4–C8: LLSX–QHSX & TTXH–YTXH).",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-12-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "HDH",
           "type": "study",
@@ -894,7 +1059,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-12-2",
+          "id": "slot24-2027-01-12-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:50",
@@ -905,7 +1070,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-12-3",
+          "id": "slot24-2027-01-12-4",
           "period": "Tối",
           "start": "21:10",
           "end": "23:30",
@@ -921,12 +1086,23 @@
       "date": "2027-01-13",
       "displayDate": "13/01/2027",
       "weekday": "Thứ 4",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-13-1",
           "period": "Sáng",
           "start": "06:30",
+          "end": "08:00",
+          "subject": "TRIET",
+          "type": "study",
+          "text": "Triết K71 (Vòng 3 — Tổng truy hồi 16 câu) — Đọc nhẩm và tự kiểm tra đủ 16/16 khung dàn ý (Cụm 1–5) trước khi thi thử.",
+          "pendingMaterial": false,
+          "sleepReminder": false
+        },
+        {
+          "id": "slot24-2027-01-13-2",
+          "period": "Sáng",
+          "start": "08:00",
           "end": "12:00",
           "subject": "TRIET",
           "type": "study",
@@ -935,7 +1111,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-13-2",
+          "id": "slot24-2027-01-13-3",
           "period": "Chiều",
           "start": "12:30",
           "end": "17:45",
@@ -946,7 +1122,7 @@
           "sleepReminder": false
         },
         {
-          "id": "slot24-2027-01-13-3",
+          "id": "slot24-2027-01-13-4",
           "period": "Tối",
           "start": "19:00",
           "end": "22:30",
@@ -962,16 +1138,16 @@
       "date": "2027-01-14",
       "displayDate": "14/01/2027",
       "weekday": "Thứ 5",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-14-1",
           "period": "Sáng",
           "start": "06:30",
-          "end": "08:15",
+          "end": "08:00",
           "subject": "TRIET",
           "type": "study",
-          "text": "Triết K71 — Đọc lướt 16 từ khóa chốt (ưu tiên Cụm 5).",
+          "text": "Triết K71 — Tổng rà & đọc lướt 16 từ khóa chốt (ưu tiên Cụm 5) trước giờ thi.",
           "pendingMaterial": false,
           "sleepReminder": false
         },
@@ -1036,7 +1212,7 @@
       "date": "2027-01-15",
       "displayDate": "15/01/2027",
       "weekday": "Thứ 6",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-15-1",
@@ -1110,7 +1286,7 @@
       "date": "2027-01-16",
       "displayDate": "16/01/2027",
       "weekday": "Thứ 7",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-16-1",
@@ -1162,7 +1338,7 @@
       "date": "2027-01-17",
       "displayDate": "17/01/2027",
       "weekday": "Chủ nhật",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-17-1",
@@ -1203,7 +1379,7 @@
       "date": "2027-01-18",
       "displayDate": "18/01/2027",
       "weekday": "Thứ 2",
-      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Cặp thi sát ngày Triết K71 (14/01), HĐH (15/01) và về đích Giải tích hàm (18/01)",
+      "stage": "Chặng 3 (09/01 – 18/01 · 10 ngày): Truy hồi Vòng 2–3 Triết K71 (06h30–08h00), vượt cặp sát ngày Triết (14/01) – HĐH (15/01) & về đích GTH (18/01)",
       "slots": [
         {
           "id": "slot24-2027-01-18-1",
