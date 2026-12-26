@@ -154,4 +154,13 @@
             android:text="Mở bản đồ ↗"
             android:textSize="12sp" />
     </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSlotFocusMode"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="⏱ Mở Focus Mode (nằm ngang) cho ca này"
+        android:textSize="12.5sp" />
 </LinearLayout>

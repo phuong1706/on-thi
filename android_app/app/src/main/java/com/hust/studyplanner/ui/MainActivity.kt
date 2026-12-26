@@ -63,6 +63,10 @@ class MainActivity : AppCompatActivity() {
         }
         StudyWidgetProvider.refreshAll(this)
 
+        binding.btnOpenFocus.setOnClickListener {
+            FocusModeActivity.open(this)
+        }
+
         handleJumpIntent(intent)
 
         binding.bottomNav.setOnItemSelectedListener { item ->

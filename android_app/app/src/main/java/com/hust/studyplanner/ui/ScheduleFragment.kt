@@ -408,6 +408,11 @@ class ScheduleFragment : Fragment(), MainActivity.Refreshable {
             }
         }
 
+        db.btnSlotFocusMode.setOnClickListener {
+            dialog.dismiss()
+            FocusModeActivity.open(ctx, rawSlot.date, rawSlot.id)
+        }
+
         dialog.show()
     }
 
