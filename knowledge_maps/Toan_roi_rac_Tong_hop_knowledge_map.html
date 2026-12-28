@@ -3451,9 +3451,16 @@
       display: none !important;
     }
     #solved-panel.solved-workspace {
-      max-width: 1120px;
+      width: 100%;
+      max-width: min(1120px, 100%);
+      min-width: 0;
       margin: 0 auto;
       padding: 1.15rem 1.25rem 3.5rem;
+    }
+    .solved-list {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
     .solved-hero {
       background: var(--bg-surface);
@@ -3491,6 +3498,7 @@
     }
     .solved-toolbar select {
       max-width: 100%;
+      min-width: 0;
     }
     .solved-toolbar select, .solved-toolbar input[type="search"] {
       padding: 0.42rem 0.65rem;
@@ -3524,6 +3532,10 @@
       margin-left: auto;
     }
     .solved-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-left: 4px solid var(--accent);
@@ -3570,6 +3582,8 @@
     }
     .solved-title { margin: 0.2rem 0 0.4rem; font-size: 1.02rem; }
     .solved-stmt {
+      max-width: 100%;
+      overflow-x: auto;
       padding: 0.55rem 0.75rem;
       background: var(--orig-bg);
       border-left: 3px solid var(--orig-border);
@@ -3587,6 +3601,8 @@
     }
     .solved-rels strong { color: var(--text-secondary); }
     .solved-details {
+      max-width: 100%;
+      min-width: 0;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       background: var(--bg-subtle);
@@ -3601,6 +3617,9 @@
       user-select: none;
     }
     .solved-details-body {
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
       padding: 0.75rem 0.95rem;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-color);
@@ -3878,6 +3897,7 @@
     }
     @media (max-width: 768px) {
       #solved-panel.solved-workspace { padding: 0.85rem 0.75rem 3.2rem; }
+      .solved-toolbar select { width: 100%; }
       .solved-card { padding: 0.8rem 0.85rem; }
       .solved-details-body { padding: 0.65rem 0.7rem; }
     }
