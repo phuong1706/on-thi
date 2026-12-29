@@ -17184,29 +17184,178 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         ],
         macros: APP_CONFIG.latex_macros || {},
         throwOnError: false,
-        strict: "ignore"
+        strict: "ignore",
+        ignoredClasses: ["katex-lazy-skip"]
       };
 
       /* -----------------------------------------------------------------------
-         1. SAFE KATEX & HIGHLIGHT.JS RENDERING
+         1. SAFE KATEX & HIGHLIGHT.JS LAZY RENDERING
          ----------------------------------------------------------------------- */
-      function renderMath(rootEl) {
-        if (typeof renderMathInElement === "function" && rootEl) {
-          try {
-            renderMathInElement(rootEl, KATEX_OPTIONS);
-          } catch (err) {
-            console.warn("KaTeX render warning:", err);
+      const LAZY_MATH_SELECTOR = ".doc-hero, .chapter-pareto-box, .atom-card, .alg-hero, .alg-summary-card, .alg-card, .ex-hero, .exercise-card, .solved-hero, .solved-card";
+      let lazyMathObserver = null;
+      let lazyMathStarted = false;
+      let isBulkExpanding = false;
+
+      function highlightCodeIn(rootEl) {
+        if (typeof hljs === "undefined" || !rootEl) return;
+        rootEl.querySelectorAll("pre code:not(.hljs)").forEach((block) => {
+          if (block.closest("details:not([open]), .ex-hint-box:not(.open), .ex-solution-box:not(.open)")) return;
+          try { hljs.highlightElement(block); } catch (_) {}
+        });
+      }
+
+      function renderMath(rootEl, includeHidden = true) {
+        if (typeof renderMathInElement !== "function" || !rootEl) return;
+        if (!includeHidden && rootEl.dataset && rootEl.dataset.katexCardDone === "1") return;
+        const skipped = [];
+        if (!includeHidden) {
+          rootEl.querySelectorAll("details:not([open])").forEach((det) => {
+            Array.from(det.children).forEach((ch) => {
+              if (ch.tagName !== "SUMMARY" && !ch.classList.contains("katex-lazy-skip")) {
+                ch.classList.add("katex-lazy-skip");
+                skipped.push(ch);
+              }
+            });
+          });
+          rootEl.querySelectorAll(".ex-hint-box:not(.open), .ex-solution-box:not(.open)").forEach((box) => {
+            if (!box.classList.contains("katex-lazy-skip")) {
+              box.classList.add("katex-lazy-skip");
+              skipped.push(box);
+            }
+          });
+        }
+        try {
+          renderMathInElement(rootEl, KATEX_OPTIONS);
+          if (rootEl.dataset) {
+            if (includeHidden) {
+              rootEl.dataset.katexDone = "1";
+            } else {
+              rootEl.dataset.katexCardDone = "1";
+              if (skipped.length === 0) rootEl.dataset.katexDone = "1";
+            }
           }
+        } catch (err) {
+          console.warn("KaTeX render warning:", err);
+        } finally {
+          skipped.forEach((el) => el.classList.remove("katex-lazy-skip"));
+        }
+        highlightCodeIn(rootEl);
+      }
+
+      function getActivePanelEl() {
+        if (document.body.classList.contains("tab-solved")) return document.getElementById("solved-panel");
+        if (document.body.classList.contains("tab-algorithms")) return document.getElementById("algorithms-panel");
+        if (document.body.classList.contains("tab-exercises")) return document.getElementById("exercises-panel");
+        if (document.body.classList.contains("tab-mindmap")) return document.getElementById("dependency-graph");
+        return document.getElementById("reading-panel");
+      }
+
+      function renderLazyTarget(el) {
+        if (!el || typeof renderMathInElement !== "function") return;
+        if (el.classList.contains("solved-card")) {
+          if (el.dataset.katexCardDone !== "1") {
+            const hdr = el.querySelector(".solved-header-math");
+            if (hdr) renderMath(hdr, true);
+            el.dataset.katexCardDone = "1";
+          }
+          const openDet = el.querySelector("details.solved-details[open]");
+          if (openDet) {
+            const body = openDet.querySelector(".solved-details-body");
+            if (body && body.dataset.katexDone !== "1") renderMath(body, true);
+          }
+        } else {
+          renderMath(el, false);
+          el.querySelectorAll("details[open]").forEach((d) => {
+            if (d.dataset.katexDone !== "1") renderMath(d, true);
+          });
+          el.querySelectorAll(".ex-hint-box.open, .ex-solution-box.open").forEach((box) => {
+            if (box.dataset.katexDone !== "1") renderMath(box, true);
+          });
+        }
+        if (lazyMathObserver && el.dataset.katexCardDone === "1") {
+          lazyMathObserver.unobserve(el);
         }
       }
 
-      function initCodeHighlighting() {
-        if (typeof hljs !== "undefined") {
-          document.querySelectorAll("pre code").forEach((block) => {
-            try { hljs.highlightElement(block); } catch (_) {}
-          });
-        }
+      function renderViewportMath(containerEl) {
+        if (typeof renderMathInElement !== "function") return;
+        const scope = containerEl || document;
+        const targets = scope.querySelectorAll(LAZY_MATH_SELECTOR);
+        const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+        targets.forEach((el) => {
+          if (el.classList.contains("hidden-by-filter") || el.offsetParent === null) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom >= -400 && rect.top <= vh + 500) {
+            renderLazyTarget(el);
+          }
+        });
       }
+
+      function reobserveCards(cards) {
+        cards.forEach((card) => {
+          if (!card) return;
+          delete card.dataset.katexCardDone;
+          delete card.dataset.katexDone;
+          if (lazyMathObserver) lazyMathObserver.observe(card);
+        });
+      }
+
+      function renderAllMathInActivePanel() {
+        if (typeof renderMathInElement !== "function") return;
+        const panel = getActivePanelEl();
+        if (!panel) return;
+        if (panel.id === "reading-panel") {
+          const gl = document.getElementById("notation-glossary");
+          if (gl && gl.dataset.katexDone !== "1") renderMath(gl, true);
+        }
+        panel.querySelectorAll(LAZY_MATH_SELECTOR).forEach((el) => {
+          if (el.classList.contains("hidden-by-filter")) return;
+          if (el.classList.contains("solved-card")) {
+            const hdr = el.querySelector(".solved-header-math");
+            if (hdr && hdr.dataset.katexDone !== "1") renderMath(hdr, true);
+            const body = el.querySelector(".solved-details-body");
+            if (body && body.dataset.katexDone !== "1") renderMath(body, true);
+            el.dataset.katexCardDone = "1";
+          } else if (el.dataset.katexDone !== "1") {
+            renderMath(el, true);
+          }
+        });
+      }
+
+      function initLazyMath() {
+        if (lazyMathStarted || typeof renderMathInElement !== "function") return;
+        lazyMathStarted = true;
+        const allTargets = document.querySelectorAll(LAZY_MATH_SELECTOR);
+        if ("IntersectionObserver" in window) {
+          lazyMathObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                renderLazyTarget(entry.target);
+              }
+            });
+          }, { rootMargin: "500px 0px", threshold: 0 });
+          allTargets.forEach((el) => lazyMathObserver.observe(el));
+        } else {
+          renderViewportMath(document);
+        }
+        renderViewportMath(getActivePanelEl());
+      }
+
+      function initCodeHighlighting() {
+        highlightCodeIn(getActivePanelEl());
+      }
+
+      document.addEventListener("toggle", (e) => {
+        const det = e.target;
+        if (!det || det.tagName !== "DETAILS" || !det.open || isBulkExpanding) return;
+        if (det.matches && det.matches("details.solved-details")) return;
+        if (det.dataset.katexDone !== "1") {
+          renderMath(det, true);
+        }
+      }, true);
+
+      window.__renderViewportMath = renderViewportMath;
+      window.__renderMathNow = renderMath;
 
       /* -----------------------------------------------------------------------
          2. WORKSPACE TABS (READING ↔ PANORAMIC MIND MAP ↔ EXERCISES) & SCROLL
@@ -17245,6 +17394,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
 
         if (!isMap) {
           exitGraphFullscreen();
+          requestAnimationFrame(() => renderViewportMath(getActivePanelEl()));
         } else {
           // Render Mermaid only when visible (avoids 0x0 bbox layout issues)
           requestAnimationFrame(() => {
@@ -17386,6 +17536,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
 
         // Close fullscreen graph, mobile sidebar & glossary drawer if open
         exitGraphFullscreen();
+        renderLazyTarget(el);
         closeMobileSidebar();
         closeGlossaryDrawer();
 
@@ -17483,6 +17634,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         if (exEmptyState) {
           exEmptyState.classList.toggle("visible", visibleCount === 0);
         }
+        requestAnimationFrame(() => renderViewportMath(document.getElementById("exercises-panel")));
       }
 
       function clearExerciseFilters() {
@@ -17506,6 +17658,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         pushNavHistory(opts && opts.skipHistory);
         window.switchMainTab("exercises");
         if (el.classList.contains("hidden-by-filter")) clearExerciseFilters();
+        renderLazyTarget(el);
         requestAnimationFrame(() => {
           el.scrollIntoView({ behavior: "smooth", block: "start" });
           el.classList.remove("flash-highlight");
@@ -18348,19 +18501,27 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
           });
         } else {
           // Restore default reading state: Blueprint & Steps open, Examples open, Gaps & Answers closed
+          isBulkExpanding = true;
           document.querySelectorAll('details[data-default-open="true"]').forEach((d) => {
             d.open = true;
           });
           document.querySelectorAll('details[data-default-open="false"]').forEach((d) => {
             d.open = false;
           });
+          isBulkExpanding = false;
+          reobserveCards(Array.from(document.querySelectorAll("#knowledge-cards .atom-card")));
+          requestAnimationFrame(() => renderViewportMath(document.getElementById("reading-panel")));
         }
       }
 
       studyCheckbox?.addEventListener("change", (e) => applyStudyMode(e.target.checked));
 
       document.getElementById("expand-all-btn")?.addEventListener("click", () => {
+        isBulkExpanding = true;
         document.querySelectorAll("#knowledge-cards details").forEach((d) => { d.open = true; });
+        isBulkExpanding = false;
+        reobserveCards(Array.from(document.querySelectorAll("#knowledge-cards .atom-card")));
+        renderViewportMath(getActivePanelEl());
       });
 
       document.getElementById("collapse-all-btn")?.addEventListener("click", () => {
@@ -18383,7 +18544,10 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         if (!layer) return;
         const ansDetails = Array.from(layer.querySelectorAll("details.answer-details"));
         const anyClosed = ansDetails.some((d) => !d.open);
-        ansDetails.forEach((d) => { d.open = anyClosed; });
+        ansDetails.forEach((d) => {
+          d.open = anyClosed;
+          if (d.open && d.dataset.katexDone !== "1") renderMath(d, true);
+        });
         btn.textContent = anyClosed ? "🙈 Ẩn đáp án" : "👁 Lật đáp án";
       });
 
@@ -18586,6 +18750,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         if (emptyStateEl) {
           emptyStateEl.classList.toggle("visible", visibleCount === 0 && cards.length > 0);
         }
+        requestAnimationFrame(() => renderViewportMath(document.getElementById("reading-panel")));
       }
 
       function clearAllFilters() {
@@ -19041,7 +19206,10 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
       window.addEventListener("beforeprint", () => {
         const allDetails = Array.from(document.querySelectorAll("details"));
         prePrintStates = allDetails.map((d) => d.open);
+        isBulkExpanding = true;
         allDetails.forEach((d) => { d.open = true; });
+        isBulkExpanding = false;
+        renderAllMathInActivePanel();
       });
 
       window.addEventListener("afterprint", () => {
@@ -19078,6 +19246,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
             document.body.classList.remove("tab-mindmap");
           }
         }
+        renderAllMathInActivePanel();
         window.print();
       });
 
@@ -19099,16 +19268,15 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         initGlossarySection();
         initScrollSpy();
 
-        // Render KaTeX & Highlight.js on Reading tab; Mermaid renders lazily on first Mind Map tab open
+        // Lazy-render KaTeX & Highlight.js only for cards near viewport or opened; Mermaid renders lazily on first Mind Map tab open
         const initExternalLibs = () => {
-          renderMath(document.body);
-          initCodeHighlighting();
+          initLazyMath();
           if (activeMainTab === "mindmap") {
             renderMermaidDiagram(true);
           }
         };
 
-        if (document.readyState === "complete") {
+        if (typeof renderMathInElement === "function" || document.readyState === "complete") {
           initExternalLibs();
         } else {
           window.addEventListener("load", initExternalLibs);
@@ -19128,6 +19296,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
               const open = box.classList.toggle("open");
               hintBtn.classList.toggle("active", open);
               hintBtn.textContent = open ? "🙈 Ẩn gợi ý" : "💡 Hiện gợi ý";
+              if (open && box.dataset.katexDone !== "1") renderMath(box, true);
             }
             return;
           }
@@ -19139,23 +19308,30 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
               const open = box.classList.toggle("open");
               solBtn.classList.toggle("active", open);
               solBtn.textContent = open ? "🙈 Ẩn đáp án" : "✅ Hiện đáp án chi tiết";
+              if (open && box.dataset.katexDone !== "1") renderMath(box, true);
             }
             return;
           }
         });
         document.getElementById("ex-show-all-hints-btn")?.addEventListener("click", () => {
-          document.querySelectorAll(".exercise-card:not(.hidden-by-filter)").forEach((card) => {
+          const visCards = Array.from(document.querySelectorAll(".exercise-card:not(.hidden-by-filter)"));
+          visCards.forEach((card) => {
             const box = card.querySelector(".ex-hint-box");
             const btn = card.querySelector(".ex-toggle-btn.btn-hint");
             if (box && btn) { box.classList.add("open"); btn.classList.add("active"); btn.textContent = "🙈 Ẩn gợi ý"; }
           });
+          reobserveCards(visCards);
+          renderViewportMath(document.getElementById("exercises-panel"));
         });
         document.getElementById("ex-show-all-sols-btn")?.addEventListener("click", () => {
-          document.querySelectorAll(".exercise-card:not(.hidden-by-filter)").forEach((card) => {
+          const visCards = Array.from(document.querySelectorAll(".exercise-card:not(.hidden-by-filter)"));
+          visCards.forEach((card) => {
             const box = card.querySelector(".ex-solution-box");
             const btn = card.querySelector(".ex-toggle-btn.btn-sol");
             if (box && btn) { box.classList.add("open"); btn.classList.add("active"); btn.textContent = "🙈 Ẩn đáp án"; }
           });
+          reobserveCards(visCards);
+          renderViewportMath(document.getElementById("exercises-panel"));
         });
         document.getElementById("ex-hide-all-btn")?.addEventListener("click", () => {
           document.querySelectorAll(".exercise-card").forEach((card) => {
@@ -19195,7 +19371,9 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
                   { left: "\\(", right: "\\)", display: false },
                   { left: "\\[", right: "\\]", display: true }
                 ],
+                macros: APP_CONFIG.latex_macros || {},
                 throwOnError: false,
+                strict: "ignore",
                 ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
               });
               el.dataset.katexDone = "1";
@@ -19204,13 +19382,9 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
         }
 
         function renderVisibleHeaders() {
-          cards.forEach((c) => {
-            if (!c.classList.contains("hidden-by-filter") && c.dataset.katexDone !== "1") {
-              const headerPart = c.querySelector(".solved-header-math");
-              if (headerPart) renderKatexIn(headerPart);
-              c.dataset.katexDone = "1";
-            }
-          });
+          if (typeof window.__renderViewportMath === "function") {
+            window.__renderViewportMath(panel);
+          }
         }
 
         function applyFilters() {
@@ -19238,7 +19412,7 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
           });
           if (countEl) countEl.textContent = `Hiển thị ${shown}/${cards.length} bài`;
           if (document.body.classList.contains("tab-solved")) {
-            renderVisibleHeaders();
+            requestAnimationFrame(renderVisibleHeaders);
           }
         }
 
@@ -19258,7 +19432,14 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
           const det = e.target;
           if (det && det.matches && det.matches("details.solved-details") && det.open) {
             const body = det.querySelector(".solved-details-body");
-            if (body) renderKatexIn(body);
+            if (body) {
+              renderKatexIn(body);
+              if (typeof hljs !== "undefined") {
+                body.querySelectorAll("pre code:not(.hljs)").forEach((b) => {
+                  try { hljs.highlightElement(b); } catch (_) {}
+                });
+              }
+            }
           }
         }, true);
 
@@ -19308,7 +19489,14 @@ vì chuỗi $\sum_{n=1}^\infty \|Ae_n\|_X^2$ hội tụ. Vì $X$ là không gian
             if (det) {
               det.open = true;
               const body = det.querySelector(".solved-details-body");
-              if (body) renderKatexIn(body);
+              if (body) {
+                renderKatexIn(body);
+                if (typeof hljs !== "undefined") {
+                  body.querySelectorAll("pre code:not(.hljs)").forEach((b) => {
+                    try { hljs.highlightElement(b); } catch (_) {}
+                  });
+                }
+              }
             }
             card.scrollIntoView({ behavior: "smooth", block: "center" });
             card.classList.remove("flash-highlight");
