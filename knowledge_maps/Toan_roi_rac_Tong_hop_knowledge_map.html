@@ -1952,6 +1952,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 0.45rem;
     }
@@ -2160,6 +2161,7 @@
       font-size: 0.9rem;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.5rem;
       list-style: none;
     }
@@ -2192,7 +2194,7 @@
 
     .algo-io-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
       gap: 0.65rem;
       margin-bottom: 0.85rem;
     }
@@ -2253,7 +2255,7 @@
 
     .complexity-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 0.65rem;
       margin-top: 0.65rem;
     }
@@ -2344,6 +2346,7 @@
       font-size: 0.9rem;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.5rem;
       user-select: none;
       list-style: none;
@@ -2741,7 +2744,7 @@
     }
 
 
-    /* MOBILE_RESPONSIVE_V2 */
+    /* MOBILE_RESPONSIVE_V4 */
     html, body {
       max-width: 100%;
       overflow-x: clip;
@@ -2770,26 +2773,61 @@
       gap: 0.42rem;
       margin-top: 0.55rem;
     }
+    .math-block, .rich-table-wrap, .glossary-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sidebar-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .sidebar-header-top .sidebar-course {
+      margin-bottom: 0;
+    }
+    .sidebar-close-btn {
+      display: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hover-preview {
+        display: none !important;
+      }
+    }
 
     @media (max-width: 960px) {
       .sidebar {
         width: min(310px, 86vw);
+        height: 100dvh;
+      }
+      .sidebar-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.22rem 0.55rem;
+        font-size: 0.8rem;
+        flex-shrink: 0;
       }
       .glossary-drawer {
         width: min(420px, 100vw);
         max-width: 100vw;
+        height: 100dvh;
       }
       .topbar {
         width: 100%;
         max-width: 100%;
-        padding: 0.45rem 0.7rem;
-        gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        gap: 0.45rem;
       }
-      .topbar-left, .topbar-right {
+      .topbar-left {
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        gap: 0.35rem;
+        justify-content: space-between;
+        gap: 0.4rem;
       }
       .workspace-tabs {
         display: flex;
@@ -2799,22 +2837,28 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         order: 2;
+        padding: 3px;
+        gap: 3px;
       }
       .workspace-tabs::-webkit-scrollbar,
       .topbar-right::-webkit-scrollbar {
         display: none;
       }
       .workspace-tab-btn {
-        flex: 1 0 auto;
+        flex: 0 0 auto;
         justify-content: center;
-        font-size: 0.76rem;
-        padding: 0.32rem 0.55rem;
+        font-size: 0.78rem;
+        padding: 0.36rem 0.72rem;
       }
       .topbar-right {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        gap: 0.4rem;
         padding-bottom: 2px;
       }
       .topbar-right > * {
@@ -2827,17 +2871,83 @@
         position: static;
       }
       .topbar .btn, .study-toggle {
-        font-size: 0.76rem;
-        padding: 0.3rem 0.6rem;
+        font-size: 0.78rem;
+        padding: 0.36rem 0.68rem;
+        min-height: 34px;
       }
-      .content-container, .exercises-workspace {
+      .content-container, .exercises-workspace, .algorithms-workspace {
         width: 100%;
         max-width: 100%;
-        padding: 0.85rem 0.75rem 3.2rem;
+        padding: 0.85rem 0.75rem 3.5rem;
       }
-      .doc-hero, .panel-section, .atom-card, .exercise-card, .ex-hero, details.chapter-pareto-box {
+      .doc-hero, .panel-section, .atom-card, .exercise-card, .ex-hero, .alg-hero, .alg-card, .alg-summary-card, details.chapter-pareto-box {
         max-width: 100%;
       }
+      /* Card header stack & full-width mastery selector */
+      .card-header, .ex-card-header, .alg-card-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+        margin-bottom: 0.75rem;
+      }
+      .card-title-group, .ex-title-group {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+      }
+      .card-badges {
+        gap: 0.35rem;
+        margin-bottom: 0.4rem;
+      }
+      .type-badge, .pareto-badge, .ex-cat-badge {
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+        font-size: 0.72rem;
+        padding: 0.16rem 0.52rem;
+      }
+      .source-ref-badge {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: normal;
+        font-size: 0.72rem;
+        line-height: 1.35;
+      }
+      .card-title, .ex-card-title, .alg-card-title {
+        font-size: 1.08rem;
+        line-height: 1.35;
+        overflow-wrap: break-word;
+        word-break: normal;
+      }
+      .mastery-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        border-radius: var(--radius-sm);
+      }
+      .mastery-btn {
+        padding: 0.42rem 0.3rem;
+        font-size: 0.75rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 34px;
+      }
+      .ex-done-toggle {
+        align-self: flex-start;
+        padding: 0.32rem 0.72rem;
+        min-height: 34px;
+      }
+      /* Natural word wrapping */
+      .atom-card, .exercise-card, .alg-card, .proof-container, .statement-box, .supplement-box, .pitfalls-box, .ex-statement-box, .ex-relations-box, .doc-hero {
+        overflow-wrap: break-word;
+        word-break: normal;
+      }
+      .atom-card code, .exercise-card code, .alg-card code, .solved-card code {
+        overflow-wrap: anywhere;
+      }
+      /* Compact spacing & typography for 360-414px screens */
       .doc-hero {
         padding: 1rem 0.9rem;
       }
@@ -2853,7 +2963,7 @@
         font-size: 0.73rem;
         padding: 0.16rem 0.5rem;
         max-width: 100%;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
       }
       .hero-mindmap-cta {
         margin-left: 0;
@@ -2873,37 +2983,139 @@
         align-items: flex-start;
         flex-wrap: wrap;
       }
-      .panel-section, .atom-card, .exercise-card, .ex-hero {
-        padding: 0.9rem 0.85rem;
+      .panel-section, .atom-card, .exercise-card, .ex-hero, .alg-hero, .alg-card, .alg-summary-card {
+        padding: 0.85rem 0.8rem;
       }
-      .card-title-group,
-      .ex-title-group,
-      .ex-search-row .search-input,
-      .deps-label,
-      .glossary-symbol,
-      .drawer-body .glossary-symbol {
+      .statement-box, .supplement-box, .pitfalls-box, .algorithm-section, .ex-statement-box, .ex-relations-box {
+        padding: 0.75rem 0.8rem;
+        margin-bottom: 0.75rem;
+      }
+      .layer-body {
+        padding: 0.72rem 0.75rem 0.85rem;
+      }
+      .proof-step, .self-check-item, .boundary-item, .pitfall-item {
+        padding: 0.65rem 0.75rem;
+      }
+      .example-body {
+        padding: 0.7rem 0.8rem;
+      }
+      details.proof-layer > summary, details.example-box > summary {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.86rem;
+      }
+      .proof-header {
+        padding: 0.6rem 0.8rem;
+      }
+      .section-divider, .ex-chapter-divider, .alg-group-divider {
+        font-size: 0.98rem;
+        margin: 1.4rem 0 0.75rem;
+      }
+      .deps-strip {
+        padding: 0.6rem 0.75rem;
+        gap: 0.5rem;
+      }
+      .deps-label {
         min-width: 0;
+        width: 100%;
+        margin-bottom: 0.08rem;
       }
-      .ex-search-row .search-input {
+      .ex-search-row .search-input, .alg-controls .search-input {
+        min-width: 0;
         width: 100%;
       }
-      .atom-card, .exercise-card, .proof-body, .ex-statement-box, .doc-hero {
-        overflow-wrap: anywhere;
+      .search-input {
+        font-size: 16px;
       }
-      .atom-card table, .exercise-card table, .pareto-table, .glossary-table {
-        display: block;
+      .ex-filter-lbl {
+        min-width: auto;
         width: 100%;
-        max-width: 100%;
+      }
+      .filter-pill {
+        padding: 0.28rem 0.58rem;
+        font-size: 0.74rem;
+      }
+      .ex-toggle-btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.68rem;
+        min-height: 36px;
+      }
+      .algo-io-grid, .complexity-grid, .alg-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .alg-code, .algorithm-code-wrap pre {
+        font-size: 0.78rem;
+        padding: 0.65rem 0.75rem;
+      }
+      .svg-figure {
+        padding: 0.45rem;
         overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
       }
       .katex-display {
+        font-size: 0.92em;
         max-width: 100%;
         overflow-x: auto;
         overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+      .glossary-table th, .glossary-table td {
+        padding: 0.48rem 0.52rem;
+        font-size: 0.83rem;
+      }
+      .glossary-symbol, .drawer-body .glossary-symbol {
+        min-width: 72px;
+        white-space: nowrap;
+      }
+      .rich-table th, .rich-table td {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.82rem;
+      }
+      .study-banner {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+      }
+      .nav-back-pill {
+        right: 0.75rem;
+        bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 1.5rem);
+        font-size: 0.78rem;
+        padding: 0.5rem 0.85rem;
       }
       .mindmap-workspace {
-        padding: 0.6rem 0.65rem 1rem;
+        padding: 0.55rem 0.6rem 0.9rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      summary.chapter-pareto-summary {
+        padding: 0.7rem 0.8rem;
+        gap: 0.45rem;
+      }
+      .pareto-ch-title {
+        font-size: 0.88rem;
+      }
+      .chapter-pareto-body {
+        padding: 0 0.75rem 0.85rem;
+      }
+      .pareto-table thead {
+        display: none;
+      }
+      .pareto-table, .pareto-table tbody, .pareto-table tr, .pareto-table td {
+        display: block;
+        width: 100% !important;
+      }
+      .pareto-table tr {
+        padding: 0.65rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .pareto-table tr:last-child {
+        border-bottom: none;
+      }
+      .pareto-table td {
+        border: none !important;
+        padding: 0.2rem 0 !important;
+      }
+      .pareto-table td:nth-child(2) {
+        padding: 0.3rem 0 !important;
       }
     }
 
@@ -3177,7 +3389,7 @@
     .algorithms-workspace {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 1rem 0 3rem;
+      padding: 1rem 1.25rem 3rem;
     }
 
     .alg-hero {
@@ -3267,7 +3479,7 @@
     }
     .alg-meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: 0.55rem;
       margin: 0.55rem 0 0.7rem;
     }
@@ -3896,10 +4108,18 @@
       border-color: #14b8a6;
     }
     @media (max-width: 768px) {
-      #solved-panel.solved-workspace { padding: 0.85rem 0.75rem 3.2rem; }
-      .solved-toolbar select { width: 100%; }
-      .solved-card { padding: 0.8rem 0.85rem; }
-      .solved-details-body { padding: 0.65rem 0.7rem; }
+      #solved-panel.solved-workspace { padding: 0.85rem 0.75rem 3.5rem; }
+      .solved-hero { padding: 0.95rem 0.85rem; }
+      .solved-hero h2 { font-size: 1.15rem; }
+      .solved-toolbar { padding: 0.65rem 0.7rem; gap: 0.45rem; }
+      .solved-toolbar select { width: 100%; font-size: 16px; }
+      .solved-toolbar input[type="search"] { flex: 1 1 100%; min-width: 0; width: 100%; font-size: 16px; }
+      .solved-pill { padding: 0.34rem 0.62rem; font-size: 0.76rem; }
+      .solved-count-badge { margin-left: 0; width: 100%; text-align: right; font-size: 0.76rem; }
+      .solved-group-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.6rem; font-size: 0.88rem; }
+      .solved-group-heading .solved-open-link { float: none !important; }
+      .solved-card { padding: 0.8rem 0.8rem; overflow-wrap: break-word; }
+      .solved-details-body { padding: 0.65rem 0.7rem; font-size: 0.88rem; overflow-wrap: break-word; }
     }
     @media print {
       body.tab-solved #solved-panel { display: block !important; }
@@ -3916,7 +4136,10 @@
          ======================================================================= -->
     <aside class="sidebar" id="sidebar" aria-label="Mục lục và Bộ lọc">
       <div class="sidebar-header">
-        <div class="sidebar-course">HUST · Toán rời rạc (Tổng hợp Ch.1–7)</div>
+        <div class="sidebar-header-top">
+          <div class="sidebar-course">HUST · Toán rời rạc (Tổng hợp Ch.1–7)</div>
+          <button type="button" class="btn sidebar-close-btn" id="close-sidebar-btn" aria-label="Đóng mục lục">✕</button>
+        </div>
         <h2 class="sidebar-title">Toán rời rạc — Hệ thống Kiến thức Tổng hợp (7 Chương)</h2>
 
         <div class="progress-widget" aria-label="Tiến độ ôn tập">
@@ -31610,7 +31833,12 @@ Kết quả: dùng 3 màu (3 bể): M1(C, F); M2(B, D); M3(E, A)</pre>
         return null;
       }
 
+      function isTouchOnlyDevice() {
+        return Boolean(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+      }
+
       function showPartPreview(partMeta, anchorEl) {
+        if (isTouchOnlyDevice()) return;
         if (!previewEl || !partMeta) return;
         clearTimeout(hideTimer);
         const listHtml = (partMeta.highlights && partMeta.highlights.length)
@@ -31838,19 +32066,47 @@ Kết quả: dùng 3 màu (3 bể): M1(C, F); M2(B, D); M3(E, A)</pre>
         window.addEventListener("mouseup", endPan);
         window.addEventListener("blur", endPan);
 
-        // Touch drag-to-pan (1 finger)
+        // Touch drag-to-pan (1 finger) & pinch-to-zoom (2 fingers)
+        let isPinching = false;
+        let pinchStartDist = 0;
+        let pinchStartZoom = 1;
+
+        const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
         viewportEl.addEventListener("touchstart", (e) => {
-          if (e.touches.length === 1) {
+          if (e.touches.length === 2) {
+            isDragging = false;
+            isPinching = true;
+            pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+            pinchStartZoom = currentZoom;
+            scheduleHidePreview();
+            if (stageEl) stageEl.classList.remove("animate-transform");
+          } else if (e.touches.length === 1) {
+            isPinching = false;
             beginPan(e.touches[0].clientX, e.touches[0].clientY);
           }
         }, { passive: true });
         viewportEl.addEventListener("touchmove", (e) => {
-          if (isDragging && e.touches.length === 1) {
+          if (isPinching && e.touches.length === 2 && pinchStartDist > 10) {
+            e.preventDefault();
+            const dist = getTouchDist(e.touches[0], e.touches[1]);
+            const rect = viewportEl.getBoundingClientRect();
+            const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+            const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+            setGraphZoom(pinchStartZoom * (dist / pinchStartDist), midX, midY, false);
+          } else if (isDragging && e.touches.length === 1) {
             e.preventDefault();
             movePan(e.touches[0].clientX, e.touches[0].clientY);
           }
         }, { passive: false });
-        viewportEl.addEventListener("touchend", endPan);
+        viewportEl.addEventListener("touchend", (e) => {
+          if (e.touches.length < 2) isPinching = false;
+          if (e.touches.length === 0) endPan();
+        });
+        viewportEl.addEventListener("touchcancel", () => {
+          isPinching = false;
+          endPan();
+        });
 
         // Double-click empty canvas -> Fit & Center
         viewportEl.addEventListener("dblclick", (e) => {
@@ -31939,6 +32195,7 @@ Kết quả: dùng 3 màu (3 bể): M1(C, F); M2(B, D); M3(E, A)</pre>
       }
 
       function showPreview(atomId, anchorEl) {
+        if (isTouchOnlyDevice()) return;
         if (!previewEl || !ATOM_INDEX[atomId]) return;
         clearTimeout(hideTimer);
         const html = buildPreviewFragment(atomId);
@@ -32335,6 +32592,8 @@ Kết quả: dùng 3 màu (3 bể): M1(C, F); M2(B, D); M3(E, A)</pre>
           mobileOverlay?.classList.remove("visible");
         }
       }
+
+      document.getElementById("close-sidebar-btn")?.addEventListener("click", closeMobileSidebar);
 
       document.getElementById("toggle-sidebar-btn")?.addEventListener("click", () => {
         if (isMobileViewport()) {
