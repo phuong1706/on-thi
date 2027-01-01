@@ -906,7 +906,7 @@
     <section class="panel" id="panel-library">
       <div class="lib-grid">
         <div class="lib-card">
-          <h3 class="section-title">4 Bản Đồ Kiến Thức Tương Tác</h3>
+          <h3 class="section-title">Bản Đồ Kiến Thức &amp; Web Luyện Trắc Nghiệm</h3>
           <p style="margin:0;font-size:0.83rem;color:var(--muted);">Mở trực tiếp bản đồ 80/20 kèm chứng minh 3 tầng, KaTeX và chế độ truy hồi chủ động trên mọi thiết bị.</p>
           <div id="knowledgeMapsList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
@@ -1065,7 +1065,8 @@
         { subject: "DSDC", title: "Đại số đại cương — 151 mục · 111 BT · Đã giải (48)", href: "./knowledge_maps/Dai_so_dai_cuong_Tong_hop_knowledge_map.html" },
         { subject: "TRR", title: "Toán rời rạc — 157 mục · 23 TT · Đã giải (342)", href: "./knowledge_maps/Toan_roi_rac_Tong_hop_knowledge_map.html" },
         { subject: "HDH", title: "Hệ điều hành — 122 mục · 20 TT · Đã giải (53)", href: "./knowledge_maps/He_dieu_hanh_C1-C5_Tong_hop_knowledge_map.html" },
-        { subject: "GTH", title: "Cơ sở giải tích hàm — 185 mục · Đã giải (165)", href: "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html" }
+        { subject: "GTH", title: "Cơ sở giải tích hàm — 185 mục · Đã giải (165)", href: "./knowledge_maps/Giai_tich_ham_Tuan_1-11_Tong_hop_knowledge_map.html" },
+        { subject: "VLDC2", title: "Vật lý đại cương II (PH1120) — Web ôn trắc nghiệm 100 câu + Lời giải", href: "./vldc2_quiz.html", btnLabel: "Mở web ôn ↗" }
       ],
       solutions: [
         { subject: "DSDC", title: "DSDC CK 20121 K56", html: "./dap_an/DSDC/DSDC_CK_20121_K56_Dap_An.html", pdf: "./dap_an/DSDC/DSDC_CK_20121_K56_Dap_An.pdf", docx: "./dap_an/DSDC/DSDC_CK_20121_K56_Dap_An.docx" },
@@ -1117,7 +1118,8 @@
         { subject: "GTH", title: "GTH CK 20241", html: "./dap_an/GTH/GTH_CK_20241_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20241_Dap_An.docx" },
         { subject: "GTH", title: "GTH CK 20251", html: "./dap_an/GTH/GTH_CK_20251_Dap_An.html", pdf: null, docx: "./dap_an/GTH/GTH_CK_20251_Dap_An.docx" },
         { subject: "GTH", title: "GTH Baitap.pdf (97 bài đủ 4 chương)", html: "./dap_an/GTH/GTH_BT_Tong_Hop_Dap_An.html", pdf: null, docx: null },
-        { subject: "TRIET", title: "Triết K71 — Đáp án 16 câu (8×6đ + 8×4đ)", html: "./dap_an/Triet/Triet_K71_De_Cuong_Dap_An.html", pdf: null, docx: null }
+        { subject: "TRIET", title: "Triết K71 — Đáp án 16 câu (8×6đ + 8×4đ)", html: "./dap_an/Triet/Triet_K71_De_Cuong_Dap_An.html", pdf: null, docx: null },
+        { subject: "VLDC2", title: "VLĐC II (PH1120) — Web ôn trắc nghiệm 100 câu + Lời giải chi tiết", html: "./vldc2_quiz.html", pdf: null, docx: null }
       ]
     };
     const SUBJECT_LABELS = {
@@ -1471,6 +1473,8 @@
         noticeEl.innerHTML = `<div class="notice-box"><strong>Đã nâng cấp Cơ sở giải tích hàm (185 mục):</strong> Tích hợp <strong>Tab 📚 Đã giải (165: 68 câu CK + 97 bài Baitap.pdf, 147 bài CM nối 2 chiều)</strong>. Trọng tâm: <strong>Ch.3 + Ch.4 (50–80% điểm) + 3 khuôn mẫu tủ Ch.1 (81% đề)</strong>; bỏ nặng Ch.2 Lebesgue.</div>`;
       } else if (state.activeTopicSub === "TRIET") {
         noticeEl.innerHTML = `<div class="notice-box"><strong>Đề cương Triết K71 (16 câu: 8×6đ + 8×4đ · 5 cụm C1–C5):</strong> <strong>Cụm 5 chiếm 62,5% câu 4đ</strong> (4đ C4–C8) + 25% câu 6đ (6đ C7, C8). Bấm <em>Mở đáp án ↗</em> để luyện tự truy hồi ẩn đáp án theo khung 4 tầng.</div>`;
+      } else if (state.activeTopicSub === "VLDC2") {
+        noticeEl.innerHTML = `<div class="notice-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"><span><strong>Web ôn trắc nghiệm VLĐC II (PH1120 — 100 câu chuẩn HUST):</strong> Đủ 7 chương, lời giải 3 phần kèm cảnh báo bẫy, chế độ thi thử 15 câu/45 phút &amp; bảng tra cứu hằng số/công thức nhanh.</span><a class="btn btn-sm btn-primary" href="./vldc2_quiz.html" target="_blank" rel="noopener">Mở Web Trắc Nghiệm 100 Câu ↗</a></div>`;
       } else {
         noticeEl.innerHTML = "";
       }
@@ -1590,7 +1594,7 @@
               <span class="badge badge-${m.subject}">${SUBJECT_LABELS[m.subject] || m.subject}</span>
               <strong style="font-size:0.86rem;">${escapeHtml(m.title)}</strong>
             </div>
-            <a class="btn btn-sm btn-soft" href="${m.href}" target="_blank" rel="noopener">Mở bản đồ ↗</a>
+            <a class="btn btn-sm btn-soft" href="${m.href}" target="_blank" rel="noopener">${m.btnLabel || "Mở bản đồ ↗"}</a>
           </div>
         `).join("");
       }
@@ -1615,7 +1619,8 @@
         ["TRR", `TRR (${countBy("TRR")})`],
         ["HDH", `HĐH (${countBy("HDH")})`],
         ["GTH", `GTH (${countBy("GTH")})`],
-        ["TRIET", `Triết (${countBy("TRIET")})`]
+        ["TRIET", `Triết (${countBy("TRIET")})`],
+        ["VLDC2", `VLĐC II (${countBy("VLDC2")})`]
       ];
       const filterWrap = document.getElementById("librarySubjectFilters");
       if (filterWrap) {

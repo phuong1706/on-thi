@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Trắc Nghiệm Vật Lý Đại Cương II (PH1120) — 100 Câu Chuẩn HUST</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#4A7C6F" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F0E8;
+      --border: #E6DFD3;
+      --text: #2D333B;
+      --muted: #656D78;
+      --accent: #4A7C6F;
+      --accent-soft: #E7F2EE;
+      --accent-border: #BCD9CE;
+      --vldc2-bg: #FDF0E6;
+      --vldc2-bd: #F2C9AD;
+      --vldc2-tx: #944A1C;
+      --ok-bg: #EAF6EE;
+      --ok-bd: #9CD1AE;
+      --ok-tx: #1E6B3A;
+      --err-bg: #FDECEC;
+      --err-bd: #E8A6A6;
+      --err-tx: #9C2626;
+      --warn-bg: #FFF5E6;
+      --warn-bd: #ECCFA1;
+      --warn-tx: #8A5416;
+      --star: #D9822B;
+      --shadow: 0 2px 10px rgba(45, 51, 59, 0.05);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .tag-vldc2 {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--vldc2-bg);
+      border: 1px solid var(--vldc2-bd);
+      color: var(--vldc2-tx);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, .btn {
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button:hover, .btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #3D695E; }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-soft:hover { background: #DCECE6; }
+    .btn-vldc2 {
+      background: var(--vldc2-bg);
+      border-color: var(--vldc2-bd);
+      color: var(--vldc2-tx);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-danger { color: var(--err-tx); border-color: var(--err-bd); background: var(--err-bg); }
+    .btn-danger:hover { background: #F9D9D9; }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Overview stats bar */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.25rem; font-weight: 700; margin-top: 2px; color: var(--text); }
+    .stat-sub { font-size: 0.75rem; color: var(--muted); }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.87rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+
+    /* Main two-column layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Toolbar / filters */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .filters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select, input[type="text"], input[type="search"] {
+      font: inherit;
+      font-size: 0.83rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    input[type="search"] { min-width: 190px; flex: 1; }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--vldc2-bg);
+      border-color: var(--vldc2-bd);
+      color: var(--vldc2-tx);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .badge-num { background: #EBF3FC; border-color: #BDD6F0; color: #2A5783; }
+    .badge-ch { background: var(--vldc2-bg); border-color: var(--vldc2-bd); color: var(--vldc2-tx); }
+    .badge-theory { background: #F1ECFA; border-color: #D1C3ED; color: #553B8A; }
+    .badge-formula { background: #E8F4EF; border-color: #BBDACB; color: #28614E; }
+    .badge-calc { background: #FCF6E2; border-color: #EAD699; color: #7B5B12; }
+    .badge-cluster { background: #FCECF2; border-color: #EBC1D2; color: #8D3255; }
+
+    .star-btn {
+      padding: 4px 9px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+    .star-btn.starred {
+      color: var(--star);
+      background: #FFF6E8;
+      border-color: #F2CE9B;
+    }
+
+    .ctx-box {
+      background: #FBF4EE;
+      border: 1px solid var(--vldc2-bd);
+      border-left: 4px solid var(--vldc2-tx);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      color: #4A2B16;
+    }
+    .q-text {
+      font-size: 0.99rem;
+      font-weight: 500;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 500;
+      font-size: 0.93rem;
+      gap: 10px;
+      line-height: 1.45;
+      white-space: normal;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.selected .opt-key { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .opt-btn.correct { border-color: var(--ok-bd); background: var(--ok-bg); color: var(--ok-tx); }
+    .opt-btn.correct .opt-key { background: var(--ok-tx); color: #FFF; border-color: var(--ok-tx); }
+    .opt-btn.wrong { border-color: var(--err-bd); background: var(--err-bg); color: var(--err-tx); }
+    .opt-btn.wrong .opt-key { background: var(--err-tx); color: #FFF; border-color: var(--err-tx); }
+
+    /* Solution box */
+    .sol-box {
+      margin-top: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-border);
+      background: #F6FBF9;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .sol-verdict {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sol-verdict.ok { color: var(--ok-tx); }
+    .sol-verdict.err { color: var(--err-tx); }
+    .sol-sec { margin-top: 7px; }
+    .sol-sec-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .sol-trap {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-tx);
+      font-size: 0.85rem;
+    }
+
+    /* Nav row under single question */
+    .q-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar palette */
+    .sidebar { position: sticky; top: 82px; }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .p-cell {
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      padding: 0;
+      position: relative;
+    }
+    .p-cell.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .p-cell.err { background: var(--err-bg); border-color: var(--err-bd); color: var(--err-tx); }
+    .p-cell.answered { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .p-cell.current { outline: 2px solid var(--text); outline-offset: 1px; z-index: 2; }
+    .p-cell.starred::after {
+      content: "★";
+      position: absolute;
+      top: -5px;
+      right: -2px;
+      font-size: 9px;
+      color: var(--star);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .ch-stat-row {
+      margin-top: 7px;
+      font-size: 0.78rem;
+    }
+    .ch-stat-head { display: flex; justify-content: space-between; font-weight: 600; }
+
+    /* Exam banner */
+    .exam-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--vldc2-bg);
+      border: 1px solid var(--vldc2-bd);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--vldc2-tx);
+      background: #FFF;
+      border: 1px solid var(--vldc2-bd);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .score-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .score-big { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(25, 30, 36, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.18);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: -18px;
+      background: var(--surface);
+      z-index: 2;
+      padding-top: 4px;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .formula-table th, .formula-table td {
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th { background: var(--surface-soft); font-weight: 700; }
+    .const-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .const-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2D333B;
+      color: #FFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+
+    .palette-grid.exam-pal { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .palette-grid.exam-pal .p-cell { height: 32px; font-size: 0.8rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(8, 1fr); }
+      .topbar-inner { padding: 10px 12px; }
+      .container { padding: 12px; }
+      .q-card { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>
+          Ôn Trắc Nghiệm Vật Lý Đại Cương II
+          <span class="tag-vldc2">PH1120 · 100 câu</span>
+        </h1>
+        <p>Chuẩn cấu trúc đề HUST 20251 (Mã đề 23) · Kèm lời giải chi tiết 3 phần &amp; cảnh báo bẫy</p>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-soft" href="./study_tracker.html">← Study Tracker</a>
+        <button type="button" class="btn-vldc2" id="btnOpenFormula">📐 Hằng số &amp; Công thức</button>
+        <button type="button" id="btnResetProgress">↺ Đặt lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top Progress Stats -->
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-label">Đã làm</div>
+        <div class="stat-val" id="statDone">0 / 100</div>
+        <div class="progress-track"><div class="progress-fill" id="barDone" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Số câu đúng</div>
+        <div class="stat-val" id="statRight" style="color:var(--ok-tx)">0</div>
+        <div class="stat-sub" id="statAcc">Tỷ lệ đúng: —</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cần ôn lại (Sai / ★)</div>
+        <div class="stat-val" id="statReview" style="color:var(--err-tx)">0 / 0</div>
+        <div class="stat-sub">Tự động gom câu sai &amp; đánh dấu</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lịch sử thi thử gần nhất</div>
+        <div class="stat-val" id="statLastExam">—</div>
+        <div class="stat-sub" id="statExamCount">Chưa làm đề thi thử</div>
+      </div>
+    </section>
+
+    <!-- Mode Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="practice">1. Luyện tập (100 câu)</button>
+      <button type="button" class="tab-btn" data-tab="exam">2. Thi thử chuẩn HUST (15 câu · 45p)</button>
+      <button type="button" class="tab-btn" data-tab="review">3. Ôn câu sai &amp; Đánh dấu</button>
+    </nav>
+
+    <div class="layout">
+      <!-- LEFT MAIN CONTENT -->
+      <div id="mainCol">
+        <!-- PRACTICE PANEL -->
+        <section id="panel-practice">
+          <div class="card">
+            <div class="filters-grid">
+              <select id="filterCh" aria-label="Lọc theo chương">
+                <option value="ALL">Tất cả 7 chương (100)</option>
+                <option value="1">Ch.1 — Trường tĩnh điện (20)</option>
+                <option value="2">Ch.2 — Vật dẫn &amp; Tụ điện (15)</option>
+                <option value="3">Ch.3 — Điện môi (10)</option>
+                <option value="4">Ch.4 — Từ trường (18)</option>
+                <option value="5">Ch.5 — Cảm ứng điện từ (15)</option>
+                <option value="6">Ch.6 — Trường điện từ &amp; Maxwell (10)</option>
+                <option value="7">Ch.7 — Dao động &amp; Sóng điện từ (12)</option>
+              </select>
+              <select id="filterType" aria-label="Lọc theo dạng">
+                <option value="ALL">Mọi dạng bài</option>
+                <option value="theory">Lý thuyết &amp; Đơn vị (35)</option>
+                <option value="formula">Công thức hình học (20)</option>
+                <option value="calc">Tính nhanh SI (35)</option>
+                <option value="cluster">Cụm liên kết (10)</option>
+              </select>
+              <select id="filterStatus" aria-label="Lọc theo trạng thái">
+                <option value="ALL">Mọi trạng thái</option>
+                <option value="todo">Chưa làm</option>
+                <option value="ok">Đã làm đúng</option>
+                <option value="err">Đã làm sai</option>
+                <option value="star">Đã gắn sao ★</option>
+              </select>
+              <input type="search" id="filterSearch" placeholder="Tìm nhanh (vd: Maxwell, Gauss, tụ phẳng, LC...)" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <div style="font-size:0.82rem;color:var(--muted);font-weight:600;" id="filterSummary">Hiển thị 100/100 câu</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-sm btn-soft" id="btnViewSingle">Xem từng câu</button>
+                <button type="button" class="btn-sm" id="btnViewList">Xem danh sách</button>
+              </div>
+            </div>
+          </div>
+          <div id="practiceBody"></div>
+        </section>
+
+        <!-- EXAM PANEL -->
+        <section id="panel-exam" style="display:none;">
+          <div id="examBody"></div>
+        </section>
+
+        <!-- REVIEW PANEL -->
+        <section id="panel-review" style="display:none;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div class="chip-row" style="margin-top:0;">
+                <button type="button" class="chip active" data-rev="wrong" id="chipRevWrong">Câu làm sai (0)</button>
+                <button type="button" class="chip" data-rev="star" id="chipRevStar">Đánh dấu sao ★ (0)</button>
+                <button type="button" class="chip" data-rev="both" id="chipRevBoth">Tất cả cần ôn (0)</button>
+              </div>
+              <button type="button" class="btn-sm btn-vldc2" id="btnRetryWrong">↺ Làm lại toàn bộ câu sai</button>
+            </div>
+          </div>
+          <div id="reviewBody"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="card" id="paletteCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:0.88rem;" id="paletteTitle">Bảng nhảy nhanh (100 câu)</strong>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <div class="legend" id="paletteLegend">
+            <span>⬜ Chưa làm</span>
+            <span style="color:var(--ok-tx)">🟩 Đúng</span>
+            <span style="color:var(--err-tx)">🟥 Sai</span>
+            <span style="color:var(--star)">★ Gắn sao</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:0.88rem;">Tiến độ theo 7 chương</strong>
+          <div id="chapterStatsBox"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL: Hằng số & Công thức 7 chương -->
+  <div class="modal-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="formulaModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="formulaModalTitle" style="margin:0;font-size:1.05rem;">📐 Bảng Hằng Số Chuẩn HUST &amp; Công Thức Nhanh 7 Chương</h3>
+        <button type="button" class="btn-sm" id="btnCloseFormula">Đóng ✕</button>
+      </div>
+
+      <h4 style="margin:6px 0 8px;font-size:0.9rem;color:var(--vldc2-tx);">1. Hệ hằng số ghi đầu đề thi PH1120 (Kỳ 20251)</h4>
+      <div class="const-grid">
+        <div class="const-item">$\pi = 3{,}14$</div>
+        <div class="const-item">$g = 9{,}81\text{ m/s}^2$</div>
+        <div class="const-item">$\varepsilon_0 = 8{,}86\cdot 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$</div>
+        <div class="const-item">$k = \frac{1}{4\pi\varepsilon_0} = 8{,}98\cdot 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$</div>
+        <div class="const-item">$\mu_0 = 4\pi\cdot 10^{-7}\text{ H/m}$</div>
+        <div class="const-item">$e = 1{,}60\cdot 10^{-19}\text{ C}$</div>
+        <div class="const-item">$m_e = 9{,}11\cdot 10^{-31}\text{ kg}$</div>
+        <div class="const-item">$m_p = 1{,}67\cdot 10^{-27}\text{ kg}$</div>
+        <div class="const-item">$G = 6{,}67\cdot 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$</div>
+        <div class="const-item">$c = 3{,}00\cdot 10^8\text{ m/s}$</div>
+      </div>
+
+      <h4 style="margin:8px 0 8px;font-size:0.9rem;color:var(--vldc2-tx);">2. Tóm tắt công thức trọng tâm 7 chương (bám sát 9 trang Công thức VL2)</h4>
+      <table class="formula-table">
+        <thead>
+          <tr><th style="width:22%">Chương</th><th>Công thức cốt lõi &amp; Lưu ý nhanh</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ch.1 — Trường tĩnh điện</strong></td>
+            <td>
+              Coulomb: $F = \dfrac{k|q_1q_2|}{\varepsilon r^2}$ · Điện thế điểm: $V = \dfrac{kq}{\varepsilon r}$ · Lưỡng cực: $E = \dfrac{kp}{r^3}\sqrt{1+3\cos^2\theta}$.<br>
+              Dây thẳng vô hạn: $E = \dfrac{\lambda}{2\pi\varepsilon_0\varepsilon r} = \dfrac{2k\lambda}{\varepsilon r}$ · Mặt phẳng: $E = \dfrac{\sigma}{2\varepsilon_0\varepsilon}$ · Cung tròn $2\alpha$: $E = \dfrac{2k\lambda}{R}\sin\alpha$.<br>
+              Quả cầu đặc ($r < R$): $E = \dfrac{qr}{4\pi\varepsilon_0\varepsilon R^3}$ · Ngoài ($r > R$): $E = \dfrac{kq}{\varepsilon r^2}$ · Công: $A_{AB} = q(V_A - V_B)$.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch.2 — Vật dẫn &amp; Tụ điện</strong></td>
+            <td>
+              Phẳng: $C = \dfrac{\varepsilon_0\varepsilon S}{d}$ · Cầu 2 mặt: $C = 4\pi\varepsilon_0\varepsilon\dfrac{R_1R_2}{R_2-R_1}$ · Trụ: $C = \dfrac{2\pi\varepsilon_0\varepsilon h}{\ln(R_2/R_1)}$.<br>
+              Ghép nối tiếp: $\frac{1}{C} = \sum \frac{1}{C_i}$ ($Q$ bằng nhau) · Song song: $C = \sum C_i$ ($U$ bằng nhau).<br>
+              Năng lượng: $W = \dfrac{1}{2}CU^2 = \dfrac{Q^2}{2C}$ · Lực 2 bản: $F = \dfrac{W}{d} = \dfrac{1}{2}QE$ · Mật độ: $w_e = \dfrac{1}{2}\varepsilon_0\varepsilon E^2$.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch.3 — Điện môi</strong></td>
+            <td>
+              $\vec{D} = \varepsilon_0\vec{E} + \vec{P} = \varepsilon_0\varepsilon\vec{E}$, $\varepsilon = 1 + \chi$ · Mật độ điện tích liên kết: $\sigma' = \dfrac{\varepsilon-1}{\varepsilon}\sigma$.<br>
+              Chèn tấm điện môi dày $d'$: $C' = \dfrac{\varepsilon_0\varepsilon S}{\varepsilon d + (1-\varepsilon)d'}$. Ngắt nguồn → $Q$ const; Nối nguồn → $U$ const.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch.4 — Từ trường</strong></td>
+            <td>
+              $\vec{B} = \mu_0\mu\vec{H}$ · Đoạn dây: $H = \dfrac{I(\cos\theta_1-\cos\theta_2)}{4\pi r}$ · Dây vô hạn: $B = \dfrac{\mu_0\mu I}{2\pi r}$.<br>
+              Tâm vòng dây: $B = \dfrac{\mu_0\mu I}{2R}$ · Nửa vòng: $\dfrac{\mu_0\mu I}{4R}$ · Ống dây dài: $B = \mu_0\mu nI$.<br>
+              Trong dây đặc trụ ($r<R$): $H = \dfrac{Ir}{2\pi R^2}$ · Lorentz: $F = |q|vB\sin\alpha$, $R = \dfrac{mv\sin\alpha}{|q|B}$, $T = \dfrac{2\pi m}{|q|B}$, $h = vT\cos\alpha$.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch.5 — Cảm ứng điện từ</strong></td>
+            <td>
+              Faraday: $E_c = -\dfrac{d\Phi}{dt}$ · Thanh dẫn: $E_c = Blv$ · Khung quay: $E_0 = NBS\omega$.<br>
+              Tự cảm ống dây: $L = \mu_0\mu\dfrac{N^2 S}{l}$ · Năng lượng: $W_m = \dfrac{1}{2}LI^2$, $w_m = \dfrac{B^2}{2\mu_0\mu}$.<br>
+              Ngắt mạch $RL$: $I(t) = I_0 e^{-Rt/L}$, $Q = \dfrac{1}{2}LI_0^2$.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch.6 — Trường điện từ &amp; Maxwell</strong></td>
+            <td>
+              LĐ1: $\operatorname{rot}\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ · LĐ2: $\operatorname{rot}\vec{H} = \vec{j} + \dfrac{\partial\vec{D}}{\partial t}$ · $\operatorname{div}\vec{D}=\rho$, $\operatorname{div}\vec{B}=0$.<br>
+              Dòng điện dịch: $\vec{j}_d = \varepsilon_0\varepsilon\dfrac{\partial\vec{E}}{\partial t}$, $I_d = C\dfrac{du}{dt}$ · Poynting: $\vec{S} = \vec{E}\times\vec{H}$ · $w = \dfrac{1}{2}(\vec{D}\vec{E}+\vec{B}\vec{H})$.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch.7 — Dao động &amp; Sóng điện từ</strong></td>
+            <td>
+              $LC$: $\omega_0 = \dfrac{1}{\sqrt{LC}}$, $f = \dfrac{1}{2\pi\sqrt{LC}}$, $I_0 = \omega_0 Q_0 = U_0\sqrt{\dfrac{C}{L}}$.<br>
+              Tắt dần: $\beta = \dfrac{R}{2L}$, $\omega = \sqrt{\omega_0^2 - \beta^2}$, $\delta = \beta T$ · Sóng ĐT: $(\vec{E},\vec{B},\vec{v})$ tam diện thuận, $v = \dfrac{c}{\sqrt{\varepsilon\mu}}$, $\lambda = cT$.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="font-size:0.8rem;color:var(--muted);line-height:1.8;">
+        Đổi đơn vị SI nhanh: <code>1 cm = 10⁻² m</code> · <code>1 mm = 10⁻³ m</code> · <code>1 cm² = 10⁻⁴ m²</code> · <code>1 g = 10⁻³ kg</code> · <code>1 μC = 10⁻⁶ C</code> · <code>1 nC = 10⁻⁹ C</code> · <code>1 pC = 10⁻¹² C</code> · <code>1 μF = 10⁻⁶ F</code> · <code>1 pF = 10⁻¹² F</code> · <code>1 mH = 10⁻³ H</code> · <code>1 MHz = 10⁶ Hz</code>.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Trong hệ đơn vị SI, đơn vị của cường độ điện trường là:", "options": ["$\\mathrm{V/m}$", "$\\mathrm{J}$", "$\\mathrm{V}$", "$\\mathrm{A}$"], "ans": 0, "solution": {"formula": "$E = \\dfrac{F}{q} = \\dfrac{U}{d}$", "steps": "Từ hệ thức $E = U/d$, hiệu điện thế $U$ đo bằng vôn ($\\mathrm{V}$) và khoảng cách $d$ đo bằng mét ($\\mathrm{m}$), suy ra đơn vị của $E$ là $\\mathrm{V/m}$ (tương đương $\\mathrm{N/C}$).", "trap": "Không nhầm với $\\mathrm{V}$ (điện thế/hiệu điện thế), $\\mathrm{A}$ (cường độ dòng điện) hay $\\mathrm{J}$ (công/năng lượng)."}}, {"id": 2, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Đại lượng đặc trưng cho điện trường về mặt dự trữ năng lượng tại một điểm là:", "options": ["Công của lực điện.", "Thế năng điện.", "Điện thế.", "Điện thông."], "ans": 2, "solution": {"formula": "$V = \\dfrac{W_t}{q}$", "steps": "Điện thế $V$ tại một điểm bằng thương số giữa thế năng $W_t$ của điện tích thử $q$ đặt tại đó và độ lớn đại số của $q$, nên $V$ là đại lượng đặc trưng cho riêng điện trường về phương diện năng lượng (không phụ thuộc điện tích thử).", "trap": "Cẩn thận nhầm với 'thế năng điện' ($W_t = qV$ phụ thuộc cả điện tích thử $q$ đặt vào)."}}, {"id": 3, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Phát biểu nào sau đây đúng với tính chất của điện trường tĩnh?", "options": ["Công của lực tĩnh điện trên một đường cong kín bất kỳ luôn bằng $0$.", "Cường độ điện trường luôn có hướng từ nơi điện thế thấp đến nơi điện thế cao.", "Mặt đẳng thế luôn song song với các đường sức điện.", "Đường sức điện trường tĩnh là những đường cong khép kín."], "ans": 0, "solution": {"formula": "$\\oint_{(C)} \\vec{E} \\cdot d\\vec{l} = 0$", "steps": "Điện trường tĩnh là trường thế: công của lực tĩnh điện không phụ thuộc hình dạng đường đi mà chỉ phụ thuộc điểm đầu và điểm cuối, do đó lưu số của $\\vec{E}$ dọc theo mọi đường cong kín đều bằng $0$.", "trap": "Đường sức điện tĩnh hở (đi từ $+$ đến $-$), luôn vuông góc với mặt đẳng thế và hướng theo chiều điện thế giảm."}}, {"id": 4, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Trong hệ đơn vị SI, đơn vị của điện thông $\\Phi_E$ là:", "options": ["$\\mathrm{Wb}$", "$\\mathrm{C/m^2}$", "$\\mathrm{V \\cdot m}$", "$\\mathrm{V/m}$"], "ans": 2, "solution": {"formula": "$\\Phi_E = \\int_S \\vec{E} \\cdot d\\vec{S}$", "steps": "Vì $E$ có đơn vị $\\mathrm{V/m}$ và diện tích $S$ có đơn vị $\\mathrm{m^2}$, nên tích $E\\cdot S$ có đơn vị $(\\mathrm{V/m})\\cdot \\mathrm{m^2} = \\mathrm{V\\cdot m}$ (tương đương $\\mathrm{N\\cdot m^2/C}$).", "trap": "Không nhầm $\\Phi_E$ với từ thông $\\Phi_B$ (đơn vị Weber, $\\mathrm{Wb}$) hay mật độ điện mặt $\\sigma$ ($\\mathrm{C/m^2}$)."}}, {"id": 5, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Theo định lý Ostrogradski–Gauss cho điện trường tĩnh trong môi trường chân không ($\\varepsilon = 1$), điện thông gửi qua một mặt kín $(S)$ bất kỳ bằng:", "options": ["$\\sum q_{\\text{ngoài}} / \\varepsilon_0$", "$\\varepsilon_0 \\sum q_{\\text{trong}}$", "$\\sum q_{\\text{trong}} / \\varepsilon_0$", "$0$ nếu có điện tích nằm bên ngoài mặt $(S)$."], "ans": 2, "solution": {"formula": "$\\oint_{(S)} \\vec{E} \\cdot d\\vec{S} = \\dfrac{1}{\\varepsilon_0}\\sum q_i$", "steps": "Tổng đại số các điện tích nằm bên trong mặt kín $(S)$ chia cho hằng số điện $\\varepsilon_0$ chính bằng điện thông qua $(S)$. Điện tích bên ngoài không đóng góp vào tổng điện thông qua $(S)$.", "trap": "Các điện tích bên ngoài vẫn ảnh hưởng đến vectơ $\\vec{E}$ tại từng điểm trên $(S)$, nhưng tổng điện thông do chúng gây ra qua mặt kín luôn triệt tiêu bằng $0$."}}, {"id": 6, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Hệ thức liên hệ giữa vectơ cường độ điện trường $\\vec{E}$ và điện thế $V$ là:", "options": ["$\\vec{E} = -\\operatorname{grad} V$", "$\\vec{E} = \\operatorname{rot} V$", "$\\vec{E} = \\operatorname{grad} V$", "$\\vec{E} = -\\operatorname{div} V$"], "ans": 0, "solution": {"formula": "$\\vec{E} = -\\operatorname{grad} V = -\\left(\\dfrac{\\partial V}{\\partial x}\\vec{i} + \\dfrac{\\partial V}{\\partial y}\\vec{j} + \\dfrac{\\partial V}{\\partial z}\\vec{k}\\right)$", "steps": "Dấu trừ biểu thị vectơ $\\vec{E}$ luôn hướng theo chiều giảm nhanh nhất của điện thế $V$.", "trap": "Quên dấu trừ là lỗi lý thuyết cực kỳ phổ biến; ngoài ra $\\operatorname{div}$ và $\\operatorname{rot}$ chỉ tác dụng lên trường vectơ, không tác dụng lên đại lượng vô hướng $V$."}}, {"id": 7, "ch": 1, "type": "theory", "group": null, "context": null, "q": "Nếu một điện tích $q < 0$ đặt tại điểm $M$ có điện thế $V_M > 0$ (mốc điện thế ở vô cực), thì thế năng tĩnh điện của $q$ tại $M$ là:", "options": ["Số âm và lực điện sinh công âm khi đưa $q$ từ vô cực về $M$.", "Số dương và lực điện sinh công âm khi đưa $q$ từ vô cực về $M$.", "Bằng $0$ vì điện tích âm trung hòa điện thế dương.", "Số âm và lực điện sinh công dương khi đưa $q$ từ vô cực về $M$."], "ans": 3, "solution": {"formula": "$W_t = q V_M,\\qquad A_{\\infty \\to M} = q(V_\\infty - V_M) = -q V_M$", "steps": "Vì $q < 0$ và $V_M > 0$ nên $W_t = q V_M < 0$ (âm). Công lực điện đưa $q$ từ vô cực ($V_\\infty = 0$) về $M$ là $A_{\\infty\\to M} = -qV_M > 0$ (dương, vì lực hút kéo $q$ về $M$).", "trap": "Phân biệt rõ dấu của thế năng $W_t = qV_M$ (âm) và công dịch chuyển từ $\\infty$ về $M$: $A = W_{t,\\infty} - W_{t,M} = 0 - W_{t,M}$ (dương)."}}, {"id": 8, "ch": 1, "type": "formula", "group": null, "context": null, "q": "Trong môi trường có hằng số điện môi $\\varepsilon$, điện thế tại một điểm cách điện tích điểm $q$ một khoảng $r$ (chọn mốc điện thế ở vô cực) là:", "options": ["$V = \\dfrac{|q|}{4\\pi\\varepsilon_0\\varepsilon r^2}$", "$V = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon r^2}$", "$V = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon r}$", "$V = \\dfrac{|q|}{4\\pi\\varepsilon_0\\varepsilon r}$"], "ans": 2, "solution": {"formula": "$V = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon r} = \\dfrac{kq}{\\varepsilon r}$", "steps": "Điện thế là đại lượng vô hướng có dấu phụ thuộc dấu đại số của $q$ (không lấy trị tuyệt đối) và tỉ lệ nghịch với bậc nhất $r$ (không phải $r^2$).", "trap": "Câu bẫy kinh điển đề 20251: cường độ điện trường $E$ dùng $|q|/r^2$, còn điện thế $V$ dùng $q/r$."}}, {"id": 9, "ch": 1, "type": "formula", "group": null, "context": null, "q": "Một dây tròn tâm $O$, bán kính $R$, tích điện đều với mật độ điện tích dài $\\lambda$ trong chân không. Cường độ điện trường tại tâm $O$ do một đoạn cung tròn có góc ở tâm $2\\alpha$ gây ra có độ lớn:", "options": ["$E = \\dfrac{2k\\lambda}{R}\\cos\\alpha$", "$E = \\dfrac{2k\\lambda}{R}\\sin\\alpha$", "$E = \\dfrac{2k\\lambda}{R\\sin\\alpha}$", "$E = \\dfrac{k\\lambda}{R}\\sin\\alpha$"], "ans": 1, "solution": {"formula": "$E = \\int_{-\\alpha}^{\\alpha} \\dfrac{k\\lambda R\\,d\\theta}{R^2}\\cos\\theta = \\dfrac{2k\\lambda}{R}\\sin\\alpha$", "steps": "Do đối xứng, thành phần vuông góc trục phân giác triệt tiêu; chỉ còn thành phần dọc trục: $dE_x = dE\\cos\\theta$. Tích phân từ $-\\alpha$ đến $\\alpha$ cho $\\int_{-\\alpha}^{\\alpha}\\cos\\theta\\,d\\theta = 2\\sin\\alpha$.", "trap": "Kiểm tra nhanh trường hợp biên: khi $2\\alpha = 2\\pi$ (cả vòng tròn) thì $\\alpha = \\pi \\implies \\sin\\pi = 0 \\implies E = 0$; khi là nửa vòng ($\\alpha = \\pi/2$) thì $E = 2k\\lambda/R$."}}, {"id": 10, "ch": 1, "type": "formula", "group": null, "context": null, "q": "Cường độ điện trường tại một điểm $M$ nằm **bên trong** quả cầu đặc bán kính $R$ tích điện đều theo thể tích với điện tích $q$ ($r < R$, môi trường $\\varepsilon$) là:", "options": ["$E_M = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon r^2}$", "$E_M = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon R^2}$", "$E_M = \\dfrac{qr}{4\\pi\\varepsilon_0\\varepsilon R^3}$", "$E_M = 0$"], "ans": 2, "solution": {"formula": "$E_M = \\dfrac{qr}{4\\pi\\varepsilon_0\\varepsilon R^3} = \\dfrac{\\rho r}{3\\varepsilon_0\\varepsilon} \\quad (r < R)$", "steps": "Áp dụng định lý Gauss cho mặt cầu bán kính $r < R$: điện tích lọt vào trong mặt Gauss là $q' = q\\dfrac{r^3}{R^3}$. Từ $E_M\\cdot 4\\pi r^2 = \\dfrac{q'}{\\varepsilon_0\\varepsilon}$, suy ra $E_M = \\dfrac{qr}{4\\pi\\varepsilon_0\\varepsilon R^3}$.", "trap": "Rất dễ nhầm với quả cầu **rỗng** (bên trong có $E = 0$). Ở quả cầu **đặc**, $E_M$ tăng tuyến tính theo $r$ từ $0$ (ở tâm) đến cực đại trên mặt cầu ($r = R$)."}}, {"id": 11, "ch": 1, "type": "formula", "group": null, "context": null, "q": "Cường độ điện trường tại một điểm cách một sợi dây thẳng dài vô hạn tích điện đều mật độ điện dài $\\lambda$ một khoảng $r$ trong môi trường $\\varepsilon$ là:", "options": ["$E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon r^2}$", "$E = \\dfrac{\\lambda}{2\\varepsilon_0\\varepsilon}$", "$E = \\dfrac{\\lambda}{4\\pi\\varepsilon_0\\varepsilon r}$", "$E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon r}$"], "ans": 3, "solution": {"formula": "$E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon r} = \\dfrac{2k\\lambda}{\\varepsilon r}$", "steps": "Áp dụng định lý Gauss cho mặt trụ đồng trục bán kính $r$, chiều dài $l$: $E \\cdot 2\\pi r l = \\dfrac{\\lambda l}{\\varepsilon_0\\varepsilon} \\implies E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon r}$.", "trap": "Đừng nhầm $2\\pi$ thành $4\\pi$ hoặc nhầm lũy thừa thành $r^2$; công thức $E = \\sigma/(2\\varepsilon_0\\varepsilon)$ là của mặt phẳng vô hạn."}}, {"id": 12, "ch": 1, "type": "formula", "group": null, "context": null, "q": "Cường độ điện trường tại điểm nằm trên trục của một vòng dây tròn bán kính $R$ mang điện tích $q$, cách tâm vòng dây một đoạn $h$ (môi trường $\\varepsilon$) là:", "options": ["$E = \\dfrac{qR}{4\\pi\\varepsilon_0\\varepsilon (R^2 + h^2)^{3/2}}$", "$E = \\dfrac{qh}{2\\pi\\varepsilon_0\\varepsilon (R^2 + h^2)^{1/2}}$", "$E = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon (R^2 + h^2)}$", "$E = \\dfrac{qh}{4\\pi\\varepsilon_0\\varepsilon (R^2 + h^2)^{3/2}}$"], "ans": 3, "solution": {"formula": "$E = \\dfrac{qh}{4\\pi\\varepsilon_0\\varepsilon (R^2 + h^2)^{3/2}}$", "steps": "Mỗi phần tử $dq$ gây điện trường $dE = \\dfrac{dq}{4\\pi\\varepsilon_0\\varepsilon(R^2+h^2)}$. Hình chiếu lên trục là $dE_x = dE\\cos\\alpha$ với $\\cos\\alpha = \\dfrac{h}{\\sqrt{R^2+h^2}}$, suy ra mẫu số có mũ $3/2$ và tử số có $qh$.", "trap": "Kiểm tra nhanh tại tâm ($h = 0$): $E = 0$; khi $h \\gg R$: $E \\approx \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon h^2}$ (như điện tích điểm)."}}, {"id": 13, "ch": 1, "type": "calc", "group": null, "context": null, "q": "Đặt một tụ điện phẳng nằm ngang, các đường sức điện trường bên trong tụ hướng thẳng đứng từ trên xuống dưới. Khoảng cách hai bản $d = 1{,}2\\text{ cm}$, điện áp $U = 8{,}4\\text{ V}$. Một hạt bụi khối lượng $m = 2{,}2\\cdot 10^{-7}\\text{ g}$ nằm cân bằng bên trong tụ. Điện tích của hạt bụi là:", "options": ["$-6{,}2\\text{ pC}$", "$+2{,}8\\text{ pC}$", "$+3{,}1\\text{ pC}$", "$-3{,}1\\text{ pC}$"], "ans": 3, "solution": {"formula": "$E = \\dfrac{U}{d},\\qquad |q|E = mg \\implies |q| = \\dfrac{mgd}{U}$", "steps": "Đổi SI: $m = 2{,}2\\cdot 10^{-7}\\text{ g} = 2{,}2\\cdot 10^{-10}\\text{ kg}$; $d = 1{,}2\\text{ cm} = 0{,}012\\text{ m}$.<br>Độ lớn: $|q| = \\dfrac{2{,}2\\cdot 10^{-10}\\cdot 9{,}81\\cdot 0{,}012}{8{,}4} \\approx 3{,}08\\cdot 10^{-12}\\text{ C} \\approx 3{,}1\\text{ pC}$.<br>Xét dấu: Trọng lực $\\vec{P}$ hướng xuống, nên lực điện $\\vec{F}_d = q\\vec{E}$ phải hướng lên. Do $\\vec{E}$ hướng xuống nên $q < 0 \\implies q = -3{,}1\\text{ pC}$.", "trap": "Câu 6 đề 20251: bẫy kép cả **đổi `g` → `kg` ($10^{-3}$)** lẫn **dấu của $q$** (lực điện ngược chiều $\\vec{E}$ nên $q$ âm)."}}, {"id": 14, "ch": 1, "type": "calc", "group": null, "context": null, "q": "Hai điện tích điểm $q_1 = +4{,}0\\ \\mu\\text{C}$ và $q_2 = -2{,}0\\ \\mu\\text{C}$ đặt cách nhau $r = 30\\text{ cm}$ trong môi trường có $\\varepsilon = 2$. Lực tương tác tĩnh điện giữa chúng có độ lớn gần nhất với:", "options": ["$0{,}20\\text{ N}$", "$1{,}60\\text{ N}$", "$0{,}80\\text{ N}$", "$0{,}40\\text{ N}$"], "ans": 3, "solution": {"formula": "$F = \\dfrac{k|q_1 q_2|}{\\varepsilon r^2}$", "steps": "Đổi SI: $q_1 = 4{,}0\\cdot 10^{-6}\\text{ C}$; $|q_2| = 2{,}0\\cdot 10^{-6}\\text{ C}$; $r = 0{,}30\\text{ m}$.<br>$F = \\dfrac{8{,}98\\cdot 10^9 \\cdot (4{,}0\\cdot 10^{-6})(2{,}0\\cdot 10^{-6})}{2 \\cdot 0{,}30^2} = \\dfrac{7{,}184\\cdot 10^{-2}}{0{,}18} \\approx 0{,}399\\text{ N} \\approx 0{,}40\\text{ N}$.", "trap": "Quên chia cho hằng số điện môi $\\varepsilon = 2$ sẽ ra $0{,}80\\text{ N}$; quên bình phương $r$ sẽ sai hoàn toàn."}}, {"id": 15, "ch": 1, "type": "calc", "group": null, "context": null, "q": "Một sợi dây thẳng dài vô hạn tích điện đều mật độ $\\lambda = 5{,}0\\text{ nC/m}$ đặt trong không khí ($\\varepsilon = 1$). Cường độ điện trường tại điểm cách dây $r = 10\\text{ cm}$ xấp xỉ:", "options": ["$898\\text{ V/m}$", "$89{,}8\\text{ V/m}$", "$449\\text{ V/m}$", "$1796\\text{ V/m}$"], "ans": 0, "solution": {"formula": "$E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r} = \\dfrac{2k\\lambda}{r}$", "steps": "Đổi SI: $\\lambda = 5{,}0\\cdot 10^{-9}\\text{ C/m}$, $r = 0{,}10\\text{ m}$.<br>$E = \\dfrac{2 \\cdot 8{,}98\\cdot 10^9 \\cdot 5{,}0\\cdot 10^{-9}}{0{,}10} = \\dfrac{89{,}8}{0{,}10} = 898\\text{ V/m}$.", "trap": "Quên hệ số $2$ trong $2k\\lambda/r$ sẽ ra $449\\text{ V/m}$; quên đổi $10\\text{ cm} = 0{,}10\\text{ m}$ sẽ lệch $10$ lần."}}, {"id": 16, "ch": 1, "type": "calc", "group": null, "context": null, "q": "Công của lực điện trường khi dịch chuyển một điện tích $q = 2{,}0\\ \\mu\\text{C}$ từ điểm $A$ có điện thế $V_A = 120\\text{ V}$ đến điểm $B$ có điện thế $V_B = 45\\text{ V}$ là:", "options": ["$75\\ \\mu\\text{J}$", "$-150\\ \\mu\\text{J}$", "$150\\ \\mu\\text{J}$", "$330\\ \\mu\\text{J}$"], "ans": 2, "solution": {"formula": "$A_{AB} = q(V_A - V_B)$", "steps": "$A_{AB} = 2{,}0\\cdot 10^{-6} \\cdot (120 - 45) = 2{,}0\\cdot 10^{-6} \\cdot 75 = 1{,}5\\cdot 10^{-4}\\text{ J} = 150\\ \\mu\\text{J}$.", "trap": "Chú ý công thức là $V_A - V_B$ (điểm đầu trừ điểm cuối). Nếu lấy $V_B - V_A$ sẽ sai dấu thành $-150\\ \\mu\\text{J}$."}}, {"id": 17, "ch": 1, "type": "calc", "group": null, "context": null, "q": "Hai mặt phẳng song song vô hạn tích điện đều mật độ $+\\sigma$ và $-\\sigma$ với $\\sigma = 8{,}86\\text{ nC/m}^2$ đặt trong không khí ($\\varepsilon = 1$). Cường độ điện trường ở khoảng giữa hai mặt phẳng là:", "options": ["$2000\\text{ V/m}$", "$0\\text{ V/m}$", "$1000\\text{ V/m}$", "$500\\text{ V/m}$"], "ans": 2, "solution": {"formula": "$E = E_+ + E_- = \\dfrac{\\sigma}{2\\varepsilon_0} + \\dfrac{\\sigma}{2\\varepsilon_0} = \\dfrac{\\sigma}{\\varepsilon_0}$", "steps": "Ở giữa hai bản trái dấu, hai vectơ cường độ điện trường cùng chiều nên cộng nhau:<br>$E = \\dfrac{\\sigma}{\\varepsilon_0} = \\dfrac{8{,}86\\cdot 10^{-9}}{8{,}86\\cdot 10^{-12}} = 1000\\text{ V/m}$.", "trap": "Mỗi mặt phẳng đơn lẻ gây $E_1 = \\sigma/(2\\varepsilon_0) = 500\\text{ V/m}$; hai bản trái dấu thì vùng giữa gấp đôi thành $\\sigma/\\varepsilon_0$, còn vùng ngoài triệt tiêu bằng $0$."}}, {"id": 18, "ch": 1, "type": "calc", "group": null, "context": null, "q": "Một lưỡng cực điện có mômen lưỡng cực $p = 2{,}0\\cdot 10^{-10}\\text{ C}\\cdot\\text{m}$ đặt trong không khí. Cường độ điện trường do lưỡng cực gây ra tại điểm $M$ nằm trên **đường trung trực** của lưỡng cực ($\\theta = 90^\\circ$) cách tâm $r = 10\\text{ cm}$ ($r \\gg d$) là:", "options": ["$180\\text{ V/m}$", "$0{,}90\\cdot 10^3\\text{ V/m}$", "$1{,}80\\cdot 10^3\\text{ V/m}$", "$3{,}59\\cdot 10^3\\text{ V/m}$"], "ans": 2, "solution": {"formula": "$E = \\dfrac{kp}{r^3}\\sqrt{1 + 3\\cos^2\\theta}$", "steps": "Đổi SI: $r = 0{,}10\\text{ m}$. Trên đường trung trực $\\theta = 90^\\circ \\implies \\cos\\theta = 0$:<br>$E = \\dfrac{kp}{r^3} = \\dfrac{8{,}98\\cdot 10^9 \\cdot 2{,}0\\cdot 10^{-10}}{(0{,}10)^3} = \\dfrac{1{,}796}{10^{-3}} = 1796\\text{ V/m} \\approx 1{,}80\\cdot 10^3\\text{ V/m}$.", "trap": "Trên trục lưỡng cực ($\\theta = 0^\\circ$) thì $\\sqrt{1+3} = 2$ nên $E = 2kp/r^3 \\approx 3{,}59\\cdot 10^3\\text{ V/m}$; chú ý bậc của mẫu số là $r^3$."}}, {"id": 19, "ch": 1, "type": "cluster", "group": "G1", "context": "Cụm câu hỏi chung (Ch.1 — Quả cầu kim loại cô lập): Một quả cầu kim loại đặc bán kính $R = 10\\text{ cm}$ đặt trong không khí ($\\varepsilon = 1$), được tích điện đều $Q = 4{,}0\\text{ nC}$.", "q": "Cường độ điện trường tại điểm $M$ cách tâm quả cầu $r = 20\\text{ cm}$ có độ lớn xấp xỉ:", "options": ["$3592\\text{ V/m}$", "$0\\text{ V/m}$", "$898\\text{ V/m}$", "$179{,}6\\text{ V/m}$"], "ans": 2, "solution": {"formula": "$E_M = \\dfrac{k|Q|}{r^2} \\quad (r > R)$", "steps": "Vì $r = 20\\text{ cm} > R = 10\\text{ cm}$ nên điểm $M$ nằm ngoài quả cầu; quả cầu tương đương điện tích điểm $Q$ đặt tại tâm:<br>$E_M = \\dfrac{8{,}98\\cdot 10^9 \\cdot 4{,}0\\cdot 10^{-9}}{0{,}20^2} = \\dfrac{35{,}92}{0{,}04} = 898\\text{ V/m}$.", "trap": "Đừng thay $R = 0{,}10\\text{ m}$ vào mẫu số (sẽ ra $3592\\text{ V/m}$, đó là điện trường ngay sát mặt ngoài quả cầu)."}}, {"id": 20, "ch": 1, "type": "cluster", "group": "G1", "context": "Cụm câu hỏi chung (Ch.1 — Quả cầu kim loại cô lập): Một quả cầu kim loại đặc bán kính $R = 10\\text{ cm}$ đặt trong không khí ($\\varepsilon = 1$), được tích điện đều $Q = 4{,}0\\text{ nC}$.", "q": "Điện thế tại tâm $O$ của quả cầu kim loại trên (chọn mốc điện thế ở vô cực) xấp xỉ:", "options": ["$3592\\text{ V}$", "$359\\text{ V}$", "$0\\text{ V}$", "$180\\text{ V}$"], "ans": 1, "solution": {"formula": "$V_{\\text{trong}} = V_{\\text{mặt}} = \\dfrac{kQ}{R} \\quad (r \\le R)$", "steps": "Bên trong vật dẫn cân bằng tĩnh điện, $E = 0$ nên điện thế không đổi và bằng điện thế trên mặt cầu:<br>$V_O = \\dfrac{8{,}98\\cdot 10^9 \\cdot 4{,}0\\cdot 10^{-9}}{0{,}10} = 359{,}2\\text{ V} \\approx 359\\text{ V}$.", "trap": "Bẫy rất hay gặp: thấy $E = 0$ bên trong quả cầu kim loại rồi suy nhầm $V = 0$! Chỉ đạo hàm của $V$ bằng $0$, còn $V = \\text{hằng số} = kQ/R$."}}, {"id": 21, "ch": 2, "type": "theory", "group": null, "context": null, "q": "Khi một vật dẫn ở trạng thái cân bằng tĩnh điện, khẳng định nào sau đây là **sai**?", "options": ["Điện tích tự do phân bố đều trong toàn bộ thể tích của vật dẫn.", "Vectơ cường độ điện trường tại mặt ngoài vật dẫn luôn vuông góc với bề mặt.", "Cường độ điện trường tại mọi điểm bên trong vật dẫn đều bằng $0$.", "Mọi điểm của vật dẫn (cả trong lòng và trên mặt) đều có cùng một điện thế."], "ans": 0, "solution": {"formula": "$\\vec{E}_{\\text{trong}} = \\vec{0},\\quad V = \\text{const},\\quad \\vec{E}_{\\text{mặt}} \\perp \\text{bề mặt}$", "steps": "Ở trạng thái cân bằng tĩnh điện, điện tích tự do không nằm trong lòng vật dẫn mà chỉ phân bố trên **bề mặt ngoài** của vật dẫn (tập trung nhiều hơn ở chỗ có độ cong lớn — mũi nhọn).", "trap": "Phân biệt vật dẫn (điện tích chỉ ở bề mặt, $E_{\\text{trong}} = 0$) với điện môi hoặc quả cầu tích điện đều theo thể tích."}}, {"id": 22, "ch": 2, "type": "theory", "group": null, "context": null, "q": "Trong hiện tượng điện hưởng toàn phần giữa hai vật dẫn (vật $A$ nằm hoàn toàn trong khoang rỗng của vỏ dẫn $B$):", "options": ["Vỏ dẫn $B$ không có tác dụng chắn tĩnh điện cho bên trong.", "Độ lớn điện tích cảm ứng trên mặt trong của $B$ luôn nhỏ hơn $|q_A|$.", "Độ lớn điện tích cảm ứng trên mặt trong của $B$ bằng đúng $|q_A|$ và trái dấu với $q_A$.", "Điện tích trên mặt ngoài của $B$ luôn bằng $0$."], "ans": 2, "solution": {"formula": "$\\oint_{(S)} \\vec{E}\\cdot d\\vec{S} = 0 \\implies q_A + q'_{\\text{trong}} = 0 \\implies q'_{\\text{trong}} = -q_A$", "steps": "Chọn mặt kín Gauss $(S)$ nằm hoàn toàn trong lớp kim loại của vỏ $B$. Vì $\\vec{E} = \\vec{0}$ trong vật dẫn nên điện thông bằng $0$, suy ra $q'_{\\text{trong}} = -q_A$.", "trap": "Nếu vỏ $B$ trung hòa điện thì mặt ngoài có $q'_{\\text{ngoài}} = +q_A$, còn nếu $B$ nối đất thì $q'_{\\text{ngoài}} = 0$."}}, {"id": 23, "ch": 2, "type": "theory", "group": null, "context": null, "q": "Khi ghép **nối tiếp** $n$ tụ điện có điện dung $C_1, C_2, \\dots, C_n$, đại lượng nào bằng nhau trên mọi tụ điện?", "options": ["Năng lượng $W$ tích trữ trong mỗi tụ.", "Cường độ điện trường $E$ trong mỗi tụ.", "Hiệu điện thế $U$ giữa hai bản mỗi tụ.", "Điện tích $Q$ trên mỗi tụ."], "ans": 3, "solution": {"formula": "$Q_1 = Q_2 = \\dots = Q_n = Q,\\qquad \\dfrac{1}{C} = \\sum_{i=1}^n \\dfrac{1}{C_i}$", "steps": "Khi mắc nối tiếp, do bảo toàn điện tích và hiện hưởng tĩnh điện, các tụ có cùng điện tích $Q$, còn tổng hiệu điện thế bằng $U = U_1 + \\dots + U_n$.", "trap": "Ngược lại, khi mắc **song song** thì hiệu điện thế $U$ bằng nhau và $C = \\sum C_i$."}}, {"id": 24, "ch": 2, "type": "theory", "group": null, "context": null, "q": "Trong hệ SI, đơn vị của mật độ năng lượng điện trường $w_e$ là:", "options": ["$\\mathrm{J/m^2}$", "$\\mathrm{J/m}$", "$\\mathrm{J/m^3}$", "$\\mathrm{V/m^2}$"], "ans": 2, "solution": {"formula": "$w_e = \\dfrac{dW_e}{dV} = \\dfrac{1}{2}\\varepsilon_0\\varepsilon E^2 = \\dfrac{ED}{2}$", "steps": "Mật độ năng lượng thể tích là năng lượng trên một đơn vị thể tích nên đơn vị là $\\mathrm{J/m^3}$.", "trap": "Không nhầm mật độ năng lượng ($\\mathrm{J/m^3}$) với vectơ Poynting/cường độ sóng ($\\mathrm{W/m^2}$) hay điện áp ($\\mathrm{V}$)."}}, {"id": 25, "ch": 2, "type": "formula", "group": null, "context": null, "q": "Điện dung của tụ điện cầu gồm hai mặt cầu đồng tâm bán kính $R_1 < R_2$, khoảng giữa chứa điện môi $\\varepsilon$ là:", "options": ["$C = 4\\pi\\varepsilon_0\\varepsilon\\dfrac{R_1 R_2}{R_2 - R_1}$", "$C = 4\\pi\\varepsilon_0\\varepsilon\\dfrac{R_2 - R_1}{R_1 R_2}$", "$C = 4\\pi\\varepsilon_0\\varepsilon(R_2 - R_1)$", "$C = \\dfrac{2\\pi\\varepsilon_0\\varepsilon l}{\\ln(R_2/R_1)}$"], "ans": 0, "solution": {"formula": "$C = \\dfrac{Q}{U} = 4\\pi\\varepsilon_0\\varepsilon\\dfrac{R_1 R_2}{R_2 - R_1}$", "steps": "Từ hiệu điện thế $U = \\dfrac{Q(R_2 - R_1)}{4\\pi\\varepsilon_0\\varepsilon R_1 R_2}$, lấy $C = Q/U$ thu được công thức tụ cầu 2 mặt.", "trap": "Kiểm tra giới hạn $R_2 \\to \\infty$: $C \\to 4\\pi\\varepsilon_0\\varepsilon R_1$ (tụ cầu cô lập). Phương án D là công thức **tụ trụ**."}}, {"id": 26, "ch": 2, "type": "formula", "group": null, "context": null, "q": "Điện dung của tụ điện trụ chiều dài $h$, bán kính trong $R_1$, bán kính ngoài $R_2$ ($R_1 < R_2$), chất điện môi $\\varepsilon$ là:", "options": ["$C = \\dfrac{2\\pi\\varepsilon_0\\varepsilon \\ln(R_2/R_1)}{h}$", "$C = \\dfrac{4\\pi\\varepsilon_0\\varepsilon h}{\\ln(R_2/R_1)}$", "$C = \\dfrac{\\varepsilon_0\\varepsilon h}{R_2 - R_1}$", "$C = \\dfrac{2\\pi\\varepsilon_0\\varepsilon h}{\\ln(R_2/R_1)}$"], "ans": 3, "solution": {"formula": "$C = \\dfrac{2\\pi\\varepsilon_0\\varepsilon h}{\\ln(R_2/R_1)}$", "steps": "Hiệu điện thế giữa hai bản trụ là $U = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon}\\ln\\dfrac{R_2}{R_1}$ với $Q = \\lambda h$, suy ra $C = Q/U = \\dfrac{2\\pi\\varepsilon_0\\varepsilon h}{\\ln(R_2/R_1)}$.", "trap": "Hay nhầm hệ số $2\\pi$ thành $4\\pi$ (của tụ cầu) hoặc đảo ngược $\\ln(R_2/R_1)$ lên tử số."}}, {"id": 27, "ch": 2, "type": "formula", "group": null, "context": null, "q": "Một tụ điện phẳng có hai bản mang điện tích $\\pm Q$, điện trường giữa hai bản là $E$, năng lượng tụ là $W$ và khoảng cách hai bản là $d$. Độ lớn lực hút tĩnh điện giữa hai bản tụ bằng:", "options": ["$F = \\dfrac{2W}{d}$", "$F = \\dfrac{W}{d} = \\dfrac{1}{2}QE$", "$F = \\dfrac{1}{2}Qd$", "$F = QE$"], "ans": 1, "solution": {"formula": "$F = \\dfrac{W}{d} = \\dfrac{1}{2}QE = \\dfrac{\\sigma^2 S}{2\\varepsilon_0\\varepsilon}$", "steps": "Mỗi bản tụ chỉ chịu lực do điện trường của bản **kia** ($E_1 = E/2$) gây ra, nên $F = Q\\cdot (E/2) = \\frac{1}{2}QE$. Mặt khác $W = \\frac{1}{2}QU = \\frac{1}{2}QEd \\implies F = W/d$.", "trap": "Bẫy rất nổi tiếng: dùng $F = QE$ sẽ gấp đôi giá trị đúng vì vô tình tính cả điện trường của chính bản đó tự tác dụng lên nó!"}}, {"id": 28, "ch": 2, "type": "calc", "group": null, "context": null, "q": "Một tụ điện phẳng không khí ($\\varepsilon = 1$) có diện tích mỗi bản $S = 200\\text{ cm}^2$, khoảng cách hai bản $d = 2{,}0\\text{ mm}$. Điện dung của tụ xấp xỉ:", "options": ["$44{,}3\\text{ pF}$", "$88{,}6\\text{ pF}$", "$8{,}86\\text{ pF}$", "$177{,}2\\text{ pF}$"], "ans": 1, "solution": {"formula": "$C = \\dfrac{\\varepsilon_0\\varepsilon S}{d}$", "steps": "Đổi SI: $S = 200\\text{ cm}^2 = 200\\cdot 10^{-4}\\text{ m}^2 = 0{,}02\\text{ m}^2$; $d = 2{,}0\\cdot 10^{-3}\\text{ m}$.<br>$C = \\dfrac{8{,}86\\cdot 10^{-12}\\cdot 1 \\cdot 0{,}02}{0{,}002} = 8{,}86\\cdot 10^{-11}\\text{ F} = 88{,}6\\text{ pF}$.", "trap": "Rất dễ quên đổi $\\mathrm{cm^2 \\to m^2}$ là nhân $10^{-4}$ (không phải $10^{-2}$)."}}, {"id": 29, "ch": 2, "type": "calc", "group": null, "context": null, "q": "Ba tụ điện $C_1 = 6\\ \\mu\\text{F}$, $C_2 = 3\\ \\mu\\text{F}$, $C_3 = 2\\ \\mu\\text{F}$ mắc **nối tiếp** nhau. Điện dung tương đương của bộ tụ là:", "options": ["$11{,}0\\ \\mu\\text{F}$", "$0{,}5\\ \\mu\\text{F}$", "$1{,}0\\ \\mu\\text{F}$", "$2{,}0\\ \\mu\\text{F}$"], "ans": 2, "solution": {"formula": "$\\dfrac{1}{C} = \\dfrac{1}{C_1} + \\dfrac{1}{C_2} + \\dfrac{1}{C_3}$", "steps": "$\\dfrac{1}{C} = \\dfrac{1}{6} + \\dfrac{1}{3} + \\dfrac{1}{2} = \\dfrac{1 + 2 + 3}{6} = 1 \\implies C = 1{,}0\\ \\mu\\text{F}$.", "trap": "Nhầm công thức ghép tụ với ghép điện trở: tụ nối tiếp cộng nghịch đảo, tụ song song cộng trực tiếp ($11\\ \\mu\\text{F}$)."}}, {"id": 30, "ch": 2, "type": "calc", "group": null, "context": null, "q": "Một tụ điện có điện dung $C = 4{,}0\\ \\mu\\text{F}$ được tích điện đến hiệu điện thế $U = 250\\text{ V}$. Năng lượng điện trường tích trữ trong tụ là:", "options": ["$0{,}250\\text{ J}$", "$0{,}500\\text{ mJ}$", "$0{,}125\\text{ J}$", "$1{,}00\\text{ mJ}$"], "ans": 2, "solution": {"formula": "$W = \\dfrac{1}{2}CU^2$", "steps": "Đổi SI: $C = 4{,}0\\cdot 10^{-6}\\text{ F}$.<br>$W = \\dfrac{1}{2}\\cdot 4{,}0\\cdot 10^{-6}\\cdot 250^2 = 2{,}0\\cdot 10^{-6}\\cdot 62500 = 0{,}125\\text{ J}$.", "trap": "Quên hệ số $\\frac{1}{2}$ sẽ ra $0{,}250\\text{ J}$; quên bình phương $U$ sẽ ra $0{,}5\\text{ mJ}$."}}, {"id": 31, "ch": 2, "type": "calc", "group": null, "context": null, "q": "Một electron (khối lượng $m_e = 9{,}11\\cdot 10^{-31}\\text{ kg}$, $|e| = 1{,}60\\cdot 10^{-19}\\text{ C}$) đứng yên được tăng tốc qua hiệu điện thế $U = 100\\text{ V}$. Vận tốc cực đại của electron thu được xấp xỉ:", "options": ["$5{,}93\\cdot 10^6\\text{ m/s}$", "$4{,}19\\cdot 10^6\\text{ m/s}$", "$1{,}87\\cdot 10^6\\text{ m/s}$", "$3{,}51\\cdot 10^{13}\\text{ m/s}$"], "ans": 0, "solution": {"formula": "$\\dfrac{1}{2}m_e v^2 = |e|U \\implies v = \\sqrt{\\dfrac{2|e|U}{m_e}}$", "steps": "$v = \\sqrt{\\dfrac{2 \\cdot 1{,}60\\cdot 10^{-19} \\cdot 100}{9{,}11\\cdot 10^{-31}}} = \\sqrt{3{,}5126\\cdot 10^{13}} \\approx 5{,}93\\cdot 10^6\\text{ m/s}$.", "trap": "Quên khai căn sẽ ra $3{,}51\\cdot 10^{13}$; quên hệ số $2$ dưới căn sẽ ra $4{,}19\\cdot 10^6\\text{ m/s}$."}}, {"id": 32, "ch": 2, "type": "calc", "group": null, "context": null, "q": "Một tụ điện phẳng không khí ($\\varepsilon = 1$) có điện dung $C = 50\\text{ pF}$ được nạp đến hiệu điện thế $U = 200\\text{ V}$, khoảng cách hai bản là $d = 2{,}0\\text{ mm}$. Lực hút giữa hai bản tụ bằng:", "options": ["$2{,}5\\cdot 10^{-4}\\text{ N}$", "$1{,}0\\cdot 10^{-3}\\text{ N}$", "$5{,}0\\cdot 10^{-4}\\text{ N}$", "$1{,}0\\cdot 10^{-4}\\text{ N}$"], "ans": 2, "solution": {"formula": "$W = \\dfrac{1}{2}CU^2,\\qquad F = \\dfrac{W}{d}$", "steps": "Đổi SI: $C = 50\\cdot 10^{-12}\\text{ F}$, $d = 2{,}0\\cdot 10^{-3}\\text{ m}$.<br>$W = \\dfrac{1}{2}\\cdot 50\\cdot 10^{-12}\\cdot 200^2 = 1{,}0\\cdot 10^{-6}\\text{ J}$.<br>$F = \\dfrac{1{,}0\\cdot 10^{-6}}{2{,}0\\cdot 10^{-3}} = 5{,}0\\cdot 10^{-4}\\text{ N}$.", "trap": "Quên $\\frac{1}{2}$ trong $W$ (tức lấy $CU^2/d$) sẽ ra $1{,}0\\cdot 10^{-3}\\text{ N}$."}}, {"id": 33, "ch": 2, "type": "calc", "group": null, "context": null, "q": "Một tụ điện cầu cô lập trong không khí ($\\varepsilon = 1$) có bán kính $R = 9{,}0\\text{ cm}$. Điện dung của tụ cầu này xấp xỉ:", "options": ["$100\\text{ pF}$", "$1{,}0\\text{ pF}$", "$5{,}0\\text{ pF}$", "$10\\text{ pF}$"], "ans": 3, "solution": {"formula": "$C = 4\\pi\\varepsilon_0 R = \\dfrac{R}{k}$", "steps": "Đổi SI: $R = 0{,}09\\text{ m}$.<br>$C = 4 \\cdot 3{,}14 \\cdot 8{,}86\\cdot 10^{-12} \\cdot 0{,}09 \\approx 1{,}00\\cdot 10^{-11}\\text{ F} = 10\\text{ pF}$.", "trap": "Có thể nhớ mẹo nhanh: $R/k = 0{,}09/(9\\cdot 10^9) = 10^{-11}\\text{ F} = 10\\text{ pF}$."}}, {"id": 34, "ch": 2, "type": "cluster", "group": "G2", "context": "Cụm câu hỏi chung (Ch.2 — Mô phỏng Câu 11–12 đề 20251): Một tụ điện phẳng có môi trường điện môi $\\varepsilon = 5{,}00$, khoảng cách giữa hai bản tụ $d = 1{,}00\\text{ mm}$, mật độ điện tích mặt trên bản tụ $\\sigma = 12{,}0\\text{ nC/m}^2$.", "q": "Hiệu điện thế $U$ giữa hai bản tụ điện phẳng trên xấp xỉ:", "options": ["$0{,}12\\text{ V}$", "$0{,}27\\text{ V}$", "$1{,}35\\text{ V}$", "$2{,}7\\text{ V}$"], "ans": 1, "solution": {"formula": "$E = \\dfrac{\\sigma}{\\varepsilon_0\\varepsilon},\\qquad U = Ed = \\dfrac{\\sigma d}{\\varepsilon_0\\varepsilon}$", "steps": "Đổi SI: $\\sigma = 12{,}0\\cdot 10^{-9}\\text{ C/m}^2$; $d = 1{,}00\\cdot 10^{-3}\\text{ m}$.<br>$U = \\dfrac{12{,}0\\cdot 10^{-9} \\cdot 1{,}00\\cdot 10^{-3}}{8{,}86\\cdot 10^{-12} \\cdot 5{,}00} = \\dfrac{12{,}0}{44{,}3} \\approx 0{,}271\\text{ V} \\approx 0{,}27\\text{ V}$.", "trap": "Câu 11 đề 20251: quên đổi `mm` → `m` sẽ ra $271\\text{ V}$; nhầm lũy thừa $10$ ra $2{,}7\\text{ V}$; quên chia $\\varepsilon = 5$ ra $1{,}35\\text{ V}$."}}, {"id": 35, "ch": 2, "type": "cluster", "group": "G2", "context": "Cụm câu hỏi chung (Ch.2 — Mô phỏng Câu 11–12 đề 20251): Một tụ điện phẳng có môi trường điện môi $\\varepsilon = 5{,}00$, khoảng cách giữa hai bản tụ $d = 1{,}00\\text{ mm}$, mật độ điện tích mặt trên bản tụ $\\sigma = 12{,}0\\text{ nC/m}^2$.", "q": "Mật độ năng lượng điện trường $w_e$ bên trong lòng tụ điện trên xấp xỉ:", "options": ["$0{,}33\\cdot 10^{-6}\\text{ J/m}^3$", "$8{,}13\\cdot 10^{-6}\\text{ J/m}^3$", "$3{,}25\\cdot 10^{-6}\\text{ J/m}^3$", "$1{,}63\\cdot 10^{-6}\\text{ J/m}^3$"], "ans": 3, "solution": {"formula": "$w_e = \\dfrac{1}{2}\\varepsilon_0\\varepsilon E^2 = \\dfrac{\\sigma^2}{2\\varepsilon_0\\varepsilon}$", "steps": "Tính $E = \\dfrac{\\sigma}{\\varepsilon_0\\varepsilon} = \\dfrac{12{,}0\\cdot 10^{-9}}{8{,}86\\cdot 10^{-12}\\cdot 5} \\approx 270{,}88\\text{ V/m}$.<br>$w_e = \\dfrac{1}{2}\\cdot 8{,}86\\cdot 10^{-12}\\cdot 5 \\cdot (270{,}88)^2 \\approx 1{,}625\\cdot 10^{-6}\\text{ J/m}^3 \\approx 1{,}63\\cdot 10^{-6}\\text{ J/m}^3$.", "trap": "Quên hệ số $\\frac{1}{2}$ sẽ ra $3{,}25\\cdot 10^{-6}\\text{ J/m}^3$; quên chia $\\varepsilon = 5$ trong $\\sigma^2/(2\\varepsilon_0\\varepsilon)$ sẽ ra $8{,}13\\cdot 10^{-6}\\text{ J/m}^3$."}}, {"id": 36, "ch": 3, "type": "theory", "group": null, "context": null, "q": "Trong môi trường điện môi đồng chất đẳng hướng, mối liên hệ giữa vectơ cảm ứng điện $\\vec{D}$, cường độ điện trường $\\vec{E}$ và vectơ phân cực điện môi $\\vec{P}$ là:", "options": ["$\\vec{D} = \\varepsilon_0\\varepsilon\\vec{P}$", "$\\vec{D} = \\varepsilon_0\\vec{E} - \\vec{P}$", "$\\vec{D} = \\vec{E} + \\varepsilon_0\\vec{P}$", "$\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$"], "ans": 3, "solution": {"formula": "$\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon_0(1 + \\chi)\\vec{E} = \\varepsilon_0\\varepsilon\\vec{E}$", "steps": "Vectơ phân cực $\\vec{P} = \\chi\\varepsilon_0\\vec{E}$ cùng chiều $\\vec{E}$ trong điện môi đẳng hướng, do đó $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon_0\\varepsilon\\vec{E}$.", "trap": "Đừng nhầm dấu trừ (chỉ xuất hiện khi viết $\\varepsilon_0\\vec{E} = \\vec{D} - \\vec{P}$)."}}, {"id": 37, "ch": 3, "type": "theory", "group": null, "context": null, "q": "Trong định lý Ostrogradski–Gauss viết cho vectơ cảm ứng điện $\\vec{D}$: $\\oint_{(S)} \\vec{D}\\cdot d\\vec{S} = \\sum q_i$, các điện tích $q_i$ ở vế phải là:", "options": ["Chỉ các điện tích liên kết xuất hiện trên mặt điện môi.", "Tổng cả điện tích tự do và điện tích liên kết trong $(S)$.", "Chỉ các điện tích **tự do** nằm trong mặt kín $(S)$.", "Các điện tích nằm ngoài mặt kín $(S)$."], "ans": 2, "solution": {"formula": "$\\oint_{(S)} \\vec{D}\\cdot d\\vec{S} = \\sum q_{\\text{tự do}}$", "steps": "Việc đưa vào vectơ $\\vec{D}$ giúp loại bỏ ảnh hưởng tường minh của điện tích liên kết; vế phải chỉ tính tổng đại số các điện tích **tự do** bên trong $(S)$.", "trap": "Ngược lại, nếu viết Gauss cho $\\vec{E}$ trong điện môi thì vế phải là $(q_{\\text{tự do}} + q_{\\text{liên kết}})/\\varepsilon_0$."}}, {"id": 38, "ch": 3, "type": "theory", "group": null, "context": null, "q": "Một tụ điện phẳng không khí được nạp điện rồi **ngắt khỏi nguồn**. Sau đó ta lấp đầy khoảng giữa hai bản bằng chất điện môi có hằng số điện môi $\\varepsilon > 1$. Khẳng định nào đúng?", "options": ["$Q$ không đổi, $C$ tăng $\\varepsilon$ lần, $U$ và $E$ giảm $\\varepsilon$ lần, $W$ giảm $\\varepsilon$ lần.", "$U$ không đổi, $C$ tăng $\\varepsilon$ lần, $Q$ tăng $\\varepsilon$ lần, $W$ tăng $\\varepsilon$ lần.", "$Q, U, E$ đều không đổi, chỉ $C$ tăng $\\varepsilon$ lần.", "$C$ giảm $\\varepsilon$ lần, $U$ tăng $\\varepsilon$ lần."], "ans": 0, "solution": {"formula": "$Q = \\text{const},\\; C' = \\varepsilon C,\\; U' = \\dfrac{Q}{C'} = \\dfrac{U}{\\varepsilon},\\; W' = \\dfrac{Q^2}{2C'} = \\dfrac{W}{\\varepsilon}$", "steps": "Khi ngắt nguồn, điện tích $Q$ được bảo toàn. Vì $C$ tăng $\\varepsilon$ lần nên $U = Q/C$, $E = U/d$ và năng lượng $W = Q^2/(2C)$ đều giảm $\\varepsilon$ lần.", "trap": "Nhớ cặp đối lập: **Ngắt nguồn → $Q$ không đổi** ($W$ giảm); **Nối nguồn → $U$ không đổi** ($W$ tăng)."}}, {"id": 39, "ch": 3, "type": "theory", "group": null, "context": null, "q": "Mối liên hệ giữa hằng số điện môi $\\varepsilon$ và độ cảm điện môi $\\chi$ (hay hệ số phân cực điện môi) là:", "options": ["$\\varepsilon = \\chi$", "$\\varepsilon = 1 - \\chi$", "$\\varepsilon = \\varepsilon_0(1 + \\chi)$", "$\\varepsilon = 1 + \\chi$"], "ans": 3, "solution": {"formula": "$\\varepsilon = 1 + \\chi \\quad (\\chi \\ge 0)$", "steps": "Từ $\\vec{P} = \\chi\\varepsilon_0\\vec{E}$ và $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon_0(1 + \\chi)\\vec{E} = \\varepsilon_0\\varepsilon\\vec{E}$, suy ra $\\varepsilon = 1 + \\chi$.", "trap": "Trong chân không $\\chi = 0 \\implies \\varepsilon = 1$; trong mọi điện môi $\\chi > 0 \\implies \\varepsilon > 1$."}}, {"id": 40, "ch": 3, "type": "formula", "group": null, "context": null, "q": "Một tụ điện phẳng diện tích bản $S$, khoảng cách hai bản $d$, giữa hai bản đặt một tấm điện môi có hằng số điện môi $\\varepsilon$ và bề dày $d'$ ($d' < d$) song song hai bản. Điện dung của tụ là:", "options": ["$C' = \\dfrac{\\varepsilon_0\\varepsilon S}{\\varepsilon d + (1 - \\varepsilon)d'}$", "$C' = \\dfrac{\\varepsilon_0 S}{d + \\varepsilon d'}$", "$C' = \\dfrac{\\varepsilon_0\\varepsilon S}{d - d'}$", "$C' = \\dfrac{\\varepsilon_0\\varepsilon S}{d + (\\varepsilon - 1)d'}$"], "ans": 0, "solution": {"formula": "$\\dfrac{1}{C'} = \\dfrac{d - d'}{\\varepsilon_0 S} + \\dfrac{d'}{\\varepsilon_0\\varepsilon S} = \\dfrac{\\varepsilon(d-d') + d'}{\\varepsilon_0\\varepsilon S} \\implies C' = \\dfrac{\\varepsilon_0\\varepsilon S}{\\varepsilon d + (1 - \\varepsilon)d'}$", "steps": "Tụ tương đương $2$ tụ mắc nối tiếp: lớp không khí dày $(d - d')$ và lớp điện môi dày $d'$. Nghịch đảo tổng cho đúng công thức $C'$.", "trap": "Thử nhanh $d' = d$ (lấp kín): mẫu còn $d$, ra $C' = \\varepsilon_0\\varepsilon S/d$ (đúng); thử $d' = 0$: ra $\\varepsilon_0 S/d$ (đúng)."}}, {"id": 41, "ch": 3, "type": "formula", "group": null, "context": null, "q": "Độ lớn mật độ điện tích liên kết $\\sigma'$ xuất hiện trên mặt điện môi áp sát bản tụ mang mật độ điện tích tự do $\\sigma$ là:", "options": ["$\\sigma' = \\dfrac{\\sigma}{\\varepsilon}$", "$\\sigma' = \\dfrac{\\varepsilon - 1}{\\varepsilon}\\sigma$", "$\\sigma' = (\\varepsilon - 1)\\sigma$", "$\\sigma' = \\varepsilon\\sigma$"], "ans": 1, "solution": {"formula": "$\\sigma' = P_n = \\chi\\varepsilon_0 E = (\\varepsilon - 1)\\varepsilon_0\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon} = \\dfrac{\\varepsilon - 1}{\\varepsilon}\\sigma$", "steps": "Do $D = \\sigma$ và $E = D/(\\varepsilon_0\\varepsilon) = \\sigma/(\\varepsilon_0\\varepsilon)$, thay vào $\\sigma' = (\\varepsilon - 1)\\varepsilon_0 E$ rút gọn $\\varepsilon_0$.", "trap": "Dễ nhầm sang $(\\varepsilon - 1)\\sigma$ (chỉ đúng nếu giữ cố định $E$, không phải giữ cố định $\\sigma$)."}}, {"id": 42, "ch": 3, "type": "calc", "group": null, "context": null, "q": "Một tụ điện phẳng có $C_0 = 20\\text{ pF}$ vẫn **được nối liên tục** với nguồn hiệu điện thế $U = 100\\text{ V}$. Khi lấp đầy lòng tụ bằng điện môi có $\\varepsilon = 4$, năng lượng của tụ tăng thêm một lượng bằng:", "options": ["$3{,}0\\cdot 10^{-7}\\text{ J}$", "$1{,}0\\cdot 10^{-7}\\text{ J}$", "$0{,}75\\cdot 10^{-7}\\text{ J}$", "$4{,}0\\cdot 10^{-7}\\text{ J}$"], "ans": 0, "solution": {"formula": "$\\Delta W = W' - W_0 = \\dfrac{1}{2}(\\varepsilon - 1)C_0 U^2$", "steps": "Nối nguồn nên $U = 100\\text{ V}$ không đổi. Ban đầu $W_0 = \\frac{1}{2}\\cdot 20\\cdot 10^{-12}\\cdot 100^2 = 1{,}0\\cdot 10^{-7}\\text{ J}$.<br>Sau khi đổ điện môi: $W' = 4W_0 = 4{,}0\\cdot 10^{-7}\\text{ J} \\implies \\Delta W = 4{,}0\\cdot 10^{-7} - 1{,}0\\cdot 10^{-7} = 3{,}0\\cdot 10^{-7}\\text{ J}$.", "trap": "Cẩn thận đọc đề hỏi **tăng thêm một lượng** ($\\Delta W = W' - W_0$), không phải năng lượng lúc sau ($4{,}0\\cdot 10^{-7}\\text{ J}$)."}}, {"id": 43, "ch": 3, "type": "calc", "group": null, "context": null, "q": "Giữa hai bản tụ phẳng có điện môi $\\varepsilon = 5$, mật độ điện tích tự do trên bản tụ là $\\sigma = 10{,}0\\text{ nC/m}^2$. Độ lớn mật độ điện tích liên kết $\\sigma'$ trên bề mặt điện môi là:", "options": ["$8{,}0\\text{ nC/m}^2$", "$40{,}0\\text{ nC/m}^2$", "$5{,}0\\text{ nC/m}^2$", "$2{,}0\\text{ nC/m}^2$"], "ans": 0, "solution": {"formula": "$\\sigma' = \\dfrac{\\varepsilon - 1}{\\varepsilon}\\sigma$", "steps": "$\\sigma' = \\dfrac{5 - 1}{5}\\cdot 10{,}0 = \\dfrac{4}{5}\\cdot 10{,}0 = 8{,}0\\text{ nC/m}^2$.", "trap": "Đừng nhầm với mật độ hiệu dụng $\\sigma - \\sigma' = \\sigma/\\varepsilon = 2{,}0\\text{ nC/m}^2$."}}, {"id": 44, "ch": 3, "type": "calc", "group": null, "context": null, "q": "Một tụ điện phẳng không khí ($\\varepsilon = 1$) có khoảng cách hai bản $d = 4{,}0\\text{ mm}$ và điện dung $C_0 = 20\\text{ pF}$. Người ta chèn vào giữa hai bản một tấm điện môi có $\\varepsilon = 3$, bề dày $d' = 2{,}0\\text{ mm}$ song song hai bản. Điện dung mới $C'$ của tụ bằng:", "options": ["$60\\text{ pF}$", "$15\\text{ pF}$", "$30\\text{ pF}$", "$40\\text{ pF}$"], "ans": 2, "solution": {"formula": "$C' = \\dfrac{\\varepsilon d}{\\varepsilon d + (1 - \\varepsilon)d'} C_0$", "steps": "$C' = \\dfrac{3\\cdot 4}{3\\cdot 4 + (1 - 3)\\cdot 2}\\cdot 20 = \\dfrac{12}{12 - 4}\\cdot 20 = \\dfrac{12}{8}\\cdot 20 = 30\\text{ pF}$.", "trap": "Chèn điện môi dày một nửa $d$ không làm $C'$ tăng đúng $3$ lần ($60\\text{ pF}$), mà chỉ tăng lên $1{,}5$ lần ($30\\text{ pF}$)."}}, {"id": 45, "ch": 3, "type": "calc", "group": null, "context": null, "q": "Đặt một tấm điện môi $\\varepsilon = 4$ vào điện trường đều bên trong một tụ điện phẳng có cường độ điện trường $E = 2{,}0\\cdot 10^4\\text{ V/m}$. Độ lớn vectơ cảm ứng điện $D$ trong lòng điện môi xấp xỉ:", "options": ["$7{,}09\\cdot 10^{-7}\\text{ C/m}^2$", "$2{,}84\\cdot 10^{-6}\\text{ C/m}^2$", "$1{,}77\\cdot 10^{-7}\\text{ C/m}^2$", "$5{,}32\\cdot 10^{-7}\\text{ C/m}^2$"], "ans": 0, "solution": {"formula": "$D = \\varepsilon_0\\varepsilon E$", "steps": "$D = 8{,}86\\cdot 10^{-12} \\cdot 4 \\cdot 2{,}0\\cdot 10^4 = 7{,}088\\cdot 10^{-7}\\text{ C/m}^2 \\approx 7{,}09\\cdot 10^{-7}\\text{ C/m}^2$.", "trap": "$1{,}77\\cdot 10^{-7}$ là $\\varepsilon_0 E$ (quên $\\varepsilon$), còn $5{,}32\\cdot 10^{-7}$ là độ lớn vectơ phân cực $P = (\\varepsilon - 1)\\varepsilon_0 E$."}}, {"id": 46, "ch": 4, "type": "theory", "group": null, "context": null, "q": "Trong hệ đơn vị SI, cặp đơn vị đúng của cảm ứng từ $B$ và cường độ từ trường $H$ lần lượt là:", "options": ["$\\mathrm{H}$ và $\\mathrm{T}$", "$\\mathrm{Wb}$ và $\\mathrm{A/m}$", "$\\mathrm{T}$ và $\\mathrm{A/m}$", "$\\mathrm{T}$ và $\\mathrm{V/m}$"], "ans": 2, "solution": {"formula": "$\\vec{B} = \\mu_0\\mu\\vec{H},\\qquad [B] = \\mathrm{T},\\quad [H] = \\mathrm{A/m}$", "steps": "Cảm ứng từ $B$ đo bằng Tesla ($\\mathrm{T}$); cường độ từ trường $H$ đo bằng ampe trên mét ($\\mathrm{A/m}$).", "trap": "Không nhầm với $\\mathrm{Wb}$ (từ thông $\\Phi$), $\\mathrm{H}$ (độ tự cảm $L$), hay $\\mathrm{V/m}$ (cường độ điện trường $E$)."}}, {"id": 47, "ch": 4, "type": "theory", "group": null, "context": null, "q": "Phát biểu nào sau đây đúng về lực Lorentz $\\vec{F}_L = q(\\vec{v} \\times \\vec{B})$ tác dụng lên hạt mang điện chuyển động trong từ trường đều?", "options": ["Công của lực Lorentz luôn bằng $0$ nên động năng của hạt không đổi.", "Lực Lorentz có thể làm thay đổi độ lớn vận tốc của hạt.", "Khi hạt bay song song với $\\vec{B}$ thì lực Lorentz đạt giá trị cực đại.", "Lực Lorentz luôn cùng chiều với vectơ cảm ứng từ $\\vec{B}$."], "ans": 0, "solution": {"formula": "$\\vec{F}_L \\perp \\vec{v} \\implies dA = \\vec{F}_L \\cdot \\vec{v}\\,dt = 0$", "steps": "Vì tích có hướng $\\vec{v} \\times \\vec{B}$ luôn vuông góc với $\\vec{v}$, lực Lorentz chỉ làm đổi **hướng** vận tốc chứ không sinh công và không đổi tốc độ hạt.", "trap": "Khi hạt bay song song với $\\vec{B}$ ($\\alpha = 0$ hoặc $\\pi$), lực Lorentz bằng $0$, không phải cực đại."}}, {"id": 48, "ch": 4, "type": "theory", "group": null, "context": null, "q": "Đường sức từ (cảm ứng từ $\\vec{B}$) có tính chất cơ bản nào sau đây?", "options": ["Bắt đầu từ cực từ Bắc và kết thúc ở cực từ Nam trong cả ngoài lẫn trong nam châm.", "Là những đường cong khép kín, không có điểm đầu và không có điểm cuối.", "Có thể cắt nhau tại những điểm có từ trường rất mạnh.", "Luôn vuông góc với các dòng điện mà nó bao quanh."], "ans": 1, "solution": {"formula": "$\\oint_{(S)} \\vec{B}\\cdot d\\vec{S} = 0 \\iff \\operatorname{div}\\vec{B} = 0$", "steps": "Trong tự nhiên không tồn tại từ tích cô lập (đơn cực từ), nên đường sức từ luôn là những đường cong kín (từ trường là trường xoáy).", "trap": "Bên ngoài nam châm đường sức đi từ Bắc sang Nam, nhưng bên trong nam châm đi từ Nam về Bắc để tạo thành vòng kín."}}, {"id": 49, "ch": 4, "type": "theory", "group": null, "context": null, "q": "Theo định lý Ampère về dòng điện toàn phần trong từ trường dừng, lưu số của vectơ cường độ từ trường $\\vec{H}$ dọc theo đường cong kín $(C)$ bằng:", "options": ["$\\mu_0 \\sum I_k$.", "$\\sum I_k / \\mu_0$.", "Luôn bằng $0$.", "$\\sum I_k$ (tổng đại số các dòng điện xuyên qua diện tích giới hạn bởi $(C)$)."], "ans": 3, "solution": {"formula": "$\\oint_{(C)} \\vec{H}\\cdot d\\vec{l} = \\sum I_k \\qquad \\left(\\text{còn } \\oint_{(C)} \\vec{B}\\cdot d\\vec{l} = \\mu_0\\mu \\sum I_k\\right)$", "steps": "Viết theo $\\vec{H}$ thì vế phải **không** có hằng số $\\mu_0$; chỉ khi viết theo $\\vec{B}$ mới nhân $\\mu_0\\mu$.", "trap": "Lỗi kinh điển: lẫn lộn hệ số $\\mu_0$ giữa định lý Ampère cho $\\vec{H}$ và cho $\\vec{B}$."}}, {"id": 50, "ch": 4, "type": "theory", "group": null, "context": null, "q": "Hai dây dẫn thẳng dài song song mang dòng điện **cùng chiều** đặt trong không khí sẽ:", "options": ["Hút nhau.", "Đẩy nhau.", "Đẩy nhau rồi hút nhau tuần hoàn.", "Không tương tác lực với nhau."], "ans": 0, "solution": {"formula": "$F = \\dfrac{\\mu_0 I_1 I_2 l}{2\\pi d}$", "steps": "Áp dụng quy tắc nắm bàn tay phải xác định $\\vec{B}_1$ tại dây 2, sau đó quy tắc bàn tay trái xác định lực từ $\\vec{F}_{12}$ hướng về phía dây 1 — hai dòng cùng chiều thì **hút nhau**.", "trap": "Ghi nhớ đối lập với điện tích: điện tích cùng dấu đẩy nhau, nhưng dòng điện song song **cùng chiều hút nhau**."}}, {"id": 51, "ch": 4, "type": "formula", "group": null, "context": null, "q": "Một dòng điện $I$ chạy qua một dây dẫn đặc hình trụ dài vô hạn, bán kính tiết diện thẳng $R$. Dòng điện phân bố đều trên tiết diện dây. Cường độ từ trường $H$ tại điểm $M$ **bên trong dây**, cách trục khoảng $r = R/4$ là:", "options": ["$H = \\dfrac{I}{8\\pi R}$", "$H = \\dfrac{I}{8\\pi R^2}$", "$H = \\dfrac{I}{16\\pi R}$", "$H = \\dfrac{I}{2\\pi R}$"], "ans": 0, "solution": {"formula": "$H = \\dfrac{Ir}{2\\pi R^2} \\quad (r < R)$", "steps": "Áp dụng định lý Ampère cho đường tròn bán kính $r < R$: $H\\cdot 2\\pi r = I\\dfrac{\\pi r^2}{\\pi R^2} \\implies H = \\dfrac{Ir}{2\\pi R^2}$.<br>Thay $r = R/4$: $H = \\dfrac{I(R/4)}{2\\pi R^2} = \\dfrac{I}{8\\pi R}$.", "trap": "Câu 8 đề 20251: bẫy cực hay nhầm sang công thức **ngoài dây** $H = \\dfrac{I}{2\\pi r}$ (thay $r=R/4$ sẽ ra $\\dfrac{2I}{\\pi R}$ hoặc sai thành $\\dfrac{I}{2\\pi R}$)."}}, {"id": 52, "ch": 4, "type": "formula", "group": null, "context": null, "q": "Cảm ứng từ tại tâm của một **nửa** vòng dây tròn bán kính $R$ mang dòng điện $I$ trong môi trường độ từ thẩm $\\mu$ là:", "options": ["$B = \\dfrac{\\mu_0\\mu I}{2R}$", "$B = \\dfrac{\\mu_0\\mu I}{4R}$", "$B = \\dfrac{\\mu_0\\mu I}{2\\pi R}$", "$B = \\dfrac{\\mu_0\\mu I}{4\\pi R}$"], "ans": 1, "solution": {"formula": "$B_{\\text{vòng}} = \\dfrac{\\mu_0\\mu I}{2R} \\implies B_{\\text{nửa vòng}} = \\dfrac{1}{2}B_{\\text{vòng}} = \\dfrac{\\mu_0\\mu I}{4R}$", "steps": "Tâm vòng dây tròn đầy đủ cho $\\mu_0\\mu I/(2R)$; nửa vòng dây chỉ bằng một nửa nên mẫu số là $4R$.", "trap": "Không lẫn chữ $\\pi$ vào mẫu số của vòng dây tròn (có $\\pi$ là của dây thẳng vô hạn)."}}, {"id": 53, "ch": 4, "type": "formula", "group": null, "context": null, "q": "Một đoạn dây dẫn thẳng mang dòng điện $I$, nhìn từ điểm $A$ cách đường thẳng chứa dây khoảng $r$ dưới hai góc $\\theta_1, \\theta_2$ (hợp bởi hai đầu đoạn dây và hướng dòng điện). Độ lớn cường độ từ trường $H$ tại $A$ là:", "options": ["$H = \\dfrac{I(\\cos\\theta_1 - \\cos\\theta_2)}{4\\pi r}$", "$H = \\dfrac{I(\\cos\\theta_1 + \\cos\\theta_2)}{4\\pi r}$", "$H = \\dfrac{I(\\cos\\theta_1 - \\cos\\theta_2)}{2\\pi r}$", "$H = \\dfrac{I(\\sin\\theta_1 - \\sin\\theta_2)}{4\\pi r}$"], "ans": 0, "solution": {"formula": "$H = \\dfrac{I(\\cos\\theta_1 - \\cos\\theta_2)}{4\\pi r}$", "steps": "Với dây dài vô hạn thì $\\theta_1 \\to 0$ ($\\cos\\theta_1 = 1$) và $\\theta_2 \\to \\pi$ ($\\cos\\theta_2 = -1$), cho $\\cos\\theta_1 - \\cos\\theta_2 = 2 \\implies H = \\dfrac{I}{2\\pi r}$.", "trap": "Mẹo tự kiểm tra: thay $\\theta_1 = 0, \\theta_2 = \\pi$ vào đáp án A ra đúng $I/(2\\pi r)$; thay vào phương án B bị bằng $0$ (sai)."}}, {"id": 54, "ch": 4, "type": "formula", "group": null, "context": null, "q": "Một hạt mang điện $q$ bay vào từ trường đều $B$ với vận tốc $v$ hợp với vectơ $\\vec{B}$ góc nhọn $\\alpha$. Hạt chuyển động theo quỹ đạo đường xoắn ốc có bước xoắn $h$ bằng:", "options": ["$h = \\dfrac{2\\pi m v \\sin\\alpha}{|q|B}$", "$h = \\dfrac{mv\\sin\\alpha}{|q|B}$", "$h = \\dfrac{2\\pi m v \\cos\\alpha}{|q|B}$", "$h = \\dfrac{2\\pi m}{|q|B}$"], "ans": 2, "solution": {"formula": "$T = \\dfrac{2\\pi m}{|q|B},\\qquad v_\\parallel = v\\cos\\alpha \\implies h = v_\\parallel T = \\dfrac{2\\pi m v\\cos\\alpha}{|q|B}$", "steps": "Thành phần vuông góc $v_\\perp = v\\sin\\alpha$ tạo chuyển động tròn bán kính $R = mv\\sin\\alpha/(|q|B)$; thành phần song song $v_\\parallel = v\\cos\\alpha$ kéo hạt đi đều dọc theo $\\vec{B}$.", "trap": "Rất dễ nhầm $\\cos\\alpha$ (bước xoắn $h$) với $\\sin\\alpha$ (bán kính quỹ đạo $R$)."}}, {"id": 55, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Một đoạn dây dẫn mảnh có chiều dài $l = 92\\text{ cm}$, khối lượng $m = 50\\text{ g}$, có dòng điện cường độ $I = 5{,}3\\text{ A}$ chạy qua. Để đoạn dây \"nổi\" (cân bằng) trong từ trường đều, cảm ứng từ nhỏ nhất của từ trường phải xấp xỉ:", "options": ["$0{,}10\\text{ T}$", "$0{,}15\\text{ T}$", "$0{,}20\\text{ T}$", "$0{,}30\\text{ T}$"], "ans": 0, "solution": {"formula": "$F_{\\text{từ}} = BIl\\sin\\alpha = mg \\implies B_{\\min} = \\dfrac{mg}{Il} \\quad (\\sin\\alpha = 1)$", "steps": "Đổi SI: $m = 50\\text{ g} = 0{,}050\\text{ kg}$; $l = 92\\text{ cm} = 0{,}92\\text{ m}$.<br>$B_{\\min} = \\dfrac{0{,}050 \\cdot 9{,}81}{5{,}3 \\cdot 0{,}92} = \\dfrac{0{,}4905}{4{,}876} \\approx 0{,}1006\\text{ T} \\approx 0{,}10\\text{ T}$.", "trap": "Câu 9 đề 20251: nhớ đổi cả `g` → `kg` lẫn `cm` → `m`, và điều kiện $B$ nhỏ nhất là $\\vec{B} \\perp \\text{dây}$ ($\\sin\\alpha = 1$)."}}, {"id": 56, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Một dây dẫn thẳng dài vô hạn đặt trong không khí mang dòng điện $I = 10\\text{ A}$. Cảm ứng từ tại điểm cách dây $r = 5{,}0\\text{ cm}$ bằng:", "options": ["$2{,}0\\cdot 10^{-5}\\text{ T}$", "$4{,}0\\cdot 10^{-5}\\text{ T}$", "$8{,}0\\cdot 10^{-5}\\text{ T}$", "$4{,}0\\cdot 10^{-7}\\text{ T}$"], "ans": 1, "solution": {"formula": "$B = \\dfrac{\\mu_0 I}{2\\pi r} = 2\\cdot 10^{-7}\\dfrac{I}{r}$", "steps": "Đổi SI: $r = 5{,}0\\text{ cm} = 0{,}050\\text{ m}$.<br>$B = 2\\cdot 10^{-7} \\cdot \\dfrac{10}{0{,}050} = 4{,}0\\cdot 10^{-5}\\text{ T}$.", "trap": "Quên đổi `cm` → `m` sẽ lệch $100$ lần thành $4{,}0\\cdot 10^{-7}\\text{ T}$."}}, {"id": 57, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Một ống dây thẳng dài (solenoid) gồm $n = 2000\\text{ vòng/m}$, lõi không khí ($\\mu = 1$), mang dòng điện $I = 0{,}50\\text{ A}$. Cảm ứng từ trong lòng ống dây xấp xỉ:", "options": ["$1{,}26\\text{ mT}$", "$1000\\text{ mT}$", "$2{,}51\\text{ mT}$", "$0{,}63\\text{ mT}$"], "ans": 0, "solution": {"formula": "$B = \\mu_0 n I$", "steps": "$B = 4\\pi\\cdot 10^{-7} \\cdot 2000 \\cdot 0{,}50 = 4 \\cdot 3{,}14 \\cdot 10^{-4} = 1{,}256\\cdot 10^{-3}\\text{ T} \\approx 1{,}26\\text{ mT}$.", "trap": "$nI = 1000\\text{ A/m}$ là giá trị của cường độ từ trường $H$, không phải cảm ứng từ $B$."}}, {"id": 58, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Một vòng dây tròn bán kính $R = 10\\text{ cm}$ đặt trong không khí mang dòng điện $I = 5{,}0\\text{ A}$. Cảm ứng từ tại tâm vòng dây xấp xỉ:", "options": ["$1{,}57\\cdot 10^{-5}\\text{ T}$", "$6{,}28\\cdot 10^{-5}\\text{ T}$", "$3{,}14\\cdot 10^{-5}\\text{ T}$", "$1{,}00\\cdot 10^{-5}\\text{ T}$"], "ans": 2, "solution": {"formula": "$B = \\dfrac{\\mu_0 I}{2R}$", "steps": "Đổi SI: $R = 0{,}10\\text{ m}$.<br>$B = \\dfrac{4\\cdot 3{,}14\\cdot 10^{-7} \\cdot 5{,}0}{2 \\cdot 0{,}10} = 3{,}14\\cdot 10^{-5}\\text{ T}$.", "trap": "Quên rút gọn đúng $\\pi$ (nhầm sang dây thẳng $\\mu_0 I/(2\\pi R)$) sẽ ra $1{,}00\\cdot 10^{-5}\\text{ T}$."}}, {"id": 59, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Một khung dây chữ nhật cạnh $a = 10\\text{ cm}$, $b = 20\\text{ cm}$ đặt đồng phẳng với một dây dẫn thẳng dài vô hạn mang dòng $I = 10\\text{ A}$ (cạnh $b$ song song với dây và cạnh gần nhất cách dây $r = 10\\text{ cm}$). Từ thông qua khung dây xấp xỉ:", "options": ["$2{,}77\\cdot 10^{-7}\\text{ Wb}$", "$4{,}00\\cdot 10^{-7}\\text{ Wb}$", "$2{,}77\\cdot 10^{-5}\\text{ Wb}$", "$1{,}39\\cdot 10^{-7}\\text{ Wb}$"], "ans": 0, "solution": {"formula": "$\\Phi = \\dfrac{\\mu_0 I b}{2\\pi}\\ln\\left(\\dfrac{r + a}{r}\\right)$", "steps": "Đổi SI: $a = 0{,}10\\text{ m}$, $b = 0{,}20\\text{ m}$, $r = 0{,}10\\text{ m} \\implies (r+a)/r = 2$.<br>$\\Phi = 2\\cdot 10^{-7}\\cdot 10\\cdot 0{,}20\\cdot \\ln 2 = 4{,}0\\cdot 10^{-7}\\cdot 0{,}693 \\approx 2{,}77\\cdot 10^{-7}\\text{ Wb}$.", "trap": "Không được lấy gần đúng $B$ tại cạnh gần nhất rồi nhân $S = ab$ (sẽ ra $4{,}00\\cdot 10^{-7}\\text{ Wb}$ vì từ trường của dây thẳng không đều)."}}, {"id": 60, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Một hạt electron chuyển động thẳng đều không bị lệch khi đi qua vùng có cả điện trường đều $E = 2000\\text{ V/m}$ và từ trường đều $B = 0{,}040\\text{ T}$ vuông góc với nhau và vuông góc với $\\vec{v}$. Tốc độ của electron là:", "options": ["$5{,}0\\cdot 10^4\\text{ m/s}$", "$2{,}0\\cdot 10^{-5}\\text{ m/s}$", "$5{,}0\\cdot 10^2\\text{ m/s}$", "$80\\text{ m/s}$"], "ans": 0, "solution": {"formula": "$qE = qvB \\implies v = \\dfrac{E}{B}$", "steps": "Để hạt đi thẳng đều, lực điện phải cân bằng với lực Lorentz:<br>$v = \\dfrac{E}{B} = \\dfrac{2000}{0{,}040} = 5{,}0\\cdot 10^4\\text{ m/s}$.", "trap": "Dễ đảo ngược công thức thành $B/E$ hoặc $E\\cdot B$."}}, {"id": 61, "ch": 4, "type": "calc", "group": null, "context": null, "q": "Hai dây dẫn thẳng dài song song đặt cách nhau $d = 20\\text{ cm}$ trong không khí, lần lượt mang các dòng điện $I_1 = 5{,}0\\text{ A}$ và $I_2 = 10\\text{ A}$. Lực tương tác từ trên mỗi mét chiều dài của mỗi dây bằng:", "options": ["$2{,}5\\cdot 10^{-5}\\text{ N/m}$", "$5{,}0\\cdot 10^{-7}\\text{ N/m}$", "$5{,}0\\cdot 10^{-5}\\text{ N/m}$", "$1{,}0\\cdot 10^{-4}\\text{ N/m}$"], "ans": 2, "solution": {"formula": "$\\dfrac{F}{l} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi d} = 2\\cdot 10^{-7}\\dfrac{I_1 I_2}{d}$", "steps": "Đổi SI: $d = 0{,}20\\text{ m}$.<br>$\\dfrac{F}{l} = 2\\cdot 10^{-7}\\cdot \\dfrac{5{,}0\\cdot 10}{0{,}20} = 5{,}0\\cdot 10^{-5}\\text{ N/m}$.", "trap": "Quên đổi `cm` → `m` sẽ ra $5{,}0\\cdot 10^{-7}\\text{ N/m}$."}}, {"id": 62, "ch": 4, "type": "cluster", "group": "G3", "context": "Cụm câu hỏi chung (Ch.4 — Quỹ đạo hạt mang điện trong từ trường): Một proton ($m_p = 1{,}67\\cdot 10^{-27}\\text{ kg}$, $q = e = 1{,}60\\cdot 10^{-19}\\text{ C}$) bay với vận tốc $v = 2{,}0\\cdot 10^5\\text{ m/s}$ theo phương vuông góc với các đường sức của một từ trường đều có cảm ứng từ $B = 0{,}10\\text{ T}$.", "q": "Bán kính quỹ đạo tròn $R$ của proton trong từ trường đều trên xấp xỉ:", "options": ["$20{,}9\\text{ cm}$", "$1{,}04\\text{ cm}$", "$4{,}18\\text{ cm}$", "$2{,}09\\text{ cm}$"], "ans": 3, "solution": {"formula": "$R = \\dfrac{m_p v}{eB}$", "steps": "$R = \\dfrac{1{,}67\\cdot 10^{-27} \\cdot 2{,}0\\cdot 10^5}{1{,}60\\cdot 10^{-19} \\cdot 0{,}10} = \\dfrac{3{,}34\\cdot 10^{-22}}{1{,}60\\cdot 10^{-20}} \\approx 0{,}02088\\text{ m} \\approx 2{,}09\\text{ cm}$.", "trap": "Nhầm đổi `m` → `cm` sẽ ra $20{,}9\\text{ cm}$ hoặc quên $B = 0{,}10\\text{ T}$."}}, {"id": 63, "ch": 4, "type": "cluster", "group": "G3", "context": "Cụm câu hỏi chung (Ch.4 — Quỹ đạo hạt mang điện trong từ trường): Một proton ($m_p = 1{,}67\\cdot 10^{-27}\\text{ kg}$, $q = e = 1{,}60\\cdot 10^{-19}\\text{ C}$) bay với vận tốc $v = 2{,}0\\cdot 10^5\\text{ m/s}$ theo phương vuông góc với các đường sức của một từ trường đều có cảm ứng từ $B = 0{,}10\\text{ T}$.", "q": "Chu kỳ quay $T$ của proton trên quỹ đạo tròn đó xấp xỉ:", "options": ["$6{,}55\\ \\mu\\text{s}$", "$0{,}33\\ \\mu\\text{s}$", "$1{,}31\\ \\mu\\text{s}$", "$0{,}66\\ \\mu\\text{s}$"], "ans": 3, "solution": {"formula": "$T = \\dfrac{2\\pi m_p}{eB}$", "steps": "$T = \\dfrac{2 \\cdot 3{,}14 \\cdot 1{,}67\\cdot 10^{-27}}{1{,}60\\cdot 10^{-19} \\cdot 0{,}10} \\approx 6{,}55\\cdot 10^{-7}\\text{ s} \\approx 0{,}66\\ \\mu\\text{s}$.", "trap": "Lưu ý chu kỳ $T$ **không phụ thuộc vào vận tốc $v$**; nếu quên số $2$ trong $2\\pi$ sẽ ra $0{,}33\\ \\mu\\text{s}$."}}, {"id": 64, "ch": 5, "type": "theory", "group": null, "context": null, "q": "Nội dung quy tắc Lenz xác định chiều dòng điện cảm ứng khẳng định:", "options": ["Dòng điện cảm ứng chỉ xuất hiện khi từ thông qua mạch có giá trị lớn.", "Chiều dòng điện cảm ứng luôn ngược chiều kim đồng hồ.", "Dòng điện cảm ứng luôn tạo ra từ trường cùng chiều với từ trường ngoài.", "Dòng điện cảm ứng có chiều sao cho từ trường của nó chống lại nguyên nhân sinh ra nó (sự biến thiên từ thông)."], "ans": 3, "solution": {"formula": "$E_c = -\\dfrac{d\\Phi}{dt}$", "steps": "Dấu trừ trong định luật Faraday chính là biểu hiện toán học của quy tắc Lenz: nếu từ thông tăng, $\\vec{B}_c$ ngược chiều $\\vec{B}$; nếu từ thông giảm, $\\vec{B}_c$ cùng chiều $\\vec{B}$.", "trap": "Quy tắc Lenz là hệ quả của định luật bảo toàn năng lượng — không phải lúc nào $\\vec{B}_c$ cũng ngược chiều $\\vec{B}$!"}}, {"id": 65, "ch": 5, "type": "theory", "group": null, "context": null, "q": "Đơn vị của độ tự cảm $L$ và từ thông $\\Phi$ trong hệ SI lần lượt là:", "options": ["$\\mathrm{Wb}$ và $\\mathrm{T}$", "$\\mathrm{H}$ và $\\mathrm{A/m}$", "$\\mathrm{H}$ (Henry) và $\\mathrm{Wb}$ (Weber)", "$\\mathrm{F}$ và $\\mathrm{Wb}$"], "ans": 2, "solution": {"formula": "$\\Phi = LI \\implies [L] = \\dfrac{\\mathrm{Wb}}{\\mathrm{A}} = \\mathrm{H}$", "steps": "Từ thông $\\Phi$ đo bằng Weber ($\\mathrm{Wb}$), độ tự cảm $L$ đo bằng Henry ($\\mathrm{H}$).", "trap": "Đừng nhầm Henry ($\\mathrm{H}$, độ tự cảm) với cường độ từ trường $H$ (đơn vị $\\mathrm{A/m}$)."}}, {"id": 66, "ch": 5, "type": "theory", "group": null, "context": null, "q": "Khi đưa một lõi sắt từ có độ từ thẩm $\\mu > 1$ vào trong lòng một ống dây thẳng đang có dòng điện $I$ không đổi chạy qua, độ tự cảm $L$ của ống dây sẽ:", "options": ["Tăng lên $\\mu^2$ lần.", "Giảm đi $\\mu$ lần.", "Tăng lên $\\mu$ lần.", "Không thay đổi vì $L$ chỉ phụ thuộc hình dạng ống dây."], "ans": 2, "solution": {"formula": "$L = \\mu_0\\mu\\dfrac{N^2 S}{l}$", "steps": "Độ tự cảm tỉ lệ thuận bậc nhất với độ từ thẩm $\\mu$ của lõi ống dây, nên khi thêm lõi $\\mu$, $L$ tăng $\\mu$ lần.", "trap": "$L$ tỉ lệ với $N^2$ nhưng chỉ tỉ lệ với $\\mu$ bậc nhất (không phải $\\mu^2$)."}}, {"id": 67, "ch": 5, "type": "theory", "group": null, "context": null, "q": "Trong hiện tượng tự cảm khi **ngắt khóa K** của mạch $RL$ nối tiếp (có nguồn $I_0$ ổn định trước đó), cường độ dòng điện qua cuộn dây thay đổi theo thời gian như thế nào?", "options": ["Tăng vọt rồi giữ nguyên không đổi.", "Giảm theo quy luật hàm mũ $I(t) = I_0 e^{-Rt/L}$.", "Giảm đột ngột về $0$ ngay lập tức.", "Giảm tuyến tính theo thời gian."], "ans": 1, "solution": {"formula": "$L\\dfrac{dI}{dt} + RI = 0 \\implies I(t) = I_0 e^{-\\frac{R}{L}t}$", "steps": "Suất điện động tự cảm $E_{tc} = -L\\frac{dI}{dt}$ duy trì dòng điện giảm dần theo hàm mũ với hằng số thời gian $\\tau = L/R$, tỏa toàn bộ năng lượng từ trường $\\frac{1}{2}LI_0^2$ thành nhiệt trên $R$.", "trap": "Nhớ đúng dấu trừ và tỉ số $R/L$ trên số mũ (không phải $L/R$)."}}, {"id": 68, "ch": 5, "type": "formula", "group": null, "context": null, "q": "Biểu thức mật độ năng lượng từ trường $w_m$ tại một điểm trong môi trường đồng chất, đẳng hướng độ từ thẩm $\\mu$ là:", "options": ["$w_m = \\dfrac{H^2}{2\\mu_0\\mu}$", "$w_m = \\dfrac{B^2}{2\\mu_0\\mu} = \\dfrac{1}{2}BH$", "$w_m = \\dfrac{1}{2}\\mu_0\\mu B^2$", "$w_m = \\dfrac{B^2}{\\mu_0\\mu}$"], "ans": 1, "solution": {"formula": "$w_m = \\dfrac{B^2}{2\\mu_0\\mu} = \\dfrac{1}{2}\\mu_0\\mu H^2 = \\dfrac{1}{2}BH$", "steps": "Mật độ năng lượng từ trường trong ống dây: $w_m = \\frac{\\frac{1}{2}LI^2}{lS} = \\frac{1}{2}\\mu_0\\mu H^2 = \\frac{B^2}{2\\mu_0\\mu}$.", "trap": "So sánh nhanh với điện trường: $w_e = \\frac{1}{2}\\varepsilon_0\\varepsilon E^2$ ($\\varepsilon_0\\varepsilon$ ở **tử**), còn $w_m = \\frac{B^2}{2\\mu_0\\mu}$ ($\\mu_0\\mu$ ở **mẫu**)."}}, {"id": 69, "ch": 5, "type": "formula", "group": null, "context": null, "q": "Một khung dây gồm $N$ vòng, diện tích mỗi vòng là $S$, quay đều với tốc độ góc $\\omega$ quanh một trục vuông góc với đường sức của từ trường đều $B$. Suất điện động cảm ứng cực đại trong khung là:", "options": ["$E_0 = \\dfrac{1}{2}NBS\\omega^2$", "$E_0 = \\dfrac{NBS}{\\omega}$", "$E_0 = BS\\omega$", "$E_0 = NBS\\omega$"], "ans": 3, "solution": {"formula": "$\\Phi = NBS\\cos(\\omega t) \\implies E_c = -\\dfrac{d\\Phi}{dt} = NBS\\omega\\sin(\\omega t)$", "steps": "Đạo hàm hàm $\\cos(\\omega t)$ kéo hệ số $\\omega$ ra ngoài; biên độ cực đại là $E_0 = NBS\\omega$.", "trap": "Quên nhân số vòng $N$ hoặc quên $\\omega$ là hai lỗi phổ biến nhất."}}, {"id": 70, "ch": 5, "type": "formula", "group": null, "context": null, "q": "Một thanh dẫn chiều dài $l$ chuyển động tịnh tiến với vận tốc $v$ theo phương vuông góc với thanh và vuông góc với cảm ứng từ $\\vec{B}$ của từ trường đều. Suất điện động cảm ứng xuất hiện giữa hai đầu thanh có độ lớn:", "options": ["$E_c = \\dfrac{Bl}{v}$", "$E_c = B^2lv$", "$E_c = \\dfrac{1}{2}Blv^2$", "$E_c = Blv$"], "ans": 3, "solution": {"formula": "$E_c = Blv\\sin\\alpha \\xrightarrow{\\alpha = 90^\\circ} Blv$", "steps": "Trong thời gian $dt$, thanh quét diện tích $dS = l\\,v\\,dt$, nên $E_c = \\left|\\dfrac{d\\Phi}{dt}\\right| = Blv$.", "trap": "Nếu thanh quay quanh 1 đầu với vận tốc góc $\\omega$ thì vận tốc trung bình là $\\omega l/2$, khi đó mới có hệ số $\\frac{1}{2}$: $E_c = \\frac{1}{2}B\\omega l^2$."}}, {"id": 71, "ch": 5, "type": "calc", "group": null, "context": null, "q": "Một thanh dẫn chiều dài $l = 50\\text{ cm}$ chuyển động đều với vận tốc $v = 4{,}0\\text{ m/s}$ vuông góc với thanh và vuông góc với từ trường đều $B = 0{,}20\\text{ T}$. Suất điện động cảm ứng xuất hiện ở hai đầu thanh là:", "options": ["$2{,}0\\text{ V}$", "$0{,}20\\text{ V}$", "$40\\text{ V}$", "$0{,}40\\text{ V}$"], "ans": 3, "solution": {"formula": "$E_c = Blv$", "steps": "Đổi SI: $l = 50\\text{ cm} = 0{,}50\\text{ m}$.<br>$E_c = 0{,}20 \\cdot 0{,}50 \\cdot 4{,}0 = 0{,}40\\text{ V}$.", "trap": "Quên đổi `cm` → `m` sẽ ra $40\\text{ V}$."}}, {"id": 72, "ch": 5, "type": "calc", "group": null, "context": null, "q": "Một ống dây có độ tự cảm $L = 0{,}40\\text{ H}$. Trong khoảng thời gian $\\Delta t = 0{,}10\\text{ s}$, cường độ dòng điện chạy qua ống dây giảm đều từ $I_1 = 5{,}0\\text{ A}$ xuống $I_2 = 1{,}0\\text{ A}$. Độ lớn suất điện động tự cảm xuất hiện trong ống dây bằng:", "options": ["$20\\text{ V}$", "$4{,}0\\text{ V}$", "$16\\text{ V}$", "$1{,}6\\text{ V}$"], "ans": 2, "solution": {"formula": "$|E_{tc}| = L\\left|\\dfrac{\\Delta I}{\\Delta t}\\right|$", "steps": "$|E_{tc}| = 0{,}40 \\cdot \\dfrac{|1{,}0 - 5{,}0|}{0{,}10} = 0{,}40 \\cdot 40 = 16\\text{ V}$.", "trap": "Nhớ lấy độ biến thiên $\\Delta I = I_2 - I_1 = -4\\text{ A}$ (không lấy $I_1 = 5\\text{ A}$ sẽ ra $20\\text{ V}$)."}}, {"id": 73, "ch": 5, "type": "calc", "group": null, "context": null, "q": "Một khung dây gồm $N = 100$ vòng, diện tích mỗi vòng $S = 200\\text{ cm}^2$, quay đều trong từ trường đều $B = 0{,}10\\text{ T}$ với tần số góc $\\omega = 50\\text{ rad/s}$. Suất điện động cảm ứng cực đại trong khung bằng:", "options": ["$100\\text{ V}$", "$20\\text{ V}$", "$0{,}10\\text{ V}$", "$10\\text{ V}$"], "ans": 3, "solution": {"formula": "$E_0 = NBS\\omega$", "steps": "Đổi SI: $S = 200\\text{ cm}^2 = 0{,}020\\text{ m}^2$.<br>$E_0 = 100 \\cdot 0{,}10 \\cdot 0{,}020 \\cdot 50 = 10\\text{ V}$.", "trap": "Quên đổi $\\mathrm{cm^2 \\to m^2}$ ($\\times 10^{-4}$) hoặc quên số vòng $N = 100$ là lỗi phổ biến nhất."}}, {"id": 74, "ch": 5, "type": "calc", "group": null, "context": null, "q": "Trong một vùng không gian chân không ($\\mu = 1$) có từ trường đều $B = 0{,}50\\text{ T}$. Mật độ năng lượng từ trường trong vùng đó xấp xỉ:", "options": ["$1{,}99\\cdot 10^5\\text{ J/m}^3$", "$9{,}95\\cdot 10^4\\text{ J/m}^3$", "$3{,}98\\cdot 10^5\\text{ J/m}^3$", "$4{,}98\\cdot 10^4\\text{ J/m}^3$"], "ans": 1, "solution": {"formula": "$w_m = \\dfrac{B^2}{2\\mu_0}$", "steps": "$w_m = \\dfrac{0{,}50^2}{2 \\cdot 4 \\cdot 3{,}14\\cdot 10^{-7}} = \\dfrac{0{,}25}{2{,}512\\cdot 10^{-6}} \\approx 9{,}95\\cdot 10^4\\text{ J/m}^3$.", "trap": "Quên hệ số $2$ ở mẫu số sẽ ra $1{,}99\\cdot 10^5\\text{ J/m}^3$."}}, {"id": 75, "ch": 5, "type": "calc", "group": null, "context": null, "q": "Một mạch điện gồm cuộn cảm $L = 0{,}20\\text{ H}$ và điện trở $R = 10\\ \\Omega$ đang có dòng điện ổn định $I_0 = 2{,}0\\text{ A}$. Khi ngắt nguồn và khép kín mạch qua điện trở $R$, tổng nhiệt lượng tỏa ra trên điện trở $R$ kể từ lúc ngắt cho đến khi dòng điện tắt hẳn là:", "options": ["$0{,}80\\text{ J}$", "$0{,}20\\text{ J}$", "$4{,}0\\text{ J}$", "$0{,}40\\text{ J}$"], "ans": 3, "solution": {"formula": "$Q = \\int_0^{\\infty} RI^2\\,dt = \\dfrac{1}{2}LI_0^2$", "steps": "Theo bảo toàn năng lượng, toàn bộ năng lượng từ trường tích trữ trong cuộn dây chuyển thành nhiệt trên $R$:<br>$Q = \\dfrac{1}{2}\\cdot 0{,}20 \\cdot 2{,}0^2 = 0{,}40\\text{ J}$.", "trap": "Tổng nhiệt lượng **không phụ thuộc vào giá trị điện trở $R$**; $R$ chỉ quyết định tốc độ tắt nhanh hay chậm."}}, {"id": 76, "ch": 5, "type": "calc", "group": null, "context": null, "q": "Một khung dây phẳng diện tích $S = 400\\text{ cm}^2$ gồm $N = 50$ vòng đặt vuông góc với từ trường đều. Nếu cảm ứng từ giảm đều từ $0{,}80\\text{ T}$ về $0{,}20\\text{ T}$ trong thời gian $0{,}30\\text{ s}$ thì độ lớn suất điện động cảm ứng trong khung bằng:", "options": ["$5{,}3\\text{ V}$", "$2{,}0\\text{ V}$", "$0{,}08\\text{ V}$", "$4{,}0\\text{ V}$"], "ans": 3, "solution": {"formula": "$|E_c| = N\\left|\\dfrac{\\Delta \\Phi}{\\Delta t}\\right| = NS\\dfrac{|\\Delta B|}{\\Delta t}$", "steps": "Đổi SI: $S = 400\\text{ cm}^2 = 0{,}040\\text{ m}^2$.<br>$|E_c| = 50 \\cdot 0{,}040 \\cdot \\dfrac{0{,}80 - 0{,}20}{0{,}30} = 2{,}0 \\cdot 2{,}0 = 4{,}0\\text{ V}$.", "trap": "Quên nhân số vòng $N = 50$ sẽ ra $0{,}08\\text{ V}$; lấy $B_1$ thay vì $B_1 - B_2$ sẽ ra $5{,}3\\text{ V}$."}}, {"id": 77, "ch": 5, "type": "cluster", "group": "G4", "context": "Cụm câu hỏi chung (Ch.5 — Ống dây thẳng tự cảm): Một ống dây thẳng dài $l = 40\\text{ cm}$, tiết diện ngang $S = 10\\text{ cm}^2$, gồm $N = 1000$ vòng dây, lõi không khí ($\\mu = 1$), có dòng điện $I = 2{,}0\\text{ A}$ chạy qua.", "q": "Độ tự cảm $L$ của ống dây trên xấp xỉ:", "options": ["$31{,}4\\text{ mH}$", "$1{,}57\\text{ mH}$", "$3{,}14\\text{ mH}$", "$0{,}79\\text{ mH}$"], "ans": 2, "solution": {"formula": "$L = \\mu_0\\mu\\dfrac{N^2 S}{l}$", "steps": "Đổi SI: $l = 0{,}40\\text{ m}$; $S = 10\\text{ cm}^2 = 10^{-3}\\text{ m}^2$.<br>$L = \\dfrac{4\\cdot 3{,}14\\cdot 10^{-7} \\cdot 1000^2 \\cdot 10^{-3}}{0{,}40} = 3{,}14\\cdot 10^{-3}\\text{ H} = 3{,}14\\text{ mH}$.", "trap": "Nhầm đổi $\\mathrm{cm^2 \\to m^2}$ sẽ lệch $10$ hoặc $100$ lần ($31{,}4\\text{ mH}$)."}}, {"id": 78, "ch": 5, "type": "cluster", "group": "G4", "context": "Cụm câu hỏi chung (Ch.5 — Ống dây thẳng tự cảm): Một ống dây thẳng dài $l = 40\\text{ cm}$, tiết diện ngang $S = 10\\text{ cm}^2$, gồm $N = 1000$ vòng dây, lõi không khí ($\\mu = 1$), có dòng điện $I = 2{,}0\\text{ A}$ chạy qua.", "q": "Năng lượng từ trường $W_m$ tích trữ trong lòng ống dây khi có dòng điện $I = 2{,}0\\text{ A}$ xấp xỉ:", "options": ["$3{,}14\\text{ mJ}$", "$6{,}28\\text{ mJ}$", "$12{,}6\\text{ mJ}$", "$62{,}8\\text{ mJ}$"], "ans": 1, "solution": {"formula": "$W_m = \\dfrac{1}{2}LI^2$", "steps": "$W_m = \\dfrac{1}{2} \\cdot 3{,}14\\cdot 10^{-3} \\cdot 2{,}0^2 = 6{,}28\\cdot 10^{-3}\\text{ J} = 6{,}28\\text{ mJ}$.", "trap": "Quên hệ số $\\frac{1}{2}$ sẽ ra $12{,}6\\text{ mJ}$; quên bình phương $I$ sẽ ra $3{,}14\\text{ mJ}$."}}, {"id": 79, "ch": 6, "type": "theory", "group": null, "context": null, "q": "Luận điểm thứ nhất của Maxwell khẳng định:", "options": ["Điện trường biến đổi theo thời gian sinh ra từ trường.", "Sự xuất hiện suất điện động cảm ứng là do sự biến đổi của điện trường.", "Từ trường biến đổi theo thời gian sinh ra điện trường xoáy.", "Điện trường biến đổi theo thời gian sinh ra dòng điện dịch."], "ans": 2, "solution": {"formula": "$\\oint_{(C)} \\vec{E}\\cdot d\\vec{l} = -\\dfrac{d}{dt}\\int_S \\vec{B}\\cdot d\\vec{S} \\iff \\operatorname{rot}\\vec{E} = -\\dfrac{\\partial\\vec{B}}{\\partial t}$", "steps": "Luận điểm 1 của Maxwell (tổng quát hóa định luật Faraday): bất kỳ từ trường nào biến đổi theo thời gian cũng sinh ra một **điện trường xoáy** (có đường sức khép kín).", "trap": "Câu 5 đề 20251: dễ nhầm giữa luận điểm 1 (từ trường biến đổi → điện trường xoáy) và luận điểm 2 (điện trường biến đổi → từ trường / dòng điện dịch)."}}, {"id": 80, "ch": 6, "type": "theory", "group": null, "context": null, "q": "Luận điểm thứ hai của Maxwell đưa ra khái niệm dòng điện dịch nhằm giải thích:", "options": ["Sự chuyển động của các electron tự do qua lớp điện môi cách điện.", "Từ trường biến đổi theo thời gian sinh ra điện trường xoáy.", "Điện trường biến đổi theo thời gian sinh ra từ trường.", "Sự tỏa nhiệt Joule–Lenz trong lòng tụ điện."], "ans": 2, "solution": {"formula": "$\\operatorname{rot}\\vec{H} = \\vec{j} + \\vec{j}_d = \\vec{j} + \\dfrac{\\partial\\vec{D}}{\\partial t}$", "steps": "Dòng điện dịch không phải dòng dịch chuyển của hạt mang điện (không gây tỏa nhiệt Joule–Lenz), mà là đại lượng tương đương với sự biến thiên của điện trường, có tác dụng **sinh ra từ trường** giống hệt dòng điện dẫn.", "trap": "Chú ý đặc điểm phân biệt: dòng điện dịch **không tỏa nhiệt** và **tồn tại cả trong chân không** khi $\\vec{E}$ biến thiên."}}, {"id": 81, "ch": 6, "type": "theory", "group": null, "context": null, "q": "Điểm khác biệt cơ bản giữa **điện trường xoáy** và **điện trường tĩnh** là:", "options": ["Điện trường xoáy luôn có lưu số quanh đường cong kín bằng $0$.", "Đường sức của điện trường xoáy là những đường cong khép kín, còn đường sức điện trường tĩnh hở.", "Điện trường xoáy không tác dụng lực lên điện tích.", "Điện trường xoáy chỉ tồn tại trong chất dẫn điện."], "ans": 1, "solution": {"formula": "$\\oint_{(C)} \\vec{E}_{\\text{xoáy}}\\cdot d\\vec{l} = -\\dfrac{d\\Phi_B}{dt} \\neq 0$", "steps": "Điện trường xoáy có đường sức khép kín, lưu số khác $0$, không phải là trường thế nên không thể gán hàm điện thế vô hướng duy nhất.", "trap": "Cả điện trường tĩnh và điện trường xoáy đều tác dụng lực $\\vec{F} = q\\vec{E}$ lên hạt mang điện."}}, {"id": 82, "ch": 6, "type": "theory", "group": null, "context": null, "q": "Phương trình $\\operatorname{div}\\vec{B} = 0$ trong hệ phương trình Maxwell biểu diễn trực tiếp tính chất vật lý nào?", "options": ["Dòng điện dịch có tính chất tương đương dòng điện dẫn.", "Từ trường biến đổi sinh ra điện trường xoáy.", "Không tồn tại từ tích cô lập; đường sức từ luôn là đường cong khép kín.", "Điện thông qua mặt kín tỉ lệ với tổng điện tích tự do bên trong."], "ans": 2, "solution": {"formula": "$\\oint_{(S)} \\vec{B}\\cdot d\\vec{S} = 0 \\iff \\operatorname{div}\\vec{B} = 0$", "steps": "Từ thông qua mọi mặt kín bất kỳ luôn bằng $0$, tức số đường sức đi vào luôn bằng số đường sức đi ra — không có nguồn/giếng từ (không có đơn cực từ).", "trap": "Phương trình Gauss cho điện trường là $\\operatorname{div}\\vec{D} = \\rho$ (có nguồn điện tích tự do)."}}, {"id": 83, "ch": 6, "type": "theory", "group": null, "context": null, "q": "Khi đang nạp điện cho một tụ điện phẳng nối với nguồn xoay chiều, trong khoảng không gian giữa hai bản tụ (chân không) tồn tại:", "options": ["Dòng điện dịch gây tỏa nhiệt giống như điện trở thuần.", "Chỉ có dòng điện dẫn $I$, không có dòng điện dịch.", "Không có cả dòng điện dẫn lẫn dòng điện dịch.", "Dòng điện dịch $I_d$ bằng đúng dòng điện dẫn $I$ trong dây nối (và $I_{\\text{dẫn}} = 0$ giữa hai bản)."], "ans": 3, "solution": {"formula": "$I_d = S\\dfrac{\\partial D}{\\partial t} = S\\dfrac{d\\sigma}{dt} = \\dfrac{dQ}{dt} = I$", "steps": "Dòng điện dịch trong khe tụ nối tiếp liên tục với dòng điện dẫn ngoài dây dẫn nên có cùng độ lớn $I_d = I$, tạo thành dòng điện toàn phần khép kín.", "trap": "Nhớ: dòng điện dịch không đi kèm chuyển dời điện tích qua khe chân không nên không tỏa nhiệt Joule."}}, {"id": 84, "ch": 6, "type": "theory", "group": null, "context": null, "q": "Vectơ mật độ năng lượng thông lượng (vectơ Poynting) $\\vec{S}$ của sóng điện từ được định nghĩa bởi:", "options": ["$\\vec{S} = \\vec{E} \\times \\vec{H}$", "$\\vec{S} = \\vec{E} \\cdot \\vec{H}$", "$\\vec{S} = \\vec{E} \\times \\vec{B}$", "$\\vec{S} = \\vec{H} \\times \\vec{E}$"], "ans": 0, "solution": {"formula": "$\\vec{S} = \\vec{E} \\times \\vec{H} \\qquad ([S] = \\mathrm{W/m^2})$", "steps": "Thứ tự $(\\vec{E}, \\vec{H}, \\vec{S})$ lập thành tam diện thuận; $\\vec{S}$ chỉ phương truyền năng lượng của sóng điện từ.", "trap": "Kiểm tra đơn vị: $[E]\\cdot [H] = (\\mathrm{V/m})\\cdot(\\mathrm{A/m}) = \\mathrm{W/m^2}$. Nếu dùng $\\vec{E}\\times\\vec{B}$ phải chia thêm $\\mu_0$."}}, {"id": 85, "ch": 6, "type": "formula", "group": null, "context": null, "q": "Biểu thức vectơ mật độ dòng điện dịch $\\vec{j}_d$ trong môi trường điện môi đồng chất đẳng hướng có hằng số điện môi $\\varepsilon$ là:", "options": ["$\\vec{j}_d = \\dfrac{\\partial\\vec{D}}{\\partial t} = \\varepsilon_0\\varepsilon\\dfrac{\\partial\\vec{E}}{\\partial t}$", "$\\vec{j}_d = \\mu_0\\mu\\dfrac{\\partial\\vec{H}}{\\partial t}$", "$\\vec{j}_d = \\sigma\\vec{E}$", "$\\vec{j}_d = -\\dfrac{\\partial\\vec{B}}{\\partial t}$"], "ans": 0, "solution": {"formula": "$\\vec{j}_d = \\dfrac{\\partial\\vec{D}}{\\partial t} = \\varepsilon_0\\varepsilon\\dfrac{\\partial\\vec{E}}{\\partial t}$", "steps": "Đạo hàm cảm ứng điện $\\vec{D} = \\varepsilon_0\\varepsilon\\vec{E}$ theo thời gian cho mật độ dòng điện dịch; mật độ dòng điện toàn phần là $\\vec{j}_{tp} = \\sigma\\vec{E} + \\varepsilon_0\\varepsilon\\frac{\\partial\\vec{E}}{\\partial t}$.", "trap": "$\\vec{j} = \\sigma\\vec{E}$ là mật độ dòng điện dẫn (định luật Ohm dạng vi phân)."}}, {"id": 86, "ch": 6, "type": "formula", "group": null, "context": null, "q": "Mật độ năng lượng của trường điện từ $w$ trong môi trường đồng chất, đẳng hướng được xác định bởi:", "options": ["$w = \\dfrac{1}{2}(\\varepsilon_0\\varepsilon E^2 + \\mu_0\\mu H^2) = \\dfrac{1}{2}(\\vec{D}\\cdot\\vec{E} + \\vec{B}\\cdot\\vec{H})$", "$w = \\varepsilon_0\\varepsilon E^2 + \\mu_0\\mu H^2$", "$w = \\vec{E}\\times\\vec{H}$", "$w = \\dfrac{1}{2}\\left(\\dfrac{E^2}{\\varepsilon_0\\varepsilon} + \\mu_0\\mu B^2\\right)$"], "ans": 0, "solution": {"formula": "$w = w_e + w_m = \\dfrac{1}{2}(\\varepsilon_0\\varepsilon E^2 + \\mu_0\\mu H^2) = \\dfrac{1}{2}(\\vec{D}\\cdot\\vec{E} + \\vec{B}\\cdot\\vec{H})$", "steps": "Mật độ năng lượng điện từ toàn phần bằng tổng mật độ năng lượng điện trường và mật độ năng lượng từ trường.", "trap": "Quên hệ số $\\frac{1}{2}$ hoặc nhầm sang biểu thức vectơ Poynting $\\vec{E}\\times\\vec{H}$."}}, {"id": 87, "ch": 6, "type": "calc", "group": null, "context": null, "q": "Cường độ điện trường giữa hai bản một tụ điện phẳng không khí ($\\varepsilon = 1$) tăng đều với tốc độ $\\dfrac{dE}{dt} = 1{,}0\\cdot 10^8\\text{ V/(m}\\cdot\\text{s)}$. Mật độ dòng điện dịch $j_d$ giữa hai bản tụ bằng:", "options": ["$8{,}86\\cdot 10^{-2}\\text{ A/m}^2$", "$8{,}86\\cdot 10^{-4}\\text{ A/m}^2$", "$4{,}43\\cdot 10^{-4}\\text{ A/m}^2$", "$1{,}77\\cdot 10^{-3}\\text{ A/m}^2$"], "ans": 1, "solution": {"formula": "$j_d = \\varepsilon_0\\dfrac{dE}{dt}$", "steps": "$j_d = 8{,}86\\cdot 10^{-12} \\cdot 1{,}0\\cdot 10^8 = 8{,}86\\cdot 10^{-4}\\text{ A/m}^2$.", "trap": "Kiểm tra số mũ cẩn thận: $-12 + 8 = -4$."}}, {"id": 88, "ch": 6, "type": "calc", "group": null, "context": null, "q": "Một tụ điện phẳng có diện tích bản $S = 100\\text{ cm}^2$, khoảng cách hai bản $d = 2{,}0\\text{ mm}$, điện môi $\\varepsilon = 2$. Khi điện áp trên tụ biến thiên với tốc độ $\\dfrac{du}{dt} = 5{,}0\\cdot 10^4\\text{ V/s}$, dòng điện dịch qua tụ bằng:", "options": ["$8{,}86\\cdot 10^{-6}\\text{ A}$", "$4{,}43\\cdot 10^{-4}\\text{ A}$", "$4{,}43\\cdot 10^{-6}\\text{ A}$", "$2{,}22\\cdot 10^{-6}\\text{ A}$"], "ans": 2, "solution": {"formula": "$I_d = C\\dfrac{du}{dt} = \\dfrac{\\varepsilon_0\\varepsilon S}{d}\\dfrac{du}{dt}$", "steps": "Đổi SI: $S = 0{,}010\\text{ m}^2$; $d = 0{,}0020\\text{ m}$.<br>$C = \\dfrac{8{,}86\\cdot 10^{-12} \\cdot 2 \\cdot 0{,}010}{0{,}0020} = 8{,}86\\cdot 10^{-11}\\text{ F}$.<br>$I_d = 8{,}86\\cdot 10^{-11} \\cdot 5{,}0\\cdot 10^4 = 4{,}43\\cdot 10^{-6}\\text{ A}$.", "trap": "Quên nhân $\\varepsilon = 2$ sẽ ra $2{,}22\\cdot 10^{-6}\\text{ A}$; quên đổi $\\mathrm{cm^2 \\to m^2}$ lệch $100$ lần."}}, {"id": 89, "ch": 7, "type": "theory", "group": null, "context": null, "q": "Tại Hà Nội, một máy đang phát sóng điện từ. Xét phương truyền sóng thẳng đứng hướng lên. Tại điểm $M$ trên phương truyền, vectơ cảm ứng từ $\\vec{B}$ đang cực đại và hướng về phía **Nam**. Khi đó vectơ cường độ điện trường $\\vec{E}$ có:", "options": ["Độ lớn cực đại và hướng về phía Tây.", "Độ lớn cực đại và hướng về phía Đông.", "Độ lớn cực đại và hướng về phía Bắc.", "Độ lớn bằng không."], "ans": 0, "solution": {"formula": "$(\\vec{E},\\, \\vec{B},\\, \\vec{v}) \\text{ lập thành tam diện thuận}$", "steps": "1) $\\vec{E}$ và $\\vec{B}$ luôn **cùng pha**, nên khi $B$ cực đại thì $E$ cũng cực đại.<br>2) Dùng quy tắc tam diện thuận (bàn tay phải): đặt ngón cái chỉ chiều truyền $\\vec{v}$ (hướng **lên**), thì chiều quay từ $\\vec{E}$ sang $\\vec{B}$ ngược chiều kim đồng hồ khi nhìn từ trên xuống.<br>Nhìn từ trên xuống: Bắc (12h), Đông (3h), Nam (6h), Tây (9h). Để quay ngược chiều kim đồng hồ đến Nam (6h) thì $\\vec{E}$ phải ở **Tây (9h)**.", "trap": "Câu 4 đề 20251: kiểm tra lại tích có hướng $\\text{Tây} \\times \\text{Nam} = (-\\vec{i})\\times(-\\vec{j}) = +\\vec{k}$ (hướng Lên — đúng!). Nếu chọn Đông sẽ ra $-\\vec{k}$ (hướng Xuống — sai!)."}}, {"id": 90, "ch": 7, "type": "theory", "group": null, "context": null, "q": "Phát biểu nào sau đây **sai** về sóng điện từ?", "options": ["Sóng điện từ truyền được trong chân không với tốc độ $c = 1/\\sqrt{\\varepsilon_0\\mu_0}$.", "Trong sóng điện từ, dao động của $\\vec{E}$ và $\\vec{B}$ tại một điểm luôn vuông pha nhau.", "Sóng điện từ là sóng ngang.", "Sóng điện từ mang năng lượng và có thể phản xạ, khúc xạ, giao thoa."], "ans": 1, "solution": {"formula": "$E(x,t) = E_0\\cos(\\omega t - kx),\\qquad B(x,t) = B_0\\cos(\\omega t - kx)$", "steps": "Trong sóng điện từ phẳng truyền trong môi trường không hấp thụ, $\\vec{E}$ và $\\vec{B}$ vuông góc về **phương**, nhưng luôn **đồng pha** (cùng pha) về thời gian.", "trap": "Rất hay nhầm 'vuông phương' thành 'vuông pha' (chỉ $q$ và $i$ trong mạch $LC$ mới vuông pha nhau)."}}, {"id": 91, "ch": 7, "type": "theory", "group": null, "context": null, "q": "Trong mạch dao động điện từ lý tưởng $LC$, cường độ dòng điện tức thời $i(t)$ biến thiên:", "options": ["Cùng pha với điện tích $q(t)$ trên tụ.", "Sớm pha $\\pi/2$ so với điện tích $q(t)$ trên tụ.", "Trễ pha $\\pi/2$ so với điện tích $q(t)$ trên tụ.", "Ngược pha với điện tích $q(t)$ trên tụ."], "ans": 1, "solution": {"formula": "$q = Q_0\\cos(\\omega t) \\implies i = \\dfrac{dq}{dt} = -\\omega Q_0\\sin(\\omega t) = \\omega Q_0\\cos\\left(\\omega t + \\dfrac{\\pi}{2}\\right)$", "steps": "Biểu thức pha cho thấy dòng điện $i$ sớm pha $\\pi/2$ so với điện tích $q$ và hiệu điện thế $u$ trên tụ.", "trap": "Một số sách quy ước $i = -dq/dt$ (dòng phóng điện) thì ngược dấu, còn chuẩn $i = dq/dt$ thì sớm pha $\\pi/2$."}}, {"id": 92, "ch": 7, "type": "theory", "group": null, "context": null, "q": "Trong dao động điện từ tắt dần của mạch $RLC$ nối tiếp ($R$ nhỏ), hệ số tắt dần $\\beta$ được xác định bởi:", "options": ["$\\beta = \\dfrac{2L}{R}$", "$\\beta = \\dfrac{R}{L}$", "$\\beta = \\dfrac{R}{2C}$", "$\\beta = \\dfrac{R}{2L}$"], "ans": 3, "solution": {"formula": "$I(t) = I_0 e^{-\\beta t}\\cos(\\omega t + \\varphi),\\qquad \\beta = \\dfrac{R}{2L},\\qquad \\omega = \\sqrt{\\dfrac{1}{LC} - \\left(\\dfrac{R}{2L}\\right)^2}$", "steps": "Giải phương trình vi phân $q'' + \\frac{R}{L}q' + \\frac{1}{LC}q = 0$ đặt $2\\beta = R/L$, suy ra $\\beta = R/(2L)$.", "trap": "Quên số $2$ ở mẫu (nhầm với hằng số tắt của mạch $RL$ là $R/L$)."}}, {"id": 93, "ch": 7, "type": "theory", "group": null, "context": null, "q": "Khi sóng điện từ truyền từ chân không vào một môi trường điện môi trong suốt có hằng số điện môi $\\varepsilon$ và độ từ thẩm $\\mu$, tốc độ truyền sóng $v$ thay đổi thành:", "options": ["$v = \\dfrac{c}{\\sqrt{\\varepsilon\\mu}}$", "Không đổi, vẫn bằng $c$.", "$v = c\\sqrt{\\varepsilon\\mu}$", "$v = \\dfrac{c}{\\varepsilon\\mu}$"], "ans": 0, "solution": {"formula": "$v = \\dfrac{1}{\\sqrt{\\varepsilon_0\\varepsilon\\mu_0\\mu}} = \\dfrac{c}{\\sqrt{\\varepsilon\\mu}} = \\dfrac{c}{n}$", "steps": "Chiết suất tuyệt đối của môi trường là $n = \\sqrt{\\varepsilon\\mu} > 1$, nên vận tốc và bước sóng điện từ giảm đi $\\sqrt{\\varepsilon\\mu}$ lần (tần số $f$ không đổi).", "trap": "Dễ quên dấu căn (viết nhầm $c/(\\varepsilon\\mu)$)."}}, {"id": 94, "ch": 7, "type": "formula", "group": null, "context": null, "q": "Trong mạch dao động điện từ cưỡng bức $RLC$ nối tiếp chịu tác dụng của suất điện động xoay chiều tần số góc $\\Omega$, hiện tượng **cộng hưởng điện** xảy ra khi:", "options": ["$\\Omega = \\sqrt{LC}$", "$\\Omega = \\omega_0 = \\dfrac{1}{\\sqrt{LC}}$", "$\\Omega = \\dfrac{R}{L}$", "$\\Omega = \\sqrt{\\dfrac{1}{LC} - \\left(\\dfrac{R}{2L}\\right)^2}$"], "ans": 1, "solution": {"formula": "$I_0 = \\dfrac{\\xi_0}{\\sqrt{R^2 + \\left(\\Omega L - \\dfrac{1}{\\Omega C}\\right)^2}} \\implies I_{0,\\max} = \\dfrac{\\xi_0}{R} \\iff \\Omega L = \\dfrac{1}{\\Omega C}$", "steps": "Tổng trở đạt cực tiểu $Z_{\\min} = R$ khi $\\Omega L = 1/(\\Omega C) \\iff \\Omega = 1/\\sqrt{LC}$.", "trap": "Đừng nhầm tần số góc cộng hưởng dòng điện ($1/\\sqrt{LC}$) với tần số góc dao động tắt dần riêng ($\\sqrt{1/(LC) - (R/2L)^2}$)."}}, {"id": 95, "ch": 7, "type": "calc", "group": null, "context": null, "q": "Một mạch dao động $LC$ lý tưởng gồm cuộn cảm $L = 0{,}02\\text{ H}$ và có tần số dao động điện từ tự do $f = 2{,}5\\text{ MHz}$. Điện dung $C$ của tụ điện bằng:", "options": ["$\\dfrac{2\\cdot 10^{-14}}{\\pi^2}\\text{ F}$", "$\\dfrac{2\\cdot 10^{-14}}{\\pi}\\text{ F}$", "$\\dfrac{10^{-12}}{\\pi^2}\\text{ F}$", "$\\dfrac{2\\cdot 10^{-12}}{\\pi^2}\\text{ F}$"], "ans": 3, "solution": {"formula": "$f = \\dfrac{1}{2\\pi\\sqrt{LC}} \\implies C = \\dfrac{1}{4\\pi^2 L f^2}$", "steps": "Đổi SI: $f = 2{,}5\\text{ MHz} = 2{,}5\\cdot 10^6\\text{ Hz} \\implies f^2 = 6{,}25\\cdot 10^{12}\\text{ Hz}^2$.<br>$C = \\dfrac{1}{4\\pi^2 \\cdot 0{,}02 \\cdot 6{,}25\\cdot 10^{12}} = \\dfrac{1}{0{,}5\\pi^2 \\cdot 10^{12}} = \\dfrac{2\\cdot 10^{-12}}{\\pi^2}\\text{ F}$.", "trap": "Câu 10 đề 20251: phải giữ đúng $\\pi^2$ ở mẫu và cẩn thận khi tính lũy thừa `MHz` ($10^6 \\to f^2 = 10^{12}$). Phương án A sai do quên bình phương $\\pi$ và lệch $10^2$ lần."}}, {"id": 96, "ch": 7, "type": "calc", "group": null, "context": null, "q": "Một sóng điện từ phát ra trong chân không có tần số $f = 100\\text{ MHz}$. Bước sóng $\\lambda$ của sóng này (lấy $c = 3{,}0\\cdot 10^8\\text{ m/s}$) là:", "options": ["$0{,}30\\text{ m}$", "$30\\text{ m}$", "$3{,}0\\text{ m}$", "$300\\text{ m}$"], "ans": 2, "solution": {"formula": "$\\lambda = \\dfrac{c}{f}$", "steps": "Đổi SI: $f = 100\\text{ MHz} = 1{,}0\\cdot 10^8\\text{ Hz}$.<br>$\\lambda = \\dfrac{3{,}0\\cdot 10^8}{1{,}0\\cdot 10^8} = 3{,}0\\text{ m}$.", "trap": "Quên đổi `MHz` → `Hz` ($10^6$) hoặc nhầm `kHz` ($10^3$)."}}, {"id": 97, "ch": 7, "type": "calc", "group": null, "context": null, "q": "Một mạch dao động tắt dần có cuộn cảm $L = 10\\text{ mH}$ và điện trở $R = 2{,}0\\ \\Omega$. Thời gian để biên độ dao động giảm đi $e$ lần (tức còn $1/e$ giá trị ban đầu) là:", "options": ["$0{,}020\\text{ s}$", "$0{,}100\\text{ s}$", "$0{,}005\\text{ s}$", "$0{,}010\\text{ s}$"], "ans": 3, "solution": {"formula": "$I(t) = I_0 e^{-\\beta t} = I_0 e^{-1} \\implies t = \\dfrac{1}{\\beta} = \\dfrac{2L}{R}$", "steps": "Đổi SI: $L = 10\\text{ mH} = 0{,}010\\text{ H}$.<br>$\\beta = \\dfrac{R}{2L} = \\dfrac{2{,}0}{2\\cdot 0{,}010} = 100\\text{ s}^{-1} \\implies t = \\dfrac{1}{100} = 0{,}010\\text{ s}$.", "trap": "Nhầm $\\beta = R/L$ sẽ ra $0{,}005\\text{ s}$."}}, {"id": 98, "ch": 7, "type": "calc", "group": null, "context": null, "q": "Một sóng điện từ truyền từ chân không vào thủy tinh có $\\varepsilon = 2{,}25$ và $\\mu = 1$. Tốc độ truyền sóng trong thủy tinh ($c = 3{,}0\\cdot 10^8\\text{ m/s}$) là:", "options": ["$2{,}0\\cdot 10^8\\text{ m/s}$", "$1{,}33\\cdot 10^8\\text{ m/s}$", "$4{,}5\\cdot 10^8\\text{ m/s}$", "$3{,}0\\cdot 10^8\\text{ m/s}$"], "ans": 0, "solution": {"formula": "$v = \\dfrac{c}{\\sqrt{\\varepsilon\\mu}}$", "steps": "$n = \\sqrt{2{,}25 \\cdot 1} = 1{,}5 \\implies v = \\dfrac{3{,}0\\cdot 10^8}{1{,}5} = 2{,}0\\cdot 10^8\\text{ m/s}$.", "trap": "Quên khai căn $\\varepsilon = 2{,}25$ sẽ ra $1{,}33\\cdot 10^8\\text{ m/s}$."}}, {"id": 99, "ch": 7, "type": "cluster", "group": "G5", "context": "Cụm câu hỏi chung (Ch.7 — Mạch dao động LC lý tưởng): Một mạch dao động $LC$ có điện trở thuần bằng $0$, gồm cuộn cảm $L = 0{,}010\\text{ H}$ và tụ điện $C = 1{,}0\\ \\mu\\text{F}$. Hiệu điện thế cực đại giữa hai bản tụ là $U_0 = 10\\text{ V}$.", "q": "Tần số dao động riêng $f$ của mạch $LC$ trên xấp xỉ:", "options": ["$10{,}0\\text{ kHz}$", "$3{,}18\\text{ kHz}$", "$0{,}796\\text{ kHz}$", "$1{,}59\\text{ kHz}$"], "ans": 3, "solution": {"formula": "$\\omega_0 = \\dfrac{1}{\\sqrt{LC}},\\qquad f = \\dfrac{\\omega_0}{2\\pi}$", "steps": "Đổi SI: $C = 1{,}0\\cdot 10^{-6}\\text{ F}$.<br>$\\omega_0 = \\dfrac{1}{\\sqrt{0{,}010 \\cdot 10^{-6}}} = \\dfrac{1}{10^{-4}} = 10^4\\text{ rad/s}$.<br>$f = \\dfrac{10^4}{2\\cdot 3{,}14} \\approx 1592\\text{ Hz} \\approx 1{,}59\\text{ kHz}$.", "trap": "$10^4$ là tần số **góc** $\\omega_0$ ($\\mathrm{rad/s}$), đừng nhầm thành tần số $f$ ($\\mathrm{Hz}$)."}}, {"id": 100, "ch": 7, "type": "cluster", "group": "G5", "context": "Cụm câu hỏi chung (Ch.7 — Mạch dao động LC lý tưởng): Một mạch dao động $LC$ có điện trở thuần bằng $0$, gồm cuộn cảm $L = 0{,}010\\text{ H}$ và tụ điện $C = 1{,}0\\ \\mu\\text{F}$. Hiệu điện thế cực đại giữa hai bản tụ là $U_0 = 10\\text{ V}$.", "q": "Cường độ dòng điện cực đại $I_0$ trong mạch dao động trên bằng:", "options": ["$0{,}50\\text{ A}$", "$1{,}00\\text{ A}$", "$0{,}10\\text{ A}$", "$0{,}01\\text{ A}$"], "ans": 2, "solution": {"formula": "$\\dfrac{1}{2}LI_0^2 = \\dfrac{1}{2}CU_0^2 \\implies I_0 = U_0\\sqrt{\\dfrac{C}{L}}$", "steps": "$I_0 = 10\\sqrt{\\dfrac{1{,}0\\cdot 10^{-6}}{0{,}010}} = 10\\sqrt{10^{-4}} = 10 \\cdot 0{,}01 = 0{,}10\\text{ A}$.", "trap": "Đảo ngược tỉ số thành $\\sqrt{L/C}$ sẽ ra $1000\\text{ A}$; quên đổi $\\mu\\text{F} \\to \\text{F}$ sai $10^3$ lần."}}];
+
+    const CHAPTER_NAMES = {
+      1: "Ch.1 — Trường tĩnh điện",
+      2: "Ch.2 — Vật dẫn & Tụ điện",
+      3: "Ch.3 — Điện môi",
+      4: "Ch.4 — Từ trường",
+      5: "Ch.5 — Cảm ứng điện từ",
+      6: "Ch.6 — Trường điện từ & Maxwell",
+      7: "Ch.7 — Dao động & Sóng điện từ"
+    };
+    const TYPE_LABELS = {
+      theory: "Lý thuyết",
+      formula: "Công thức",
+      calc: "Tính toán SI",
+      cluster: "Cụm liên kết"
+    };
+    const KEYS = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "hust_vldc2_quiz_v1";
+
+    function loadState() {
+      const fallback = {
+        answers: {},     // id -> chosen option index (0..3)
+        starred: {},     // id -> true
+        tab: "practice",
+        viewMode: "single", // "single" | "list"
+        currentId: 1,
+        reviewMode: "wrong",
+        examHistory: [], // [{date, score, right, total, seconds}]
+        activeExam: null // {ids, picks, startedAt, durationSec, submitted, finishSec}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Object.assign(fallback, parsed);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let timerInterval = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function typeset(el) {
+      if (window.renderMathInElement && el) {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function getQ(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // Parse simple markdown-like **bold** and `code` in text while preserving HTML tags like <br>
+    function renderRichText(s) {
+      return String(s)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function getFilteredQuestions() {
+      const ch = document.getElementById("filterCh").value;
+      const tp = document.getElementById("filterType").value;
+      const st = document.getElementById("filterStatus").value;
+      const kw = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
+
+      return QUESTIONS.filter(q => {
+        if (ch !== "ALL" && String(q.ch) !== ch) return false;
+        if (tp !== "ALL" && q.type !== tp) return false;
+        const picked = state.answers[q.id];
+        const has = picked !== undefined;
+        const ok = has && picked === q.ans;
+        const err = has && picked !== q.ans;
+        if (st === "todo" && has) return false;
+        if (st === "ok" && !ok) return false;
+        if (st === "err" && !err) return false;
+        if (st === "star" && !state.starred[q.id]) return false;
+        if (kw) {
+          const hay = (q.q + " " + q.options.join(" ") + " " + (q.context || "") + " " + q.solution.formula + " " + q.solution.steps + " " + q.solution.trap + " " + CHAPTER_NAMES[q.ch]).toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderStats() {
+      const doneIds = Object.keys(state.answers);
+      const done = doneIds.length;
+      const right = doneIds.filter(id => {
+        const q = getQ(Number(id));
+        return q && state.answers[id] === q.ans;
+      }).length;
+      const wrong = done - right;
+      const starred = Object.keys(state.starred).filter(id => state.starred[id]).length;
+
+      document.getElementById("statDone").textContent = `${done} / ${QUESTIONS.length}`;
+      document.getElementById("barDone").style.width = `${Math.round(done / QUESTIONS.length * 100)}%`;
+      document.getElementById("statRight").textContent = `${right}`;
+      document.getElementById("statAcc").textContent = done ? `Tỷ lệ đúng: ${Math.round(right / done * 100)}%` : "Tỷ lệ đúng: —";
+      document.getElementById("statReview").textContent = `${wrong} / ${starred}`;
+
+      if (state.examHistory.length) {
+        const last = state.examHistory[0];
+        document.getElementById("statLastExam").textContent = `${last.score.toFixed(2)}đ`;
+        document.getElementById("statExamCount").textContent = `Đã làm ${state.examHistory.length} đề (${last.right}/${last.total} đúng)`;
+      } else {
+        document.getElementById("statLastExam").textContent = "—";
+        document.getElementById("statExamCount").textContent = "Chưa làm đề thi thử";
+      }
+
+      // Chapter breakdown
+      let chHtml = "";
+      for (let c = 1; c <= 7; c++) {
+        const list = QUESTIONS.filter(q => q.ch === c);
+        const cDone = list.filter(q => state.answers[q.id] !== undefined).length;
+        const cOk = list.filter(q => state.answers[q.id] === q.ans).length;
+        const pct = Math.round(cDone / list.length * 100);
+        chHtml += `
+          <div class="ch-stat-row">
+            <div class="ch-stat-head">
+              <span>Ch.${c}</span>
+              <span style="color:var(--muted)">${cOk}/${cDone} đúng · ${cDone}/${list.length}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }
+      document.getElementById("chapterStatsBox").innerHTML = chHtml;
+    }
+
+    function buildQuestionCardHtml(q, opts = {}) {
+      const mode = opts.mode || "practice"; // "practice" | "exam" | "review"
+      const displayNum = opts.displayNum || q.id;
+      const locked = mode === "exam" ? !!opts.examSubmitted : (opts.picked !== undefined);
+      const picked = opts.picked;
+      const showSolution = mode === "exam" ? !!opts.examSubmitted : (picked !== undefined);
+      const isStar = !!state.starred[q.id];
+
+      let optionsHtml = q.options.map((text, idx) => {
+        const cls = ["opt-btn"];
+        if (mode === "exam" && !opts.examSubmitted) {
+          if (picked === idx) cls.push("selected");
+        } else if (locked) {
+          if (idx === q.ans) cls.push("correct");
+          else if (picked === idx && picked !== q.ans) cls.push("wrong");
+        }
+        return `
+          <button type="button" class="${cls.join(" ")}" data-q-id="${q.id}" data-opt="${idx}" data-mode="${mode}" ${locked ? "disabled" : ""}>
+            <span class="opt-key">${KEYS[idx]}</span>
+            <span>${renderRichText(text)}</span>
+          </button>`;
+      }).join("");
+
+      let solHtml = "";
+      if (showSolution) {
+        const isCorrect = picked === q.ans;
+        const verdictText = picked === undefined
+          ? `⏱ Chưa chọn đáp án — Đáp án đúng: ${KEYS[q.ans]}`
+          : (isCorrect
+              ? `✅ Chính xác! (Đáp án ${KEYS[q.ans]})`
+              : `❌ Chưa đúng (bạn chọn ${KEYS[picked]} · Đáp án đúng: ${KEYS[q.ans]})`);
+        solHtml = `
+          <div class="sol-box">
+            <div class="sol-verdict ${isCorrect ? "ok" : "err"}">
+              <span>${verdictText}</span>
+              ${mode !== "exam" ? `<button type="button" class="btn-sm" data-retry-q="${q.id}">Làm lại câu này</button>` : ""}
+            </div>
+            <div class="sol-sec">
+              <div class="sol-sec-title">1. Công thức / Lý thuyết gốc</div>
+              <div>${renderRichText(q.solution.formula)}</div>
+            </div>
+            <div class="sol-sec">
+              <div class="sol-sec-title">2. Các bước giải &amp; đổi đơn vị SI</div>
+              <div>${renderRichText(q.solution.steps)}</div>
+            </div>
+            <div class="sol-trap">
+              <strong>3. Bẫy dễ nhầm:</strong> ${renderRichText(q.solution.trap)}
+            </div>
+          </div>`;
+      }
+
+      const ctxHtml = q.context
+        ? `<div class="ctx-box"><strong>📌 Giả thiết chung (${escapeHtml(q.group)}):</strong> ${renderRichText(q.context)}</div>`
+        : "";
+
+      const navHtml = opts.showNav ? `
+        <div class="q-nav">
+          <button type="button" class="btn-sm" data-nav="prev" ${opts.hasPrev ? "" : "disabled"}>← Câu trước</button>
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">Câu ${opts.idx + 1} / ${opts.total} (ID gốc #${q.id})</span>
+          <button type="button" class="btn-sm btn-primary" data-nav="next" ${opts.hasNext ? "" : "disabled"}>Câu sau →</button>
+        </div>` : "";
+
+      return `
+        <article class="q-card" id="qcard-${mode}-${q.id}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="badge badge-num">Câu ${displayNum}</span>
+              <span class="badge badge-ch">${CHAPTER_NAMES[q.ch]}</span>
+              <span class="badge badge-${q.type}">${TYPE_LABELS[q.type]}</span>
+              ${q.group ? `<span class="badge badge-cluster">Nhóm ${q.group}</span>` : ""}
+            </div>
+            <button type="button" class="star-btn ${isStar ? "starred" : ""}" data-star="${q.id}" title="Đánh dấu để ôn lại">
+              ${isStar ? "★ Đã lưu" : "☆ Lưu ôn"}
+            </button>
+          </div>
+          ${ctxHtml}
+          <p class="q-text">${renderRichText(q.q)}</p>
+          <div class="options-grid">${optionsHtml}</div>
+          ${solHtml}
+          ${navHtml}
+        </article>`;
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      const title = document.getElementById("paletteTitle");
+      const legend = document.getElementById("paletteLegend");
+
+      if (state.tab === "exam" && state.activeExam) {
+        const ex = state.activeExam;
+        grid.className = "palette-grid exam-pal";
+        title.textContent = `Đề thi thử (${ex.ids.length} câu)`;
+        legend.innerHTML = ex.submitted
+          ? `<span style="color:var(--ok-tx)">🟩 Đúng</span><span style="color:var(--err-tx)">🟥 Sai</span>`
+          : `<span>⬜ Chưa chọn</span><span style="color:var(--accent)">🟦 Đã chọn</span>`;
+        grid.innerHTML = ex.ids.map((id, i) => {
+          const q = getQ(id);
+          const pick = ex.picks[id];
+          const cls = ["p-cell"];
+          if (ex.submitted) cls.push(pick === q.ans ? "ok" : "err");
+          else if (pick !== undefined) cls.push("answered");
+          if (state.starred[id]) cls.push("starred");
+          return `<button type="button" class="${cls.join(" ")}" data-jump-exam="${id}">${i + 1}</button>`;
+        }).join("");
+        return;
+      }
+
+      grid.className = "palette-grid";
+      title.textContent = "Bảng nhảy nhanh (100 câu)";
+      legend.innerHTML = `<span>⬜ Chưa làm</span><span style="color:var(--ok-tx)">🟩 Đúng</span><span style="color:var(--err-tx)">🟥 Sai</span><span style="color:var(--star)">★ Gắn sao</span>`;
+      grid.innerHTML = QUESTIONS.map(q => {
+        const pick = state.answers[q.id];
+        const cls = ["p-cell"];
+        if (pick !== undefined) cls.push(pick === q.ans ? "ok" : "err");
+        if (state.tab === "practice" && state.currentId === q.id) cls.push("current");
+        if (state.starred[q.id]) cls.push("starred");
+        return `<button type="button" class="${cls.join(" ")}" data-jump-q="${q.id}" title="Câu ${q.id} (${CHAPTER_NAMES[q.ch]})">${q.id}</button>`;
+      }).join("");
+    }
+
+    function renderPractice() {
+      const list = getFilteredQuestions();
+      document.getElementById("filterSummary").textContent = `Hiển thị ${list.length}/${QUESTIONS.length} câu`;
+      document.getElementById("btnViewSingle").className = "btn-sm " + (state.viewMode === "single" ? "btn-soft" : "");
+      document.getElementById("btnViewList").className = "btn-sm " + (state.viewMode === "list" ? "btn-soft" : "");
+
+      const body = document.getElementById("practiceBody");
+      if (!list.length) {
+        body.innerHTML = `<div class="card empty-state">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      if (state.viewMode === "single") {
+        let idx = list.findIndex(q => q.id === state.currentId);
+        if (idx === -1) {
+          idx = 0;
+          state.currentId = list[0].id;
+        }
+        const q = list[idx];
+        body.innerHTML = buildQuestionCardHtml(q, {
+          mode: "practice",
+          picked: state.answers[q.id],
+          showNav: true,
+          idx,
+          total: list.length,
+          hasPrev: idx > 0,
+          hasNext: idx < list.length - 1
+        });
+      } else {
+        body.innerHTML = list.map(q => buildQuestionCardHtml(q, {
+          mode: "practice",
+          picked: state.answers[q.id]
+        })).join("");
+      }
+      typeset(body);
+    }
+
+    function generateExamIds() {
+      const pickRandom = (arr, n) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy.slice(0, n);
+      };
+      // Match 20251 exam matrix: 5 theory + 3 formula + 5 calc + 1 cluster pair (2 Qs) = 15 Qs
+      const groups = ["G1", "G2", "G3", "G4", "G5"];
+      const chosenGroup = groups[Math.floor(Math.random() * groups.length)];
+      const clusterQs = QUESTIONS.filter(q => q.group === chosenGroup).map(q => q.id);
+
+      const theoryQs = pickRandom(QUESTIONS.filter(q => q.type === "theory"), 5).map(q => q.id);
+      const formulaQs = pickRandom(QUESTIONS.filter(q => q.type === "formula"), 3).map(q => q.id);
+      const calcQs = pickRandom(QUESTIONS.filter(q => q.type === "calc"), 5).map(q => q.id);
+
+      // Arrange naturally: theory -> formula -> calc -> cluster pair at end
+      return [...theoryQs, ...formulaQs, ...calcQs, ...clusterQs];
+    }
+
+    function startNewExam() {
+      const ids = generateExamIds();
+      state.activeExam = {
+        ids,
+        picks: {},
+        startedAt: Date.now(),
+        durationSec: 45 * 60,
+        submitted: false,
+        finishSec: 0
+      };
+      saveState();
+      renderAll();
+      startExamTimer();
+      showToast("Đã tạo đề thi thử mới gồm 15 câu!");
+    }
+
+    function submitExam(auto = false) {
+      const ex = state.activeExam;
+      if (!ex || ex.submitted) return;
+      ex.submitted = true;
+      ex.finishSec = Math.min(ex.durationSec, Math.floor((Date.now() - ex.startedAt) / 1000));
+      let right = 0;
+      ex.ids.forEach(id => {
+        const q = getQ(id);
+        const pick = ex.picks[id];
+        if (pick !== undefined) {
+          state.answers[id] = pick;
+          if (pick === q.ans) right++;
+        }
+      });
+      const score = (right / ex.ids.length) * 10;
+      state.examHistory.unshift({
+        date: new Date().toLocaleString("vi-VN"),
+        score,
+        right,
+        total: ex.ids.length,
+        seconds: ex.finishSec
+      });
+      state.examHistory = state.examHistory.slice(0, 10);
+      clearInterval(timerInterval);
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(auto ? "Hết giờ! Hệ thống đã tự động nộp bài." : `Đã nộp bài: ${score.toFixed(2)}/10 điểm`);
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      const ex = state.activeExam;
+      if (!ex || ex.submitted) return;
+      const tick = () => {
+        if (!state.activeExam || state.activeExam.submitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        const elapsed = Math.floor((Date.now() - state.activeExam.startedAt) / 1000);
+        const left = state.activeExam.durationSec - elapsed;
+        const el = document.getElementById("examTimer");
+        if (el) el.textContent = formatTime(left);
+        if (left <= 0) submitExam(true);
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderExam() {
+      const body = document.getElementById("examBody");
+      const ex = state.activeExam;
+
+      if (!ex) {
+        const histHtml = state.examHistory.length
+          ? `<table class="formula-table" style="margin-top:12px;">
+              <thead><tr><th>Thời điểm</th><th>Điểm (thang 10)</th><th>Đúng</th><th>Thời gian làm</th></tr></thead>
+              <tbody>${state.examHistory.map(h => `
+                <tr><td>${escapeHtml(h.date)}</td><td><strong>${h.score.toFixed(2)}</strong></td><td>${h.right}/${h.total}</td><td>${formatTime(h.seconds)}</td></tr>
+              `).join("")}</tbody>
+            </table>`
+          : `<p style="font-size:0.84rem;color:var(--muted);margin:8px 0 0;">Chưa có lịch sử làm đề thi thử.</p>`;
+        body.innerHTML = `
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Thi thử chuẩn đề PH1120 — HUST (15 câu · 45 phút)</h3>
+            <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+              Mỗi lần bấm bắt đầu sẽ rút ngẫu nhiên đúng ma trận đề 20251:
+              <strong>5 Lý thuyết/Maxwell/Đơn vị</strong> + <strong>3 Công thức hình học</strong> + <strong>5 Tính toán SI</strong> + <strong>1 Cụm 2 câu liên kết</strong>.
+              Đáp án và lời giải chi tiết sẽ được ẩn cho đến khi bạn nộp bài.
+            </p>
+            <button type="button" class="btn-primary" id="btnStartExam">▶ Bắt đầu đề thi mới (15 câu)</button>
+          </div>
+          <div class="card">
+            <strong style="font-size:0.9rem;">Lịch sử thi thử gần đây</strong>
+            ${histHtml}
+          </div>`;
+        return;
+      }
+
+      const answeredCount = Object.keys(ex.picks).length;
+      if (!ex.submitted) {
+        const elapsed = Math.floor((Date.now() - ex.startedAt) / 1000);
+        const left = Math.max(0, ex.durationSec - elapsed);
+        body.innerHTML = `
+          <div class="exam-bar">
+            <div>
+              <strong>Đang thi thử PH1120</strong>
+              <div style="font-size:0.81rem;color:var(--vldc2-tx);">Đã chọn: <strong>${answeredCount}/${ex.ids.length}</strong> câu · Lời giải mở sau khi nộp</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="timer" id="examTimer">${formatTime(left)}</span>
+              <button type="button" class="btn-primary" id="btnSubmitExam">Nộp bài &amp; Chấm điểm</button>
+              <button type="button" class="btn-sm" id="btnCancelExam">Hủy đề</button>
+            </div>
+          </div>
+          ${ex.ids.map((id, i) => buildQuestionCardHtml(getQ(id), {
+            mode: "exam",
+            displayNum: i + 1,
+            picked: ex.picks[id],
+            examSubmitted: false
+          })).join("")}`;
+        startExamTimer();
+      } else {
+        const right = ex.ids.filter(id => ex.picks[id] === getQ(id).ans).length;
+        const score = (right / ex.ids.length) * 10;
+        const verdict = score >= 8 ? "Xuất sắc!" : (score >= 6 ? "Khá chắc kiến thức!" : (score >= 4 ? "Đạt mục tiêu qua môn, hãy xem kỹ các bẫy." : "Cần ôn lại công thức & đổi đơn vị SI."));
+        body.innerHTML = `
+          <div class="score-banner">
+            <div>
+              <div class="score-big">${score.toFixed(2)} / 10</div>
+              <div style="font-size:0.9rem;font-weight:600;margin-top:4px;">Đúng ${right}/${ex.ids.length} câu · Thời gian: ${formatTime(ex.finishSec)}</div>
+              <div style="font-size:0.84rem;color:var(--muted);">${verdict}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="btnStartExam">↻ Làm đề mới</button>
+              <button type="button" class="btn" id="btnBackExamHome">Về màn hình thi thử</button>
+            </div>
+          </div>
+          ${ex.ids.map((id, i) => buildQuestionCardHtml(getQ(id), {
+            mode: "exam",
+            displayNum: i + 1,
+            picked: ex.picks[id],
+            examSubmitted: true
+          })).join("")}`;
+      }
+      typeset(body);
+    }
+
+    function renderReview() {
+      const wrongQs = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans);
+      const starQs = QUESTIONS.filter(q => state.starred[q.id]);
+      const bothIds = new Set([...wrongQs.map(q => q.id), ...starQs.map(q => q.id)]);
+      const bothQs = QUESTIONS.filter(q => bothIds.has(q.id));
+
+      document.getElementById("chipRevWrong").textContent = `Câu làm sai (${wrongQs.length})`;
+      document.getElementById("chipRevStar").textContent = `Đánh dấu sao ★ (${starQs.length})`;
+      document.getElementById("chipRevBoth").textContent = `Tất cả cần ôn (${bothQs.length})`;
+      document.querySelectorAll("[data-rev]").forEach(b => b.classList.toggle("active", b.dataset.rev === state.reviewMode));
+
+      const target = state.reviewMode === "wrong" ? wrongQs : (state.reviewMode === "star" ? starQs : bothQs);
+      const body = document.getElementById("reviewBody");
+      if (!target.length) {
+        body.innerHTML = `<div class="card empty-state">Chưa có câu nào trong mục này. Làm bài ở tab <strong>Luyện tập</strong> hoặc bấm <strong>☆ Lưu ôn</strong> để gom câu vào đây.</div>`;
+        return;
+      }
+      body.innerHTML = target.map(q => buildQuestionCardHtml(q, {
+        mode: "review",
+        picked: state.answers[q.id]
+      })).join("");
+      typeset(body);
+    }
+
+    function renderAll() {
+      // Switch tab visibility
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+      document.getElementById("panel-practice").style.display = state.tab === "practice" ? "block" : "none";
+      document.getElementById("panel-exam").style.display = state.tab === "exam" ? "block" : "none";
+      document.getElementById("panel-review").style.display = state.tab === "review" ? "block" : "none";
+
+      renderStats();
+      if (state.tab === "practice") renderPractice();
+      else if (state.tab === "exam") renderExam();
+      else renderReview();
+      renderPalette();
+    }
+
+    // Event delegation
+    document.addEventListener("click", (e) => {
+      const t = e.target;
+
+      // Tabs
+      const tabBtn = t.closest(".tab-btn");
+      if (tabBtn) {
+        state.tab = tabBtn.dataset.tab;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // View mode
+      if (t.closest("#btnViewSingle")) { state.viewMode = "single"; saveState(); renderPractice(); return; }
+      if (t.closest("#btnViewList")) { state.viewMode = "list"; saveState(); renderPractice(); return; }
+
+      // Option click
+      const optBtn = t.closest(".opt-btn");
+      if (optBtn && !optBtn.disabled) {
+        const qId = Number(optBtn.dataset.qId);
+        const optIdx = Number(optBtn.dataset.opt);
+        const mode = optBtn.dataset.mode;
+        if (mode === "exam" && state.activeExam && !state.activeExam.submitted) {
+          state.activeExam.picks[qId] = optIdx;
+          saveState();
+          renderExam();
+          renderPalette();
+        } else {
+          state.answers[qId] = optIdx;
+          saveState();
+          renderStats();
+          if (state.tab === "practice") renderPractice();
+          else if (state.tab === "review") renderReview();
+          renderPalette();
+        }
+        return;
+      }
+
+      // Retry single question
+      const retryBtn = t.closest("[data-retry-q]");
+      if (retryBtn) {
+        const qId = Number(retryBtn.dataset.retryQ);
+        delete state.answers[qId];
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Star button
+      const starBtn = t.closest("[data-star]");
+      if (starBtn) {
+        const qId = Number(starBtn.dataset.star);
+        if (state.starred[qId]) delete state.starred[qId];
+        else state.starred[qId] = true;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Prev / Next navigation
+      const navBtn = t.closest("[data-nav]");
+      if (navBtn) {
+        const list = getFilteredQuestions();
+        const idx = list.findIndex(q => q.id === state.currentId);
+        if (navBtn.dataset.nav === "prev" && idx > 0) state.currentId = list[idx - 1].id;
+        if (navBtn.dataset.nav === "next" && idx < list.length - 1) state.currentId = list[idx + 1].id;
+        saveState();
+        renderPractice();
+        renderPalette();
+        window.scrollTo({ top: 140, behavior: "smooth" });
+        return;
+      }
+
+      // Palette jump (practice)
+      const jumpQ = t.closest("[data-jump-q]");
+      if (jumpQ) {
+        const id = Number(jumpQ.dataset.jumpQ);
+        if (state.tab !== "practice") state.tab = "practice";
+        state.currentId = id;
+        // Reset filters if hidden
+        const list = getFilteredQuestions();
+        if (!list.some(q => q.id === id)) {
+          document.getElementById("filterCh").value = "ALL";
+          document.getElementById("filterType").value = "ALL";
+          document.getElementById("filterStatus").value = "ALL";
+          document.getElementById("filterSearch").value = "";
+        }
+        saveState();
+        renderAll();
+        if (state.viewMode === "list") {
+          const el = document.getElementById(`qcard-practice-${id}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 120, behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Palette jump (exam)
+      const jumpEx = t.closest("[data-jump-exam]");
+      if (jumpEx) {
+        const id = Number(jumpEx.dataset.jumpExam);
+        const el = document.getElementById(`qcard-exam-${id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      // Review mode chips
+      const revChip = t.closest("[data-rev]");
+      if (revChip) {
+        state.reviewMode = revChip.dataset.rev;
+        saveState();
+        renderReview();
+        return;
+      }
+
+      if (t.closest("#btnRetryWrong")) {
+        const wrongIds = Object.keys(state.answers).filter(id => {
+          const q = getQ(Number(id));
+          return q && state.answers[id] !== q.ans;
+        });
+        if (!wrongIds.length) { showToast("Không có câu sai nào để làm lại!"); return; }
+        wrongIds.forEach(id => { state.starred[id] = true; delete state.answers[id]; });
+        state.reviewMode = "star";
+        saveState();
+        renderAll();
+        showToast(`Đã mở lại ${wrongIds.length} câu sai (tự động gắn ★ để bạn không mất dấu)!`);
+        return;
+      }
+
+      // Exam controls
+      if (t.closest("#btnStartExam")) { startNewExam(); return; }
+      if (t.closest("#btnSubmitExam")) {
+        const ex = state.activeExam;
+        const left = ex.ids.length - Object.keys(ex.picks).length;
+        if (left > 0 && !confirm(`Bạn còn ${left} câu chưa chọn đáp án. Vẫn nộp bài ngay?`)) return;
+        submitExam(false);
+        return;
+      }
+      if (t.closest("#btnCancelExam")) {
+        if (confirm("Hủy đề thi thử hiện tại?")) {
+          clearInterval(timerInterval);
+          state.activeExam = null;
+          saveState();
+          renderAll();
+        }
+        return;
+      }
+      if (t.closest("#btnBackExamHome")) {
+        state.activeExam = null;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Modal open/close
+      if (t.closest("#btnOpenFormula")) {
+        const modal = document.getElementById("formulaModal");
+        modal.classList.add("open");
+        typeset(modal);
+        return;
+      }
+      if (t.closest("#btnCloseFormula") || t.id === "formulaModal") {
+        document.getElementById("formulaModal").classList.remove("open");
+        return;
+      }
+
+      // Reset progress
+      if (t.closest("#btnResetProgress")) {
+        if (confirm("Đặt lại toàn bộ tiến độ làm bài, câu đánh dấu và lịch sử thi thử?")) {
+          localStorage.removeItem(STORAGE_KEY);
+          clearInterval(timerInterval);
+          state = loadState();
+          renderAll();
+          showToast("Đã đặt lại tiến độ!");
+        }
+        return;
+      }
+    });
+
+    // Filters
+    ["filterCh", "filterType", "filterStatus"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => { renderPractice(); renderPalette(); });
+    });
+    document.getElementById("filterSearch").addEventListener("input", () => { renderPractice(); });
+
+    // Keyboard shortcuts for single question mode
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      if (document.getElementById("formulaModal").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("formulaModal").classList.remove("open");
+        return;
+      }
+      if (state.tab === "practice" && state.viewMode === "single") {
+        const list = getFilteredQuestions();
+        const idx = list.findIndex(q => q.id === state.currentId);
+        if (e.key === "ArrowRight" && idx < list.length - 1) {
+          state.currentId = list[idx + 1].id; saveState(); renderPractice(); renderPalette();
+        } else if (e.key === "ArrowLeft" && idx > 0) {
+          state.currentId = list[idx - 1].id; saveState(); renderPractice(); renderPalette();
+        }
+      }
+    });
+
+    // Initial render + wait for KaTeX script
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      if (state.activeExam && !state.activeExam.submitted) startExamTimer();
+      let tries = 0;
+      const waitKatex = setInterval(() => {
+        tries++;
+        if (window.renderMathInElement) {
+          typeset(document.body);
+          clearInterval(waitKatex);
+        } else if (tries > 40) {
+          clearInterval(waitKatex);
+        }
+      }, 150);
+    });
+  </script>
+</body>
+</html>
